@@ -96,9 +96,9 @@ Play 앱 서명(Play App Signing)을 켜 두면, 이 업로드 열쇠를 잃어�
 
 ### 지도 주소 검색 · 공역(VWorld) 키
 
-VWorld 인증키는 받을 때 등록한 주소(`thdenfl-source.github.io`)에 묶입니다. 설치형 앱 안의 주소는 `localhost`라서, 앱은 VWorld를 부를 때 등록 주소를 `domain` 값으로 넘깁니다(`js/10-tools.js`의 `vworldDomain`). 실제 기기에서 **주소 검색의 정밀 검색**과 **지도 종류 → 항공도(공역)**가 나오는지 확인하십시오. 안 나오면 다음 둘 중 하나를 하십시오.
+VWorld 인증키는 받을 때 등록한 주소(`thdenfl-source.github.io`)에 묶입니다. 설치형 앱 안의 주소는 `localhost`라서, 앱은 VWorld를 부를 때 등록 주소를 `domain` 값으로 넘깁니다(`js/10-geo.js`의 `vworldDomain`). 실제 기기에서 **주소 검색의 정밀 검색**과 **지도 종류 → 항공도(공역)**가 나오는지 확인하십시오. 안 나오면 다음 둘 중 하나를 하십시오.
 
-- vworld.kr에서 앱용 키를 따로 받아 `js/10-tools.js`의 `VW_NATIVE_KEY`에 넣습니다(설치형 앱에서만 씁니다).
+- vworld.kr에서 앱용 키를 따로 받아 `js/10-geo.js`의 `VW_NATIVE_KEY`에 넣습니다(설치형 앱에서만 씁니다).
 - 그 키를 받을 때 등록한 주소가 다르면, 앱의 저장값 `vworldDomain`에 그 주소를 넣습니다.
 
 ### iOS

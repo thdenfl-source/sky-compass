@@ -255,7 +255,7 @@ function dockRender() {
 // ══════════════════════════════════════════════════════════════════
 // (1) 화면 전체 시트(#ui-sheet): D→ · 경보 기록 · 칸 고르기 — 뒤를 어둡게 덮는다.
 // (2) 지도 하위 창(WX · FIX · AWY · 공역 · ＋ · 주소 검색)도 같은 모양으로 지도 아래에서 올라온다
-//     (mapSheetDock — 10-tools.js anchorMapPanel 이 부른다). 지도는 위쪽 반이 그대로 보이고 만져진다.
+//     (mapSheetDock — 10-mappanel.js anchorMapPanel 이 부른다). 지도는 위쪽 반이 그대로 보이고 만져진다.
 // 위 손잡이를 끌어 올리면 크게, 끌어 내리면 닫힌다. 손잡이를 누르면 반 ↔ 크게.
 let _sheetId = null, _sheetOnClose = null;
 function uiSheetOpen(id, title, html, opts) {
@@ -311,7 +311,7 @@ function _sheetDrag(sh, onClose) {
   sh.addEventListener('pointerup', end);
   sh.addEventListener('pointercancel', end);
 }
-// 지도 하위 창을 시트로 — 10-tools.js anchorMapPanel 이 부른다
+// 지도 하위 창을 시트로 — 10-mappanel.js anchorMapPanel 이 부른다
 function mapSheetDock(panel, panelId) {
   if (!panel) return false;
   panel.classList.add('as-sheet');
@@ -513,7 +513,7 @@ function uiScaleCycle() {
 // ══════════════════════════════════════════════════════════════════
 //  마지막 화면 되살리기 · 지도 자리 표시
 // ══════════════════════════════════════════════════════════════════
-// 탭은 14-navaid 가(phoneScreen), 비행 상태는 09-cdu 가(6시간 안) 되살린다. 여기서는
+// 탭은 14-navaid 가(phoneScreen), 비행 상태는 09-session 이(6시간 안) 되살린다. 여기서는
 // 지도 축척 · 자리 · 1인칭 · 방향 · 열어 둔 하위 창을 — 시간 제한 없이 — 되살린다.
 const UI_PANEL_OPEN = { 'awy-panel': 'toggleAwyLayer' };   // INFO 창
 const UI_PANEL_OLD = { 'fix-panel': 'awy-panel', 'aspc-panel': 'awy-panel' };   // 예전 FIX · 공역 창은 INFO 로 합쳤다

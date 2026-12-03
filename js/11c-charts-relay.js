@@ -185,7 +185,7 @@ async function chartRelayAutoCheck(force) {
   finally { _chartRelayChecking = false; try { renderCduContent(); } catch (e) { _swallow(e); } }
 }
 
-// 단추 — renderChartsScreen(11-charts) 이 있으면 부른다
+// 단추 — renderChartsScreen(11-chartview) 이 있으면 부른다
 function chartRelayBtnHtml() {
   const st = _chartRelayLoad(CHART_RELAY_STATE_KEY);
   const busy = chartRelayBusy || !!importProgress;

@@ -25,7 +25,7 @@ AIM 의 '국내/외 유효 항공고시보' 화면(/xNotam/index.do?type=search2
   워크플로는 이것을 2시간에 한 번 돈다. robots.txt 는 Googlebot 에게만
   검색 경로를 막아 두었다(색인 금지) — 그래서 자주 두드리지 않는다.
 
-출력(표준 출력, JSON) — 앱(js/10-tools.js loadNotamRelay)이 읽는다:
+출력(표준 출력, JSON) — 앱(js/10-notam.js loadNotamRelay)이 읽는다:
   { "generated": "...Z", "source": "aim.koca.go.kr", "window": {"from","to"},
     "total": 359, "count": 359,
     "notams": [ { "seq","no","series","kind"(N/R/C),"ref","fir","loc","qcode","qmean",
