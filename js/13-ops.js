@@ -46,6 +46,12 @@ function metarWind(raw) {
   const k = m[4] === 'MPS' ? 1.94384 : 1;
   return { dir: m[1] === 'VRB' ? null : +m[1], kt: Math.round(+m[2] * k), gust: m[3] ? Math.round(+m[3] * k) : null };
 }
+// 바람 글 — '340° 07kt'(METAR 그대로 · 진방위 3자리 · 속도 2자리) · 돌풍 '340° 07G17kt' · 변동 'VRB 03kt' · 무풍 '000° 00kt'
+function wxWindTxt(w) {
+  if (!w) return '';
+  const p2 = v => String(Math.round(v || 0)).padStart(2, '0');
+  return (w.dir == null ? 'VRB' : String(Math.round(w.dir)).padStart(3, '0') + '°') + ' ' + p2(w.kt) + (w.gust ? 'G' + p2(w.gust) : '') + 'kt';
+}
 // METAR 바람은 13-route.js metarParse 가 metarWind 를 불러 붙인다
 // 활주로 번호(자방위) — '14R/32L' → [140, 320]
 function rwyHeadings(id) { return String(id || '').split('/').map(x => parseInt(x, 10) * 10).filter(n => n > 0 && n <= 360); }
@@ -69,16 +75,16 @@ function wxMinsCheck(icao, w) {
   if (w.vis != null && w.vis < M.vis) bad.push(`시정 ${w.vis >= 9999 ? '10km+' : w.vis + 'm'} < ${M.vis}m`);
   if (w.ceil != null && w.ceil < M.ceil) bad.push(`운고 ${uAltC(w.ceil)} < ${uAltC(M.ceil)}`);
   const wd = w.wind;
-  if (wd && Math.max(wd.kt, wd.gust || 0) > M.wind) bad.push(`바람 ${wd.kt}${wd.gust ? 'G' + wd.gust : ''}kt > ${M.wind}kt`);
+  if (wd && Math.max(wd.kt, wd.gust || 0) > M.wind) bad.push(`바람 ${wxWindTxt(wd)} > ${M.wind}kt`);
   const rw = rwyWind(icao, wd);
   if (rw && rw.cross > M.xwind) bad.push(`측풍 ${rw.cross}kt(RWY ${rw.rwy}) > ${M.xwind}kt`);
-  return { ok: !bad.length, bad, rw };
+  return { ok: !bad.length, bad, rw, wind: wd };
 }
 appOn('wx:rows', ap => ap.map(i => {
   const c = wxMinsCheck(i, _fpWx[i]);
   if (!c) return '';
   return c.ok
-    ? `<div class="fp-wx-row mins ok"><span class="wx-cat" style="border-color:#2e7d55;color:#7fe0b0;">✓ 기준</span><span>${i} 개인 최저 기상 충족${c.rw ? ` · RWY ${c.rw.rwy} 측풍 ${c.rw.cross}kt` : ''}</span></div>`
+    ? `<div class="fp-wx-row mins ok"><span class="wx-cat" style="border-color:#2e7d55;color:#7fe0b0;">✓ 기준</span><span>${i} 개인 최저 기상 충족${c.wind ? ` · 바람 ${wxWindTxt(c.wind)}` : ''}${c.rw ? ` · RWY ${c.rw.rwy} 측풍 ${c.rw.cross}kt` : ''}</span></div>`
     : `<div class="fp-wx-row mins bad"><span class="wx-cat" style="border-color:#ff5252;color:#ff8a80;">✖ 미달</span><span>${i} 개인 기준 미달 — ${c.bad.join(' · ')}</span></div>`;
 }).join(''));
 appOn('wx:mini', ap => ap.some(i => { const c = wxMinsCheck(i, _fpWx[i]); return c && !c.ok; }) ? ' <b class="wx-mins-bad" title="개인 기준 미달">⚠</b>' : '');

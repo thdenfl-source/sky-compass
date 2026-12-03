@@ -47,7 +47,9 @@ export async function run(page, t) {
     const v0 = daWarnFt; daWarnCycle(); const v1 = daWarnFt; while (daWarnFt !== v0) daWarnCycle();
     return { first: L[0].rwy, heads: L.map(x => x.head), tail: L.some(x => x.head < 0), n: L.length, tq, tq2, d, lv: da && da.lv,
              row: !!row && row.querySelectorAll('.rwx-c').length, best: !!(row && row.querySelector('.rwx-c.best')), dar: dar && dar.textContent, v0, v1,
-             vrb: rwyWindAll('RKSS', { dir: null, kt: 8, gust: null })[0] };
+             vrb: rwyWindAll('RKSS', { dir: null, kt: 8, gust: null })[0],
+             wtxt: row && row.querySelector('.rwx-w')?.textContent.replace(/\s+/g, ' ').trim(),
+             fmt: [wxWindTxt({ dir: 40, kt: 7 }), wxWindTxt({ dir: null, kt: 3 }), wxWindTxt({ dir: 0, kt: 0 }), wxWindTxt({ dir: 360, kt: 12, gust: 25 })] };
   });
   t.ok(/^32/.test(w.first) && w.n === 4 && w.tail, `활주로 끝 4곳을 정풍 순으로 — 맨 앞 ${w.first} (${w.heads.join(',')}) · 배풍 끝도 보인다`);
   t.ok(w.heads.every((h, i) => i === 0 || h <= w.heads[i - 1]), '정풍이 큰 끝부터 줄 선다');
@@ -57,6 +59,8 @@ export async function run(page, t) {
   t.ok(w.lv === 'warn' && /호버/.test(w.dar || ''), '밀도고도가 기준을 넘으면 PLAN 에 "호버 · 상승 성능 확인"');
   t.ok(w.v1 !== w.v0, '설정에서 밀도고도 주의 기준을 바꾼다');
   t.ok(w.vrb.vrb && w.vrb.cross === 8, '바람 방향이 변동(VRB)이면 측풍 최대값만');
+  t.ok(w.wtxt === 'RKSS 바람 320° 15G25kt', `활주로 줄 앞에 바람을 '000° 00kt' 로 (${w.wtxt})`);
+  t.ok(w.fmt.join('|') === '040° 07kt|VRB 03kt|000° 00kt|360° 12G25kt', `바람 글 — 방향 3자리 · 속도 2자리 (${w.fmt.join(' · ')})`);
 
   // ── 5. SIGMET ────────────────────────────────────────────────────
   const sg = await page.evaluate(async () => {

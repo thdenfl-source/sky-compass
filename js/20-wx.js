@@ -58,7 +58,7 @@ function rwyWindHtml(icao, wind) {
     return `<span class="rwx-c${bad ? ' bad' : r === L[0] && !tail ? ' best' : ''}"><b>${escHtml(r.rwy)}</b>` +
       (r.vrb ? `<i>측풍 최대 ${r.cross}</i>` : `<i>${tail ? '배풍 ' + (-r.head) : '정풍 ' + r.head}</i><i>측풍 ${r.cross}${r.cross ? (r.left ? '좌' : '우') : ''}</i>`) + `</span>`;
   };
-  return `<div class="fp-wx-row rwx" data-rwx="${escHtml(icao)}"><span class="wx-cat rwx-h">RWY</span><span class="rwx-l">${L.map(cell).join('')}</span></div>`;
+  return `<div class="fp-wx-row rwx" data-rwx="${escHtml(icao)}"><span class="wx-cat rwx-h">RWY</span><span class="rwx-l"><span class="rwx-w" title="METAR 바람(진방위)">${escHtml(icao)} 바람 <b>${wxWindTxt(wind)}</b></span>${L.map(cell).join('')}</span></div>`;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -336,20 +336,20 @@ appOn('layers:rows', () => `<div class="aspc-grp" style="color:#ffcc44;">기상<
 // ── 브리핑 · PLAN ─────────────────────────────────────────────────
 appOn('brief:data', B => {
   B.da = (B.wx || []).map(x => aptDensityAlt(x.icao)).filter(Boolean);
-  B.rwx = (B.wx || []).filter(x => x.w && x.w.wind).map(x => ({ icao: x.icao, list: rwyWindAll(x.icao, x.w.wind) })).filter(x => x.list.length);
+  B.rwx = (B.wx || []).filter(x => x.w && x.w.wind).map(x => ({ icao: x.icao, wind: x.w.wind, list: rwyWindAll(x.icao, x.w.wind) })).filter(x => x.list.length);
   B.sigmet = sigmetOnRoute();
   B.lgt = lightningOnRoute();
 });
 appOn('brief:text', B => {
   const L = [];
-  (B.rwx || []).forEach(r => L.push(`${r.icao} 활주로별: ` + r.list.map(x => x.vrb ? `${x.rwy} 측풍≤${x.cross}` : `${x.rwy} ${x.head < 0 ? '배풍' + (-x.head) : '정풍' + x.head}/측풍${x.cross}`).join(', ')));
+  (B.rwx || []).forEach(r => L.push(`${r.icao} 바람 ${wxWindTxt(r.wind)} · 활주로별: ` + r.list.map(x => x.vrb ? `${x.rwy} 측풍≤${x.cross}` : `${x.rwy} ${x.head < 0 ? '배풍' + (-x.head) : '정풍' + x.head}/측풍${x.cross}`).join(', ')));
   (B.da || []).forEach(d => L.push(`${d.icao} 밀도고도 ${d.da}ft (기온 ${d.t}°C, 표고 ${d.elev}ft)${d.lv !== 'ok' ? ' — 호버·상승 성능 확인' : ''}`));
   if (_sig.t) L.push(B.sigmet.length ? `경로 SIGMET ${B.sigmet.length}건: ` + B.sigmet.map(sigmetText).join(' / ') : '경로 SIGMET 없음');
   if (B.lgt && B.lgt.length) L.push(`경로 ${LGT_WARN_NM}NM 안 낙뢰 ${B.lgt.length}건(30분)`);
   return L.length ? '\n' + L.join('\n') : '';
 });
 appOn('brief:secs', (B, sec, li) => {
-  const rows = (B.rwx || []).map(r => li(`<b>${r.icao}</b> ` + r.list.map(x => `<span class="rwx-i${x.cross > wxMins().xwind || (x.head != null && x.head < -5) ? ' bad' : ''}">${escHtml(x.rwy)} ${x.vrb ? '측풍≤' + x.cross : (x.head < 0 ? '배풍 ' + (-x.head) : '정풍 ' + x.head) + ' · 측풍 ' + x.cross}</span>`).join(' '))).join('') +
+  const rows = (B.rwx || []).map(r => li(`<b>${r.icao}</b> 바람 <b>${wxWindTxt(r.wind)}</b> · ` + r.list.map(x => `<span class="rwx-i${x.cross > wxMins().xwind || (x.head != null && x.head < -5) ? ' bad' : ''}">${escHtml(x.rwy)} ${x.vrb ? '측풍≤' + x.cross : (x.head < 0 ? '배풍 ' + (-x.head) : '정풍 ' + x.head) + ' · 측풍 ' + x.cross}</span>`).join(' '))).join('') +
     (B.da || []).map(d => li(`${d.icao} 밀도고도 <b>${d.da.toLocaleString()}ft</b> — 기온 ${d.t}°C · 표고 ${d.elev}ft${d.lv !== 'ok' ? ' · 호버 · 상승 성능 확인' : ''}`, d.lv === 'ok' ? '' : d.lv)).join('') +
     (B.sigmet.length ? B.sigmet.map(s => li(`SIGMET ${escHtml(s.id)} — ${escHtml(sigmetText(s))}`, 'bad')).join('') : li(_sig.t ? (_sig.err ? 'SIGMET 를 받지 못했습니다' : '경로에 걸친 SIGMET 없음') : 'SIGMET 받는 중…', 'dim')) +
     (B.lgt && B.lgt.length ? li(`경로 ${LGT_WARN_NM}NM 안 낙뢰 ${B.lgt.length}건 (30분)`, 'bad') : '');
@@ -380,6 +380,7 @@ appOn('cdu:screen', mode => {
 .fp-wx-row.rwx .rwx-l { display:flex; flex-wrap:wrap; gap:3px; }
 .rwx-c { display:inline-flex; gap:4px; align-items:baseline; border:1px solid #2a3a48; border-radius:4px; padding:1px 5px; font-size:11px; color:#cdd6df; }
 .rwx-c b { color:#fff; } .rwx-c i { font-style:normal; color:#9fb3c8; }
+.rwx-w { display:inline-flex; align-items:baseline; gap:4px; padding:1px 5px; font-size:11px; color:#9fb3c8; } .rwx-w b { color:#fff; font-variant-numeric:tabular-nums; }
 .rwx-c.best { border-color:#2e7d55; } .rwx-c.best b { color:#7fe0b0; }
 .rwx-c.bad { border-color:#ff5252; } .rwx-c.bad i { color:#ff8a80; }
 .rwx-i { display:inline-block; margin:1px 4px 1px 0; color:#cdd6df; } .rwx-i.bad { color:#ff8a80; }
