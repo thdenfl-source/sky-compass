@@ -5,7 +5,7 @@
 <!-- 보안 정책 — 앱 파일 밖의 스크립트 · HTML 에 적힌 인라인 스크립트(onclick 속성 등)를 막는다.
      바깥에서 들어온 글(NOTAM · ATIS · 공개 중계를 거친 자료)에 스크립트가 섞여도 돌지 않게 하는 마지막 방어막.
      · 화면 글의 버튼은 data-act · data-onclick 으로 잇는다(js/00-app.js) — onclick 속성은 쓰지 않는다
-     · script-src 의 api.vworld.kr: 주소 검색이 CORS 로 막힐 때 쓰는 JSONP(js/10-tools.js)
+     · script-src 의 api.vworld.kr: 주소 검색이 CORS 로 막힐 때 쓰는 JSONP(js/10-geo.js)
      · img-src · connect-src 의 https: — 지도 공급처 · 자료 API 가 많고 사용자가 직접 넣는 주소도 있다
      · worker-src blob: — 3D 지도(MapLibre)가 작업 스레드를 blob 으로 만든다 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.vworld.kr; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: wss:; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -1266,7 +1266,7 @@ body.phone-mode #map-sim-bar .sim-btn { font-size: 11px; }
 
 /* ── 지도 하위 창 — 버튼에서 가지 친 모양 ──────────────────────
    창은 누른 버튼 옆(화면 안쪽)에 붙고, 그 사이를 짧은 줄기가 잇는다.
-   자리는 anchorMapPanel() 이 잡고(10-tools.js), 여기서는 줄기와 강조만 그린다.
+   자리는 anchorMapPanel() 이 잡고(10-mappanel.js), 여기서는 줄기와 강조만 그린다.
      data-branch="left"  = 왼쪽 열 버튼에서 나온 창 → 줄기는 창의 왼쪽
      data-branch="right" = 오른쪽 열 버튼에서 나온 창 → 줄기는 창의 오른쪽
    --branch-y 는 버튼 한가운데 높이(창 기준)다. */
@@ -2760,9 +2760,16 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
   <script src="js/06-nav.js"></script>
   <script src="js/07-sim.js"></script>
   <script src="js/08-ifrdb.js"></script>
+  <script src="js/09-session.js"></script>
   <script src="js/09-cdu.js"></script>
   <script src="js/10-tools.js"></script>
+  <script src="js/10-mapinfo.js"></script>
+  <script src="js/10-notam.js"></script>
+  <script src="js/10-geo.js"></script>
+  <script src="js/10-mappanel.js"></script>
   <script src="js/11-charts.js"></script>
+  <script src="js/11-chartcal.js"></script>
+  <script src="js/11-chartview.js"></script>
   <script src="js/11c-charts-relay.js"></script>
   <script src="js/12-assist.js"></script>
   <script src="js/12-layers.js"></script>

@@ -199,7 +199,7 @@ leafMap.on('zoomend', () => {
 });
 
 // AWY 패널 아래에 붙는 두 줄
-// NDB 줄 — INFO 창의 항로(AWY) 칸에 VOR · LOC 와 함께 둔다(10-tools)
+// NDB 줄 — INFO 창의 항로(AWY) 칸에 VOR · LOC 와 함께 둔다(10-mapinfo)
 function _ndbRow() {
   const n = typeof NAVAID_NDB !== 'undefined' ? NAVAID_NDB.length : 0;
   return `<label class="aspc-item"><input type="checkbox" ${ndbLayerOn ? 'checked' : ''} data-onchange="ndbToggle()">` +

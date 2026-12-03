@@ -50,7 +50,7 @@ function tileProv(slot, cfg) {
   const c = cfg || tileCfg(), id = c[slot];
   const base = id => Object.assign({ id, slot }, TILE_PROVIDERS[id]);
   if (id === 'vworld') {
-    // 비워 두면 주소 검색(10-tools)에 쓰는 키 — 이 앱 주소로 등록한 기본 키나 사용자가 넣은 키
+    // 비워 두면 주소 검색(10-geo)에 쓰는 키 — 이 앱 주소로 등록한 기본 키나 사용자가 넣은 키
     const key = String(c.vwKey || '').trim() || (typeof vworldKey === 'function' ? vworldKey() : '');
     if (!key) return Object.assign(base(slot === 'sat' ? 'esri' : 'osm'), { fallback: 'VWorld 인증키가 없습니다' });
     const [lyr, ext] = TILE_PROVIDERS.vworld.layer[slot];
