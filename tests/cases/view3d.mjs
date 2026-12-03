@@ -1,7 +1,7 @@
-// 3D 시점(조종석 · 외부 · 자유)과 항공 입체(경로 · 공역 · 체크포인트) — js/31-view3d.js
+// 3D 시점(조종석 · 외부)과 항공 입체(경로 · 공역 · 체크포인트) — js/31-view3d.js
 //
 //   · 맵창 버튼 줄의 2D / 3D 단추 — '⋯ 더 보기' 를 열지 않고 바로 바꾼다
-//   · 3D 화면의 시점 단추 — 조종석(내 자리 눈높이) · 외부(항공기 뒤 상공) · 자유(손으로)
+//   · 3D 화면의 시점 단추 — 조종석(내 자리 눈높이) · 외부(항공기 뒤 상공). 자유 · 입체 단추와 설명 글은 없다
 //   · 입체는 해면 기준(MSL) 높이 — 조각마다 '고도 − 그 자리 지형 높이' 로 세운다
 // 카메라는 눈으로 보기 어려우니 카메라 자리 · 방위 · 기울기 숫자로 잡는다.
 export const name = '3D 시점 · 항공 입체';
@@ -21,14 +21,18 @@ export async function run(page, t) {
       inMap3d: !!(bar && bar.closest('#map3d')),
       cams: bar ? [...bar.querySelectorAll('[data-cam]')].map(x => x.textContent + ':' + x.dataset.cam) : [],
       acts: bar ? [...bar.querySelectorAll('button')].map(x => x.dataset.act) : [],
+      text: bar ? bar.textContent.replace(/\s+/g, ' ').trim() : '',
+      objsFn: typeof v3ToggleObjs, objsKey: localStorage.getItem('v3Objs'),
       inline,
       vis: [...document.querySelectorAll('#map-lsk button')].filter(x => x.getBoundingClientRect().width).length,
     };
   });
   t.ok(ui.inRail && ui.beforeMore && ui.label === '2D', `맵창 버튼 줄에 2D/3D 단추 (${ui.label})`);
   t.ok(ui.vis <= 8, `버튼 줄은 8개 이하를 지킨다 (${ui.vis}개)`);
-  t.ok(ui.inMap3d && ui.cams.join(',') === '조종석:cockpit,외부:chase,자유:free', `3D 화면에 시점 단추 (${ui.cams.join(',')})`);
-  t.ok(ui.acts.every(a => ['v3SetCam', 'v3ToggleObjs'].includes(a)) && !ui.inline, '단추는 data-act 로 잇는다(인라인 처리기 없음)');
+  t.ok(ui.inMap3d && ui.cams.join(',') === '조종석:cockpit,외부:chase', `3D 화면에 시점 단추는 조종석 · 외부 둘 (${ui.cams.join(',')})`);
+  t.ok(!/자유|입체|참고용/.test(ui.text) && ui.objsFn === 'undefined' && ui.objsKey === null,
+    `자유 · 입체 단추와 '지형·입체 참고용' 글은 없다 (${ui.text})`);
+  t.ok(ui.acts.length === 2 && ui.acts.every(a => a === 'v3SetCam') && !ui.inline, '단추는 data-act 로 잇는다(인라인 처리기 없음)');
 
   // ── ② 카메라 자리 계산 ────────────────────────────────────────────
   const pose = await page.evaluate(([lat, lon]) => {
@@ -200,26 +204,30 @@ export async function run(page, t) {
   t.ok(lay.every(l => !l.bad.length && l.inside), `3D 단추는 정보 줄 · 버튼 줄 · 칩 · 다음 지점과 겹치지 않는다 (${lay.map(l => l.vp + (l.bad.length ? '✗' + l.bad.join('/') : '') + (l.inside ? '' : '✗밖')).join(' · ')})`);
   t.ok(lay.every(l => !l.attrOpen), '지도 출처 글은 (i) 로 접어 둔다');
 
-  // 손으로 따라가기를 끄면 자유 보기로
+  // 손으로 지도를 옮겨 따라가기가 꺼지면 — 시점을 놓고(단추 · 손잡이 끔) 원래 표식이 돌아온다. 외부를 누르면 다시 잡는다.
   const free = await page.evaluate(async () => {
+    const on = () => [...document.querySelectorAll('#v3-bar [data-cam].on')].map(x => x.dataset.cam).join(',');
+    if (V3.cam !== 'chase') v3SetCam('chase');
     toggleFollow();
     v3Tick();
-    return { cam: V3.cam, on: document.querySelector('#v3-bar [data-cam="free"]').classList.contains('on'),
-             mk: _ml3dMarker ? _ml3dMarker.getElement().style.display : '' };
+    const r = { cam: V3.cam, on: on(), mk: _ml3dMarker ? _ml3dMarker.getElement().style.display : '',
+                pad: document.getElementById('v3-pad').classList.contains('active'),
+                ac: (_ml3d.getSource('v3-ac')._data || {}).features };
+    document.querySelector('#v3-bar [data-cam="chase"]').click(); updateAcOnMap();
+    await new Promise(res => setTimeout(res, 100));
+    Object.assign(r, { follow2: followMode, on2: on(), pad2: document.getElementById('v3-pad').classList.contains('active') });
+    return r;
   });
-  t.ok(free.cam === 'free' && free.on && free.mk === '', '따라가기를 끄면 자유 보기 · 원래 표식이 돌아온다');
+  t.ok(free.cam === 'chase' && free.on === '' && !free.pad && free.mk === '' && (!free.ac || !free.ac.length),
+    `따라가기를 끄면 시점 단추 · 손잡이가 꺼지고 원래 표식이 돌아온다 (켜진 단추 '${free.on}')`);
+  t.ok(free.follow2 && free.on2 === 'chase' && free.pad2, '외부를 다시 누르면 따라가기 · 외부 보기로 돌아온다');
 
-  // 입체 보이기/숨기기 · 2D 로 돌아가기
+  // 2D 로 돌아가기
   const fin = await page.evaluate(async () => {
-    const before = V3.objs;
-    document.getElementById('v3-objs').click();
-    const after = V3.objs, pressed = document.getElementById('v3-objs').getAttribute('aria-pressed');
-    document.getElementById('v3-objs').click();
     document.getElementById('dim-btn').click();
     await new Promise(r => setTimeout(r, 80));
-    return { flip: before !== after, pressed, off: !_view3dOn, label: document.getElementById('dim-btn').textContent,
+    return { off: !_view3dOn, label: document.getElementById('dim-btn').textContent,
              bar: document.getElementById('v3-bar').classList.contains('active') };
   });
-  t.ok(fin.flip && fin.pressed === 'false', '입체 단추로 경로 · 공역 · 체크포인트를 숨긴다');
   t.ok(fin.off && fin.label === '2D' && !fin.bar, '다시 누르면 2D 로');
 }

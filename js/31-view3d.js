@@ -1,8 +1,9 @@
 // ══════════════════════════════════════════════════════════════════
-//  31-view3d — 3D 시점(조종석 · 외부 · 자유)과 항공 입체(경로 · 공역 · 체크포인트)
+//  31-view3d — 3D 시점(조종석 · 외부)과 항공 입체(경로 · 공역 · 체크포인트)
 // ══════════════════════════════════════════════════════════════════
 // 3D 지도(04-map.js 의 MapLibre · 위성 · 지형) 위에
-//   · 시점 — 비행 시뮬레이터의 조종석 보기(Cockpit)와 외부 보기(External · 항공기 뒤 상공에서 따라감)
+//   · 시점 — 비행 시뮬레이터의 조종석 보기(Cockpit)와 외부 보기(External · 항공기 뒤 상공에서 따라감).
+//     따라가기가 켜져 있을 때 고른 시점으로 잡고, 손으로 지도를 옮기면(따라가기 꺼짐) 그대로 둔다.
 //   · 항공 입체 — 계획 경로(리본 + 땅까지 내린 커튼) · 켜 둔 공역의 벽(하한~상한) ·
 //     체크포인트 기둥(계획 지점 · VFR 보고지점) · 외부 보기의 내 항공기와 수직선
 // 을 더한다.
@@ -10,7 +11,7 @@
 // 높이는 해면 기준(MSL)으로 맞춘다. MapLibre 는 입체 도형을 '도형 가운데의 지형 높이' 위에
 // 세우므로(지면 기준), 도형을 잘게 나눠 조각마다 '고도 − 그 자리 지형 높이' 로 세운다.
 // 지형 높이는 TAWS 와 같은 Terrarium DEM(05-gps.js _tcElev, 약 70m 칸)을 쓴다 — 참고용이다.
-// 지형 과장(exaggeration)은 항공 입체를 켜 두면 1 배(실제 높이)로 둔다. 과장된 산 위에
+// 지형 과장(exaggeration)은 1 배(실제 높이)로 둔다. 과장된 산 위에
 // 실제 고도의 경로를 그리면 여유가 실제보다 작아 보인다.
 
 const V3_M = 0.3048;                 // ft → m
@@ -22,8 +23,7 @@ const V3_WALL_PIECE_NM = 0.5;        // 공역 벽 조각 길이
 const V3_MAX_LABELS = 60;
 
 const V3 = {
-  cam: 'free',                       // 'free' | 'cockpit' | 'chase'
-  objs: true,                        // 항공 입체 보이기
+  cam: 'chase',                      // 'cockpit' | 'chase' — 따라가기가 켜져 있을 때 잡는 시점
   sig: '', builtAt: 0, pend: 0, tiles: 0,   // 다시 세울지 가늠하는 서명 · 지형 높이를 아직 못 받은 조각 수 · 그때 가진 지형 타일 수
   ref: null,                         // 세운 기준 자리(멀리 옮기면 다시 세운다)
   labels: [],                        // 체크포인트 이름표(maplibregl.Marker)
@@ -36,8 +36,8 @@ try {
   if (ch && [ch.k, ch.el, ch.az].every(Number.isFinite)) V3.chase = { k: ch.k, el: ch.el, az: ch.az };
 } catch (e) { _swallow(e); }
 try {
-  const c = localStorage.getItem('v3Cam'); if (c === 'cockpit' || c === 'chase' || c === 'free') V3.cam = c;
-  V3.objs = localStorage.getItem('v3Objs') !== '0';
+  const c = localStorage.getItem('v3Cam'); if (c === 'cockpit' || c === 'chase') V3.cam = c;
+  localStorage.removeItem('v3Objs');       // 예전 '입체' 켜기/끄기 단추의 값(입체는 늘 보인다)
 } catch (e) { _swallow(e); }
 
 // ── 지형 높이(m) — 모르면 null(받기를 걸어 둔다) ─────────────────────
@@ -203,12 +203,6 @@ function _v3Ensure(m) {
   m.addLayer(ext('v3-ac', 1));
   m.addLayer(ext('v3-walls', 0.25));
 }
-function _v3Vis(m, on) {
-  for (const id of ['v3-walls', 'v3-flat', 'v3-curtain', 'v3-ribbon', 'v3-poles']) {
-    try { if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none'); } catch (e) { _swallow(e); }
-  }
-  V3.labels.forEach(l => { l.getElement().style.display = on ? '' : 'none'; });
-}
 function _v3Labels(m, list) {
   V3.labels.forEach(l => { try { l.remove(); } catch (e) { _swallow(e); } });
   V3.labels = list.map(p => {
@@ -226,7 +220,7 @@ function _v3Sig(ref) {
   return [w, S.awp, typeof planAltFt === 'number' ? planAltFt : '', on, typeof vfrLayerOn === 'undefined' ? 1 : +vfrLayerOn, cell].join('|');
 }
 function _v3Ref() {
-  if (V3.cam !== 'free' || followMode || !_ml3d) return [S.lat, S.lon];
+  if (followMode || !_ml3d) return [S.lat, S.lon];
   try { const c = _ml3d.getCenter(); return [c.lat, c.lng]; } catch (e) { return [S.lat, S.lon]; }
 }
 function v3Build(force) {
@@ -236,10 +230,8 @@ function v3Build(force) {
   // 스타일만 읽혔으면 소스를 더할 수 있다 — 아직이면 addSource 가 던지므로 다음 틱에 다시.
   if (!m.getSource('ac-trail')) return false;              // 04-map.js 의 load 처리가 끝났다는 표시
   try { _v3Ensure(m); } catch (e) { _swallow(e); return false; }
-  // 항공 입체를 켜 두면 지형은 실제 높이로(과장 없이)
-  try { const t = m.getTerrain && m.getTerrain(); if (t && t.exaggeration !== (V3.objs ? 1 : 1.5)) m.setTerrain({ source: 'terrain', exaggeration: V3.objs ? 1 : 1.5 }); } catch (e) { _swallow(e); }
-  _v3Vis(m, V3.objs);
-  if (!V3.objs) return true;
+  // 지형은 실제 높이로(과장 없이) — 입체 경로 · 공역과 맞게
+  try { const t = m.getTerrain && m.getTerrain(); if (t && t.exaggeration !== 1) m.setTerrain({ source: 'terrain', exaggeration: 1 }); } catch (e) { _swallow(e); }
   const ref = _v3Ref(), sig = _v3Sig(ref);
   // 기다리던 지형 타일이 새로 들어왔을 때만 다시 세운다(안 들어왔는데 매번 세우지 않게)
   const tiles = _v3TilesHave();
@@ -305,7 +297,7 @@ function v3ChaseStep(dir) {
   if (V3.cam === 'chase') v3CamApply();
   _v3PadSync();
 }
-function v3CamActive() { return V3.cam !== 'free' && _view3dOn && !!_ml3d && _ml3dReady; }
+function v3CamActive() { return !!followMode && _view3dOn && !!_ml3d && _ml3dReady; }
 // 04/05 의 따라가기(_applyFollow)가 매 화면마다 부른다. 시점을 잡았으면 true.
 function v3CamApply() {
   if (!v3CamActive()) { _v3Marker(true); return false; }
@@ -344,47 +336,41 @@ function _v3Aircraft(p) {
 
 // ── 단추 ─────────────────────────────────────────────────────────────
 function v3SetCam(mode) {
-  if (!['free', 'cockpit', 'chase'].includes(mode)) return;
-  if (mode !== 'free' && !_view3dOn) toggle3dMap();
+  if (!['cockpit', 'chase'].includes(mode)) return;
+  if (!_view3dOn) toggle3dMap();
   V3.cam = mode;
   try { localStorage.setItem('v3Cam', mode); } catch (e) { _swallow(e); }
-  // 조종석 · 외부는 따라가기를 켠다(항공기를 놓치지 않게). 자유는 따라가기를 끄고 손으로 돌려 본다.
-  if (mode !== 'free' && !followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
-  if (mode === 'free') {
-    if (followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
-    _v3Marker(true);
-    try { const s = _ml3d && _ml3d.getSource('v3-ac'); if (s) s.setData(V3_EMPTY); } catch (e) { _swallow(e); }
-    try { if (_ml3d) _ml3d.easeTo({ pitch: _ml3dPitch, zoom: 11, center: [S.lon, S.lat], duration: 400 }); } catch (e) { _swallow(e); }
-  } else { try { _applyFollow(); } catch (e) { _swallow(e); } }
+  // 따라가기를 켠다(항공기를 놓치지 않게) — 손으로 지도를 옮겨 꺼졌어도 다시 잡는다
+  if (!followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
+  try { _applyFollow(); } catch (e) { _swallow(e); }
   v3UiSync();
-}
-function v3ToggleObjs() {
-  V3.objs = !V3.objs;
-  try { localStorage.setItem('v3Objs', V3.objs ? '1' : '0'); } catch (e) { _swallow(e); }
-  v3Build(true); v3UiSync();
 }
 // 맵창의 2D / 3D 전환(버튼 줄). 3D 로 들어가면 고른 시점을 다시 잡는다.
 function v3Toggle2d3d() {
   toggle3dMap();
-  if (_view3dOn) setTimeout(() => { v3Build(true); if (V3.cam !== 'free') v3SetCam(V3.cam); }, 0);
+  if (_view3dOn) setTimeout(() => { v3Build(true); v3SetCam(V3.cam); }, 0);
   v3UiSync();
 }
 function v3UiSync() {
   const b = document.getElementById('dim-btn');
   if (b) { b.textContent = _view3dOn ? '3D' : '2D'; b.classList.toggle('active', !!_view3dOn); b.setAttribute('aria-pressed', _view3dOn ? 'true' : 'false'); }
+  // 시점은 따라가기가 켜져 있을 때만 잡는다 — 손으로 지도를 옮기는 동안은 어느 단추도 켜지 않는다
+  const live = !!_view3dOn && !!followMode;
+  V3.live = live;
+  if (!live) try { const s = _ml3d && _ml3d.getSource('v3-ac'); if (s) s.setData(V3_EMPTY); } catch (e) { _swallow(e); }   // 제 높이의 항공기는 시점을 잡을 때만
   const bar = document.getElementById('v3-bar');
   if (bar) {
     bar.classList.toggle('active', !!_view3dOn);
-    bar.querySelectorAll('[data-cam]').forEach(x => { const on = x.dataset.cam === V3.cam; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    const o = bar.querySelector('#v3-objs'); if (o) { o.classList.toggle('on', V3.objs); o.setAttribute('aria-pressed', V3.objs ? 'true' : 'false'); }
+    bar.querySelectorAll('[data-cam]').forEach(x => { const on = live && x.dataset.cam === V3.cam; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
   const tilt = document.getElementById('tilt-ctrl');
-  if (tilt) tilt.style.visibility = V3.cam === 'free' ? '' : 'hidden';   // 조종석 · 외부는 기울기를 스스로 잡는다
+  if (tilt) tilt.style.visibility = live ? 'hidden' : '';   // 조종석 · 외부는 기울기를 스스로 잡는다
   // 지도 ＋/− (18-design) — 외부 보기에서는 카메라 손잡이가 대신한다
+  const chase = live && V3.cam === 'chase';
   const z = document.getElementById('ds-zoom');
-  if (z) z.style.visibility = _view3dOn && V3.cam === 'chase' ? 'hidden' : '';
+  if (z) z.style.visibility = chase ? 'hidden' : '';
   const pad = document.getElementById('v3-pad');
-  if (pad) pad.classList.toggle('active', !!_view3dOn && V3.cam === 'chase');
+  if (pad) pad.classList.toggle('active', chase);
   _v3PadSync();
   _v3Layout();
 }
@@ -440,10 +426,7 @@ function _v3Layout() {
     bar.setAttribute('aria-label', '3D 시점');
     bar.innerHTML =
       `<button data-cam="cockpit" ${act('v3SetCam', 'cockpit')} title="조종석 보기 — 내 자리 · 눈높이에서 기수 방향">조종석</button>` +
-      `<button data-cam="chase" ${act('v3SetCam', 'chase')} title="외부 보기 — 항공기 뒤 상공에서 따라가며 봅니다">외부</button>` +
-      `<button data-cam="free" ${act('v3SetCam', 'free')} title="자유 보기 — 손으로 옮기고 돌려 봅니다">자유</button>` +
-      `<button id="v3-objs" ${act('v3ToggleObjs')} title="경로 · 공역 · 체크포인트 입체 보이기/숨기기">입체</button>` +
-      `<span class="v3-note" title="지형은 약 70m 칸의 표고 자료 · 입체 높이는 그 위에 맞춘 것입니다">지형·입체 참고용</span>`;
+      `<button data-cam="chase" ${act('v3SetCam', 'chase')} title="외부 보기 — 항공기 뒤 상공에서 따라가며 봅니다">외부</button>`;
     host.appendChild(bar);
   }
   // 외부 보기 손잡이 — 시뮬레이터의 외부 카메라처럼 가깝게 · 멀리 · 위 · 아래 · 좌 · 우(누르고 있으면 계속)
@@ -484,7 +467,7 @@ function _v3Layout() {
     const b = document.createElement('button');
     b.className = 'sim-btn'; b.id = 'dim-btn';
     b.setAttribute('data-act', 'v3Toggle2d3d');
-    b.title = '2D / 3D 지도 전환 — 3D 에서는 조종석 · 외부 · 자유 시점';
+    b.title = '2D / 3D 지도 전환 — 3D 에서는 조종석 · 외부 시점';
     b.textContent = '2D';
     rail.insertBefore(b, more || null);
   }
@@ -495,8 +478,8 @@ function _v3Layout() {
 #v3-bar.active { display:flex; }
 #v3-bar button { min-height:40px; min-width:52px; padding:0 10px; border:0; border-right:1px solid rgba(138,198,255,.25); background:transparent;
   color:#cfe3f7; font-size:13px; font-weight:600; cursor:pointer; }
-#v3-bar .v3-note { padding:0 10px; font-size:10px; color:#8fa6bd; white-space:nowrap; }
-#v3-bar.narrow .v3-note { display:none; } #v3-bar.narrow button { min-width:44px; padding:0 8px; }
+#v3-bar button:last-child { border-right:0; }
+#v3-bar.narrow button { min-width:44px; padding:0 8px; }
 #v3-pad { position:absolute; right:8px; top:40%; z-index:5; display:none; flex-direction:column; align-items:center; gap:6px; padding:7px;
   border-radius:14px; background:rgba(4,12,24,.78); border:1px solid rgba(138,198,255,.35); box-shadow:0 2px 10px rgba(0,0,0,.45);
   touch-action:none; user-select:none; -webkit-user-select:none; }
@@ -517,7 +500,6 @@ function _v3Layout() {
 #v3-pad.compact .v3-pad-read { display:none; }
 #v3-pad .v3-pad-read { font:600 10px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#8fa6bd; white-space:nowrap; }
 #v3-bar button.on { background:rgba(68,136,255,.35); color:#fff; }
-#v3-bar #v3-objs.on { color:#ff9df6; }
 #dim-btn.active { background:rgba(0,30,80,.92); border-color:#4488ff; color:#88ccff; }
 .v3-lbl { font:700 11px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#fff; padding:3px 5px; border-radius:4px;
   background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.35); white-space:nowrap; pointer-events:none; transform:translateY(-4px); }
@@ -525,12 +507,12 @@ function _v3Layout() {
   document.head.appendChild(st);
   v3UiSync();
 })();
-appRegister({ v3SetCam, v3ToggleObjs, v3Toggle2d3d, v3ChaseStep });
+appRegister({ v3SetCam, v3Toggle2d3d, v3ChaseStep });
 
 // 1.5초마다 — 3D 가 켜져 있으면 바뀐 것만 다시 세운다(지형 높이를 기다리던 조각도 이때 채운다)
 function v3Tick() {
   if (!_view3dOn) return;
-  if (V3.cam !== 'free' && !followMode) { V3.cam = 'free'; v3UiSync(); }   // 손으로 따라가기를 끄면 자유로
+  if (V3.live !== !!followMode) v3UiSync();   // 손으로 지도를 옮겨 따라가기가 꺼졌다(켜졌다) — 단추 · 손잡이를 맞춘다
   _v3Marker(!v3CamActive());       // 지도가 다 읽힌 뒤 새로 생긴 표식도 맞춘다
   _v3Layout();                     // 버튼 줄 접기 · 칩 글자가 바뀌어도 겹치지 않게
   v3Build(false);
