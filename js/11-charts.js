@@ -529,8 +529,10 @@ async function handleFolderImport(input) {
 }
 
 // ZIP/폴더 공용 저장 루프 — entries: [{ getBuffer:async()=>ArrayBuffer, icao, num, chartName }]
-async function _saveChartEntries(entries) {
-    importProgress = { phase: 'saving', done: 0, total: entries.length, found: 0, skipped: 0, error: null };
+// opts.title — 진행 막대 제목(기본 '📂 ZIP 가져오기') · opts.head — 끝 알림 첫 줄 · opts.totalBytes — 받을 양(11c 차트 갱신)
+async function _saveChartEntries(entries, opts) {
+    importProgress = { phase: 'saving', done: 0, total: entries.length, found: 0, skipped: 0, error: null, title: opts && opts.title,
+                       totalBytes: opts && opts.totalBytes != null ? opts.totalBytes : null, bytes: 0, cur: '' };
     renderCduContent();
 
     const safeAirac = getSafeAiracInfo();
@@ -593,7 +595,7 @@ async function _saveChartEntries(entries) {
 
         importProgress.done = i + 1;
         // 렌더 빈도 축소(매 8개) → 메인스레드/메모리 부담 감소
-        if (i % 8 === 0) renderCduContent();
+        if (i % 8 === 0 || (opts && opts.renderEach)) renderCduContent();
         // 증분 저장(매 10개) → 도중 리셋돼도 진행분 보존
         if (i % 10 === 9) persistSaved();
         // 매 10개마다 IndexedDB 연결을 닫아 버퍼된 쓰기를 디스크로 flush →
@@ -612,6 +614,7 @@ async function _saveChartEntries(entries) {
 
     // 완료 알림
     const msgs = [];
+    if (opts && opts.head) msgs.push(opts.head);
     if (importProgress.found > 0) msgs.push(`✅ PDF 저장: ${importProgress.found}개`);
     if (idbFailed) msgs.push('⚠️ 일부 PDF는 저장 공간 부족으로 메타데이터만 저장됨\n(차트 목록에서 ↗ 외부 열기 가능)');
     if (importProgress.skipped > 0) {
@@ -1980,28 +1983,35 @@ function renderChartsScreen(container, footer, title) {
             ${impBtn('data-onclick="triggerZipImport()"', '📂', 'ZIP 가져오기', 'AIRAC 묶음', '#29b6f6', '#0a1a2a')}
             ${impBtn('data-onclick="triggerFolderImport()"', '📁', '폴더 가져오기', '메모리 부족시', '#ffb74d', '#1a140a')}
         </div>
+        ${typeof chartRelayBtnHtml === 'function' ? chartRelayBtnHtml() : ''}
     </div>`;
+    if (typeof chartRelayAutoCheck === 'function') chartRelayAutoCheck();   // 11c — 3시간에 한 번 조용히 새 차트 확인
 
     // ZIP 가져오기 진행 바
     if (importProgress) {
         const pct = importProgress.total > 0 ? (importProgress.done / importProgress.total * 100).toFixed(0) : 0;
-        const label = importProgress.phase === 'reading' ? 'ZIP 읽는 중...' : `저장 중 ${importProgress.done}/${importProgress.total} (PDF ${importProgress.found}개 발견)`;
+        const mb = v => (v / 1048576).toFixed(1);
+        const relay = importProgress.totalBytes != null;   // 11c 차트 갱신 — 받은 MB · 지금 받는 차트
+        const label = importProgress.phase === 'reading' ? 'ZIP 읽는 중...'
+            : relay ? `받는 중 ${importProgress.done}/${importProgress.total} · ${mb(importProgress.bytes || 0)} / ${mb(importProgress.totalBytes)} MB`
+            : `저장 중 ${importProgress.done}/${importProgress.total} (PDF ${importProgress.found}개 발견)`;
         html += `
         <div style="background:#0a1020;border:1px solid #29b6f6;border-radius:4px;padding:5px 8px;margin-bottom:5px;">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
-                <div style="color:#29b6f6;font-size:10px;font-weight:bold;">📂 ZIP 가져오기</div>
+                <div style="color:#29b6f6;font-size:10px;font-weight:bold;">${importProgress.title || '📂 ZIP 가져오기'}</div>
                 <div style="color:#29b6f6;font-size:10px;">${label}</div>
             </div>
             <div style="background:#000;border-radius:3px;height:6px;overflow:hidden;">
                 <div style="background:#29b6f6;height:100%;width:${pct}%;transition:width 0.1s;"></div>
             </div>
+            ${relay && importProgress.cur ? `<div id="chart-relay-cur" style="color:#7fb7d6;font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">⬇ ${importProgress.cur}${importProgress.skipped ? ` · 건너뜀 ${importProgress.skipped}` : ''}</div>` : ''}
         </div>`;
     }
 
     // 저장된 차트 목록 — 펼침 시 스크롤 위치를 유지하려고 id를 둔다
     html += `<div id="charts-scroll" style="flex:1;overflow-y:auto;">`;
     if (saved.length === 0) {
-        html += `<div style="text-align:center;color:#444;font-size:10px;margin-top:30px;line-height:2.2;">차트 없음<br><span style="font-size:10px;color:#4caf50;">🌐 AIM eAIP — AIM Korea 사이트에서 AIRAC ZIP 다운</span><br><span style="font-size:10px;color:#29b6f6;">📂 ZIP 가져오기 — 받은 ZIP 파일 선택 후 자동 분류</span></div>`;
+        html += `<div style="text-align:center;color:#444;font-size:10px;margin-top:30px;line-height:2.2;">차트 없음<br><span style="font-size:10px;color:#ffd54f;">🔄 차트 갱신 — 최신 AIRAC 차트를 한 번에 받기</span><br><span style="font-size:10px;color:#4caf50;">🌐 AIM eAIP — AIM Korea 사이트에서 AIRAC ZIP 다운</span><br><span style="font-size:10px;color:#29b6f6;">📂 ZIP 가져오기 — 받은 ZIP 파일 선택 후 자동 분류</span></div>`;
     } else {
         // 특수 섹션(ENROUTE/GENERAL)을 맨 위로, 그 외 공항은 ICAO 이름순 정렬
         const icaoKeys = Object.keys(savedByIcao).sort((a, b) => {
