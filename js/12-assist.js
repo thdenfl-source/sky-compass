@@ -53,8 +53,8 @@ async function diagCollect() {
   try {
     if (window.caches && caches.keys) {
       const ks = await caches.keys();
-      const v = ks.filter(k => /^navaid-app-v\d+$/.test(k)).sort().pop();
-      if (v) ver = v.replace('navaid-app-', '');
+      const v = ks.filter(k => /^skycompass-app-v\d+$/.test(k)).sort().pop();
+      if (v) ver = v.replace('skycompass-app-', '');
     }
   } catch (e) { _swallow(e); }
   try {

@@ -3,8 +3,10 @@
 // 같은 주소(thdenfl-source.github.io)에 시뮬레이터 앱(shinesong)도 산다. 캐시는 주소(출처)
 // 단위로 함께 쓰므로, 이 앱의 캐시에는 이 앱만의 이름(navaid-…)을 붙이고 지울 때도
 // 제 이름의 것만 지운다 — 종전 'vfr-…' 이름은 두 앱이 같이 써서 서로의 캐시를 지웠다.
-const CACHE = 'navaid-app-v504';
-const APP_PREFIX = 'navaid-app-';
+// 배포판(sky-compass)은 앱 캐시 이름을 'skycompass-app-' 으로 둔다 — 같은 주소의 개발판(Map, 'navaid-app-')과
+// 서로의 앱 캐시를 지우지 않게. 지도 타일 캐시(navaid-tiles 등)는 함께 써도 된다.
+const CACHE = 'skycompass-app-v505';
+const APP_PREFIX = 'skycompass-app-';
 const TILE_CACHE = { osm: 'navaid-tiles', sat: 'navaid-sat-tiles', dem: 'navaid-dem-tiles' };
 const CORE  = [
   './index.html',
@@ -111,6 +113,7 @@ const CORE  = [
   './js/29-fcst.js',
   './js/29-team.js',
   './js/29-native.js',
+  './js/30-mapkind.js',
   './css/theme.css',
 ];
 
