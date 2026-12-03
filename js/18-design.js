@@ -126,7 +126,11 @@ dsApplyDisplay();
     g.appendChild(p);
   }
 })();
-function dsZoom(d) { try { leafMap.setZoom(leafMap.getZoom() + (d > 0 ? 1 : -1)); } catch (e) { _swallow(e); } }
+function dsZoom(d) {
+  // 3D 화면에서는 3D 지도를 키운다(외부 보기에서는 이 단추 대신 카메라 손잡이 — 31-view3d)
+  if (typeof _view3dOn !== 'undefined' && _view3dOn && _ml3d) { try { _ml3d.easeTo({ zoom: _ml3d.getZoom() + (d > 0 ? 1 : -1), duration: 250 }); } catch (e) { _swallow(e); } return; }
+  try { leafMap.setZoom(leafMap.getZoom() + (d > 0 ? 1 : -1)); } catch (e) { _swallow(e); }
+}
 // 레이어 묶음 — 켜고 끄는 것이 있는 레이어만(하위 창을 거치는 WX · 공역 · AWY 는 그대로)
 const DS_PRESET = {
   vfr: { obst: true, heli: true, rwy: true, msa: false, ndb: false, fix: false },

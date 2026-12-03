@@ -100,7 +100,9 @@ export async function run(page, t) {
     const joined = TEAM.id === keepT.id && TEAM.key === keepT.key;
     teamStop(true);
     // 공유를 꺼도 '팀원 위치 보기'면 읽는다 · 보기도 끄면 읽지 않는다
-    let polls = 0; window.fetch = async () => { polls++; return { ok: true, text: async () => '' }; };
+    // 팀 중계(ntfy) 주소만 센다 — 같은 30ms 안에 앱의 다른 주기 작업(지형 · 기상 등)이 부르는 fetch 까지
+    // 세면, 보기를 끈 뒤에도 '읽었다' 로 잡혀 바쁜 CI 에서만 가끔 틀렸다
+    let polls = 0; window.fetch = async (u) => { if (String(u).includes(teamTopic())) polls++; return { ok: true, text: async () => '' }; };
     _teamPollAt = 0; TEAM.view = true; teamTick(); await new Promise(r => setTimeout(r, 30));
     const viewPoll = polls;
     teamViewToggle(); _teamPollAt = 0; teamTick(); await new Promise(r => setTimeout(r, 30));

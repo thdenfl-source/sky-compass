@@ -7,6 +7,7 @@
 export const name = '3D 시점 · 항공 입체';
 
 const LAT = 37.4602, LON = 126.4407;
+const normAS = a => { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a; };
 
 export async function run(page, t) {
   // ── ① 버튼 ─────────────────────────────────────────────────────────
@@ -140,6 +141,64 @@ export async function run(page, t) {
     return Math.round(normA(_ml3d.getBearing()));
   });
   t.eq(turn, 180, `기수를 따라 시점이 돈다 (${turn}°)`);
+
+  // ── 외부 보기 카메라 손잡이(가깝게 · 멀리 · 위 · 아래 · 좌 · 우) ─────────
+  const pad = await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    v3ChaseStep('reset');
+    v3SetCam('chase'); updateAcOnMap(); await wait(80);
+    const el = document.getElementById('v3-pad');
+    const shown = el.classList.contains('active') && getComputedStyle(el).display !== 'none';
+    const zoomHidden = getComputedStyle(document.getElementById('ds-zoom')).visibility === 'hidden';
+    const camD = () => { const c = _ml3d.transform.getCameraPosition(); return { d: distance(S.lat, S.lon, c.lngLat.lat, c.lngLat.lng) * 1852, alt: c.altitude, pitch: _ml3d.getPitch(), b: normA(_ml3d.getBearing()) }; };
+    const press = async (d, n) => { for (let i = 0; i < n; i++) { const b = el.querySelector(`[data-v3pad="${d}"]`); b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); } await wait(40); return camD(); };
+    const c0 = camD();
+    const cin = await press('in', 3), cout = await press('out', 6);
+    await press('reset', 1);
+    const cup = await press('up', 5), c1 = (await press('reset', 1));
+    const cdown = await press('down', 2);
+    await press('reset', 1);
+    const cl = await press('left', 9);            // 90° 왼쪽으로 돈다 — 시선은 기수에서 90° 틀어진다
+    const read = el.querySelector('.v3-pad-read').textContent;
+    await press('reset', 1);
+    const back = camD(), saved = JSON.parse(localStorage.getItem('v3Chase'));
+    // 누르고 있으면 계속 — 0.38초 뒤부터 되풀이
+    const b = el.querySelector('[data-v3pad="up"]');
+    b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await wait(700);
+    b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    const held = V3.chase.el; await press('reset', 1);
+    return { shown, zoomHidden, c0, cin, cout, cup, c1, cdown, cl, read, back, saved, held, hdg: S.hdg };
+  });
+  t.ok(pad.shown && pad.zoomHidden, '외부 보기에서 카메라 손잡이가 보이고 지도 ＋/− 는 숨는다');
+  t.ok(pad.cin.d < pad.c0.d * 0.8 && pad.cout.d > pad.c0.d * 1.3, `가깝게 · 멀리 (${Math.round(pad.c0.d)}m → ${Math.round(pad.cin.d)} · ${Math.round(pad.cout.d)}m)`);
+  t.ok(pad.cup.pitch < pad.c1.pitch - 10 && pad.cdown.pitch > pad.c1.pitch, `위에서 내려다보기 · 낮추기 (기울기 ${Math.round(pad.c1.pitch)}° → 위 ${Math.round(pad.cup.pitch)}° · 아래 ${Math.round(pad.cdown.pitch)}°)`);
+  const dB = Math.abs(normAS(pad.cl.b - pad.hdg));
+  t.ok(dB > 80 && dB < 100 && /좌 90°/.test(pad.read), `좌우로 항공기 둘레를 돈다 (시선 ${Math.round(pad.cl.b)}° · 기수 ${pad.hdg}° · ${pad.read})`);
+  t.ok(Math.abs(pad.back.d - pad.c0.d) < 5 && Math.abs(normAS(pad.back.b - pad.hdg)) < 1 && pad.saved.az === 0 && pad.saved.k === 1, '⟲ 는 기본(바로 뒤)으로 · 손잡이 값은 기억한다');
+  t.ok(pad.held > 13, `누르고 있으면 계속 움직인다 (10° → ${pad.held}°)`);
+
+  // 겹치지 않게 — 넓은 화면 · 가로 폰 · 세로 폰에서 3D 단추가 지도 위 다른 것을 덮지 않는다
+  const vp0 = page.viewportSize(), lay = [];
+  for (const [w, h] of [[1400, 900], [844, 390], [390, 844]]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(150);
+    lay.push(await page.evaluate(([w, h]) => {
+      navGo('map'); _v3Layout();
+      const R = id => { const e = typeof id === 'string' ? document.getElementById(id) : id; if (!e) return null; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
+      const hit = (a, b) => a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      const bar = R('v3-bar'), pad = R('v3-pad'), host = R('map3d');
+      const others = ['map-databar', 'map-lsk', 'map-status', 'map-dock', 'map-scale'].map(id => [id, R(id)]);
+      const bad = [];
+      for (const [id, r] of others) { if (hit(bar, r)) bad.push('bar×' + id); if (hit(pad, r)) bad.push('pad×' + id); }
+      if (hit(bar, pad)) bad.push('bar×pad');
+      const inside = [bar, pad].every(r => r && r.left >= host.left - 1 && r.right <= host.right + 1 && r.top >= host.top - 1 && r.bottom <= host.bottom + 1);
+      const at = document.querySelector('#map3d .maplibregl-ctrl-attrib');
+      return { vp: `${w}x${h}`, bad, inside, attrOpen: !!(at && at.classList.contains('maplibregl-compact-show')) };
+    }, [w, h]));
+  }
+  await page.setViewportSize(vp0);
+  t.ok(lay.every(l => !l.bad.length && l.inside), `3D 단추는 정보 줄 · 버튼 줄 · 칩 · 다음 지점과 겹치지 않는다 (${lay.map(l => l.vp + (l.bad.length ? '✗' + l.bad.join('/') : '') + (l.inside ? '' : '✗밖')).join(' · ')})`);
+  t.ok(lay.every(l => !l.attrOpen), '지도 출처 글은 (i) 로 접어 둔다');
 
   // 손으로 따라가기를 끄면 자유 보기로
   const free = await page.evaluate(async () => {
