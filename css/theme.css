@@ -48,6 +48,13 @@ body { background: var(--c-bg); }
 body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: auto; top: 5px; }
 #phone-bar button[data-nav].active .tab-t { color: #fff; }
 #phone-bar button:active { background: #0d141b !important; }
+/* 창을 고르는 탭(PFD · MAP · CDU)은 노란 테두리 — 켜고 끄는 스위치(AHRS · GPS)와 한눈에 가른다.
+   칸 안쪽에 그려 탭 크기 · 줄 높이는 그대로다(::after 는 지금 창 막대가 쓴다). */
+#phone-bar button[data-nav]::before {
+  content: ''; position: absolute; inset: 5px 4px; border: 1.5px solid #ffd54f; border-radius: 8px;
+  pointer-events: none; }
+#phone-bar button[data-nav].active::after { bottom: 9px; }
+body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: auto; top: 9px; }
 
 /* ── 공통 단추 ─────────────────────────────────────────────────── */
 .ui-btn {
