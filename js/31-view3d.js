@@ -28,6 +28,13 @@ const V3 = {
   ref: null,                         // 세운 기준 자리(멀리 옮기면 다시 세운다)
   labels: [],                        // 체크포인트 이름표(maplibregl.Marker)
 };
+// 외부 보기 카메라 손잡이 — 거리 배율(k) · 올려다/내려다보는 각(el, 도) · 항공기 둘레 방위(az, 도 · 0 = 바로 뒤)
+const V3_CHASE_DEF = { k: 1, el: 10, az: 0 };
+V3.chase = Object.assign({}, V3_CHASE_DEF);
+try {
+  const ch = JSON.parse(localStorage.getItem('v3Chase') || 'null');
+  if (ch && [ch.k, ch.el, ch.az].every(Number.isFinite)) V3.chase = { k: ch.k, el: ch.el, az: ch.az };
+} catch (e) { _swallow(e); }
 try {
   const c = localStorage.getItem('v3Cam'); if (c === 'cockpit' || c === 'chase' || c === 'free') V3.cam = c;
   V3.objs = localStorage.getItem('v3Objs') !== '0';
@@ -272,10 +279,31 @@ function v3CamPose(mode, st) {
     const D = Math.max(800, Math.min(20000, agl * 11));
     return { from: [s.lat, s.lon], fromAlt: A.alt + 2, to: destPoint(s.lat, s.lon, s.hdg, D / 1852) };
   }
-  // 뒤 B · 위 U — 내려다보는 각 약 80°(수평선이 화면 위쪽에 들어온다 · 시야 위아래 약 37°)
-  const B = Math.max(300, Math.min(1500, 250 + agl * 0.25)), U = B * 0.18;
-  const ext = Math.min(40000, agl * B / U);
-  return { from: destPoint(s.lat, s.lon, normA(s.hdg + 180), B / 1852), fromAlt: A.alt + U, to: destPoint(s.lat, s.lon, s.hdg, ext / 1852), back: B };
+  // 외부 — 항공기에서 R 만큼 떨어진 자리. 기본은 바로 뒤(az 0) · 10° 위(수평선이 화면 위쪽에 들어온다).
+  // 시선은 카메라 → 항공기를 지나 땅에 닿는 곳을 겨눈다 → 항공기가 늘 화면 가운데.
+  const c = (st && st.chase) || V3.chase;
+  const B = Math.max(300, Math.min(1500, 250 + agl * 0.25)), R = B * c.k;
+  const el = c.el * Math.PI / 180, brg = normA(s.hdg + c.az);          // 시선 방향(카메라 → 항공기)
+  const H = R * Math.cos(el), U = R * Math.sin(el);
+  const ext = Math.min(40000, agl / Math.tan(el));                        // 항공기 너머 땅까지
+  return { from: destPoint(s.lat, s.lon, normA(brg + 180), H / 1852), fromAlt: A.alt + U, to: destPoint(s.lat, s.lon, brg, ext / 1852), back: R };
+}
+// 외부 보기 손잡이 한 걸음 — 'in' 가깝게 · 'out' 멀리 · 'up' 위에서 · 'down' 아래로 · 'left' · 'right' 둘레 · 'reset'
+const V3_K = [0.25, 6], V3_EL = [3, 75];
+function v3ChaseStep(dir) {
+  const c = V3.chase;
+  if (dir === 'in') c.k = Math.max(V3_K[0], c.k / 1.15);
+  else if (dir === 'out') c.k = Math.min(V3_K[1], c.k * 1.15);
+  else if (dir === 'up') c.el = Math.min(V3_EL[1], c.el + 3);
+  else if (dir === 'down') c.el = Math.max(V3_EL[0], c.el - 3);
+  else if (dir === 'left') c.az = normAS(c.az + 10);                    // 카메라가 왼쪽으로 돈다
+  else if (dir === 'right') c.az = normAS(c.az - 10);
+  else if (dir === 'reset') Object.assign(c, V3_CHASE_DEF);
+  else return;
+  c.k = +c.k.toFixed(3);
+  try { localStorage.setItem('v3Chase', JSON.stringify(c)); } catch (e) { _swallow(e); }
+  if (V3.cam === 'chase') v3CamApply();
+  _v3PadSync();
 }
 function v3CamActive() { return V3.cam !== 'free' && _view3dOn && !!_ml3d && _ml3dReady; }
 // 04/05 의 따라가기(_applyFollow)가 매 화면마다 부른다. 시점을 잡았으면 true.
@@ -352,6 +380,56 @@ function v3UiSync() {
   }
   const tilt = document.getElementById('tilt-ctrl');
   if (tilt) tilt.style.visibility = V3.cam === 'free' ? '' : 'hidden';   // 조종석 · 외부는 기울기를 스스로 잡는다
+  // 지도 ＋/− (18-design) — 외부 보기에서는 카메라 손잡이가 대신한다
+  const z = document.getElementById('ds-zoom');
+  if (z) z.style.visibility = _view3dOn && V3.cam === 'chase' ? 'hidden' : '';
+  const pad = document.getElementById('v3-pad');
+  if (pad) pad.classList.toggle('active', !!_view3dOn && V3.cam === 'chase');
+  _v3PadSync();
+  _v3Layout();
+}
+function _v3PadSync() {
+  const r = document.querySelector('#v3-pad .v3-pad-read');
+  if (!r) return;
+  const c = V3.chase, az = Math.round(c.az);
+  r.textContent = `${Math.round(c.el)}° · ${az === 0 ? '뒤' : az === 180 || az === -180 ? '앞' : (az > 0 ? '좌 ' : '우 ') + Math.abs(az) + '°'} · ×${c.k.toFixed(1)}`;
+}
+// 3D 단추들의 자리 — 지도 위 다른 것(위 정보 줄 · 왼쪽 버튼 줄 · GPS 칩 · 아래 다음 지점/좌표 · 출처)과
+// 겹치지 않게 그때그때 잰다. 화면 크기 · 분할 · 버튼 줄 접기에 따라 자리가 달라지기 때문이다.
+//   · 시점 단추 줄: 위 정보 줄 바로 아래 가운데(왼쪽 버튼 줄과 오른쪽 GPS 칩 사이). 자리가 좁으면 칩 아래로.
+//   · 외부 보기 손잡이: 오른쪽, 위 칩과 아래 묶음 사이 가운데
+function _v3Layout() {
+  const host = document.getElementById('map3d'), bar = document.getElementById('v3-bar');
+  if (!host || !bar || !_view3dOn) return;
+  const H = host.getBoundingClientRect();
+  if (!H.width || !H.height) return;
+  const rel = id => { const e = document.getElementById(id); if (!e) return null; const cs = getComputedStyle(e);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return null; const r = e.getBoundingClientRect();
+    return r.width && r.height ? { l: r.left - H.left, t: r.top - H.top, r: r.right - H.left, b: r.bottom - H.top } : null; };
+  const db = rel('map-databar'), lsk = rel('map-lsk'), st = rel('map-status'), dock = rel('map-dock');
+  const top0 = (db ? Math.max(0, db.b) : 0) + 6;
+  const L = (lsk ? lsk.r : 0) + 8;
+  bar.classList.remove('narrow');
+  let w = bar.offsetWidth;
+  let R = st && st.t < top0 + 46 ? st.l - 8 : H.width - 8;
+  let top = top0;
+  if (w > R - L) { bar.classList.add('narrow'); w = bar.offsetWidth; }
+  if (w > R - L) { top = (st ? st.b : top0) + 6; R = H.width - 8; }
+  const left = Math.max(L, Math.min(R - w, (L + R) / 2 - w / 2));
+  bar.style.left = Math.round(left) + 'px'; bar.style.top = Math.round(top) + 'px';
+  const pad = document.getElementById('v3-pad');
+  if (pad && pad.classList.contains('active')) {
+    pad.classList.remove('compact');
+    const a = Math.max(top + bar.offsetHeight + 8, st ? st.b + 8 : 0);
+    const z = dock && dock.l < H.width - pad.offsetWidth - 16 ? dock.t - 8 : H.height - 40;
+    if (pad.offsetHeight > z - a) pad.classList.add('compact');      // 낮은 화면(가로 폰 · 분할) — 작게 옆으로
+    const ph = pad.offsetHeight;
+    pad.style.top = Math.round(Math.max(a, Math.min(z - ph, (a + z) / 2 - ph / 2))) + 'px';
+  }
+  // MapLibre 출처 글은 넓은 화면에서 펼쳐져 아래를 덮는다 — (i) 단추로 접어 둔다(누르면 다시 보인다)
+  // (화면 크기가 바뀌면 MapLibre 가 다시 펼친다 — 사람이 (i) 를 눌러 편 게 아니면 다시 접는다)
+  const at = host.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show');
+  if (at && !V3.attrUser) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
 }
 (function v3Ui() {
   const host = document.getElementById('map3d');
@@ -368,6 +446,38 @@ function v3UiSync() {
       `<span class="v3-note" title="지형은 약 70m 칸의 표고 자료 · 입체 높이는 그 위에 맞춘 것입니다">지형·입체 참고용</span>`;
     host.appendChild(bar);
   }
+  // 외부 보기 손잡이 — 시뮬레이터의 외부 카메라처럼 가깝게 · 멀리 · 위 · 아래 · 좌 · 우(누르고 있으면 계속)
+  if (host && !document.getElementById('v3-pad')) {
+    const pad = document.createElement('div');
+    pad.id = 'v3-pad';
+    pad.setAttribute('role', 'group');
+    pad.setAttribute('aria-label', '외부 보기 카메라');
+    const B = (d, t, lbl, cls) => `<button type="button" data-v3pad="${d}" class="${cls || ''}" aria-label="${lbl}" title="${lbl}">${t}</button>`;
+    pad.innerHTML =
+      `<div class="v3-pad-dir">` +
+        `<i></i>${B('up', '▲', '위에서 보기')}<i></i>` +
+        `${B('left', '◀', '왼쪽으로 돌기')}${B('reset', '⟲', '기본 시점(바로 뒤)', 'v3-pad-c')}${B('right', '▶', '오른쪽으로 돌기')}` +
+        `<i></i>${B('down', '▼', '아래로 낮추기')}<i></i>` +
+      `</div>` +
+      `<div class="v3-pad-zoom">${B('in', '＋', '가깝게')}${B('out', '−', '멀리')}</div>` +
+      `<div class="v3-pad-read"></div>`;
+    host.appendChild(pad);
+    let rep = null;
+    const stop = () => { if (rep) { clearTimeout(rep); rep = null; } };
+    pad.addEventListener('pointerdown', ev => {
+      const b = ev.target.closest('[data-v3pad]'); if (!b) return;
+      ev.preventDefault(); stop();
+      const d = b.dataset.v3pad; v3ChaseStep(d);
+      if (d === 'reset') return;
+      const again = ms => { rep = setTimeout(() => { v3ChaseStep(d); again(90); }, ms); };
+      again(380);
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => pad.addEventListener(t, stop));
+    // 키보드(Enter · 스페이스)로 누른 click 만 — 손가락 · 마우스는 pointerdown 이 맡는다
+    pad.addEventListener('click', ev => { const b = ev.target.closest('[data-v3pad]'); if (b && ev.detail === 0) v3ChaseStep(b.dataset.v3pad); });
+  }
+  window.addEventListener('resize', () => { try { _v3Layout(); } catch (e) { _swallow(e); } });
+  if (host) host.addEventListener('click', ev => { if (ev.target.closest('.maplibregl-ctrl-attrib-button')) V3.attrUser = true; }, true);
   // 맵창 버튼 줄에 2D / 3D 전환 — '⋯ 더 보기' 를 열지 않고 바로
   const rail = document.getElementById('map-sim-bar'), more = document.getElementById('more-btn');
   if (rail && !document.getElementById('dim-btn')) {
@@ -380,13 +490,32 @@ function v3UiSync() {
   }
   const st = document.createElement('style');
   st.textContent = `
-#v3-bar { position:absolute; left:50%; bottom:84px; transform:translateX(-50%); z-index:5; display:none; align-items:center; gap:0; border-radius:10px; overflow:hidden;
+#v3-bar { position:absolute; left:90px; top:56px; z-index:5; display:none; align-items:center; gap:0; border-radius:10px; overflow:hidden;
   border:1px solid rgba(138,198,255,.45); background:rgba(4,12,24,.82); box-shadow:0 2px 8px rgba(0,0,0,.4); }
 #v3-bar.active { display:flex; }
 #v3-bar button { min-height:40px; min-width:52px; padding:0 10px; border:0; border-right:1px solid rgba(138,198,255,.25); background:transparent;
   color:#cfe3f7; font-size:13px; font-weight:600; cursor:pointer; }
 #v3-bar .v3-note { padding:0 10px; font-size:10px; color:#8fa6bd; white-space:nowrap; }
-@media (max-width:560px) { #v3-bar .v3-note { display:none; } #v3-bar button { min-width:44px; padding:0 8px; } }
+#v3-bar.narrow .v3-note { display:none; } #v3-bar.narrow button { min-width:44px; padding:0 8px; }
+#v3-pad { position:absolute; right:8px; top:40%; z-index:5; display:none; flex-direction:column; align-items:center; gap:6px; padding:7px;
+  border-radius:14px; background:rgba(4,12,24,.78); border:1px solid rgba(138,198,255,.35); box-shadow:0 2px 10px rgba(0,0,0,.45);
+  touch-action:none; user-select:none; -webkit-user-select:none; }
+#v3-pad.active { display:flex; }
+#v3-pad .v3-pad-dir { display:grid; grid-template-columns:repeat(3, 40px); grid-auto-rows:40px; gap:4px; }
+#v3-pad .v3-pad-zoom { display:grid; grid-template-columns:repeat(2, 62px); gap:4px; }
+#v3-pad .v3-pad-zoom button { height:40px; font-size:22px; }
+#v3-pad button { border-radius:8px; border:1px solid #0b0d10; color:#eaf2fa; font-size:15px; font-weight:800; cursor:pointer; padding:0;
+  background:linear-gradient(180deg,#454c54 0%,#30353b 45%,#23272c 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 0 rgba(0,0,0,.35), 0 3px 0 #0d0f12, 0 4px 6px rgba(0,0,0,.5);
+  -webkit-tap-highlight-color:transparent; transition:transform .05s, box-shadow .05s; }
+#v3-pad button:active { transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 1px 0 #0d0f12; filter:brightness(1.15); }
+#v3-pad .v3-pad-c { color:#8ac6ff; font-size:18px; }
+#v3-pad.compact { flex-direction:row; padding:5px; gap:4px; }
+#v3-pad.compact .v3-pad-dir { grid-template-columns:repeat(3, 34px); grid-auto-rows:34px; gap:3px; }
+#v3-pad.compact .v3-pad-zoom { grid-template-columns:38px; gap:3px; }
+#v3-pad.compact .v3-pad-zoom button { height:52px; }
+#v3-pad.compact .v3-pad-read { display:none; }
+#v3-pad .v3-pad-read { font:600 10px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#8fa6bd; white-space:nowrap; }
 #v3-bar button.on { background:rgba(68,136,255,.35); color:#fff; }
 #v3-bar #v3-objs.on { color:#ff9df6; }
 #dim-btn.active { background:rgba(0,30,80,.92); border-color:#4488ff; color:#88ccff; }
@@ -396,13 +525,14 @@ function v3UiSync() {
   document.head.appendChild(st);
   v3UiSync();
 })();
-appRegister({ v3SetCam, v3ToggleObjs, v3Toggle2d3d });
+appRegister({ v3SetCam, v3ToggleObjs, v3Toggle2d3d, v3ChaseStep });
 
 // 1.5초마다 — 3D 가 켜져 있으면 바뀐 것만 다시 세운다(지형 높이를 기다리던 조각도 이때 채운다)
 function v3Tick() {
   if (!_view3dOn) return;
   if (V3.cam !== 'free' && !followMode) { V3.cam = 'free'; v3UiSync(); }   // 손으로 따라가기를 끄면 자유로
   _v3Marker(!v3CamActive());       // 지도가 다 읽힌 뒤 새로 생긴 표식도 맞춘다
+  _v3Layout();                     // 버튼 줄 접기 · 칩 글자가 바뀌어도 겹치지 않게
   v3Build(false);
 }
 appEvery('view3d', 1500, v3Tick, { visual: true });
