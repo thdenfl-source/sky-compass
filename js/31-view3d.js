@@ -428,7 +428,7 @@ function v3UiSync() {
   const z = document.getElementById('ds-zoom');
   if (z) z.style.visibility = live ? 'hidden' : '';
   const pad = document.getElementById('v3-pad');
-  if (pad) pad.classList.toggle('active', chase);
+  v3PadShow(pad, chase);
   _v3PadSync();
   if (typeof vfUiSync === 'function') vfUiSync(live);   // 조종석의 가상 비행 손잡이 · 'GOD 모드' 표시(33-vflight)
   _v3Layout();
@@ -500,12 +500,28 @@ function _v3Layout() {
   if (at && !V3.attrUser) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
 }
 // 손잡이 단추 — 누르면 한 걸음, 누르고 있으면 0.38초 뒤부터 0.09초마다 계속(once 에 든 것은 한 번만)
+// 손잡이는 만지면 진하게, 손을 떼고 2초 지나면 겨우 보일 만큼 흐리게(비행 화면을 가리지 않게)
+const V3_IDLE_MS = 2000;
+function v3PadWake(box) {
+  if (!box) return;
+  box.classList.remove('idle');
+  clearTimeout(box._idleT);
+  box._idleT = setTimeout(() => { if (!box._held) box.classList.add('idle'); }, V3_IDLE_MS);
+}
+// 손잡이를 보이기 · 숨기기 — 새로 나타날 때는 진하게 보였다가 2초 뒤 흐리게
+function v3PadShow(box, on) {
+  if (!box) return;
+  const was = box.classList.contains('active');
+  box.classList.toggle('active', !!on);
+  if (on && !was) v3PadWake(box);
+}
 function v3Hold(box, key, fn, once) {
   let rep = null;
-  const stop = () => { if (rep) { clearTimeout(rep); rep = null; } };
+  const stop = () => { if (rep) { clearTimeout(rep); rep = null; } if (box._held) { box._held = false; v3PadWake(box); } };
   box.addEventListener('pointerdown', ev => {
+    box._held = true; v3PadWake(box);               // 흐린 손잡이도 누르면 곧장 진하게(누른 단추도 그대로 듣는다)
     const b = ev.target.closest(`[data-${key}]`); if (!b) return;
-    ev.preventDefault(); stop();
+    ev.preventDefault(); if (rep) { clearTimeout(rep); rep = null; }
     const d = b.dataset[key]; fn(d);
     if (once && once.includes(d)) return;
     const again = ms => { rep = setTimeout(() => { fn(d); again(90); }, ms); };
@@ -513,7 +529,8 @@ function v3Hold(box, key, fn, once) {
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => box.addEventListener(t, stop));
   // 키보드(Enter · 스페이스)로 누른 click 만 — 손가락 · 마우스는 pointerdown 이 맡는다
-  box.addEventListener('click', ev => { const b = ev.target.closest(`[data-${key}]`); if (b && ev.detail === 0) fn(b.dataset[key]); });
+  box.addEventListener('click', ev => { const b = ev.target.closest(`[data-${key}]`); if (b && ev.detail === 0) { v3PadWake(box); fn(b.dataset[key]); } });
+  box.addEventListener('focusin', () => v3PadWake(box));
 }
 (function v3Ui() {
   const host = document.getElementById('map3d');
@@ -570,6 +587,7 @@ function v3Hold(box, key, fn, once) {
   border-radius:14px; background:rgba(4,12,24,.78); border:1px solid rgba(138,198,255,.35); box-shadow:0 2px 10px rgba(0,0,0,.45);
   touch-action:none; user-select:none; -webkit-user-select:none; }
 .v3-padbox.active { display:flex; }
+.v3-padbox { transition:opacity .5s; } .v3-padbox.idle { opacity:.15; transition:opacity .8s; }
 .v3-padbox .v3-pad-dir { display:grid; grid-template-columns:repeat(3, 40px); grid-auto-rows:40px; gap:4px; }
 .v3-padbox .v3-pad-zoom { display:grid; grid-template-columns:repeat(2, 62px); gap:4px; }
 .v3-padbox .v3-pad-zoom button { height:40px; font-size:22px; }

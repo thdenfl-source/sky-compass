@@ -117,7 +117,8 @@ function vfUiSync(live) {
   if (live == null) live = typeof _view3dOn !== 'undefined' && !!_view3dOn && !!followMode;
   if (VF.on && !(typeof _view3dOn !== 'undefined' && _view3dOn)) { VF.on = false; VF.route = null; }   // 2D 로 바꾸면 끝
   const fly = document.getElementById('v3-fly'), god = document.getElementById('v3-god');
-  if (fly) fly.classList.toggle('active', !!live && typeof V3 !== 'undefined' && V3.cam === 'cockpit');
+  const flyOn = !!live && typeof V3 !== 'undefined' && V3.cam === 'cockpit';
+  if (typeof v3PadShow === 'function') v3PadShow(fly, flyOn); else if (fly) fly.classList.toggle('active', flyOn);
   if (god) god.classList.toggle('active', VF.on);
   _vfRead(true);
   if (typeof _v3Layout === 'function') _v3Layout();

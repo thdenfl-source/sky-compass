@@ -138,6 +138,34 @@ export async function run(page, t) {
   t.ok(/경로 끝/.test(rt.toasts), `끝나면 알려 준다 (${rt.toasts})`);
   t.ok(rt.off, '◀▶ 를 누르면 경로 따라가기가 풀리고 손으로');
 
+  // ── 손잡이는 손을 떼고 2초 뒤 흐리게 · 만지면 곧장 진하게 ───────────────
+  const idle = await page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const fly = document.getElementById('v3-fly'), op = () => +getComputedStyle(fly).opacity;
+    v3SetCam('chase'); v3SetCam('cockpit'); await w(300);
+    const fresh = !fly.classList.contains('idle');
+    await w(2600);
+    const r = { fresh, idle: fly.classList.contains('idle'), op: op() };
+    const b = fly.querySelector('[data-vf="up"]'), a0 = VF.alt;
+    b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    r.woke = !fly.classList.contains('idle'); r.acted = VF.alt === Math.round(a0 / 100) * 100 + 100;
+    await w(2600); r.heldAwake = !fly.classList.contains('idle');            // 누르고 있는 동안은 흐려지지 않는다
+    b.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    await w(1000); r.stillAwake = !fly.classList.contains('idle');
+    await w(1700); r.idle2 = fly.classList.contains('idle');
+    // 외부 보기의 카메라 손잡이도 같다
+    v3SetCam('chase'); await w(2600);
+    const pad = document.getElementById('v3-pad');
+    r.chaseIdle = pad.classList.contains('idle');
+    VF.paused = true;
+    return r;
+  });
+  t.ok(idle.fresh && idle.idle && idle.op < 0.3, `손잡이는 나타나면 진하게, 손을 떼고 2초 뒤 겨우 보일 만큼 흐리게 (불투명도 ${idle.op})`);
+  t.ok(idle.woke && idle.acted, '흐린 손잡이를 누르면 곧장 진해지고 누른 단추도 듣는다');
+  t.ok(idle.heldAwake && idle.stillAwake && idle.idle2, '누르고 있는 동안은 진하게 — 손을 떼고 2초 뒤 다시 흐리게');
+  t.ok(idle.chaseIdle, '외부 보기의 카메라 손잡이도 2초 뒤 흐리게');
+  await page.evaluate(() => v3SetCam('cockpit'));
+
   // ── ④ 겹치지 않게 · 끝내기 ───────────────────────────────────────────
   const vp0 = page.viewportSize(), lay = [];
   for (const [w, h] of [[1400, 900], [844, 390], [390, 844]]) {
