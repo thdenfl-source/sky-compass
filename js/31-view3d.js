@@ -133,6 +133,7 @@ function _v3Airspaces(ref) {
 // 다리마다 계획 고도(24-route.js legAltFt: 지점의 VNAV 고도, 없으면 PLAN 계획 고도)로 리본 · 커튼
 function _v3Route() {
   const ribbon = [], curtain = [];
+  V3.ribMid = [];                                         // 리본 조각 가운데(경위도 · 높이 m MSL) — 가까운 조각을 흐리게(_v3RibbonNear)
   const W = S.wps || [];
   for (let i = 1; i < W.length; i++) {
     const a = [W[i - 1].lat, W[i - 1].lon], b = [W[i].lat, W[i].lon];
@@ -145,7 +146,10 @@ function _v3Route() {
       const agl = _v3Agl(altFt, m[0], m[1]);
       if (agl == null) continue;
       const low = agl < 500 * V3_M;                       // 지형 여유 500ft 미만 — 빨갛게
-      ribbon.push(_v3Ext(_v3Quad(pts[k - 1], pts[k], 160), agl - 25, agl, low ? '#ff3b30' : c));
+      const f = _v3Ext(_v3Quad(pts[k - 1], pts[k], 160), agl - 25, agl, low ? '#ff3b30' : c);
+      f.properties.n = V3.ribMid.length;
+      V3.ribMid.push([m[0], m[1], altFt * V3_M]);
+      ribbon.push(f);
       curtain.push(_v3Ext(_v3Quad(pts[k - 1], pts[k], 30), 0, agl - 25, active ? '#ff3df0' : '#9aa7ff'));
     }
   }
@@ -199,9 +203,34 @@ function _v3Ensure(m) {
   // 통째로 가려진다. 나중에 그리면 벽 너머의 것이 벽 빛깔을 입고 비쳐 보인다.
   m.addLayer(ext('v3-curtain', 0.35));
   m.addLayer(ext('v3-ribbon', 0.9));
+  // 카메라 가까이의 리본 조각은 흐리게 — 같은 소스를 둘로 나눠 그린다(조각 번호로 거른다)
+  m.addLayer(Object.assign(ext('v3-ribbon', V3_NEAR_OP), { id: 'v3-ribbon-near', filter: ['in', ['get', 'n'], ['literal', []]] }));
   m.addLayer(ext('v3-poles', 0.9));
   m.addLayer(ext('v3-ac', 1));
   m.addLayer(ext('v3-walls', 0.25));
+}
+// 리본이 눈앞을 덮지 않게 — 카메라에서 V3_NEAR_M 안의 조각은 흐리게(조종석에서 계획 고도로 날면 리본이 눈높이 바로 아래다)
+const V3_NEAR_M = 1500, V3_NEAR_OP = 0.15;
+function _v3RibbonNear(cam) {
+  const m = _ml3d;
+  if (!m || !m.getLayer('v3-ribbon-near')) return;
+  const ids = [];
+  if (cam && V3.ribMid) {
+    const lim = V3_NEAR_M / 1852;
+    V3.ribMid.forEach((p, n) => {
+      const h = distance(cam[0], cam[1], p[0], p[1]);
+      if (h > lim) return;
+      const v = (cam[2] - p[2]) / 1852;
+      if (h * h + v * v < lim * lim) ids.push(n);
+    });
+  }
+  const key = ids.join(',');
+  if (key === V3.nearKey) return;
+  V3.nearKey = key;
+  try {
+    m.setFilter('v3-ribbon', ids.length ? ['!', ['in', ['get', 'n'], ['literal', ids]]] : null);
+    m.setFilter('v3-ribbon-near', ['in', ['get', 'n'], ['literal', ids]]);
+  } catch (e) { _swallow(e); }
 }
 function _v3Labels(m, list) {
   V3.labels.forEach(l => { try { l.remove(); } catch (e) { _swallow(e); } });
@@ -244,6 +273,7 @@ function v3Build(force) {
     m.getSource('v3-walls').setData(_v3Fc(A.walls));
     m.getSource('v3-flat').setData(_v3Fc(A.flat));
     m.getSource('v3-ribbon').setData(_v3Fc(R.ribbon));
+    V3.nearKey = null;                                    // 조각 번호가 바뀌었다 — 가까운 조각을 다시 고른다
     m.getSource('v3-curtain').setData(_v3Fc(R.curtain));
     m.getSource('v3-poles').setData(_v3Fc(P.poles));
   } catch (e) { _swallow(e); }
@@ -332,6 +362,7 @@ function v3CamApply() {
   } catch (e) { _swallow(e); return false; }
   _v3Marker(false);
   _v3Aircraft(p, st);
+  _v3RibbonNear([p.from[0], p.from[1], p.fromAlt]);
   _v3Run();
   return true;
 }
@@ -384,7 +415,7 @@ function v3UiSync() {
   // 시점은 따라가기가 켜져 있을 때만 잡는다 — 손으로 지도를 옮기는 동안은 어느 단추도 켜지 않는다
   const live = !!_view3dOn && !!followMode;
   V3.live = live;
-  if (!live) try { const s = _ml3d && _ml3d.getSource('v3-ac'); if (s) s.setData(V3_EMPTY); V3.acOn = false; } catch (e) { _swallow(e); }   // 제 높이의 항공기는 시점을 잡을 때만
+  if (!live) try { const s = _ml3d && _ml3d.getSource('v3-ac'); if (s) s.setData(V3_EMPTY); V3.acOn = false; _v3RibbonNear(null); } catch (e) { _swallow(e); }   // 제 높이의 항공기는 시점을 잡을 때만
   const bar = document.getElementById('v3-bar');
   if (bar) {
     bar.classList.toggle('active', !!_view3dOn);

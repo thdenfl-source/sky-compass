@@ -111,6 +111,13 @@ export async function run(page, t) {
     const toasts = [], keep = uiToast; uiToast = (m, k, ms) => { toasts.push(m); return keep(m, k, ms); };
     document.querySelector('#v3-fly [data-vf="route"]').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 0 }));
     const r = { start: [VF.lat, VF.lon], hdg: Math.round(VF.hdg), alt: VF.alt, kt: VF.kt, i: VF.route && VF.route.i, on: document.getElementById('v3-fly-rt').classList.contains('on') };
+    // 리본은 카메라 가까이(1.5km 안)만 흐리게
+    v3Build(true); v3CamApply();
+    const ids = ((_ml3d.getFilter('v3-ribbon-near') || [])[2] || [])[1] || [];
+    const cam = _ml3d.transform.getCameraPosition().lngLat;
+    const dd = V3.ribMid.map(p => distance(cam.lat, cam.lng, p[0], p[1]) * 1852);
+    r.near = { n: ids.length, all: V3.ribMid.length, maxIn: Math.max(...ids.map(n => dd[n])), minOut: Math.min(...dd.filter((d, n) => !ids.includes(n))),
+               main: JSON.stringify(_ml3d.getFilter('v3-ribbon')).includes('"!"'), op: _ml3d.getPaintProperty('v3-ribbon-near', 'fill-extrusion-opacity') };
     // 화면 고리 대신 걸음을 직접(0.1초씩) — 빠르게 해서 끝까지
     VF.kt = 1200; let n = 0, legs = [];
     while (VF.route && n < 20000) { vfStep(0.1); if (VF.route && legs[legs.length - 1] !== VF.route.i) legs.push(VF.route.i); n++; }
@@ -124,6 +131,8 @@ export async function run(page, t) {
   });
   t.ok(rt.start[0] === 37.40 && rt.start[1] === 126.40 && rt.hdg === 90 && rt.alt === 3500 && rt.kt === 100 && rt.i === 1 && rt.on,
     `경로 — 지금 다리 출발점(AAA)에서 다음 지점 쪽 · 계획 고도로, 고른 속도는 그대로 (${rt.hdg}° · ${rt.alt}ft · ${rt.kt}kt)`);
+  t.ok(rt.near.n > 0 && rt.near.n < rt.near.all && rt.near.maxIn <= 1500 && rt.near.minOut > 1400 && rt.near.main && rt.near.op <= 0.2,
+    `카메라 가까이(1.5km 안)의 리본만 흐리게 (${rt.near.n}/${rt.near.all}조각 · 흐린 것 중 가장 먼 ${rt.near.maxIn.toFixed(0)}m · 진한 것 중 가장 가까운 ${rt.near.minOut.toFixed(0)}m · 불투명도 ${rt.near.op})`);
   t.ok(rt.legs === '1,2' && rt.endPaused && rt.endD < 0.7 && Math.abs(rt.endAlt - 4500) < 50,
     `다리마다 지점을 지나 끝 지점에서 멈춘다 (다리 ${rt.legs} · 끝 ${rt.endD.toFixed(2)}NM · ${rt.endAlt}ft)`);
   t.ok(/경로 끝/.test(rt.toasts), `끝나면 알려 준다 (${rt.toasts})`);
