@@ -113,6 +113,10 @@ export async function run(page, t) {
     return { txt, after };
   });
   t.ok(/NDB/.test(panel.txt) && /113개소/.test(panel.txt) && /활주로/.test(panel.txt), 'INFO 패널에 NDB · 활주로 줄이 있다');
+  const lines = panel.txt.split('\n').map(x => x.trim()).filter(Boolean);
+  const iA = lines.findIndex(x => /^항로\(AWY\)/.test(x)), iN = lines.findIndex(x => /^NDB/.test(x)), iS = lines.findIndex(x => /^공역/.test(x));
+  t.ok(iA >= 0 && iA < iN && iN < iS, `NDB 는 INFO 의 항로(AWY) 칸에 (항로 ${iA} < NDB ${iN} < 공역 ${iS})`);
+  t.ok(!/최저 안전 고도 격자|장애물 · 송전선/.test(panel.txt), '안전고도 · 장애물은 INFO 가 아니라 Obstacle 단추에서');
 
   // INFO — 픽스 · 항로 · 공역을 한 창에, 공역의 TMA 는 한 줄로 묶는다
   const info = await page.evaluate(async () => {

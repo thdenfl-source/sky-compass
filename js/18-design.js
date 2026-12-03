@@ -3,7 +3,7 @@
 // ══════════════════════════════════════════════════════════════════
 // · CDU · PLAN 제목과 아래 단추를 한국어로(항공 약어만 영어)
 // · 화면 시트 — 일반 / 야간 / 햇빛(고대비) · 앱 밝기 · 글자 크기
-// · 지도 ＋/− 확대 단추 · 레이어 묶음(VFR · IFR — 누르면 켜고 다시 누르면 끈다) · 내 비행기 기호 크기
+// · 지도 ＋/− 확대 단추 · Obstacle 단추(안전고도 · 장애물을 골라 켠다) · 내 비행기 기호 크기
 // · 비행장 정보 찾기 · 가까운 순 · 즐겨찾기(★) · 최근 공항
 // · 내 기체(계획 속도 · 연료 소모 · 예비) · 처음 켤 때 1분 설정
 // · 탭 줄을 아래로 · PLAN · CDU 에서 옆으로 밀어 앞뒤 화면
@@ -117,13 +117,17 @@ dsApplyDisplay();
   const LB = { 'wind-btn': ['wind', '바람'], 'notam-btn': ['warn', 'NOTAM'], 'awy-btn': ['info', 'INFO'] };
   Object.keys(LB).forEach(id => { const b = document.getElementById(id); if (b) { b.innerHTML = `${icon(LB[id][0])}<span>${LB[id][1]}</span>`; b.classList.add('ds-lyr'); } });
   const g = document.getElementById('lyr-group');
-  if (g && !document.getElementById('ds-preset')) {
+  if (g && !document.getElementById('ds-obst')) {
+    // Obstacle — 누르면 아래에 '안전고도 · 장애물(고압선)' 이 펼쳐지고, 각각 켜고 끈다
     const p = document.createElement('div');
-    p.id = 'ds-preset';
-    p.innerHTML = `<button data-preset="vfr" data-act="dsLayerPreset" data-arg='["vfr"]' aria-pressed="false" title="VFR — 장애물 · 헬기장 · 활주로(다시 누르면 끈다)">VFR</button>` +
-      `<button data-preset="ifr" data-act="dsLayerPreset" data-arg='["ifr"]' aria-pressed="false" title="IFR — 픽스 · NDB · MSA 격자(다시 누르면 끈다)">IFR</button>`;
+    p.id = 'ds-obst';
+    p.innerHTML = `<button id="ds-obst-btn" data-act="dsObstOpen" aria-expanded="false" title="Obstacle — 안전고도 · 장애물(고압선) 표시 고르기">${icon('caution')}<span>Obstacle</span></button>` +
+      `<div id="ds-obst-sub">` +
+      `<button data-obst="msa" data-act="dsObstSet" data-arg='["msa"]' aria-pressed="false" title="최저 안전 고도 격자">안전고도</button>` +
+      `<button data-obst="obst" data-act="dsObstSet" data-arg='["obst"]' aria-pressed="false" title="장애물 · 고압선(송전선) · 철탑">장애물<small>고압선</small></button>` +
+      `</div>`;
     g.appendChild(p);
-    setTimeout(dsPresetSync, 0);   // DS_PRESET 은 이 파일 아래쪽에서 정해진다 — 다 읽힌 뒤에 맞춘다
+    setTimeout(dsObstSync, 0);
   }
 })();
 function dsZoom(d) {
@@ -131,42 +135,35 @@ function dsZoom(d) {
   if (typeof _view3dOn !== 'undefined' && _view3dOn && _ml3d) { try { _ml3d.easeTo({ zoom: _ml3d.getZoom() + (d > 0 ? 1 : -1), duration: 250 }); } catch (e) { _swallow(e); } return; }
   try { leafMap.setZoom(leafMap.getZoom() + (d > 0 ? 1 : -1)); } catch (e) { _swallow(e); }
 }
-// 레이어 묶음 — 켜고 끄는 것이 있는 레이어만(하위 창을 거치는 WX · 공역 · AWY 는 그대로)
-const DS_PRESET = {
-  vfr: { obst: true, heli: true, rwy: true, msa: false, ndb: false, fix: false },
-  ifr: { obst: false, heli: false, rwy: true, msa: true, ndb: true, fix: true },
-  off: { obst: false, heli: false, rwy: true, msa: false, ndb: false, fix: false },
-};
-function dsLayerState() {
-  return { obst: typeof obstLayerOn !== 'undefined' && obstLayerOn, heli: typeof heliLayerOn !== 'undefined' && heliLayerOn,
-           rwy: typeof rwyLayerOn !== 'undefined' && rwyLayerOn, msa: typeof msaGridOn !== 'undefined' && msaGridOn,
-           ndb: typeof ndbLayerOn !== 'undefined' && ndbLayerOn, fix: typeof fixLayerOn !== 'undefined' && fixLayerOn };
+// Obstacle — 안전고도(MSA 격자) · 장애물(고압선 · 철탑)을 고른다. 하나라도 켜지면 단추에 불
+let dsObstOpenNow = false;
+function dsObstOn(k) {
+  if (k === 'msa') return typeof msaGridOn !== 'undefined' && !!msaGridOn;
+  if (k === 'obst') return typeof obstLayerOn !== 'undefined' && !!obstLayerOn;
+  return false;
 }
-// 지금 레이어가 그 묶음과 똑같으면 '켜짐'이다 — 따로 하나를 끄거나 켜면 묶음 표시도 꺼진다
-function dsPresetActive(k) {
-  const P = DS_PRESET[k]; if (!P || k === 'off') return false;
-  const cur = dsLayerState();
-  return Object.keys(P).every(n => !!cur[n] === P[n]);
-}
-function dsPresetSync() {
-  if (typeof DS_PRESET === 'undefined') return;
-  document.querySelectorAll('#ds-preset button[data-preset]').forEach(b => {
-    const on = dsPresetActive(b.dataset.preset);
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+function dsObstSync() {
+  const box = document.getElementById('ds-obst'); if (!box) return;
+  const btn = document.getElementById('ds-obst-btn'), sub = document.getElementById('ds-obst-sub');
+  box.querySelectorAll('button[data-obst]').forEach(b => {
+    const on = dsObstOn(b.dataset.obst);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  btn.classList.toggle('on', dsObstOn('msa') || dsObstOn('obst'));
+  btn.classList.toggle('open', dsObstOpenNow);
+  btn.setAttribute('aria-expanded', dsObstOpenNow ? 'true' : 'false');
+  sub.classList.toggle('open', dsObstOpenNow);
+  try { if (typeof _lyrRender === 'function') _lyrRender(); } catch (e) { _swallow(e); }
 }
-function dsLayerPreset(k) {
-  if (!DS_PRESET[k]) return;
-  const off = k !== 'off' && dsPresetActive(k);   // 켜진 묶음을 다시 누르면 끈다(활주로만 남긴다)
-  const P = DS_PRESET[off ? 'off' : k];
-  const cur = dsLayerState();
-  const flip = { obst: () => obstToggle(), heli: () => heliToggle(), rwy: () => rwyToggle(), msa: () => msaToggle(), ndb: () => ndbToggle(), fix: () => toggleFixLayer() };
-  Object.keys(P).forEach(n => { if (cur[n] !== P[n]) { try { flip[n](); } catch (e) { _swallow(e); } } });
-  _dsSet('dsPreset', off ? 'off' : k);
-  dsPresetSync();
-  const NM = { vfr: 'VFR(장애물 · 헬기장 · 활주로)', ifr: 'IFR(픽스 · NDB · MSA 격자)', off: '덜어 내기(활주로만)' };
-  uiToast(off ? `레이어 — ${k.toUpperCase()} 끔` : `레이어 — ${NM[k]}`);
+function dsObstOpen(force) {
+  dsObstOpenNow = typeof force === 'boolean' ? force : !dsObstOpenNow;
+  dsObstSync();
+}
+function dsObstSet(k) {
+  try { if (k === 'msa') msaToggle(); else if (k === 'obst') obstToggle(); else return; } catch (e) { _swallow(e); }
+  dsObstSync();
+  const NM = { msa: '안전고도 격자', obst: '장애물 · 고압선' };
+  uiToast(`${NM[k]} ${dsObstOn(k) ? '켬' : '끔'}`);
 }
 // 내 비행기 기호 크기 — 위성지도 위에서 묻히지 않게 검은 테두리는 늘, 크기는 고른다
 const DS_AC_SIZES = { s: 0.85, m: 1, l: 1.3 };
@@ -390,5 +387,5 @@ if (typeof _SETTINGS_EXTRA !== 'undefined') {
   _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('dsSetupOpen'), '처음 설정 다시 하기', '단위 · 내 기체 · 기준 공항 · 화면을 한 장에서') });
 }
 
-appRegister({ dsMode, dsDisplayOpen, dsScale, dsZoom, dsLayerPreset, dsAcSizeSet, dsFavToggle, dsQuickDto, dsAfldSortSet,
+appRegister({ dsMode, dsDisplayOpen, dsScale, dsZoom, dsObstOpen, dsObstSet, dsAcSizeSet, dsFavToggle, dsQuickDto, dsAfldSortSet,
               dsAircraftEdit, dsSetupOpen, dsSetupUnit, dsSetupAircraft, dsSetupRef, dsSetupDone });

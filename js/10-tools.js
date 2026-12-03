@@ -796,7 +796,6 @@ function toggleFixLayer() {
   if (fixLayerOn) _drawFixLayer(); else _clearFixLayer();
   try { localStorage.setItem('fixLayerOn', fixLayerOn ? '1' : '0'); } catch(e) { _swallow(e); }
   _fixRenderPanel(); _fixUpdateBtn();
-  try { if (typeof dsPresetSync === 'function') dsPresetSync(); } catch(e) { _swallow(e); }
 }
 function _fixRenderPanel() { _awyRenderPanel(); }
 function _fixRows() {
@@ -972,6 +971,7 @@ function toggleAwyCat(k) {
 }
 function _awySetAll(on) {
   awyCat = { conv: on, rnav: on, vor: on, aptvor: on, loc: on };
+  try { if (typeof ndbToggle === 'function' && !!ndbLayerOn !== on) ndbToggle(on); } catch(e) { _swallow(e); }   // NDB 도 항로 칸에 있다
   _drawAwyLayer(); _awySave(); _awyUpdateBtn(); _awyRenderPanel();
 }
 // INFO 창 — 픽스 · 항로(AWY) · 공역 · 기타(NDB · 활주로 · 장애물 …)를 한 창에 모았다
@@ -992,6 +992,7 @@ function _awyRenderPanel() {
     rows.map(([k, nm, col, cnt]) =>
       `<label class="aspc-item"><input type="checkbox" ${awyCat[k] ? 'checked' : ''} data-onchange="toggleAwyCat('${k}')">
         <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('') +
+    (typeof _ndbRow === 'function' ? _ndbRow() : '') +
     `<div class="aspc-grp info-sec" style="color:#ce93d8;">공역</div>` + _aspcRows() +
     (typeof _lyPanelRows === 'function' ? _lyPanelRows() : '');   // NDB · 활주로 (12-layers.js)
   p.scrollTop = top;   // 칸을 눌러 다시 그려도 보던 자리에 머문다

@@ -225,7 +225,8 @@ function _lyrRender() {
   const g = document.getElementById('lyr-group'), b = document.getElementById('lyr-btn');
   if (!g || !b) return;
   g.classList.toggle('open', lyrGroupOpen);
-  const on = LYR_IDS.filter(id => { const x = document.getElementById(id); return x && (x.classList.contains('active') || x.classList.contains('branch-open')); }).length;
+  const on = LYR_IDS.filter(id => { const x = document.getElementById(id); return x && (x.classList.contains('active') || x.classList.contains('branch-open')); }).length
+    + (document.querySelector('#ds-obst-btn.on') ? 1 : 0);   // Obstacle(18-design)
   b.classList.toggle('active', on > 0);
   b.innerHTML = `${typeof icon === 'function' ? icon('layers') : ''}<span>레이어 ${lyrGroupOpen ? '▴' : '▾'}</span>${on ? `<span class="lyr-n">${on}</span>` : ''}`;
 }
@@ -240,7 +241,7 @@ function toggleLayerGroup(force) {
   const btn = document.createElement('button');
   btn.id = 'lyr-btn';
   btn.setAttribute('data-act', 'toggleLayerGroup');
-  btn.title = '지도 레이어(WX · WIND · NOTAM · FIX · AWY · 공역)';
+  btn.title = '지도 레이어(바람 · NOTAM · INFO · Obstacle)';
   const g = document.createElement('div');
   g.id = 'lyr-group';
   const first = document.getElementById(LYR_IDS[0]);
