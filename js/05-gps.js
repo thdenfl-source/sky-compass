@@ -969,6 +969,8 @@ function _applyFollow() {
   if (!followMode) return;
 
   if (_view3dOn && _ml3d && _ml3dReady) {
+    // 조종석 · 외부 시점(31-view3d.js)이면 그쪽이 카메라를 잡는다
+    if (typeof v3CamApply === 'function' && v3CamApply()) return;
     // ── 3D follow ──
     // Altitude-based zoom: camera feels proportional to S.alt each frame.
     // S.alt is in feet; 500 ft → zoom≈14, 10000 ft → zoom≈10.
