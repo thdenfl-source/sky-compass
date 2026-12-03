@@ -38,28 +38,35 @@ export async function run(page, t) {
     const ic = ['wind-btn', 'notam-btn', 'awy-btn'].every(id => document.querySelector(`#${id} svg.ic`));
     const gone = ['fix-btn', 'aspc-btn', 'fix-panel', 'aspc-panel'].every(id => !document.getElementById(id));
     const info = document.getElementById('awy-btn').textContent.trim();
-    const k = { o: obstLayerOn, h: heliLayerOn, n: ndbLayerOn, m: msaGridOn, f: fixLayerOn, r: rwyLayerOn };
-    const lit = () => [...document.querySelectorAll('#ds-preset button')].filter(b => b.classList.contains('on') && b.getAttribute('aria-pressed') === 'true').map(b => b.textContent).join(',');
-    // 그 레이어를 손으로 다 꺼 둔 상태에서 시작(VFR · IFR 어느 쪽도 아님)
-    dsLayerPreset('off');
-    const l0 = lit();
-    document.querySelector('#ds-preset [data-preset="ifr"]').click(); const ifr = dsLayerState(), l1 = lit();
-    document.querySelector('#ds-preset [data-preset="vfr"]').click(); const vfr = dsLayerState(), l2 = lit();
-    document.querySelector('#ds-preset [data-preset="vfr"]').click(); const off = dsLayerState(), l3 = lit();   // 다시 누르면 끈다
-    dsLayerPreset('ifr'); toggleFixLayer(); const l4 = lit(); toggleFixLayer(); const l5 = lit();   // 하나를 따로 끄면 묶음 불도 꺼진다
-    dsLayerPreset('ifr');
+    const k = { o: obstLayerOn, m: msaGridOn };
+    const ob = document.getElementById('ds-obst-btn'), sub = document.getElementById('ds-obst-sub');
+    const shown = () => !!sub.getBoundingClientRect().height;
+    const st = () => [...sub.querySelectorAll('button')].map(b => `${b.dataset.obst}:${b.classList.contains('on') && b.getAttribute('aria-pressed') === 'true' ? 1 : 0}`).join(',');
+    // 둘 다 끈 데서 시작
+    if (obstLayerOn) obstToggle(); if (msaGridOn) msaToggle();
+    dsObstOpen(false);
+    const r = { label: ob.textContent.trim(), presets: !document.getElementById('ds-preset') && typeof dsLayerPreset === 'undefined',
+                shut: shown(), lit0: ob.classList.contains('on') };
+    ob.click(); r.open = shown(); r.subTxt = sub.innerText.replace(/\s+/g, ' ').trim(); r.st0 = st();
+    sub.querySelector('[data-obst="msa"]').click(); r.st1 = st(); r.msa1 = msaGridOn; r.lit1 = ob.classList.contains('on');
+    sub.querySelector('[data-obst="obst"]').click(); r.st2 = st(); r.obst2 = obstLayerOn;
+    sub.querySelector('[data-obst="msa"]').click(); sub.querySelector('[data-obst="obst"]').click();
+    r.st3 = st(); r.lit3 = ob.classList.contains('on');
+    obstToggle(); r.st4 = st(); r.lit4 = ob.classList.contains('on');   // 다른 길로 켜도 표시가 따라온다
+    ob.click(); r.closed = !shown();
     // 처음대로
-    if (obstLayerOn !== k.o) obstToggle(); if (heliLayerOn !== k.h) heliToggle(); if (ndbLayerOn !== k.n) ndbToggle();
-    if (msaGridOn !== k.m) msaToggle(); if (fixLayerOn !== k.f) toggleFixLayer(); if (rwyLayerOn !== k.r) rwyToggle();
+    if (obstLayerOn !== k.o) obstToggle(); if (msaGridOn !== k.m) msaToggle();
     toggleLayerGroup(false);
-    return { ic, gone, info, ifr, vfr, off, lit: [l0, l1, l2, l3, l4, l5], btns: [...document.querySelectorAll('#ds-preset button')].map(b => b.textContent).join(',') };
+    return Object.assign(r, { ic, gone, info });
   });
   t.ok(ly.ic, '레이어 단추마다 아이콘');
   t.ok(ly.gone && /INFO/.test(ly.info), `FIX · 공역 단추는 INFO 하나로 합쳤다 (${ly.info})`);
-  t.eq(ly.btns, 'VFR,IFR', '레이어 묶음은 VFR · IFR 둘 — 끄기 단추는 없다');
-  t.ok(ly.ifr.fix && ly.ifr.ndb && ly.ifr.msa && !ly.ifr.obst && ly.vfr.obst && ly.vfr.heli && !ly.vfr.fix && !ly.off.obst && !ly.off.fix && ly.off.rwy,
-    'VFR · IFR 이 한 번에 켜고, 다시 누르면 끈다');
-  t.eq(ly.lit.join('|'), '|IFR|VFR|||IFR', `눌린 묶음만 켜져 보인다 (${ly.lit.join('|')})`);
+  t.ok(/Obstacle/.test(ly.label) && ly.presets, `VFR · IFR 은 Obstacle 단추 하나로 (${ly.label})`);
+  t.ok(!ly.shut && ly.open && ly.closed && /안전고도/.test(ly.subTxt) && /장애물/.test(ly.subTxt) && /고압선/.test(ly.subTxt),
+    `Obstacle 을 누르면 아래에 안전고도 · 장애물(고압선)이 펼쳐지고, 다시 누르면 접힌다 (${ly.subTxt})`);
+  t.ok(ly.st0 === 'msa:0,obst:0' && ly.st1 === 'msa:1,obst:0' && ly.msa1 && ly.st2 === 'msa:1,obst:1' && ly.obst2 && ly.st3 === 'msa:0,obst:0',
+    `안전고도 · 장애물을 따로 켜고 끈다 (${ly.st0} → ${ly.st1} → ${ly.st2} → ${ly.st3})`);
+  t.ok(!ly.lit0 && ly.lit1 && !ly.lit3 && ly.lit4 && ly.st4 === 'msa:0,obst:1', '하나라도 켜지면 Obstacle 단추에 불 — 다른 길로 켜도 따라온다');
 
   // ── 4 · 5. 단추 규격 · 빈 자리 모양 ───────────────────────────────
   const bt = await page.evaluate(() => {

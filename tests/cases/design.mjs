@@ -209,17 +209,18 @@ export async function run(page, t) {
     awyCat.vor = true; _awyUpdateBtn();
     await new Promise(r => setTimeout(r, 50));
     const n = document.querySelector('#lyr-btn .lyr-n')?.textContent;
+    const nWant = String(1 + (obstLayerOn || msaGridOn ? 1 : 0));   // Obstacle(안전고도 · 장애물)도 센다
     awyCat.vor = false; _awyUpdateBtn(); _drawAwyLayer();
     // 지도에서(단추를 거치지 않고) 하위 창이 열리면 묶음을 먼저 편다
     toggleAwyLayer();
     await new Promise(r => setTimeout(r, 50));
     const auto = lyrGroupOpen;
     toggleAwyLayer(); toggleLayerGroup(false);
-    return { shut, open, n, auto };
+    return { shut, open, n, nWant, auto };
   });
   t.ok(!ly.shut.wx && !ly.shut.awy && /레이어/.test(ly.shut.btn), '레이어 단추들은 평소 "레이어" 하나로 접혀 있다');
   t.ok(ly.open.wx && ly.open.awy, '누르면 그 자리에 펼쳐진다');
-  t.eq(ly.n, '1', '켜 둔 레이어 수를 단추에 띄운다');
+  t.eq(ly.n, ly.nWant, '켜 둔 레이어 수를 단추에 띄운다(AWY + Obstacle)');
   t.eq(ly.auto, true, '하위 창이 열리면 묶음을 저절로 편다');
 
   // ── CDU 홈 ─────────────────────────────────────────────────────
