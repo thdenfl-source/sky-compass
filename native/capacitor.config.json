@@ -1,5 +1,5 @@
 {
-  "appId": "com.example.skycompass",
+  "appId": "io.github.thdenfl_source.skycompass",
   "appName": "SkyCompass",
   "webDir": "www",
   "android": {
