@@ -6,13 +6,18 @@ export async function run(page, t) {
   // ── FIX 패널 — 접근절차(태안) 픽스는 없고 항로 픽스만 ───────────────
   const fx = await page.evaluate(() => {
     setSolo('map');
-    const p = document.getElementById('fix-panel');
-    if (!p.classList.contains('open')) toggleFixPanel();
-    const txt = p.innerText, boxes = p.querySelectorAll('input[type=checkbox]').length;
-    toggleFixPanel();
+    const p = document.getElementById('awy-panel');
+    if (!p.classList.contains('open')) toggleAwyLayer();
+    // INFO 창의 '픽스' 칸 — 머리글 다음, 항로(AWY) 머리글 앞까지
+    const hs = [...p.querySelectorAll('.aspc-grp')], fx = hs.find(h => /^픽스/.test(h.textContent.trim()));
+    let txt = fx ? fx.textContent : '', boxes = 0;
+    for (let el = fx && fx.nextElementSibling; el && !el.classList.contains('aspc-grp'); el = el.nextElementSibling) {
+      txt += ' ' + el.innerText; boxes += el.querySelectorAll('input[type=checkbox]').length;
+    }
+    toggleAwyLayer();
     return { txt, boxes, db: typeof APP_FIX_DB, fn: typeof toggleAppFixGrp, saved: localStorage.getItem('appFixOn') };
   });
-  t.ok(/항로 픽스/.test(fx.txt) && !/접근절차|태안|RNP/.test(fx.txt) && fx.boxes === 1, `FIX 패널은 항로 픽스 하나만 (${fx.txt.replace(/\s+/g, ' ').trim()})`);
+  t.ok(/ENR 항로 픽스/.test(fx.txt) && !/접근절차|태안|RNP/.test(fx.txt) && fx.boxes === 1, `INFO 창의 픽스 칸은 항로 픽스 하나만 (${fx.txt.replace(/\s+/g, ' ').trim()})`);
   t.ok(fx.db === 'undefined' && fx.fn === 'undefined' && fx.saved === null, '접근절차 픽스 자료 · 켜기 상태도 걷어 냈다');
 
   // ── 비행계획 지점 화면 → 포인트 저장 ────────────────────────────────

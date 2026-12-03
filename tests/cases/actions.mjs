@@ -84,8 +84,7 @@ export async function run(page, t) {
     ['pfd', '#obs-btn',  () => obsOn,      'OBS'],
     ['pfd', '#susp-btn', () => suspOn,     'SUSP'],
     ['pfd', '#brg1-tog', () => brg1Visible, 'BRG1'],
-    ['map', '#fix-btn',  () => document.getElementById('fix-panel').classList.contains('open'), 'FIX 패널'],
-    ['map', '#aspc-btn', () => document.getElementById('aspc-panel').classList.contains('open'), '공역 패널'],
+    ['map', '#awy-btn',  () => document.getElementById('awy-panel').classList.contains('open'), 'INFO 패널'],
   ];
   for (const [screen, sel, probe, label] of cases) {
     await page.evaluate(sc => { setSolo(sc); if (sc === 'map') toggleLayerGroup(true); }, screen);

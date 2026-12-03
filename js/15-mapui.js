@@ -515,7 +515,8 @@ function uiScaleCycle() {
 // ══════════════════════════════════════════════════════════════════
 // 탭은 14-navaid 가(phoneScreen), 비행 상태는 09-cdu 가(6시간 안) 되살린다. 여기서는
 // 지도 축척 · 자리 · 1인칭 · 방향 · 열어 둔 하위 창을 — 시간 제한 없이 — 되살린다.
-const UI_PANEL_OPEN = { 'fix-panel': 'toggleFixPanel', 'aspc-panel': 'toggleAspcPanel' };
+const UI_PANEL_OPEN = { 'awy-panel': 'toggleAwyLayer' };   // INFO 창
+const UI_PANEL_OLD = { 'fix-panel': 'awy-panel', 'aspc-panel': 'awy-panel' };   // 예전 FIX · 공역 창은 INFO 로 합쳤다
 function uiStateNow() {
   let p = null;
   try { p = Object.keys(UI_PANEL_OPEN).find(id => isMapPanelOpen(id)) || null; } catch (e) { _swallow(e); }
@@ -544,8 +545,9 @@ function uiStateRestore() {
     const z = Number.isFinite(s.z) ? Math.max(3, Math.min(18, s.z)) : leafMap.getZoom();
     if (!followMode && Array.isArray(s.c) && Number.isFinite(s.c[0]) && Number.isFinite(s.c[1])) leafMap.setView(s.c, z, { animate: false });
     else leafMap.setZoom(z, { animate: false });
-    if (s.p && UI_PANEL_OPEN[s.p] && _soloCurrent === 'map')
-      setTimeout(() => { try { if (!isMapPanelOpen(s.p)) window[UI_PANEL_OPEN[s.p]](); } catch (e) { _swallow(e); } }, 700);
+    const pid = UI_PANEL_OLD[s.p] || s.p;
+    if (pid && UI_PANEL_OPEN[pid] && _soloCurrent === 'map')
+      setTimeout(() => { try { if (!isMapPanelOpen(pid)) window[UI_PANEL_OPEN[pid]](); } catch (e) { _swallow(e); } }, 700);
     return true;
   } catch (e) { _swallow(e); return false; }
 }

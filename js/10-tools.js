@@ -788,37 +788,24 @@ function _clearFixLayer() {
 // 예전에 켜 둔 값이 남아 있으면 지운다.
 try { localStorage.removeItem('appFixOn'); } catch(e) { _swallow(e); }
 
-// ── FIX 패널 (ENR 항로 픽스) ──
-function toggleFixPanel() {
-  const p = document.getElementById('fix-panel');
-  const open = !p.classList.contains('open');
-  p.classList.toggle('open', open);
-  if (open) _fixRenderPanel();
-  mapPanelOpened('fix-panel', open);
-  _fixUpdateBtn();
-}
-function _fixUpdateBtn() {
-  const p = document.getElementById('fix-panel');
-  document.getElementById('fix-btn')
-    .classList.toggle('active', fixLayerOn || (p && p.classList.contains('open')));
-}
+// ── 픽스(ENR 항로 픽스) — INFO 창의 한 칸(따로 있던 FIX 창은 INFO 로 합쳤다) ──
+function toggleFixPanel() { infoPanelOpen(); }   // 예전 이름 — INFO 창을 연다
+function _fixUpdateBtn() { _awyUpdateBtn(); }
 function toggleFixLayer() {
   fixLayerOn = !fixLayerOn;
   if (fixLayerOn) _drawFixLayer(); else _clearFixLayer();
   try { localStorage.setItem('fixLayerOn', fixLayerOn ? '1' : '0'); } catch(e) { _swallow(e); }
   _fixRenderPanel(); _fixUpdateBtn();
+  try { if (typeof dsPresetSync === 'function') dsPresetSync(); } catch(e) { _swallow(e); }
 }
-function _fixRenderPanel() {
-  const p = document.getElementById('fix-panel');
-  if (!p || !p.classList.contains('open')) return;
-  let html = `<div class="fixp-hdr">항로 픽스</div>
-    <label><input type="checkbox" ${fixLayerOn ? 'checked' : ''} data-onchange="toggleFixLayer()">
-      <span style="color:#26c6da;">▲</span> ENR 항로 픽스 <span style="color:#678;">(${_enrFixList().length})</span></label>`;
-  p.innerHTML = html;
+function _fixRenderPanel() { _awyRenderPanel(); }
+function _fixRows() {
+  return `<div class="aspc-grp" style="color:#4dd0e1;">픽스</div>
+    <label class="aspc-item"><input type="checkbox" ${fixLayerOn ? 'checked' : ''} data-onchange="toggleFixLayer()">
+      <span style="color:#26c6da;">▲</span> ENR 항로 픽스 <span style="color:#666;font-size:11px;">${_enrFixList().length}개</span></label>`;
 }
-// 저장된 상태 복원
+// 저장된 상태 복원(단추 색은 아래 AWY 복원 때 같이 맞춘다)
 if (fixLayerOn) { try { _drawFixLayer(); } catch(e) { _swallow(e); } }
-try { _fixUpdateBtn(); } catch(e) { _swallow(e); }
 
 // AIRFIELD_INFO 는 js/data/airfield-info.js 로 분리했다(로드 순서상 이 파일보다 먼저 실행된다).
 
@@ -971,10 +958,13 @@ function _clearAwyLayer() {
   _awyLayers = [];
 }
 function _awySave() { try { localStorage.setItem('awyCat', JSON.stringify(awyCat)); } catch(e) { _swallow(e); } }
+// INFO 단추 — 픽스 · 항로 · 공역 가운데 하나라도 켜져 있거나 창이 열려 있으면 색이 들어온다
 function _awyUpdateBtn() {
-  const any = awyCat.conv || awyCat.rnav || awyCat.vor || awyCat.aptvor || awyCat.loc;
-  const p = document.getElementById('awy-panel');
-  document.getElementById('awy-btn').classList.toggle('active', any || (p && p.classList.contains('open')));
+  const any = awyCat.conv || awyCat.rnav || awyCat.vor || awyCat.aptvor || awyCat.loc ||
+    (typeof fixLayerOn !== 'undefined' && fixLayerOn) ||
+    (typeof AIRSPACE_DB !== 'undefined' && typeof aspcOn !== 'undefined' && AIRSPACE_DB.some(a => aspcOn[a.id]));
+  const p = document.getElementById('awy-panel'), btn = document.getElementById('awy-btn');
+  if (btn) btn.classList.toggle('active', !!any || !!(p && p.classList.contains('open')));
 }
 function toggleAwyCat(k) {
   awyCat[k] = !awyCat[k];
@@ -984,8 +974,9 @@ function _awySetAll(on) {
   awyCat = { conv: on, rnav: on, vor: on, aptvor: on, loc: on };
   _drawAwyLayer(); _awySave(); _awyUpdateBtn(); _awyRenderPanel();
 }
+// INFO 창 — 픽스 · 항로(AWY) · 공역 · 기타(NDB · 활주로 · 장애물 …)를 한 창에 모았다
 function _awyRenderPanel() {
-  const p = document.getElementById('awy-panel'); if (!p) return;
+  const p = document.getElementById('awy-panel'); if (!p || !p.classList.contains('open')) return;
   const rows = [
     ['conv', 'Conventional 항로', '#8bc34a', ENR_ROUTES.filter(r=>r.type==='CONV').length + '개'],
     ['rnav', 'RNAV(Area) 항로',   '#4dd0e1', ENR_ROUTES.filter(r=>r.type==='RNAV').length + '개'],
@@ -994,14 +985,18 @@ function _awyRenderPanel() {
     ['loc',    '로컬라이저(LOC)', '#f06292',
       (typeof LOC_STATIONS !== 'undefined' ? LOC_STATIONS.length : 0) + '개소'],
   ];
-  p.innerHTML = `<div class="aspc-grp" style="color:#8bc34a;">항로(AWY) 표시
+  const top = p.scrollTop;
+  p.innerHTML = _fixRows() +
+    `<div class="aspc-grp" style="color:#8bc34a;">항로(AWY)
       <div style="flex-shrink:0;"><span data-onclick="_awySetAll(true)">모두</span><span data-onclick="_awySetAll(false)">해제</span></div></div>` +
     rows.map(([k, nm, col, cnt]) =>
       `<label class="aspc-item"><input type="checkbox" ${awyCat[k] ? 'checked' : ''} data-onchange="toggleAwyCat('${k}')">
         <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('') +
+    `<div class="aspc-grp info-sec" style="color:#ce93d8;">공역</div>` + _aspcRows() +
     (typeof _lyPanelRows === 'function' ? _lyPanelRows() : '');   // NDB · 활주로 (12-layers.js)
+  p.scrollTop = top;   // 칸을 눌러 다시 그려도 보던 자리에 머문다
 }
-function toggleAwyLayer() {   // AWY 버튼 → 카테고리 패널 열기/닫기
+function toggleAwyLayer() {   // INFO 버튼 → 창 열기/닫기
   const p = document.getElementById('awy-panel');
   const open = !p.classList.contains('open');
   p.classList.toggle('open', open);
@@ -1009,8 +1004,12 @@ function toggleAwyLayer() {   // AWY 버튼 → 카테고리 패널 열기/닫�
   mapPanelOpened('awy-panel', open);
   _awyUpdateBtn();
 }
+function infoPanelOpen() {   // 닫혀 있으면 연다(예전 FIX · 공역 단추 자리)
+  const p = document.getElementById('awy-panel');
+  if (p && !p.classList.contains('open')) toggleAwyLayer();
+}
 // 저장된 상태 복원
-try { _drawAwyLayer(); _awyUpdateBtn(); } catch(e) { _swallow(e); }
+try { _drawAwyLayer(); } catch(e) { _swallow(e); }   // 단추 색은 공역 복원 뒤에(_aspcUpdateBtn)
 
 // AIRSPACE_DB 는 js/data/airspace.js 로 분리했다(로드 순서상 이 파일보다 먼저 실행된다).
 
@@ -1047,7 +1046,7 @@ function toggleAspcItem(id){
   aspcOn[id]=!aspcOn[id];
   const item=AIRSPACE_DB.find(a=>a.id===id);
   if(aspcOn[id]&&item) _aspcDraw(item); else _aspcClear(id);
-  _aspcSave(); _aspcUpdateBtn();
+  _aspcSave(); _aspcUpdateBtn(); _aspcRenderPanel();
 }
 function _aspcGroupSet(grp,on){
   AIRSPACE_DB.filter(a=>a.grp===grp).forEach(a=>{
@@ -1058,43 +1057,57 @@ function _aspcGroupSet(grp,on){
   _aspcSave(); _aspcUpdateBtn();
   _aspcRenderPanel();   // 헤더 ON 카운트 갱신
 }
-function _aspcUpdateBtn(){
-  const any=AIRSPACE_DB.some(a=>aspcOn[a.id]);
-  document.getElementById('aspc-btn').classList.toggle('active',any||document.getElementById('aspc-panel').classList.contains('open'));
-}
+function _aspcUpdateBtn(){ _awyUpdateBtn(); }
 const _aspcOpen = {};   // 그룹 펼침 상태 (기본: 모두 접힘)
 function _aspcToggleGrp(g){
   _aspcOpen[g] = !_aspcOpen[g];
   _aspcRenderPanel();
 }
-function _aspcRenderPanel(){
-  const p=document.getElementById('aspc-panel');
-  const grps=[]; AIRSPACE_DB.forEach(a=>{ if(!grps.includes(a.grp)) grps.push(a.grp); });
+// TMA 는 이름마다 그룹이 따로라 목록이 길다 — 'TMA' 한 줄로 묶고, 펼치면 이름마다 한 칸
+const ASPC_TMA = 'TMA';
+function _aspcIsTma(g){ return /^TMA\b/.test(g); }
+function _aspcTmaGrps(){ const r=[]; AIRSPACE_DB.forEach(a=>{ if(_aspcIsTma(a.grp)&&!r.includes(a.grp)) r.push(a.grp); }); return r; }
+function _aspcTmaSet(on){
+  AIRSPACE_DB.filter(a=>_aspcIsTma(a.grp)).forEach(a=>{ aspcOn[a.id]=on; if(on)_aspcDraw(a); else _aspcClear(a.id); });
+  _aspcSave(); _aspcUpdateBtn(); _aspcRenderPanel();
+}
+function _aspcGrpHead(key, label, col, onCnt, callOn, callOff){
+  const open=!!_aspcOpen[key];
+  return `<div class="aspc-grp" style="color:#fff;cursor:pointer;" data-onclick="_aspcToggleGrp('${key}')">
+      <span style="border:none;background:none;padding:0;margin:0;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${open?'▼':'▶'} ${col?`<span style="color:${col};">■</span> `:''}${label}${onCnt?` <b style="color:#fff;">(${onCnt})</b>`:''}</span>
+      <div style="flex-shrink:0;" data-onclick="event.stopPropagation()"><span data-onclick="${callOn}">모두</span><span data-onclick="${callOff}">해제</span></div></div>`;
+}
+function _aspcRows(){
+  const grps=[]; AIRSPACE_DB.forEach(a=>{ const g=_aspcIsTma(a.grp)?ASPC_TMA:a.grp; if(!grps.includes(g)) grps.push(g); });
   let html='';
   grps.forEach(g=>{
+    if(g===ASPC_TMA){
+      const tg=_aspcTmaGrps();
+      const onCnt=AIRSPACE_DB.filter(a=>_aspcIsTma(a.grp)&&aspcOn[a.id]).length;
+      html+=_aspcGrpHead(ASPC_TMA, `TMA · ${tg.length}곳`, '#ba68c8', onCnt, '_aspcTmaSet(true)', '_aspcTmaSet(false)');
+      if(_aspcOpen[ASPC_TMA]){
+        tg.forEach(t=>{
+          const its=AIRSPACE_DB.filter(a=>a.grp===t), n=its.filter(a=>aspcOn[a.id]).length;
+          html+=`<label class="aspc-item"><input type="checkbox" class="aspc-tma" data-grp="${t}" ${n===its.length?'checked':''} data-onchange="_aspcGroupSet('${t}',this.checked)">
+          <span style="color:${_aspcColors[t]};">■</span> ${t.replace(/^TMA\s*/,'')} <span style="color:#666;font-size:11px;">${n&&n<its.length?`${n}/`:''}${its.length}구역</span></label>`;
+        });
+      }
+      return;
+    }
     const col=_aspcColors[g];
-    const open=!!_aspcOpen[g];
     const onCnt=AIRSPACE_DB.filter(a=>a.grp===g&&aspcOn[a.id]).length;
-    html+=`<div class="aspc-grp" style="color:#fff;cursor:pointer;" data-onclick="_aspcToggleGrp('${g}')">
-      <span style="border:none;background:none;padding:0;margin:0;color:#fff;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${open?'▼':'▶'} <span style="color:${col};">■</span> ${g}${onCnt?` <b style=\"color:#fff;\">(${onCnt})</b>`:''}</span>
-      <div style="flex-shrink:0;" data-onclick="event.stopPropagation()"><span data-onclick="_aspcGroupSet('${g}',true)">모두</span><span data-onclick="_aspcGroupSet('${g}',false)">해제</span></div></div>`;
-    if(open){
+    html+=_aspcGrpHead(g, g, col, onCnt, `_aspcGroupSet('${g}',true)`, `_aspcGroupSet('${g}',false)`);
+    if(_aspcOpen[g]){
       AIRSPACE_DB.filter(a=>a.grp===g).forEach(a=>{
         html+=`<label class="aspc-item"><input type="checkbox" id="aspc-cb-${a.id}" ${aspcOn[a.id]?'checked':''} data-onchange="toggleAspcItem('${a.id}')">
-          <span style="color:${col};">■</span> ${a.name}${a.alt?` <span style=\"color:#666;font-size:11px;\">${a.alt}</span>`:''}</label>`;
+          <span style="color:${col};">■</span> ${a.name}${a.alt?` <span style="color:#666;font-size:11px;">${a.alt}</span>`:''}</label>`;
       });
     }
   });
-  p.innerHTML=html;
+  return html;
 }
-function toggleAspcPanel(){
-  const p=document.getElementById('aspc-panel');
-  const open=!p.classList.contains('open');
-  p.classList.toggle('open',open);
-  if(open)_aspcRenderPanel();
-  mapPanelOpened('aspc-panel', open);
-  _aspcUpdateBtn();
-}
+function _aspcRenderPanel(){ _awyRenderPanel(); }
+function toggleAspcPanel(){ infoPanelOpen(); }   // 예전 이름 — INFO 창을 연다
 // 저장된 표시 상태 복원
 try { AIRSPACE_DB.forEach(a=>{ if(aspcOn[a.id]) _aspcDraw(a); }); _aspcUpdateBtn(); } catch(e){ _swallow(e); }
 
@@ -2185,9 +2198,7 @@ function geoPick(i) {
 // 창이 지도 밖으로 나가지 않게 가장자리에서 물린다.
 const MAP_PANELS = [
   ['pp-menu',    'pp-btn'],
-  ['fix-panel',  'fix-btn'],
-  ['awy-panel',  'awy-btn'],
-  ['aspc-panel', 'aspc-btn'],
+  ['awy-panel',  'awy-btn'],   // INFO(픽스 · 항로 · 공역)
   ['geo-panel',  'pp-btn'],     // 주소 검색은 ＋ 메뉴에서 열린다
   ['notam-panel', 'notam-btn'],
 ];
@@ -2256,9 +2267,7 @@ function anchorMapPanel(panelId) {
 function _mapPanelClose(panelId) {
   switch (panelId) {
     case 'pp-menu':    togglePpMenu(false); break;
-    case 'fix-panel':  toggleFixPanel(); break;
     case 'awy-panel':  toggleAwyLayer(); break;
-    case 'aspc-panel': toggleAspcPanel(); break;
     case 'geo-panel':  closeGeoSearch(); break;
     case 'notam-panel': closeNotamPanel(); break;
   }

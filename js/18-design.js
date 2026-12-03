@@ -3,7 +3,7 @@
 // ══════════════════════════════════════════════════════════════════
 // · CDU · PLAN 제목과 아래 단추를 한국어로(항공 약어만 영어)
 // · 화면 시트 — 일반 / 야간 / 햇빛(고대비) · 앱 밝기 · 글자 크기
-// · 지도 ＋/− 확대 단추 · 레이어 묶음(VFR · IFR · 끄기) · 내 비행기 기호 크기
+// · 지도 ＋/− 확대 단추 · 레이어 묶음(VFR · IFR — 누르면 켜고 다시 누르면 끈다) · 내 비행기 기호 크기
 // · 비행장 정보 찾기 · 가까운 순 · 즐겨찾기(★) · 최근 공항
 // · 내 기체(계획 속도 · 연료 소모 · 예비) · 처음 켤 때 1분 설정
 // · 탭 줄을 아래로 · PLAN · CDU 에서 옆으로 밀어 앞뒤 화면
@@ -114,16 +114,16 @@ dsApplyDisplay();
     more.appendChild(b);
   }
   // 레이어 단추 — 아이콘과 이름(켜지면 색이 들어온다)
-  const LB = { 'wind-btn': ['wind', '바람'], 'notam-btn': ['warn', 'NOTAM'], 'fix-btn': ['pin', 'FIX'], 'awy-btn': ['route', 'AWY'], 'aspc-btn': ['shield', '공역'] };
+  const LB = { 'wind-btn': ['wind', '바람'], 'notam-btn': ['warn', 'NOTAM'], 'awy-btn': ['info', 'INFO'] };
   Object.keys(LB).forEach(id => { const b = document.getElementById(id); if (b) { b.innerHTML = `${icon(LB[id][0])}<span>${LB[id][1]}</span>`; b.classList.add('ds-lyr'); } });
   const g = document.getElementById('lyr-group');
   if (g && !document.getElementById('ds-preset')) {
     const p = document.createElement('div');
     p.id = 'ds-preset';
-    p.innerHTML = `<button data-act="dsLayerPreset" data-arg='["vfr"]' title="VFR — 장애물 · 헬기장 · 활주로">VFR</button>` +
-      `<button data-act="dsLayerPreset" data-arg='["ifr"]' title="IFR — FIX · NDB · MSA 격자">IFR</button>` +
-      `<button data-act="dsLayerPreset" data-arg='["off"]' title="덜어 내기 — 활주로만">끄기</button>`;
+    p.innerHTML = `<button data-preset="vfr" data-act="dsLayerPreset" data-arg='["vfr"]' aria-pressed="false" title="VFR — 장애물 · 헬기장 · 활주로(다시 누르면 끈다)">VFR</button>` +
+      `<button data-preset="ifr" data-act="dsLayerPreset" data-arg='["ifr"]' aria-pressed="false" title="IFR — 픽스 · NDB · MSA 격자(다시 누르면 끈다)">IFR</button>`;
     g.appendChild(p);
+    setTimeout(dsPresetSync, 0);   // DS_PRESET 은 이 파일 아래쪽에서 정해진다 — 다 읽힌 뒤에 맞춘다
   }
 })();
 function dsZoom(d) {
@@ -142,13 +142,31 @@ function dsLayerState() {
            rwy: typeof rwyLayerOn !== 'undefined' && rwyLayerOn, msa: typeof msaGridOn !== 'undefined' && msaGridOn,
            ndb: typeof ndbLayerOn !== 'undefined' && ndbLayerOn, fix: typeof fixLayerOn !== 'undefined' && fixLayerOn };
 }
+// 지금 레이어가 그 묶음과 똑같으면 '켜짐'이다 — 따로 하나를 끄거나 켜면 묶음 표시도 꺼진다
+function dsPresetActive(k) {
+  const P = DS_PRESET[k]; if (!P || k === 'off') return false;
+  const cur = dsLayerState();
+  return Object.keys(P).every(n => !!cur[n] === P[n]);
+}
+function dsPresetSync() {
+  if (typeof DS_PRESET === 'undefined') return;
+  document.querySelectorAll('#ds-preset button[data-preset]').forEach(b => {
+    const on = dsPresetActive(b.dataset.preset);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 function dsLayerPreset(k) {
-  const P = DS_PRESET[k]; if (!P) return;
+  if (!DS_PRESET[k]) return;
+  const off = k !== 'off' && dsPresetActive(k);   // 켜진 묶음을 다시 누르면 끈다(활주로만 남긴다)
+  const P = DS_PRESET[off ? 'off' : k];
   const cur = dsLayerState();
   const flip = { obst: () => obstToggle(), heli: () => heliToggle(), rwy: () => rwyToggle(), msa: () => msaToggle(), ndb: () => ndbToggle(), fix: () => toggleFixLayer() };
   Object.keys(P).forEach(n => { if (cur[n] !== P[n]) { try { flip[n](); } catch (e) { _swallow(e); } } });
-  _dsSet('dsPreset', k);
-  uiToast(`레이어 — ${{ vfr: 'VFR(장애물 · 헬기장 · 활주로)', ifr: 'IFR(FIX · NDB · MSA 격자)', off: '덜어 내기(활주로만)' }[k]}`);
+  _dsSet('dsPreset', off ? 'off' : k);
+  dsPresetSync();
+  const NM = { vfr: 'VFR(장애물 · 헬기장 · 활주로)', ifr: 'IFR(픽스 · NDB · MSA 격자)', off: '덜어 내기(활주로만)' };
+  uiToast(off ? `레이어 — ${k.toUpperCase()} 끔` : `레이어 — ${NM[k]}`);
 }
 // 내 비행기 기호 크기 — 위성지도 위에서 묻히지 않게 검은 테두리는 늘, 크기는 고른다
 const DS_AC_SIZES = { s: 0.85, m: 1, l: 1.3 };

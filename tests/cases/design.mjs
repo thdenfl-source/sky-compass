@@ -13,17 +13,17 @@ export async function run(page, t) {
   t.eq(tok.tab, 'tabular-nums', '숫자는 자릿수 폭을 고정한다');
   // 지도 화면(확대 없음)의 글자는 11px 이상, 지도 기호 이름표는 10px 이상
   const fonts = await page.evaluate(async () => {
-    setSolo('map'); toggleLayerGroup(true); toggleFixPanel();
+    setSolo('map'); toggleLayerGroup(true); toggleAwyLayer();
     await new Promise(r => setTimeout(r, 200));
     const bad = [];
-    document.querySelectorAll('#map-lsk button, #fix-panel *, #inhib-menu *, #map-status *').forEach(el => {
+    document.querySelectorAll('#map-lsk button, #awy-panel *, #inhib-menu *, #map-status *').forEach(el => {
       if (!el.getBoundingClientRect().width || !el.childNodes.length) return;
       const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
       if (!own) return;
       const fs = parseFloat(getComputedStyle(el).fontSize);
       if (fs < 11) bad.push(`${el.tagName}.${el.className}:${fs}`);
     });
-    toggleFixPanel(); toggleLayerGroup(false);
+    toggleAwyLayer(); toggleLayerGroup(false);
     return bad;
   });
   t.eq(fonts.length, 0, `지도 버튼·하위 창 글자는 11px 이상 (${fonts.slice(0, 4).join(', ')})`);
@@ -211,13 +211,13 @@ export async function run(page, t) {
     const n = document.querySelector('#lyr-btn .lyr-n')?.textContent;
     awyCat.vor = false; _awyUpdateBtn(); _drawAwyLayer();
     // 지도에서(단추를 거치지 않고) 하위 창이 열리면 묶음을 먼저 편다
-    toggleFixPanel();
+    toggleAwyLayer();
     await new Promise(r => setTimeout(r, 50));
     const auto = lyrGroupOpen;
-    toggleFixPanel(); toggleLayerGroup(false);
+    toggleAwyLayer(); toggleLayerGroup(false);
     return { shut, open, n, auto };
   });
-  t.ok(!ly.shut.wx && !ly.shut.awy && /레이어/.test(ly.shut.btn), '레이어 여섯 개는 평소 "레이어" 하나로 접혀 있다');
+  t.ok(!ly.shut.wx && !ly.shut.awy && /레이어/.test(ly.shut.btn), '레이어 단추들은 평소 "레이어" 하나로 접혀 있다');
   t.ok(ly.open.wx && ly.open.awy, '누르면 그 자리에 펼쳐진다');
   t.eq(ly.n, '1', '켜 둔 레이어 수를 단추에 띄운다');
   t.eq(ly.auto, true, '하위 창이 열리면 묶음을 저절로 편다');
