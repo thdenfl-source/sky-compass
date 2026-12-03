@@ -501,44 +501,15 @@ body.split-mode #right-panel.solo-panel-visible { flex: 1 1 0 !important; width:
 .ntm-ph { font-weight: bold; margin-bottom: 4px; }
 .ntm-ph.on { color: #ff8a80; }
 .ntm-ph.up { color: #ffd54f; }
-#fix-btn.active {
-  background: rgba(0,35,40,0.92); border-color: #26c6da; color: #4dd0e1;
-  box-shadow: 0 0 8px rgba(38,198,218,0.4);
-}
 #awy-btn.active {
   background: rgba(20,35,0,0.92); border-color: #8bc34a; color: #aed581;
   box-shadow: 0 0 8px rgba(139,195,74,0.4);
 }
-#aspc-btn.active {
-  background: rgba(35,20,40,0.92); border-color: #ba68c8; color: #ce93d8;
-  box-shadow: 0 0 8px rgba(186,104,200,0.4);
-}
-#aspc-panel {
-  display: none;
-  position: absolute; top: 44px; right: 8px; z-index: 1100;
-  width: 290px; max-height: 62%; overflow-y: auto;
-  background: rgba(8,8,14,0.94); border: 1px solid #ba68c8; border-radius: 8px;
-  padding: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; -webkit-overflow-scrolling: touch;
-}
-#aspc-panel.open { display: block; }
-#fix-panel {
-  display: none;
-  position: absolute; top: 44px; right: 8px; z-index: 1100;
-  width: 240px; max-height: 62%; overflow-y: auto;
-  background: rgba(6,14,16,0.94); border: 1px solid #26c6da; border-radius: 8px;
-  padding: 8px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  -webkit-overflow-scrolling: touch;
-}
-#fix-panel.open { display: block; }
-#fix-panel label {
-  display: flex; align-items: center; gap: 6px; color: #cfe8ec; font-size: 11px;
-  padding: 5px 3px; border-bottom: 1px solid #14343a; cursor: pointer;
-}
-#fix-panel .fixp-hdr { color:#4dd0e1; font-size: 11px; font-weight:bold; letter-spacing:0.5px; padding:2px 3px 5px; }
 #awy-panel {
   display: none;
   position: absolute; top: 44px; right: 8px; z-index: 1100;
-  width: 210px; background: rgba(8,14,8,0.94);
+  width: 290px; max-height: 62%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: rgba(8,14,8,0.94);
   border: 1px solid #8bc34a; border-radius: 8px; padding: 8px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
@@ -1300,9 +1271,7 @@ body.phone-mode #map-sim-bar .sim-btn { font-size: 11px; }
      data-branch="right" = 오른쪽 열 버튼에서 나온 창 → 줄기는 창의 오른쪽
    --branch-y 는 버튼 한가운데 높이(창 기준)다. */
 #pp-menu    { --bc: #00ff88; }
-#fix-panel  { --bc: #26c6da; }
 #awy-panel  { --bc: #8bc34a; }
-#aspc-panel { --bc: #ba68c8; }
 #notam-panel { --bc: #ff9800; }
 #geo-panel  { --bc: #4a90d9; }
 [data-branch]::before,
@@ -2202,6 +2171,7 @@ body.phone-mode .ctrl-bar .rnp-btn#rnp-btn { min-width: 58px; }
 /* 11. 레이어 묶음 */
 #ds-preset { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; padding-top: 3px; border-top: 1px dashed #2a4a6a; }
 #ds-preset button { height: 30px; font-size: 11px; font-weight: 800; color: #9fd8ff; background: #0b1622; border: 1px solid #2a4a6a; border-radius: 4px; cursor: pointer; }
+#ds-preset button.on { color: #04121c; background: var(--c-accent); border-color: var(--c-accent); box-shadow: 0 0 8px var(--c-accent); }
 /* 5. 빈 자리 · 받는 중 — 한 모양 */
 .rd-none, .id-sugg.none, .ui-empty { padding: 10px 12px; border: 1px dashed #34414e; border-radius: 6px; background: #0b1117; color: #8a97a5; font-size: 11px; line-height: 1.5; }
 /* 6. 햇빛(고대비) — 검정 바탕 · 흰 굵은 글자 · 대비 올리기 */
@@ -2373,7 +2343,7 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
         <li><b>위 정보 줄</b>: 비행 단계(지상 · 순항 · 접근)와 GS · ALT · TRK · DIS 등. 칸을 <b>길게 누르면</b> 다른 값(ETA · XTK · 목적지 거리 …)으로 바꾸며, 단계마다 따로 기억합니다.</li>
         <li><b>왼쪽 버튼 줄</b>: <b>접기</b>(줄을 접어 지도를 넓게) · <b>레이어 ▾</b> · <b>NRST</b>(가까운 공항 · 비상) ·
             <b>D→</b>(계획 지점 · 가까운 공항 · 검색으로 곧장 가기) · <b>N↑ / HDG↑</b>(북쪽 위 / 기수 위) · <b>따라가기</b> · <b>더보기</b>.</li>
-        <li><b>레이어 ▾</b>: 바람 · NOTAM · FIX · 항로(AWY) · 공역 · VFR · IFR · TAWS 지형 색칠 · 랜드마크(IC · 댐 · 저수지 · 다리 · 도시) · 경로 위험 등을 켜고 끕니다.</li>
+        <li><b>레이어 ▾</b>: 바람 · NOTAM · INFO(픽스 · 항로 · 공역) · VFR · IFR(다시 누르면 끔) · TAWS 지형 색칠 · 랜드마크(IC · 댐 · 저수지 · 다리 · 도시) · 경로 위험 등을 켜고 끕니다.</li>
         <li><b>더보기</b>: 비행 시작 · 지점 추가(현재 위치 · 십자 위치 · 주소 검색) · 거리 자 · T-CUT(전방 지형 단면) ·
             HOLD(홀딩 진입 판정) · INHIB(공역 · 지형 경보 잠시 끄기) · <b>지도 종류</b> · 3D · 경보 기록 · 화면(밝기 · 글자) · 도우미.</li>
         <li><b>지도 종류</b>(더보기의 지도 단추 · 설정 → 표시): <b>일반 · 위성 · 항공도 · 해도</b>.
@@ -2642,9 +2612,7 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
           <button id="pp-btn" data-act="togglePpMenu">＋</button>
           <button id="wind-btn" data-act="toggleWind">WIND</button>
           <button id="notam-btn" data-act="toggleNotamLayer" title="국내 유효 NOTAM 지도에 표시/끄기">NOTAM</button>
-          <button id="fix-btn" data-act="toggleFixPanel">FIX</button>
-          <button id="awy-btn" data-act="toggleAwyLayer">AWY</button>
-          <button id="aspc-btn" data-act="toggleAspcPanel">공역</button>
+          <button id="awy-btn" data-act="toggleAwyLayer" title="INFO — 픽스 · 항로 · 공역 · NDB · 활주로 …">INFO</button>
         </div>
         <div id="map-sim-bar">
           <button class="sim-btn" id="nrst-btn" data-act="nrstOpen" title="가까운 공항 · 비상 화면">NRST</button>
@@ -2687,8 +2655,6 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
         <button data-onclick="chAddWaypoint();togglePpMenu(false)">＋ 십자위치</button>
         <button data-onclick="openGeoSearch();togglePpMenu(false)">🔎 주소 검색</button>
       </div>
-      <div id="aspc-panel"></div>
-      <div id="fix-panel"></div>
       <div id="awy-panel"></div>
       <div id="notam-panel"></div>
       <input type="file" id="notamFileInput" accept=".kml,.gpx" style="display:none" data-onchange="loadNotamFile(this)">

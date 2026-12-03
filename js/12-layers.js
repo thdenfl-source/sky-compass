@@ -210,6 +210,7 @@ function _lyPanelRows() {
     appCollect('layers:rows').join('');   // 장애물 · 헬기장 · MSA · 기호 보기(13-*)
 }
 function _lyPanelSync() {
+  try { if (typeof dsPresetSync === 'function') dsPresetSync(); } catch (e) { _swallow(e); }   // VFR · IFR 켜짐 표시(18-design)
   try { const p = document.getElementById('awy-panel'); if (p && p.classList.contains('open')) _awyRenderPanel(); } catch (e) { _swallow(e); }
 }
 

@@ -35,20 +35,31 @@ export async function run(page, t) {
   // ── 3 · 11. 레이어 단추 · 묶음 ──────────────────────────────────
   const ly = await page.evaluate(() => {
     navGo('map'); toggleLayerGroup(true);
-    const ic = ['wind-btn', 'notam-btn', 'fix-btn', 'awy-btn', 'aspc-btn'].every(id => document.querySelector(`#${id} svg.ic`));
+    const ic = ['wind-btn', 'notam-btn', 'awy-btn'].every(id => document.querySelector(`#${id} svg.ic`));
+    const gone = ['fix-btn', 'aspc-btn', 'fix-panel', 'aspc-panel'].every(id => !document.getElementById(id));
+    const info = document.getElementById('awy-btn').textContent.trim();
     const k = { o: obstLayerOn, h: heliLayerOn, n: ndbLayerOn, m: msaGridOn, f: fixLayerOn, r: rwyLayerOn };
-    dsLayerPreset('ifr'); const ifr = dsLayerState();
-    dsLayerPreset('vfr'); const vfr = dsLayerState();
-    dsLayerPreset('off'); const off = dsLayerState();
+    const lit = () => [...document.querySelectorAll('#ds-preset button')].filter(b => b.classList.contains('on') && b.getAttribute('aria-pressed') === 'true').map(b => b.textContent).join(',');
+    // 그 레이어를 손으로 다 꺼 둔 상태에서 시작(VFR · IFR 어느 쪽도 아님)
+    dsLayerPreset('off');
+    const l0 = lit();
+    document.querySelector('#ds-preset [data-preset="ifr"]').click(); const ifr = dsLayerState(), l1 = lit();
+    document.querySelector('#ds-preset [data-preset="vfr"]').click(); const vfr = dsLayerState(), l2 = lit();
+    document.querySelector('#ds-preset [data-preset="vfr"]').click(); const off = dsLayerState(), l3 = lit();   // 다시 누르면 끈다
+    dsLayerPreset('ifr'); toggleFixLayer(); const l4 = lit(); toggleFixLayer(); const l5 = lit();   // 하나를 따로 끄면 묶음 불도 꺼진다
+    dsLayerPreset('ifr');
     // 처음대로
     if (obstLayerOn !== k.o) obstToggle(); if (heliLayerOn !== k.h) heliToggle(); if (ndbLayerOn !== k.n) ndbToggle();
     if (msaGridOn !== k.m) msaToggle(); if (fixLayerOn !== k.f) toggleFixLayer(); if (rwyLayerOn !== k.r) rwyToggle();
     toggleLayerGroup(false);
-    return { ic, ifr, vfr, off, btns: document.querySelectorAll('#ds-preset button').length };
+    return { ic, gone, info, ifr, vfr, off, lit: [l0, l1, l2, l3, l4, l5], btns: [...document.querySelectorAll('#ds-preset button')].map(b => b.textContent).join(',') };
   });
   t.ok(ly.ic, '레이어 단추마다 아이콘');
-  t.ok(ly.btns === 3 && ly.ifr.fix && ly.ifr.ndb && ly.ifr.msa && !ly.ifr.obst && ly.vfr.obst && ly.vfr.heli && !ly.vfr.fix && !ly.off.obst && !ly.off.fix && ly.off.rwy,
-    '레이어 묶음 VFR · IFR · 끄기가 한 번에 켜고 끈다');
+  t.ok(ly.gone && /INFO/.test(ly.info), `FIX · 공역 단추는 INFO 하나로 합쳤다 (${ly.info})`);
+  t.eq(ly.btns, 'VFR,IFR', '레이어 묶음은 VFR · IFR 둘 — 끄기 단추는 없다');
+  t.ok(ly.ifr.fix && ly.ifr.ndb && ly.ifr.msa && !ly.ifr.obst && ly.vfr.obst && ly.vfr.heli && !ly.vfr.fix && !ly.off.obst && !ly.off.fix && ly.off.rwy,
+    'VFR · IFR 이 한 번에 켜고, 다시 누르면 끈다');
+  t.eq(ly.lit.join('|'), '|IFR|VFR|||IFR', `눌린 묶음만 켜져 보인다 (${ly.lit.join('|')})`);
 
   // ── 4 · 5. 단추 규격 · 빈 자리 모양 ───────────────────────────────
   const bt = await page.evaluate(() => {
