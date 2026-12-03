@@ -12,6 +12,8 @@
 - [`@capacitor-community/background-geolocation`](https://github.com/capacitor-community/background-geolocation): 백그라운드 위치
 - [`capacitor-udp-socket`](https://github.com/gee1k/capacitor-udp-socket): UDP 수신. minSdk 24, Java 21이 필요합니다.
 
+바탕은 **Capacitor 8**입니다(안드로이드 대상 API 36). Google Play는 해마다 8월 말에 최소 대상 API를 올리므로, 출시 전에 Play Console의 요구를 확인하십시오. `scripts/patch-android.mjs`가 SDK 하한(minSdk 24 · compileSdk 36 · targetSdk 36)을 맞춥니다.
+
 ## 시험용 APK 받기(가장 쉬운 길)
 
 1. GitHub의 **Actions → 안드로이드 APK → Run workflow**를 누릅니다.
@@ -23,7 +25,7 @@
 ## 내 컴퓨터에서 만들기
 
 준비할 것:
-- Node 20 이상
+- Node 22 이상
 - JDK 21
 - Android Studio(Android SDK 35)
 - iOS 빌드는 macOS와 Xcode
@@ -36,14 +38,52 @@ npm run android:apk      # 디버그 APK: android/app/build/outputs/apk/debug/ap
 npx cap open android     # Android Studio로 열기
 ```
 
-웹 코드를 바꾼 뒤에는 `npm run android:sync`만 실행하면 됩니다.
+웹 코드를 바꾼 뒤에는 `npm run android:sync`만 실행하면 됩니다(버전 번호도 다시 맞춥니다).
+
+### 앱 버전(손으로 적지 않음)
+
+| 값 | 어디서 오나 | 언제 바뀌나 |
+|---|---|---|
+| 버전 이름(versionName · CFBundleShortVersionString) | `js/00-app.js`의 `APP_VERSION`(예: `1.0.0`) | 출시할 때 손으로 올립니다 |
+| 버전 번호(versionCode · CFBundleVersion) | `sw.js`의 캐시 번호(`skycompass-app-v506` → 506) | 앱 파일을 바꿀 때마다 이미 올리는 번호라 늘 커집니다 |
+
+`npm run version`으로 지금 값을 볼 수 있습니다. 앱 안에서는 **설정 → 앱 → 기기 점검**과 진단 화면에 `1.0.0 (v506)`처럼 나옵니다.
 
 ### 출시 빌드(서명)
 
-Android Studio에서 **Build → Generate Signed Bundle / APK → Android App Bundle**을 고르고, 업로드 키로 서명합니다.
+**먼저** `capacitor.config.json`의 `appId`(지금은 `com.example.skycompass`)를 **내 도메인 기준 이름**으로 바꾸십시오(예: `kr.내도메인.skycompass`). 마켓에 한 번 올린 뒤에는 바꿀 수 없습니다. 출시 빌드 작업은 `com.example.`이 남아 있으면 멈춥니다.
 
-- 키 파일(.jks)과 비밀번호는 **저장소에 올리지 마십시오.**
-- `capacitor.config.json`의 `appId`(지금은 `com.example.skycompass`)를 출시 전에 **내 도메인 기준 이름**으로 바꾸십시오(예: `kr.내도메인.skycompass`). 마켓에 한 번 올린 뒤에는 바꿀 수 없습니다.
+#### GitHub Actions로(권장)
+
+1. 업로드 열쇠를 한 번 만듭니다(내 컴퓨터에서, 열쇠 파일은 안전한 곳에 따로 보관).
+
+   ```bash
+   keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+2. 저장소 **Settings → Secrets and variables → Actions**에 다음 네 값을 넣습니다.
+
+   | 이름 | 값 |
+   |---|---|
+   | `ANDROID_KEYSTORE_BASE64` | `base64 -w0 upload.jks`(macOS는 `base64 -i upload.jks`)의 출력 |
+   | `ANDROID_KEYSTORE_PASSWORD` | 열쇠 파일 비밀번호 |
+   | `ANDROID_KEY_ALIAS` | 열쇠 이름(위 예에서는 `upload`) |
+   | `ANDROID_KEY_PASSWORD` | 열쇠 비밀번호 |
+
+3. **Actions → 안드로이드 출시 빌드 → Run workflow**를 누릅니다. 끝나면 Artifacts의 `skycompass-버전-번호-aab`를 Play Console에 올립니다.
+
+Play 앱 서명(Play App Signing)을 켜 두면, 이 업로드 열쇠를 잃어버려도 Play Console에서 바꿀 수 있습니다.
+
+#### 내 컴퓨터에서
+
+`npm run android:bundle` 뒤에 Android Studio의 **Build → Generate Signed Bundle / APK → Android App Bundle**로 서명해도 됩니다. 키 파일(.jks)과 비밀번호는 **저장소에 올리지 마십시오**(`.gitignore`가 `*.jks` · `*.keystore`를 막습니다).
+
+### 지도 주소 검색 · 공역(VWorld) 키
+
+VWorld 인증키는 받을 때 등록한 주소(`thdenfl-source.github.io`)에 묶입니다. 설치형 앱 안의 주소는 `localhost`라서, 앱은 VWorld를 부를 때 등록 주소를 `domain` 값으로 넘깁니다(`js/10-tools.js`의 `vworldDomain`). 실제 기기에서 **주소 검색의 정밀 검색**과 **지도 종류 → 항공도(공역)**가 나오는지 확인하십시오. 안 나오면 다음 둘 중 하나를 하십시오.
+
+- vworld.kr에서 앱용 키를 따로 받아 `js/10-tools.js`의 `VW_NATIVE_KEY`에 넣습니다(설치형 앱에서만 씁니다).
+- 그 키를 받을 때 등록한 주소가 다르면, 앱의 저장값 `vworldDomain`에 그 주소를 넣습니다.
 
 ### iOS
 
@@ -52,7 +92,7 @@ npm run ios:init
 npx cap open ios
 ```
 
-Xcode에서 `ios/App/App/Info.plist`에 다음을 넣습니다.
+`ios:init`이 `scripts/patch-ios.mjs`로 `ios/App/App/Info.plist`에 다음을 넣고, 앱 버전(MARKETING_VERSION · CURRENT_PROJECT_VERSION)을 맞춥니다. 손으로 넣을 필요가 없습니다(웹 코드를 바꾼 뒤에는 `npm run ios:sync`).
 
 ```xml
 <key>NSLocationWhenInUseUsageDescription</key>
@@ -77,7 +117,8 @@ iOS에서 UDP를 받으려면 로컬 네트워크 권한이 필요합니다. 처
 **`scripts/patch-android.mjs`가 넣는 것**
 - `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`(Wi-Fi 수신기)
 - 알림 채널 이름과 알림 아이콘
-- minSdk 24
+- SDK 하한: minSdk 24 · compileSdk 36 · targetSdk 36
+- 앱 버전(versionCode · versionName)
 
 `capacitor.config.json`의 `android.useLegacyBridge: true`는 꺼야 하는 설정이 아닙니다. 이 설정이 없으면 백그라운드에서 5분이 지난 뒤 위치 갱신이 멈춥니다(플러그인 안내).
 
