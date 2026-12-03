@@ -115,6 +115,7 @@ const CORE  = [
   './js/29-team.js',
   './js/29-native.js',
   './js/30-mapkind.js',
+  './js/31-view3d.js',
   './css/theme.css',
 ];
 
