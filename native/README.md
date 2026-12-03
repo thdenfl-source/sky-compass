@@ -51,7 +51,7 @@ npx cap open android     # Android Studio로 열기
 
 ### 출시 빌드(서명)
 
-**먼저** `capacitor.config.json`의 `appId`(지금은 `com.example.skycompass`)를 **내 도메인 기준 이름**으로 바꾸십시오(예: `kr.내도메인.skycompass`). 마켓에 한 번 올린 뒤에는 바꿀 수 없습니다. 출시 빌드 작업은 `com.example.`이 남아 있으면 멈춥니다.
+앱 식별자(`capacitor.config.json`의 `appId`)는 **`io.github.thdenfl_source.skycompass`**입니다(웹앱 주소 thdenfl-source.github.io 를 거꾸로 쓴 이름 · 하이픈은 밑줄로). 마켓에 한 번 올린 뒤에는 **바꿀 수 없으니 그대로 두십시오.** 출시 빌드 작업은 `com.example.`이 남아 있으면 멈춥니다.
 
 #### GitHub Actions로(권장)
 

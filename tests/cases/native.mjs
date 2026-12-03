@@ -79,6 +79,7 @@ export async function run(page, t) {
   const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/android.yml'), 'utf8');
   t.ok(pkg.dependencies['@capacitor-community/background-geolocation'] && pkg.dependencies['capacitor-udp-socket'] && /^\^8\./.test(pkg.dependencies['@capacitor/core']), 'native/ — Capacitor 8 · 두 플러그인');
   t.ok(cap.webDir === 'www' && cap.android.useLegacyBridge === true, '백그라운드 5분 뒤 멈춤을 막는 설정(useLegacyBridge)');
+  t.eq(cap.appId, 'io.github.thdenfl_source.skycompass', '앱 식별자는 출시용 이름(스토어에 올린 뒤에는 바꿀 수 없다)');
   t.ok(/java-version: 21/.test(wf) && /assembleDebug/.test(wf) && /upload-artifact/.test(wf) && /workflow_dispatch/.test(wf), 'CI 에서 디버그 APK 를 만들어 올린다');
   // 스토어 자료
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
