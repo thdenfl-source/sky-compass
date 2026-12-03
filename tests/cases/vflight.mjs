@@ -145,6 +145,7 @@ export async function run(page, t) {
     v3SetCam('chase'); v3SetCam('cockpit'); await w(300);
     const fresh = !fly.classList.contains('idle');
     await w(2600);
+    for (let i = 0; i < 20 && op() >= 0.3; i++) await w(100);   // 흐려지는 전이(0.8초)가 끝나기를 — 느린 기계에서도
     const r = { fresh, idle: fly.classList.contains('idle'), op: op() };
     const b = fly.querySelector('[data-vf="up"]'), a0 = VF.alt;
     b.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
