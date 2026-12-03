@@ -48,13 +48,21 @@ body { background: var(--c-bg); }
 body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: auto; top: 5px; }
 #phone-bar button[data-nav].active .tab-t { color: #fff; }
 #phone-bar button:active { background: #0d141b !important; }
-/* 창을 고르는 탭(PFD · MAP · CDU)은 노란 테두리 — 켜고 끄는 스위치(AHRS · GPS)와 한눈에 가른다.
+/* 위 탭 단추는 모두 노란 테두리 — 창(PFD · MAP · CDU) · 센서(AHRS · GPS) · 나눠 보기 · 새로고침.
    칸 안쪽에 그려 탭 크기 · 줄 높이는 그대로다(::after 는 지금 창 막대가 쓴다). */
-#phone-bar button[data-nav]::before {
+#phone-bar button::before {
   content: ''; position: absolute; inset: 5px 4px; border: 1.5px solid #ffd54f; border-radius: 8px;
   pointer-events: none; }
 #phone-bar button[data-nav].active::after { bottom: 9px; }
 body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: auto; top: 9px; }
+/* 켜진 센서(AHRS · GPS) 밑줄도 테두리 안으로 — 창 막대보다 넓고 빛 번짐 없이(모양으로 가른다) */
+#phone-bar #phone-ahrs-btn.on, #phone-bar #phone-gps-btn.active,
+body.phone-mode.tabs-bottom #phone-bar #phone-ahrs-btn.on, body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none !important; }
+#phone-bar #phone-ahrs-btn.on::after, #phone-bar #phone-gps-btn.active::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: 9px; height: 3px; border-radius: 2px;
+  background: #00e07a; pointer-events: none; }
+body.phone-mode.tabs-bottom #phone-bar #phone-ahrs-btn.on::after,
+body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active::after { bottom: auto; top: 9px; }
 
 /* ── 공통 단추 ─────────────────────────────────────────────────── */
 .ui-btn {
