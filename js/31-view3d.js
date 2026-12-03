@@ -254,12 +254,79 @@ function v3Build(force) {
 
 // ── 시점(카메라) ─────────────────────────────────────────────────────
 // 내 항공기의 높이(m, MSL)와 지면 위 높이(m)
-function _v3AcAlt() {
-  const e = _v3Elev(S.lat, S.lon);
+function _v3AcAlt(lat, lon, altFt) {
+  if (lat == null) { lat = S.lat; lon = S.lon; altFt = S.alt; }
+  const e = _v3Elev(lat, lon);
   const g = e == null ? 0 : e;
-  const alt = Math.max((S.alt || 0) * V3_M, g + 5);
+  const alt = Math.max((altFt || 0) * V3_M, g + 5);
   return { alt, agl: alt - g, g };
 }
+
+// ── 매끄럽게 — GPS 측정 사이를 지금 속도 · 항적으로 이어 그린다 ──────────
+// GPS 는 1~3초마다 한 번 온다. 그대로 카메라를 옮기면 그때마다 툭툭 뛴다.
+//   · 측정 사이: 마지막 측정에서 항적 방향으로 '속도 × 지난 시간' 만큼 나아간 자리(추측 위치)
+//     — 승강률로 고도도. 다음 측정이 늦어도 측정 간격의 1.5배(최대 5초)까지만 내다본다.
+//   · 새 측정이 오면: 그 순간 보이던 자리와 새 자리의 차이를 0.5초에 걸쳐 녹여 없앤다(뛰지 않게)
+//   · 기수: 측정마다 바뀌는 값을 0.35초에 걸쳐 따라 돈다
+//   · 1NM 넘게 뛰면(모의 비행 · 위치 고침) 녹이지 않고 기수까지 바로 옮긴다
+// 화면에 보이는 것만 바꾼다 — S(항법 · 경보 · 기록)는 그대로 측정값이다.
+const V3S_TAU = 0.5, V3S_HDG_TAU = 0.35, V3S_MAX_S = 5, V3S_MIN_KT = 5;
+const V3S = { fix: null, off: [0, 0, 0], offT: 0, hdg: null, t: 0, raf: 0, last: 0, shown: null };
+// 그 시각에 보일 자리(추측 위치 + 녹고 있는 어긋남)
+function _v3sPos(now) {
+  const p = _v3sPred(V3S.fix, now), k = Math.exp(-Math.max(0, now - V3S.offT) / 1000 / V3S_TAU), o = V3S.off;
+  return { lat: p.lat + o[0] * k, lon: p.lon + o[1] * k, alt: p.alt + o[2] * k };
+}
+function _v3sPred(f, now) {
+  if (!f.run) return { lat: f.lat, lon: f.lon, alt: f.alt };
+  const dt = Math.min((now - f.t) / 1000, f.cap);
+  const p = destPoint(f.lat, f.lon, f.trk, f.gs * dt / 3600);
+  return { lat: p[0], lon: p[1], alt: f.alt + f.vs * dt / 60 };
+}
+function _v3sFix(now) {
+  const f = V3S.fix;
+  if (f && f.lat === S.lat && f.lon === S.lon && f.alt === S.alt) return;
+  const n = { lat: S.lat, lon: S.lon, alt: S.alt || 0, t: now, trk: Number.isFinite(S.hdg) ? S.hdg : 0, gs: 0, vs: 0, cap: 0, run: false };
+  if (f) {
+    const dt = (now - f.t) / 1000, dNM = distance(f.lat, f.lon, n.lat, n.lon);
+    const gs = Number.isFinite(S.spd) && S.spd > 0 ? S.spd : (dt > 0 ? dNM / dt * 3600 : 0);
+    const meas = dt > 0 ? dNM / dt * 3600 : 0;
+    n.trk = dNM > 0.001 ? bearing(f.lat, f.lon, n.lat, n.lon) : f.trk;
+    // 측정이 꾸준히 오고(0.2~10초) · 움직임이 속도와 맞을 때만 내다본다(정지 · 제자리 비행 · 순간이동은 아님)
+    n.run = dt >= 0.2 && dt <= 10 && gs >= V3S_MIN_KT && meas > gs * 0.5 && meas < gs * 2;
+    if (n.run) { n.gs = gs; n.vs = Number.isFinite(S.vs) ? S.vs : 0; n.cap = Math.min(V3S_MAX_S, dt * 1.5); }
+  }
+  // 지금 보일 자리 → 새 자리의 차이는 녹여 없앤다(1NM · 2,000ft 넘게 뛰면 바로)
+  // (마지막으로 그린 자리가 아니라 '지금' 보일 자리와 견준다 — 그리기가 잠시 쉬었어도 어긋나지 않게)
+  const d = f ? _v3sPos(now) : null;
+  V3S.off = [0, 0, 0];
+  if (d && distance(d.lat, d.lon, n.lat, n.lon) < 1 && Math.abs(d.alt - n.alt) < 2000) V3S.off = [d.lat - n.lat, d.lon - n.lon, d.alt - n.alt];
+  else V3S.hdg = null;                               // 처음 · 순간이동 — 기수도 바로 맞춘다
+  V3S.offT = now;
+  V3S.fix = n;
+}
+// 지금 보일 자리 { lat, lon, alt(ft), hdg }
+function v3Smooth(now) {
+  if (now == null) now = performance.now();
+  _v3sFix(now);
+  const p = _v3sPos(now);
+  const h = Number.isFinite(S.hdg) ? S.hdg : 0;
+  if (V3S.hdg == null || !V3S.t || now - V3S.t > 2000) V3S.hdg = h;
+  else V3S.hdg = normA(V3S.hdg + normAS(h - V3S.hdg) * (1 - Math.exp(-Math.max(0, now - V3S.t) / 1000 / V3S_HDG_TAU)));
+  V3S.t = now;
+  V3S.shown = { lat: p.lat, lon: p.lon, alt: p.alt, hdg: V3S.hdg };
+  return V3S.shown;
+}
+// 조종석 · 외부 보기인 동안 화면마다(초당 30번 · 절전이면 15번) 카메라를 옮긴다
+function _v3Frame(ts) {
+  V3S.raf = 0;
+  if (!v3CamActive()) return;                       // 다시 잡으면 _v3Run 이 건다
+  const gap = typeof batSaverOn === 'function' && batSaverOn() ? 66 : 33;
+  const dark = typeof appDark === 'function' && appDark();
+  if (ts - V3S.last >= gap - 4 && !dark) { V3S.last = ts; v3CamApply(); }
+  V3S.raf = requestAnimationFrame(_v3Frame);
+}
+function _v3Run() { if (!V3S.raf && v3CamActive()) V3S.raf = requestAnimationFrame(_v3Frame); }
 // 카메라 자리와 바라볼 곳(MSL m · 지면)
 //   조종석: 항공기 자리 · 눈높이에서 기수 쪽 땅을 본다(기울기 85° 안쪽 — 수평선이 화면 위쪽에 보인다)
 //   외부:   항공기 뒤 · 위에서 항공기를 지나 그 너머 땅을 본다 → 항공기가 화면 가운데
@@ -301,13 +368,16 @@ function v3CamActive() { return !!followMode && _view3dOn && !!_ml3d && _ml3dRea
 // 04/05 의 따라가기(_applyFollow)가 매 화면마다 부른다. 시점을 잡았으면 true.
 function v3CamApply() {
   if (!v3CamActive()) { _v3Marker(true); return false; }
-  const p = v3CamPose(V3.cam);
+  const s = v3Smooth(), A = _v3AcAlt(s.lat, s.lon, s.alt);
+  const st = { lat: s.lat, lon: s.lon, hdg: s.hdg, alt: A.alt, agl: A.agl };
+  const p = v3CamPose(V3.cam, st);
   try {
     const o = _ml3d.calculateCameraOptionsFromTo(new maplibregl.LngLat(p.from[1], p.from[0]), p.fromAlt, new maplibregl.LngLat(p.to[1], p.to[0]));
     _ml3d.jumpTo(o);
   } catch (e) { _swallow(e); return false; }
   _v3Marker(false);
-  _v3Aircraft(p);
+  _v3Aircraft(p, st);
+  _v3Run();
   return true;
 }
 // 지면에 붙는 원래 표식(04-map.js)은 조종석 · 외부 보기에서 숨긴다 — 항공기는 제 높이에 그린다
@@ -319,19 +389,21 @@ function _v3Marker(show) {
   } catch (e) { _swallow(e); }
 }
 // 외부 보기의 내 항공기 — 제 고도의 화살 모양 + 땅까지 내린 수직선
-function _v3Aircraft(p) {
+function _v3Aircraft(p, st) {
   const src = _ml3d && _ml3d.getSource && _ml3d.getSource('v3-ac');
   if (!src) return;
-  if (V3.cam !== 'chase') { src.setData(V3_EMPTY); return; }
-  const A = _v3AcAlt(), L = Math.max(25, (p.back || 600) / 14), h = (S.hdg || 0);
-  const nose = destPoint(S.lat, S.lon, h, L * 0.6 / 1852);
-  const tail = destPoint(S.lat, S.lon, normA(h + 180), L * 0.4 / 1852);
+  if (V3.cam !== 'chase') { if (V3.acOn) { src.setData(V3_EMPTY); V3.acOn = false; } return; }
+  const s = st || { lat: S.lat, lon: S.lon, hdg: S.hdg || 0, agl: _v3AcAlt().agl };
+  const L = Math.max(25, (p.back || 600) / 14), h = s.hdg || 0;
+  const nose = destPoint(s.lat, s.lon, h, L * 0.6 / 1852);
+  const tail = destPoint(s.lat, s.lon, normA(h + 180), L * 0.4 / 1852);
   const lw = destPoint(tail[0], tail[1], normA(h - 90), L * 0.45 / 1852), rw = destPoint(tail[0], tail[1], normA(h + 90), L * 0.45 / 1852);
-  const ring = [[nose[1], nose[0]], [rw[1], rw[0]], [S.lon, S.lat], [lw[1], lw[0]], [nose[1], nose[0]]];
+  const ring = [[nose[1], nose[0]], [rw[1], rw[0]], [s.lon, s.lat], [lw[1], lw[0]], [nose[1], nose[0]]];
   src.setData(_v3Fc([
-    _v3Ext(ring, A.agl - L * 0.12, A.agl, '#00ff88'),
-    _v3Ext(_v3Box(S.lat, S.lon, Math.max(2, L / 40)), 0, A.agl - L * 0.12, '#00ff88'),
+    _v3Ext(ring, s.agl - L * 0.12, s.agl, '#00ff88'),
+    _v3Ext(_v3Box(s.lat, s.lon, Math.max(2, L / 40)), 0, s.agl - L * 0.12, '#00ff88'),
   ]));
+  V3.acOn = true;
 }
 
 // ── 단추 ─────────────────────────────────────────────────────────────
@@ -357,7 +429,7 @@ function v3UiSync() {
   // 시점은 따라가기가 켜져 있을 때만 잡는다 — 손으로 지도를 옮기는 동안은 어느 단추도 켜지 않는다
   const live = !!_view3dOn && !!followMode;
   V3.live = live;
-  if (!live) try { const s = _ml3d && _ml3d.getSource('v3-ac'); if (s) s.setData(V3_EMPTY); } catch (e) { _swallow(e); }   // 제 높이의 항공기는 시점을 잡을 때만
+  if (!live) try { const s = _ml3d && _ml3d.getSource('v3-ac'); if (s) s.setData(V3_EMPTY); V3.acOn = false; } catch (e) { _swallow(e); }   // 제 높이의 항공기는 시점을 잡을 때만
   const bar = document.getElementById('v3-bar');
   if (bar) {
     bar.classList.toggle('active', !!_view3dOn);
@@ -373,6 +445,7 @@ function v3UiSync() {
   if (pad) pad.classList.toggle('active', chase);
   _v3PadSync();
   _v3Layout();
+  _v3Run();
 }
 function _v3PadSync() {
   const r = document.querySelector('#v3-pad .v3-pad-read');
@@ -515,6 +588,7 @@ function v3Tick() {
   if (V3.live !== !!followMode) v3UiSync();   // 손으로 지도를 옮겨 따라가기가 꺼졌다(켜졌다) — 단추 · 손잡이를 맞춘다
   _v3Marker(!v3CamActive());       // 지도가 다 읽힌 뒤 새로 생긴 표식도 맞춘다
   _v3Layout();                     // 버튼 줄 접기 · 칩 글자가 바뀌어도 겹치지 않게
+  _v3Run();                        // 조종석 · 외부면 화면마다 매끄럽게
   v3Build(false);
 }
 appEvery('view3d', 1500, v3Tick, { visual: true });

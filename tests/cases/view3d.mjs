@@ -138,13 +138,47 @@ export async function run(page, t) {
     `조종석 보기 — 내 자리(${ckD.toFixed(0)}m)에서 기수 방향으로 (기울기 ${ck.pitch}°)`);
   t.ok(Math.abs(ck.alt - 3000 * 0.3048) < 400, `카메라 높이가 항공기 고도 근처 (${Math.round(ck.alt)}m)`);
 
-  // 비행 중 — 기수가 바뀌면 시점도 따라 돈다
+  // 비행 중 — 기수가 바뀌면 시점도 따라 돈다(툭 꺾지 않고 0.35초 남짓에 걸쳐)
   const turn = await page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
     S.hdg = 180; updateAcOnMap();
-    await new Promise(r => setTimeout(r, 120));
-    return Math.round(normA(_ml3d.getBearing()));
+    await w(120);
+    const mid = Math.round(normA(_ml3d.getBearing()));
+    await w(1800);
+    return { mid, end: Math.round(normA(_ml3d.getBearing())) };
   });
-  t.eq(turn, 180, `기수를 따라 시점이 돈다 (${turn}°)`);
+  t.ok(turn.mid > 90 && turn.mid < 180, `기수가 바뀌면 시점이 매끄럽게 돌기 시작한다 (0.12초 뒤 ${turn.mid}°)`);
+  t.eq(turn.end, 180, `기수를 따라 시점이 돈다 (${turn.end}°)`);
+
+  // ── GPS 측정 사이도 매끄럽게 — 속도 · 항적으로 이어 그린다 ─────────────
+  const sm = await page.evaluate(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const camLon = () => _ml3d.transform.getCameraPosition().lngLat.lng;
+    const keep = { lat: S.lat, lon: S.lon, hdg: S.hdg, spd: S.spd, vs: S.vs, alt: S.alt };
+    // 동쪽(090°)으로 120kt — 1초마다 GPS 가 오는 것처럼 S 를 옮긴다
+    S.hdg = 90; S.spd = 120; S.vs = 0; S.lat = 37.40; S.lon = 126.40; S.alt = 3000;
+    const fix = () => { const p = destPoint(S.lat, S.lon, 90, 120 / 3600); S.lat = p[0]; S.lon = p[1]; updateAcOnMap(); };
+    updateAcOnMap(); await w(1000); fix(); await w(1000); fix();
+    // 다음 측정까지 1초 동안 카메라가 몇 번이나 · 얼마나 고르게 움직이나
+    // (시험 브라우저는 소프트웨어로 그려 화면이 느리다 — 실제 지난 시간으로 잰다)
+    const xs = [], ts = [], t0 = performance.now();
+    while (performance.now() - t0 < 900) { await w(60); xs.push(camLon()); ts.push(performance.now()); }
+    const before = camLon(); fix(); const after = camLon();
+    const step = (xs[xs.length - 1] - xs[0]) / (ts[ts.length - 1] - ts[0]) * 100;   // 0.1초마다 나아간 경도
+    const moves = xs.slice(1).filter((x, i) => x > xs[i]).length, back = xs.slice(1).some((x, i) => x < xs[i]);
+    // 제자리 비행(속도 0 · 위치가 1m 안에서 흔들림)은 내다보지 않는다
+    S.spd = 0;
+    const jit = d => { S.lon += d / (111320 * Math.cos(S.lat * Math.PI / 180)); updateAcOnMap(); };
+    jit(0.5); await w(500); jit(-0.5); await w(500); jit(0.5);
+    await w(800); const h0 = camLon(); await w(800); const h1 = camLon();
+    Object.assign(S, keep); updateAcOnMap();
+    return { n: xs.length, moves, back, step, jump: Math.abs(after - before), hover: Math.abs(h1 - h0), S: S.lon === keep.lon };
+  });
+  const per100 = 120 / 3600 * 0.1 / (60 * Math.cos(37.4 * Math.PI / 180));   // 0.1초에 나아갈 경도(°)
+  t.ok(sm.moves >= Math.min(3, sm.n - 1) && !sm.back && sm.step > per100 * 0.6 && sm.step < per100 * 1.5,
+    `측정 사이에도 카메라가 속도대로 계속 나아간다 (속도의 ${(sm.step / per100 * 100).toFixed(0)}% · ${sm.moves}/${sm.n - 1}번 앞으로 · 뒤로 감 ${sm.back ? '있음' : '없음'})`);
+  t.ok(sm.jump < per100 * 3, `새 측정이 와도 툭 뛰지 않는다 (${(sm.jump / per100).toFixed(2)} × 0.1초 거리)`);
+  t.ok(sm.hover < per100 * 0.2, '속도가 0 이면 앞으로 내다보지 않는다');
 
   // ── 외부 보기 카메라 손잡이(가깝게 · 멀리 · 위 · 아래 · 좌 · 우) ─────────
   const pad = await page.evaluate(async () => {
@@ -230,4 +264,36 @@ export async function run(page, t) {
              bar: document.getElementById('v3-bar').classList.contains('active') };
   });
   t.ok(fin.off && fin.label === '2D' && !fin.bar, '다시 누르면 2D 로');
+
+  // ── 매끄럽게 계산만 따로(시각을 정해 넣는다 — 화면 그리기 속도와 무관) ─────
+  const ds = await page.evaluate(() => {
+    const keep = { lat: S.lat, lon: S.lon, hdg: S.hdg, spd: S.spd, vs: S.vs, alt: S.alt };
+    V3S.fix = null; V3S.shown = null; V3S.hdg = null; V3S.t = 0;
+    const T0 = 1e6, mv = (t, nm, dAlt) => { const p = destPoint(S.lat, S.lon, 90, nm); S.lat = p[0]; S.lon = p[1]; S.alt += dAlt || 0; return v3Smooth(T0 + t); };
+    S.lat = 37.0; S.lon = 127.0; S.hdg = 90; S.spd = 120; S.vs = 600; S.alt = 2000;
+    v3Smooth(T0);
+    for (let k = 1; k <= 3; k++) mv(k * 1000, 120 / 3600, 10);       // 1초마다 120kt · 600fpm(10ft/초)
+    const xs = []; for (let k = 0; k <= 9; k++) xs.push(v3Smooth(T0 + 3000 + k * 100));
+    const before = v3Smooth(T0 + 4000), after = mv(4000, 120 / 3600 + 0.01, 10);   // 다음 측정은 18m 더 앞(오차)
+    const settle = v3Smooth(T0 + 6500), want = _v3sPred(V3S.fix, T0 + 6500);
+    // 3초 넘게 측정이 끊기면 거기서 멈춘다(끝없이 내다보지 않는다)
+    const far1 = v3Smooth(T0 + 20000), far2 = v3Smooth(T0 + 30000);
+    // 순간이동(1NM 넘게) — 녹이지 않고 바로
+    S.lat = 37.5; S.hdg = 200; const tp = v3Smooth(T0 + 30100);
+    const out = { steps: xs.slice(1).map((x, i) => distance(xs[i].lat, xs[i].lon, x.lat, x.lon) * 1852),
+      dAlt: xs[9].alt - xs[0].alt,
+      jump: distance(before.lat, before.lon, after.lat, after.lon) * 1852,
+      settle: distance(settle.lat, settle.lon, want.lat, want.lon) * 1852,
+      stop: distance(far1.lat, far1.lon, far2.lat, far2.lon) * 1852,
+      tp: [Math.abs(tp.lat - 37.5) < 1e-9, Math.round(tp.hdg)] };
+    Object.assign(S, keep); V3S.fix = null; V3S.shown = null;
+    return out;
+  });
+  const m01 = 120 * 1852 / 3600 * 0.1;      // 0.1초에 6.2m
+  t.ok(ds.steps.every(d => Math.abs(d - m01) < m01 * 0.1), `측정 사이 0.1초마다 고르게 ${m01.toFixed(1)}m 씩 (${ds.steps.map(d => d.toFixed(1)).join(' ')})`);
+  t.ok(Math.abs(ds.dAlt - 9) < 1, `고도도 승강률대로 (0.9초에 ${ds.dAlt.toFixed(1)}ft)`);
+  t.ok(ds.jump < 0.01, `새 측정이 18m 어긋나도 그 순간 뛰지 않는다 (${ds.jump.toFixed(3)}m)`);
+  t.ok(ds.settle < 1, `어긋남은 곧 녹아 없어진다 (2.5초 뒤 ${ds.settle.toFixed(2)}m)`);
+  t.ok(ds.stop === 0, '측정이 끊기면 조금 내다본 뒤 멈춘다');
+  t.ok(ds.tp[0] && ds.tp[1] === 200, `1NM 넘게 뛰면 위치 · 기수를 바로 옮긴다 (기수 ${ds.tp[1]}°)`);
 }
