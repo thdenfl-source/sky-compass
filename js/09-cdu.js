@@ -1101,31 +1101,25 @@ function act(name, ...args) {
 
     // --- Modularized Render Functions ---
     
-    // ── 홈 — 하는 일별로 묶은 바로가기 ─────────────────────────────
-    // 종전에는 20개를 한 판에 늘어놓아 찾기 어려웠고, 컬러 그림과 선 그림, 영어와
-    // 한국어 이름이 섞여 있었다. 네 묶음으로 나누고, 같은 굵기의 선 아이콘에
-    // 묶음 색 하나만 쓴다. 바깥 사이트로 나가는 것은 ↗ 로 표시한다.
-    // 칸 그림은 00-icons.js 한 벌에서 — 같은 뜻은 앱 어디서나 같은 그림이다(ICON_ALIAS)
-    // span — 여섯 칸 격자에서 묶음이 차지하는 칸 수. 비상은 비행 준비 옆 두 칸을 한 버튼으로 크게 쓴다(cols 1).
+    // ── 홈 — CDU 키 모양의 정사각형 버튼 ──────────────────────────────
+    // 비행 시뮬레이터 CDU 의 키처럼 도톰한 사각 키(윗면 밝게 · 아랫단 그림자 · 누르면 내려앉음).
+    // 묶음 제목 글자는 두지 않는다. 순서는 묶음 차례(비행 준비 · 비상 · 항법 · 기상 · 도구) 그대로이고,
+    // 묶음은 아이콘 색(--sec)으로만 갈린다. 칸 그림은 00-icons.js 한 벌(ICON_ALIAS).
+    // 바깥 사이트로 나가는 것은 ↗ 로 표시한다.
     const HOME_SECTIONS = [
-      { name: '비행 준비', color: '#00e07a', span: 4, cols: 3, items: [['fpl', '비행계획'], ['proc', 'PROC<br>절차'], ['sys', '포인트·<br>트랙']] },
-      { name: '항법',      color: '#00e5ff', span: 6, items: [['map', '지도'], ['navradio', 'NAV<br>무선'], ['vnav', 'VNAV'], ['afld', '공항<br>정보'], ['charts', '차트'], ['nrst', 'NRST<br>인근공항']] },
-      { name: '비상',      color: '#ff8a80', span: 2, cols: 1, items: [['emerg', '위치보고']] },
-      { name: '기상 · NOTAM', color: '#ffcc44', span: 6, items: [['weather', 'Windy'], ['directTo', '저고도<br>날씨'], ['metar', 'METAR<br>TAF'], ['notam', 'NOTAM'], ['cctv', 'CCTV']] },
-      { name: '도구 · 바로가기', color: '#8ac6ff', span: 6, items: [['util', '도구'], ['skyvector', 'Sky<br>Vector'], ['tide', '조석<br>예보'], ['eravail', '응급실<br>현황'], ['wildfire', '산불<br>상황'], ['serv', '서비스']] },
+      { key: 'prep',  color: '#00e07a', items: [['fpl', '비행계획'], ['proc', 'PROC<br>절차'], ['sys', '포인트·<br>트랙']] },
+      { key: 'emerg', color: '#ff8a80', items: [['emerg', '위치보고']] },
+      { key: 'nav',   color: '#00e5ff', items: [['map', '지도'], ['navradio', 'NAV<br>무선'], ['vnav', 'VNAV'], ['afld', '공항<br>정보'], ['charts', '차트'], ['nrst', 'NRST<br>인근공항']] },
+      { key: 'wx',    color: '#ffcc44', items: [['weather', 'Windy'], ['directTo', '저고도<br>날씨'], ['metar', 'METAR<br>TAF'], ['notam', 'NOTAM'], ['cctv', 'CCTV']] },
+      { key: 'tool',  color: '#8ac6ff', items: [['util', '도구']] },
     ];
     function renderHomeScreen(container, footer, title) {
         title.innerText = "Home";
         const links = {
             'weather': "https://www.windy.com",
             'notam': "https://aim.koca.go.kr/xNotam/index.do?type=search2&language=ko_KR",
-            'serv': "https://thdenfl.tistory.com",
             'metar': "https://global.amo.go.kr/observation/metar.do",
             'directTo': "https://global.amo.go.kr/aami/lamis/main",
-            'skyvector': "https://skyvector.com",
-            'tide': "https://www.khoa.go.kr/swtc/mobile.do",
-            'eravail': "https://mediboard.nemc.or.kr/emergency_room_in_hand",
-            'wildfire': "https://fd.forest.go.kr/ffas/"
         };
         const actions = {
             sys: `data-act="switchMode" data-arg='["TRACKPOINT"]'`, navradio: `data-act="switchMode" data-arg='["NAVRADIO"]'`,
@@ -1136,20 +1130,17 @@ function act(name, ...args) {
             nrst: `data-act="switchMode" data-arg='["NRST"]'`, emerg: `data-act="switchMode" data-arg='["EMERG"]'`,
         };
         const homeIcon = id => icon(id, 'ic-home');
-        let gridHtml = '';
-        HOME_SECTIONS.forEach(sec => {
-            gridHtml += `<div class="home-sec" style="--sec:${sec.color};--span:${sec.span};"><div class="home-sec-h"><span>${sec.name}</span></div>` +
-                        `<div class="home-grid" style="--span:${sec.cols || sec.span};">`;
-            sec.items.forEach(([id, label]) => {
-                const ext = !!links[id];
-                const inner = `<div class="icon-box">${homeIcon(id)}${ext ? `<span class="home-ext" title="바깥 사이트로 열립니다">${icon('external')}</span>` : ''}</div><div class="icon-label">${label}</div>`;
-                gridHtml += ext
-                    ? `<a href="${links[id]}" target="_blank" rel="noopener noreferrer" class="home-icon-wrapper" data-home="${id}">${inner}</a>`
-                    : `<div class="home-icon-wrapper" data-home="${id}" ${actions[id] || ''}>${inner}</div>`;
-            });
-            gridHtml += `</div></div>`;
-        });
-        container.innerHTML = gridHtml;
+        let keys = '';
+        HOME_SECTIONS.forEach(sec => sec.items.forEach(([id, label]) => {
+            const ext = !!links[id];
+            const inner = `<div class="icon-box">${homeIcon(id)}</div><div class="icon-label">${label}</div>` +
+                          (ext ? `<span class="home-ext" title="바깥 사이트로 열립니다">${icon('external')}</span>` : '');
+            const attrs = `class="home-icon-wrapper home-key" data-home="${id}" data-grp="${sec.key}" style="--sec:${sec.color};"`;
+            keys += ext
+                ? `<a href="${links[id]}" target="_blank" rel="noopener noreferrer" ${attrs}>${inner}</a>`
+                : `<div ${attrs} ${actions[id] || ''}>${inner}</div>`;
+        }));
+        container.innerHTML = `<div class="home-keys" role="group" aria-label="CDU 메뉴">${keys}</div>`;
         footer.innerHTML = cduFooter('', `<div class="nav-btn" data-act="openUbikais"><span>🛰</span>UBIKAIS</div>`);
     }
 

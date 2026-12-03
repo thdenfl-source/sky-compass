@@ -1212,7 +1212,8 @@ function updateWpMarkers(){
            + (Number.isFinite(wp.vnavAlt) ? ` · VNAV ${Math.round(wp.vnavAlt).toLocaleString()}ft` : ''),
       name: wp.ident || 'WPT', lat: wp.lat, lon: wp.lon,
       noAdd: true,
-      extra: [{ label: 'ℹ 정보', onclick: `_mapOpenWpt(${i})`, bg: '#e8eefb', fg: '#1f5fa9' }],
+      extra: [{ label: 'ℹ 정보', onclick: `_mapOpenWpt(${i})`, bg: '#e8eefb', fg: '#1f5fa9' },
+              { label: '📍 포인트 저장', onclick: `_mapSaveWptPt(${i})`, bg: '#fff6dc', fg: '#8a6a00' }],
     }), { maxWidth: 260 });
     wpMarkers.push(m);
     if (i > 0 && wp.arc) {

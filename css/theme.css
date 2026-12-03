@@ -76,23 +76,10 @@ body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: 
   font: 700 12px/1.2 var(--font-ui); letter-spacing: .3px; }
 #mainContentArea { font-family: var(--font-ui); }
 
-/* 홈 — 카드 격자 */
-#mainContentArea:has(> .home-sec) { background: radial-gradient(130% 70% at 50% 0%, #0f1a26 0%, #080d13 55%, #05080c 100%); }
-.home-sec-h > span { background: none; border: 0; box-shadow: none; padding: 0 0 0 1px;
-  display: inline-flex; align-items: center; gap: 6px; font: 700 10.5px/1 var(--font-ui); letter-spacing: .6px; }
-.home-sec-h > span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sec); box-shadow: 0 0 6px var(--sec); }
-.home-sec-h::after { background: linear-gradient(to right, rgba(255, 255, 255, .09), transparent); }
-.home-icon-wrapper {
-  background: var(--card); border: 1px solid var(--card-border); border-radius: 14px;
-  box-shadow: var(--shadow-1); padding: 7px 2px 6px;
-  transition: transform .08s var(--ease), border-color .12s, background .12s; }
-.home-icon-wrapper:active { transform: scale(.96); box-shadow: none;
-  border-color: color-mix(in srgb, var(--sec, #00e5ff) 65%, transparent);
-  background: color-mix(in srgb, var(--sec, #00e5ff) 12%, #0e161f); }
-.home-icon-wrapper[data-home="emerg"] { border-color: rgba(255, 138, 128, .5); background: linear-gradient(180deg, #2b1416 0%, #180b0c 100%); }
-.icon-box { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--sec, #00e5ff) 30%, transparent)); }
-.icon-label { font-family: var(--font-ui); font-weight: 600; color: #e6edf4; text-shadow: none; letter-spacing: -.2px; }
-.home-ext { color: #5f6f80; }
+/* 홈 — CDU 키 판(키 모양 · 크기는 index.html '.home-keys') */
+#mainContentArea:has(> .home-keys) { background: radial-gradient(130% 70% at 50% 0%, #0f1a26 0%, #080d13 55%, #05080c 100%); }
+.icon-label { font-family: var(--font-ui); }
+.home-ext svg.ic { width: 11px; height: 11px; }
 
 /* 아래 단추 줄(CDU · 비행계획) */
 .footer-nav, .fp-footer-nav { background: #070b10; border-top: 1px solid rgba(255, 255, 255, .07); box-shadow: none; }

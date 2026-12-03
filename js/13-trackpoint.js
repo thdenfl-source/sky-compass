@@ -207,6 +207,30 @@ async function tpFolderAdd() {
   f.push({ name, mk: _tpDefaultMk(f.length, f), pts: [] });
   _tpSave('tpFolders', f); _tpRefresh();
 }
+// 다른 화면(비행계획 지점 · 지도)에서 포인트로 저장 — 폴더 번호와 {name, lat, lon}.
+// 지도에 바로 보이게(show) 넣는다. 같은 이름 · 약 10m 안의 같은 자리가 있으면 넣지 않는다.
+// 돌려주는 값: { name, folder, dup } (폴더가 없으면 null)
+function tpSavePointTo(fi, pt) {
+  const f = tpFolders(), fd = f[fi];
+  if (!fd || !pt || !Number.isFinite(pt.lat) || !Number.isFinite(pt.lon)) return null;
+  const name = String(pt.name || '').trim() || ('PT' + (fd.pts.length + 1));
+  const lat = +pt.lat.toFixed(6), lon = +pt.lon.toFixed(6);
+  const dup = fd.pts.some(p => p.name === name && Math.abs(p.lat - lat) < 1e-4 && Math.abs(p.lon - lon) < 1e-4);
+  if (!dup) {
+    fd.pts.push({ name, lat, lon, show: true });
+    _tpSave('tpFolders', f);
+    try { _tpRenderMapPoints(); } catch (e) { _swallow(e); }
+  }
+  return { name, folder: fd.name, dup };
+}
+// 새 포인트 폴더를 만들고 번호를 돌려준다(이름이 비면 -1)
+function tpFolderCreate(name) {
+  name = String(name || '').trim(); if (!name) return -1;
+  const f = tpFolders();
+  f.push({ name, mk: _tpDefaultMk(f.length, f), pts: [] });
+  _tpSave('tpFolders', f);
+  return f.length - 1;
+}
 function tpFolderOpen(i) { tpFolderIdx = i; _tpIconPick = null; _tpStyleEdit = null; _tpRefresh(); }
 function tpFolderBack() { tpFolderIdx = null; _tpIconPick = null; _tpStyleEdit = null; _tpRefresh(); }
 async function tpFolderRename(i) {

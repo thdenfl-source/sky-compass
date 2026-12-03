@@ -497,6 +497,11 @@ function _mapOpenWpt(i) {
   if (leftSel !== 'cdu' && rightSel !== 'cdu') selectPanel(leftSel === 'map' ? 'right' : 'left', 'cdu');
   try { openFlightPlan(); fpWptOpen(i); } catch(e) { _swallow(e); }
 }
+// 지도의 비행계획 지점 → CDU 지점 화면을 열고 '포인트 저장' 폴더 고르기를 펼친다
+function _mapSaveWptPt(i) {
+  _mapOpenWpt(i);
+  if (fpWptIdx === i && !fpSavePick) { try { fpWptSavePt(); } catch(e) { _swallow(e); } }
+}
 function _mapOpenAirfield(icao) {
   try { leafMap.closePopup(); } catch(e) { _swallow(e); }
   const i = _afldIndexOf(icao);
@@ -779,58 +784,11 @@ function _clearFixLayer() {
   _fixMarkers.forEach(m => { try { leafMap.removeLayer(m); } catch(e){ _swallow(e); } });
   _fixMarkers = [];
 }
-// ── 접근절차 픽스 ─────────────────────────────────────────────
-// 한서대학교 태안비행장 비행절차(2025-09-01) 별첨 7 "주요 Point 좌표" 기재값.
-// 문서에 함께 적힌 기준점 라디얼/거리와 대조해 검증했다(거리 오차 0.01NM 이내,
-// 방위차 +0.7°는 앱의 자편차 -9° 와 현지 실제 편차의 차이).
-//   MAGUM = RWY16 시단, GOSUM = RWY34 시단 (제2장 제1절 6항과 일치)
-// ※ RNP 접근절차 자체는 문서상 "훈련 목적용이며 공식 인가 절차가 아님" 이라
-//   IFR_DB(절차)에는 넣지 않고, 지도 표시용 좌표로만 둔다.
-const APP_FIX_DB = [
-  { grp:'태안 RNP 16', name:'BACKA', lat:36.784667, lon:126.286167, note:'SOWON 070R 5NM' },
-  { grp:'태안 RNP 16', name:'SOWON', lat:36.745167, lon:126.194500, note:'MAGUM 340R 10NM' },
-  { grp:'태안 RNP 16', name:'MOSAN', lat:36.671833, lon:126.244000, note:'MAGUM 340R 5NM · FAF 1500ft' },
-  { grp:'태안 RNP 16', name:'MAGUM', lat:36.598500, lon:126.293167, note:'RWY 16 시단' },
-  { grp:'태안 RNP 34', name:'KWANG', lat:36.482000, lon:126.489333, note:'YUMOK 070R 5NM' },
-  { grp:'태안 RNP 34', name:'YUMOK', lat:36.442500, lon:126.398000, note:'GOSUM 160R 10NM' },
-  { grp:'태안 RNP 34', name:'CASLE', lat:36.516000, lon:126.349000, note:'GOSUM 160R 5NM · FAF 1500ft' },
-  { grp:'태안 RNP 34', name:'GOSUM', lat:36.589333, lon:126.299833, note:'RWY 34 시단' },
-  { grp:'태안 IFR',    name:'KODOK', lat:36.782806, lon:126.695472, note:'SOT 229R 24.7D' },
-  { grp:'태안 IFR',    name:'NAMPO', lat:36.386111, lon:126.759722, note:'SAN 154R 23.4D' },
-  { grp:'태안 IFR',    name:'SAN',   lat:36.710000, lon:126.482333, note:'서산 TACAN · ILS I-SAN 111.50' },
-  // NOROO(N37°17'46" E127°19'09", KSM 141R 13.5D)는 문서 표에 취소선이 그어져 있어 제외.
-  // PDF 벡터 검사에서 그 행의 모든 셀에만 가로 취소선이 걸린 것을 확인했다.
-];
-let _appFixMarkers = [];
-let appFixOn = {};
-try { appFixOn = JSON.parse(localStorage.getItem('appFixOn') || '{}') || {}; } catch(e) { appFixOn = {}; }
-const _appFixGrps = () => { const g = []; APP_FIX_DB.forEach(f => { if (!g.includes(f.grp)) g.push(f.grp); }); return g; };
-const _appFixAnyOn = () => _appFixGrps().some(g => appFixOn[g]);
+// 접근절차 픽스(태안 RNP · IFR) 층은 걷어 냈다 — 지도에는 항로 픽스만 둔다.
+// 예전에 켜 둔 값이 남아 있으면 지운다.
+try { localStorage.removeItem('appFixOn'); } catch(e) { _swallow(e); }
 
-function _drawAppFixLayer() {
-  _clearAppFixLayer();
-  APP_FIX_DB.filter(f => appFixOn[f.grp]).forEach(f => {
-    const icon = L.divIcon({
-      html: `<div style="position:relative;">
-        <div style="position:absolute;left:-10px;top:-11px;width:30px;height:30px;"></div>
-        <div style="width:9px;height:9px;border:1.6px solid #ffb74d;transform:rotate(45deg);filter:drop-shadow(0 0 1.5px #000);"></div>
-        <div class="fix-lbl" style="position:absolute;left:13px;top:-3px;color:#ffb74d;font-size:10px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;font-weight:bold;white-space:nowrap;text-shadow:1px 1px 2px #000;">${f.name}</div>
-      </div>`,
-      iconSize: [12, 12], iconAnchor: [6, 6], className: ''
-    });
-    const mk = L.marker([f.lat, f.lon], { icon, interactive: true });
-    mk.bindPopup(_mapSymPopup({ title: `◇ ${f.name}`, color: '#b26a00', name: f.name,
-      lat: f.lat, lon: f.lon, sub: f.grp, note: f.note }), { maxWidth: 260 });
-    mk.addTo(leafMap);
-    _appFixMarkers.push(mk);
-  });
-}
-function _clearAppFixLayer() {
-  _appFixMarkers.forEach(m => { try { leafMap.removeLayer(m); } catch(e){ _swallow(e); } });
-  _appFixMarkers = [];
-}
-
-// ── FIX 패널 (ENR 항로 픽스 / 접근절차 픽스) ──
+// ── FIX 패널 (ENR 항로 픽스) ──
 function toggleFixPanel() {
   const p = document.getElementById('fix-panel');
   const open = !p.classList.contains('open');
@@ -842,7 +800,7 @@ function toggleFixPanel() {
 function _fixUpdateBtn() {
   const p = document.getElementById('fix-panel');
   document.getElementById('fix-btn')
-    .classList.toggle('active', fixLayerOn || _appFixAnyOn() || (p && p.classList.contains('open')));
+    .classList.toggle('active', fixLayerOn || (p && p.classList.contains('open')));
 }
 function toggleFixLayer() {
   fixLayerOn = !fixLayerOn;
@@ -850,32 +808,16 @@ function toggleFixLayer() {
   try { localStorage.setItem('fixLayerOn', fixLayerOn ? '1' : '0'); } catch(e) { _swallow(e); }
   _fixRenderPanel(); _fixUpdateBtn();
 }
-function toggleAppFixGrp(grp) {
-  appFixOn[grp] = !appFixOn[grp];
-  _drawAppFixLayer();
-  try { localStorage.setItem('appFixOn', JSON.stringify(appFixOn)); } catch(e) { _swallow(e); }
-  _fixRenderPanel(); _fixUpdateBtn();
-}
 function _fixRenderPanel() {
   const p = document.getElementById('fix-panel');
   if (!p || !p.classList.contains('open')) return;
   let html = `<div class="fixp-hdr">항로 픽스</div>
     <label><input type="checkbox" ${fixLayerOn ? 'checked' : ''} data-onchange="toggleFixLayer()">
-      <span style="color:#26c6da;">▲</span> ENR 항로 픽스 <span style="color:#678;">(${_enrFixList().length})</span></label>
-    <div class="fixp-hdr" style="margin-top:6px;">접근절차 픽스</div>`;
-  _appFixGrps().forEach(g => {
-    const n = APP_FIX_DB.filter(f => f.grp === g).length;
-    html += `<label><input type="checkbox" ${appFixOn[g] ? 'checked' : ''} data-onchange="toggleAppFixGrp('${g}')">
-      <span style="color:#ffb74d;">◇</span> ${g} <span style="color:#678;">(${n})</span></label>`;
-  });
-  html += `<div style="color:#5a7a80;font-size:11px;line-height:1.5;padding:6px 3px 0;">
-    태안 접근절차 픽스는 한서대 태안비행장 비행절차(2025-09-01) 별첨 7 기재 좌표입니다.
-    RNP 절차는 문서상 훈련 목적용이라 IFR 절차 DB에는 넣지 않았습니다.</div>`;
+      <span style="color:#26c6da;">▲</span> ENR 항로 픽스 <span style="color:#678;">(${_enrFixList().length})</span></label>`;
   p.innerHTML = html;
 }
 // 저장된 상태 복원
 if (fixLayerOn) { try { _drawFixLayer(); } catch(e) { _swallow(e); } }
-try { if (_appFixAnyOn()) _drawAppFixLayer(); } catch(e) { _swallow(e); }
 try { _fixUpdateBtn(); } catch(e) { _swallow(e); }
 
 // AIRFIELD_INFO 는 js/data/airfield-info.js 로 분리했다(로드 순서상 이 파일보다 먼저 실행된다).
