@@ -1,0 +1,110 @@
+# 설치형 앱(안드로이드) 출시 빌드 — Google Play 에 올릴 서명된 AAB 를 만든다.
+# 손으로만 돈다: Actions → 안드로이드 출시 빌드 → Run workflow. 만든 AAB 는 실행 화면의 Artifacts 에 있다.
+#
+# 버전은 손으로 적지 않는다(native/scripts/app-version.mjs).
+#   · versionName = js/00-app.js 의 APP_VERSION(예: 1.0.0) — 출시할 때 올린다
+#   · versionCode = sw.js 의 캐시 번호(skycompass-app-v505 → 505) — 앱 파일을 바꿀 때마다 오른다
+#
+# 서명 열쇠는 저장소에 두지 않는다. Settings → Secrets and variables → Actions 에 넣는다.
+#   ANDROID_KEYSTORE_BASE64   업로드 열쇠 파일(.jks)을 base64 로 바꾼 글(예: base64 -w0 upload.jks)
+#   ANDROID_KEYSTORE_PASSWORD 열쇠 파일 비밀번호
+#   ANDROID_KEY_ALIAS         열쇠 이름(alias)
+#   ANDROID_KEY_PASSWORD      열쇠 비밀번호
+# 자세한 것은 native/README.md '출시 빌드'.
+name: 안드로이드 출시 빌드
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: 출시 전 확인(앱 식별자 · 서명 열쇠)
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          app_id=$(node -p "require('./native/capacitor.config.json').appId")
+          if [ "${app_id#com.example.}" != "$app_id" ]; then
+            echo "::error::native/capacitor.config.json 의 appId 가 아직 '$app_id' 입니다. 내 도메인 기준 이름으로 바꾼 뒤 출시하세요(스토어에 올린 뒤에는 바꿀 수 없습니다)."
+            exit 1
+          fi
+          missing=""
+          [ -n "$KS" ] || missing="$missing ANDROID_KEYSTORE_BASE64"
+          [ -n "$KS_PASS" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          [ -n "$KEY_PASS" ] || missing="$missing ANDROID_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::서명 비밀값이 없습니다:$missing — Settings → Secrets and variables → Actions 에 넣으세요."
+            exit 1
+          fi
+          echo "앱 식별자: $app_id"
+
+      - name: 버전
+        id: ver
+        working-directory: native
+        run: |
+          node scripts/app-version.mjs >> "$GITHUB_OUTPUT"
+          node scripts/app-version.mjs
+
+      - name: 의존성
+        working-directory: native
+        run: npm install --no-audit --no-fund
+
+      - name: 웹 파일 · 안드로이드 프로젝트 만들기
+        working-directory: native
+        run: |
+          node scripts/copy-web.mjs
+          npx cap add android
+          node scripts/patch-android.mjs
+          npx cap sync android
+
+      - name: 서명 열쇠 풀기
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+
+      - name: AAB 빌드(출시 · 서명)
+        working-directory: native/android
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew --no-daemon bundleRelease \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
+            -Pandroid.injected.signing.store.password="$KS_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+
+      - name: 서명 열쇠 지우기
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skycompass-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-aab
+          path: native/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error

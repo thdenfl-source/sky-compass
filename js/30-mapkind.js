@@ -43,11 +43,11 @@ function mapKindLayers(kind) {
   const key = _mkVwKey(), out = [];
   if (kind === 'aero') {
     out.push(key
-      ? L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(key)}/gray/{z}/{y}/{x}.png`, { minZoom: 6, maxNativeZoom: 18, maxZoom: 19, className: 'mk-base', attribution: `지도 © ${_mkA('https://www.vworld.kr', 'VWorld')}(국토교통부)` })
+      ? L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(key)}/gray/{z}/{y}/{x}.png${typeof vworldTileQuery === 'function' ? vworldTileQuery() : ''}`, { minZoom: 6, maxNativeZoom: 18, maxZoom: 19, className: 'mk-base', attribution: `지도 © ${_mkA('https://www.vworld.kr', 'VWorld')}(국토교통부)` })
       : null);   // 키가 없으면 일반 지도를 옅게(아래)
     if (key) MK_AERO_LAYERS.forEach(ls => out.push(L.tileLayer.wms('https://api.vworld.kr/req/wms', {
       layers: ls.join(','), styles: ls.join(','), format: 'image/png', transparent: true, version: '1.3.0', crs: _MK_CRS,
-      key, domain: location.hostname || 'localhost', exceptions: 'text/xml', opacity: 0.75, zIndex: 3, maxZoom: 19,
+      key, domain: typeof vworldDomain === 'function' ? vworldDomain() : (location.hostname || 'localhost'), exceptions: 'text/xml', opacity: 0.75, zIndex: 3, maxZoom: 19,
       attribution: `공역 © ${_mkA('https://www.vworld.kr', 'VWorld')}(국토교통부 · 공공누리 제1유형)` })));
   } else if (kind === 'sea') {
     out.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {

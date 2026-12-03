@@ -49,14 +49,8 @@ function _diagLocalStorage() {
 async function diagCollect() {
   const sec = [];
   // 앱
-  let ver = '-', sw = '없음';
-  try {
-    if (window.caches && caches.keys) {
-      const ks = await caches.keys();
-      const v = ks.filter(k => /^skycompass-app-v\d+$/.test(k)).sort().pop();
-      if (v) ver = v.replace('skycompass-app-', '');
-    }
-  } catch (e) { _swallow(e); }
+  let ver = APP_VERSION, sw = '없음';
+  try { ver = await appVersionLabel(); } catch (e) { _swallow(e); }   // '1.0.0 (v505)' — 스토어 버전(캐시 번호)
   try {
     if (navigator.serviceWorker) sw = navigator.serviceWorker.controller ? '동작 중(오프라인 사용 가능)' : '등록 전 또는 꺼짐';
   } catch (e) { _swallow(e); }

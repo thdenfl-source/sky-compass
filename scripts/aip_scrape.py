@@ -43,7 +43,7 @@ from html.parser import HTMLParser
 HOSTS = ("http://aim.koca.go.kr", "https://aim.koca.go.kr")
 ROOT = "/eaipPub/Package"
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/126.0 Safari/537.36 (+https://github.com/thdenfl-source/Map)")
+      "Chrome/126.0 Safari/537.36 (+https://github.com/thdenfl-source/sky-compass)")
 PAUSE = 2.0          # 요청 사이 쉼(초)
 FRESH_DAYS = 7       # 같은 판이면 이 기간 안에는 다시 받지 않는다
 FT = 3.28084

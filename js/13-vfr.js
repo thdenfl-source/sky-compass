@@ -102,7 +102,7 @@ leafMap.on('zoomend', () => {
 appOn('data:updated', () => { try { _vfrDraw(); } catch (e) { _swallow(e); } });
 appOn('layers:rows', () => {
   const n = _vfrDrawable().length, c = typeof VFR_CORRIDORS !== 'undefined' ? VFR_CORRIDORS.length : 0;
-  return `<label class="aspc-item"><input type="checkbox" ${vfrLayerOn ? 'checked' : ''} onchange="vfrToggle()">` +
+  return `<label class="aspc-item"><input type="checkbox" ${vfrLayerOn ? 'checked' : ''} data-onchange="vfrToggle()">` +
     `<span style="color:${VFR_COL};">▲</span> VFR 보고지점 · 회랑 <span style="color:#8a97a5;font-size:11px;">${n}곳 · 회랑 ${c} · 줌 ${VFR_MIN_Z}+</span></label>`;
 });
 

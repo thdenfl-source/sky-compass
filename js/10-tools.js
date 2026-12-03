@@ -453,9 +453,9 @@ function _enrFixList() {
 function _mapSymPopup(o) {
   const btn = 'cursor:pointer;border-radius:4px;padding:5px 8px;font-size:11px;font-weight:bold;text-align:center;flex:1;';
   // D→ 는 맨 아래 큰 단추 하나로(가장 급할 때 누르는 것) — 따로 넘긴 D→ 는 겹치지 않게 뺀다
-  const dto = o.noDto ? '' : `<span class="pp-dto" onclick="mapDirectToPoint('${o.name}',${o.lat},${o.lon})">D→ Direct-To 바로 가기</span>`;
+  const dto = o.noDto ? '' : `<span class="pp-dto" data-onclick="mapDirectToPoint('${o.name}',${o.lat},${o.lon})">D→ Direct-To 바로 가기</span>`;
   const extra = (o.extra || []).filter(e => !/^D→/.test(e.label)).map(e =>
-    `<span onclick="${e.onclick}" style="${btn}background:${e.bg};color:${e.fg};border:1px solid ${e.fg}55;">${e.label}</span>`).join('');
+    `<span data-onclick="${e.onclick}" style="${btn}background:${e.bg};color:${e.fg};border:1px solid ${e.fg}55;">${e.label}</span>`).join('');
   return `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:11px;color:#333;line-height:1.5;min-width:210px;">` +
     `<div style="color:${o.color};font-weight:bold;font-size:13px;margin-bottom:2px;">${o.title}</div>` +
     (o.sub ? `<div style="color:#555;font-size:10px;margin-bottom:2px;">${o.sub}</div>` : '') +
@@ -463,10 +463,10 @@ function _mapSymPopup(o) {
     `<div style="color:#777;font-size:10px;">${o.lat.toFixed(5)}, ${o.lon.toFixed(5)}</div>` +
     (o.note ? `<div style="color:#b26a00;font-size:10px;margin-top:2px;">${o.note}</div>` : '') +
     `<div style="display:flex;gap:5px;margin-top:6px;">` +
-      `<span onclick="fixCopyCoord(this,'${o.name}',${o.lat},${o.lon})" style="${btn}background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;">📋 좌표 복사</span>` +
+      `<span data-onclick="fixCopyCoord(this,'${o.name}',${o.lat},${o.lon})" style="${btn}background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;">📋 좌표 복사</span>` +
       // 이미 비행계획에 들어 있는 지점에는 '플랜 추가' 를 주지 않는다(같은 점이 둘 생긴다)
       (o.noAdd ? '' :
-        `<span onclick="fixAddToPlan('${o.name}',${o.lat},${o.lon})" style="${btn}background:#e3f2ee;color:#00796b;border:1px solid #00796b55;">✈ 플랜 추가</span>`) +
+        `<span data-onclick="fixAddToPlan('${o.name}',${o.lat},${o.lon})" style="${btn}background:#e3f2ee;color:#00796b;border:1px solid #00796b55;">✈ 플랜 추가</span>`) +
     `</div>` +
     (extra ? `<div style="display:flex;gap:5px;margin-top:5px;">${extra}</div>` : '') +
     dto +
@@ -860,12 +860,12 @@ function _fixRenderPanel() {
   const p = document.getElementById('fix-panel');
   if (!p || !p.classList.contains('open')) return;
   let html = `<div class="fixp-hdr">항로 픽스</div>
-    <label><input type="checkbox" ${fixLayerOn ? 'checked' : ''} onchange="toggleFixLayer()">
+    <label><input type="checkbox" ${fixLayerOn ? 'checked' : ''} data-onchange="toggleFixLayer()">
       <span style="color:#26c6da;">▲</span> ENR 항로 픽스 <span style="color:#678;">(${_enrFixList().length})</span></label>
     <div class="fixp-hdr" style="margin-top:6px;">접근절차 픽스</div>`;
   _appFixGrps().forEach(g => {
     const n = APP_FIX_DB.filter(f => f.grp === g).length;
-    html += `<label><input type="checkbox" ${appFixOn[g] ? 'checked' : ''} onchange="toggleAppFixGrp('${g}')">
+    html += `<label><input type="checkbox" ${appFixOn[g] ? 'checked' : ''} data-onchange="toggleAppFixGrp('${g}')">
       <span style="color:#ffb74d;">◇</span> ${g} <span style="color:#678;">(${n})</span></label>`;
   });
   html += `<div style="color:#5a7a80;font-size:11px;line-height:1.5;padding:6px 3px 0;">
@@ -1053,9 +1053,9 @@ function _awyRenderPanel() {
       (typeof LOC_STATIONS !== 'undefined' ? LOC_STATIONS.length : 0) + '개소'],
   ];
   p.innerHTML = `<div class="aspc-grp" style="color:#8bc34a;">항로(AWY) 표시
-      <div style="flex-shrink:0;"><span onclick="_awySetAll(true)">모두</span><span onclick="_awySetAll(false)">해제</span></div></div>` +
+      <div style="flex-shrink:0;"><span data-onclick="_awySetAll(true)">모두</span><span data-onclick="_awySetAll(false)">해제</span></div></div>` +
     rows.map(([k, nm, col, cnt]) =>
-      `<label class="aspc-item"><input type="checkbox" ${awyCat[k] ? 'checked' : ''} onchange="toggleAwyCat('${k}')">
+      `<label class="aspc-item"><input type="checkbox" ${awyCat[k] ? 'checked' : ''} data-onchange="toggleAwyCat('${k}')">
         <span style="color:${col};">■</span> ${nm} <span style="color:#666;font-size:11px;">${cnt}</span></label>`).join('') +
     (typeof _lyPanelRows === 'function' ? _lyPanelRows() : '');   // NDB · 활주로 (12-layers.js)
 }
@@ -1133,12 +1133,12 @@ function _aspcRenderPanel(){
     const col=_aspcColors[g];
     const open=!!_aspcOpen[g];
     const onCnt=AIRSPACE_DB.filter(a=>a.grp===g&&aspcOn[a.id]).length;
-    html+=`<div class="aspc-grp" style="color:#fff;cursor:pointer;" onclick="_aspcToggleGrp('${g}')">
+    html+=`<div class="aspc-grp" style="color:#fff;cursor:pointer;" data-onclick="_aspcToggleGrp('${g}')">
       <span style="border:none;background:none;padding:0;margin:0;color:#fff;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${open?'▼':'▶'} <span style="color:${col};">■</span> ${g}${onCnt?` <b style=\"color:#fff;\">(${onCnt})</b>`:''}</span>
-      <div style="flex-shrink:0;" onclick="event.stopPropagation()"><span onclick="_aspcGroupSet('${g}',true)">모두</span><span onclick="_aspcGroupSet('${g}',false)">해제</span></div></div>`;
+      <div style="flex-shrink:0;" data-onclick="event.stopPropagation()"><span data-onclick="_aspcGroupSet('${g}',true)">모두</span><span data-onclick="_aspcGroupSet('${g}',false)">해제</span></div></div>`;
     if(open){
       AIRSPACE_DB.filter(a=>a.grp===g).forEach(a=>{
-        html+=`<label class="aspc-item"><input type="checkbox" id="aspc-cb-${a.id}" ${aspcOn[a.id]?'checked':''} onchange="toggleAspcItem('${a.id}')">
+        html+=`<label class="aspc-item"><input type="checkbox" id="aspc-cb-${a.id}" ${aspcOn[a.id]?'checked':''} data-onchange="toggleAspcItem('${a.id}')">
           <span style="color:${col};">■</span> ${a.name}${a.alt?` <span style=\"color:#666;font-size:11px;\">${a.alt}</span>`:''}</label>`;
       });
     }
@@ -1191,7 +1191,7 @@ try { AIRSPACE_DB.forEach(a=>{ if(aspcOn[a.id]) _aspcDraw(a); }); _aspcUpdateBtn
 //  · 받은 자료는 기기에 남겨 둔다 — 못 받으면(오프라인) 그것으로 그리고 그렇다고 알린다.
 //  · 자료가 오래됐으면(수집이 멈춘 것) 알린다.
 //  · 종전처럼 사이트에서 내려받은 KML/GPX 파일로 그리는 길은 '파일로 불러오기' 로 남긴다.
-const NOTAM_RELAY_URL = 'https://raw.githubusercontent.com/thdenfl-source/Map/notam-data/notam.json';
+// 'notam-data' 가지의 notam.json — 주소는 relayFetch(00-app.js)가 고른다
 const NOTAM_CACHE_KEY = 'notamRelayCache';
 const NOTAM_STALE_MS = 6 * 3600 * 1000;      // 수집은 2시간 간격 — 6시간 넘으면 멈춘 것
 const NOTAM_FETCH_MS = 9000;
@@ -1246,8 +1246,7 @@ async function _notamFetch() {
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), NOTAM_FETCH_MS);
   try {
-    const r = await fetch(NOTAM_RELAY_URL, { signal: ctl.signal, cache: 'no-cache' });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const r = await relayFetch('notam-data', 'notam.json', { signal: ctl.signal, cache: 'no-cache' });
     const text = await r.text();
     const d = JSON.parse(text);
     if (!d || !Array.isArray(d.notams)) throw new Error('자료 형식이 다릅니다');
@@ -1423,17 +1422,17 @@ function _notamRenderPanel(open) {
          (s.expired ? ` · 기간 지나 거름 ${s.expired}건` : '') + '</div>';
     if (s.flat && s.flat.length) {
       h += `<details class="ntm-more"><summary>지도에 없는 고시보 ${s.flat.length}건 (FIR 전역 안내 등)</summary>` +
-           s.flat.map((n, i) => `<div class="ntm-li" onclick="_notamShowFlat(${i})"><b>${escHtml(n.no || '')}</b> ` +
+           s.flat.map((n, i) => `<div class="ntm-li" data-onclick="_notamShowFlat(${i})"><b>${escHtml(n.no || '')}</b> ` +
              `${escHtml(String(n.text || '').replace(/\s+/g, ' ').slice(0, 90))}</div>`).join('') + '</details>';
     }
     h += '<div class="ntm-legend"><span style="color:#ff3b30">■</span>공역 제한 <span style="color:#ff9800">■</span>경고 ' +
          '<span style="color:#b388ff">■</span>공역·항로 <span style="color:#ffd54f">■</span>비행장·시설 <span class="ntm-dash">┅</span>예정</div>';
   }
   h += '<div class="ntm-btns">' +
-       '<button type="button" onclick="loadNotamRelay()">새로 받기</button>' +
-       '<button type="button" onclick="openNotamFile()">파일로 불러오기</button>' +
-       (_notamActive ? '<button type="button" onclick="toggleNotamLayer()">끄기</button>' : '') +
-       '<button type="button" onclick="closeNotamPanel()">닫기</button></div>';
+       '<button type="button" data-onclick="loadNotamRelay()">새로 받기</button>' +
+       '<button type="button" data-onclick="openNotamFile()">파일로 불러오기</button>' +
+       (_notamActive ? '<button type="button" data-onclick="toggleNotamLayer()">끄기</button>' : '') +
+       '<button type="button" data-onclick="closeNotamPanel()">닫기</button></div>';
   h += '<div class="ntm-dim">참고용입니다. 비행 전에는 AIM Korea 의 최신 NOTAM 을 확인하십시오.</div>';
   p.innerHTML = h;
   if (open && !p.classList.contains('open')) {
@@ -1871,10 +1870,34 @@ const _geoCache = new Map();
 function _vwUserKey() {
   try { return String(localStorage.getItem(VW_KEY_LS) || '').trim(); } catch (e) { return ''; }
 }
+// 설치형 앱(Capacitor)용 기본 키 — 앱 전용으로 따로 받은 키가 있으면 넣는다. 비워 두면 위의 기본 키.
+let VW_NATIVE_KEY = '';
+// 기본 키를 받을 때 등록한 서비스 주소. VWorld 는 키를 이 주소에 묶는다.
+const VW_SERVICE_DOMAIN = 'thdenfl-source.github.io';
+function _vwIsNative() {
+  try { return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()); }
+  catch (e) { return false; }
+}
 function vworldKey() {
   const u = _vwUserKey();
   if (u.toLowerCase() === 'off') return '';
-  return u || VW_DEFAULT_KEY;
+  return u || (_vwIsNative() && VW_NATIVE_KEY) || VW_DEFAULT_KEY;
+}
+// VWorld 요청의 domain 값 — 키를 받을 때 등록한 주소.
+//   · 웹: 지금 주소(브라우저가 보내는 Referer 와 같다).
+//   · 설치형 앱: 앱 안의 주소가 'localhost' 라 등록 주소와 달라 막힌다. VWorld 는 웹이 아닌
+//     곳에서 부를 때 등록 주소를 domain 값으로 넘기게 한다 — 그래서 등록 주소를 넣는다.
+//     (사용자가 자기 키를 넣었으면 그 키를 받을 때 등록한 주소일 수 있으니 'vworldDomain' 저장값을 먼저 본다)
+function vworldDomain() {
+  let own = '';
+  try { own = String(localStorage.getItem('vworldDomain') || '').trim(); } catch (e) { own = ''; }
+  if (own) return own;
+  if (_vwIsNative()) return VW_SERVICE_DOMAIN;
+  return location.hostname || 'localhost';
+}
+// 타일(WMTS) 주소 뒤에 붙일 것 — 설치형 앱에서만 domain 을 넘긴다(웹은 Referer 로 충분)
+function vworldTileQuery() {
+  return _vwIsNative() ? '?domain=' + encodeURIComponent(vworldDomain()) : '';
 }
 
 // "37.5665, 126.978" 처럼 좌표를 그대로 넣은 경우 — 검색 없이 그 자리로 간다
@@ -1940,7 +1963,7 @@ async function _vwCall(service, params) {
   if (!key) throw new Error('no key');
   const qs = new URLSearchParams(Object.assign({
     service, version: '2.0', format: 'json', errorformat: 'json', crs: 'EPSG:4326', key,
-  }, params));
+  }, _vwIsNative() ? { domain: vworldDomain() } : {}, params));
   const url = VW_BASE + (service === 'search' ? 'search' : 'address') + '?' + qs.toString();
   let data;
   if (_vwMode === 'fetch') {

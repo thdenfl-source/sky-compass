@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { appVersion } from './app-version.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const AND = path.resolve(here, '..', 'android', 'app', 'src', 'main');
@@ -30,11 +31,24 @@ if (fs.existsSync(strings)) {
   }
   fs.writeFileSync(strings, s);
 }
-// UDP 플러그인(capacitor-udp-socket)이 minSdk 24 를 요구한다 — Capacitor 7 기본(23)을 올린다
+// SDK 하한 — 템플릿 기본값이 이보다 낮으면 올린다(높으면 둔다)
+//   · minSdk 24: UDP 플러그인(capacitor-udp-socket)이 요구한다
+//   · compileSdk · targetSdk 36: Google Play 의 대상 API 요구(해마다 8월 말에 오른다 — Play Console 에서 확인)
+const SDK_MIN = { minSdkVersion: 24, compileSdkVersion: 36, targetSdkVersion: 36 };
 const vars = path.resolve(here, '..', 'android', 'variables.gradle');
 if (fs.existsSync(vars)) {
-  const v = fs.readFileSync(vars, 'utf8');
-  fs.writeFileSync(vars, v.replace(/minSdkVersion\s*=\s*(\d+)/, (m, n) => `minSdkVersion = ${Math.max(24, +n)}`));
+  let v = fs.readFileSync(vars, 'utf8');
+  for (const [k, lo] of Object.entries(SDK_MIN)) v = v.replace(new RegExp(`${k}\\s*=\\s*(\\d+)`), (m, n) => `${k} = ${Math.max(lo, +n)}`);
+  fs.writeFileSync(vars, v);
+}
+// 앱 버전 — 웹 앱과 같은 번호(scripts/app-version.mjs)
+const ver = appVersion();
+const gradle = path.resolve(here, '..', 'android', 'app', 'build.gradle');
+if (fs.existsSync(gradle)) {
+  const g = fs.readFileSync(gradle, 'utf8')
+    .replace(/versionCode\s+\d+/, `versionCode ${ver.code}`)
+    .replace(/versionName\s+"[^"]*"/, `versionName "${ver.name}"`);
+  fs.writeFileSync(gradle, g);
 }
 // 알림줄 아이콘 — 투명 바탕 흰 그림이어야 한다(플러그인 안내). 나침반 바늘 모양 벡터.
 const dr = path.join(AND, 'res', 'drawable');
@@ -44,4 +58,4 @@ fs.writeFileSync(path.join(dr, 'ic_tracking.xml'), `<vector xmlns:android="http:
     <path android:fillColor="#FFFFFFFF" android:pathData="M12,2L17,20L12,16L7,20Z"/>
 </vector>
 `);
-console.log('AndroidManifest · strings.xml 을 고쳤습니다' + (add ? ` (+ ${PERMS.length} 권한)` : ''));
+console.log('AndroidManifest · strings.xml · SDK · 버전을 고쳤습니다' + (add ? ` (+ ${PERMS.length} 권한)` : '') + ` — ${ver.name} (${ver.code})`);

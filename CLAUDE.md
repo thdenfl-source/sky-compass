@@ -29,5 +29,15 @@
   - 같은 주소(thdenfl-source.github.io)에 두 앱이 있어, 이름이 같으면 서로의 오프라인 캐시를 지운다.
   - 이 이름은 `sw.js`, `js/12-assist.js`, `js/28-check.js`, `tests/cases/flight.mjs`에서 쓴다.
 - 앱 파일을 바꾸면 `sw.js`의 `CACHE` 번호를 올린다.
-- **ATIS·NOTAM·AIP·기상 자료**는 Map 저장소의 수집 작업이 만든 가지를 읽는다(`raw.githubusercontent.com/thdenfl-source/Map/…`). 그래서 이 저장소에는 수집 워크플로(aip·atis·notam·wx)를 두지 않는다.
+- **ATIS·NOTAM·AIP·기상 자료**는 이 저장소의 수집 워크플로(aip·atis·notam·wx)가 만든 `…-data` 가지를 읽는다. 앱은 `js/00-app.js`의 `relayFetch`로 이 저장소 → 개발판(Map) 차례로 본다. 자료 주소를 코드에 직접 적지 말고 `relayFetch(가지, 파일)`을 쓴다.
 - 화면 글은 한국어로 쓴다.
+
+### 보안 정책(CSP)
+- `index.html`에 Content-Security-Policy가 있다. **HTML 글에 `onclick="…"` · `onchange="…"` 같은 인라인 스크립트를 쓰지 않는다**(막혀서 버튼이 죽는다).
+  - 버튼은 `act('함수', 인자…)`(`data-act` 위임) 또는 `data-onclick="함수(인자)"` · `data-onchange="…"`(`js/00-app.js`가 읽어서 부른다)로 잇는다.
+  - Map에서 옮겨 올 때 `onclick="` → `data-onclick="`, `onchange="` → `data-onchange="`로 바꾼다.
+- 새 외부 스크립트를 붙이지 않는다(`vendor/`에 사본을 둔다). 꼭 필요하면 CSP의 `script-src`에 그 주소를 더한다.
+
+### 앱 버전
+- 스토어 버전 이름은 `js/00-app.js`의 `APP_VERSION`이다. 출시할 때 올린다.
+- 버전 번호(versionCode)는 `sw.js`의 캐시 번호를 그대로 쓴다(`native/scripts/app-version.mjs`). 그래서 캐시 번호는 늘 올리기만 한다.

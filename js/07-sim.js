@@ -423,7 +423,7 @@ function cduFooter(back, extra) {
     _cduBackFn = back;
     h += `<div class="nav-btn" data-act="cduBack"><span>↩</span>뒤로</div>`;
   } else if (back) {
-    h += `<div class="nav-btn" onclick="${back}"><span>↩</span>뒤로</div>`;
+    h += `<div class="nav-btn" data-onclick="${back}"><span>↩</span>뒤로</div>`;
   }
   return h;
 }

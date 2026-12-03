@@ -1,5 +1,5 @@
 # 설치형 앱(안드로이드) 시험용 APK — 손으로 돌리거나(Actions → 안드로이드 APK → Run workflow)
-# native/ 가 바뀌어 main 에 들어갈 때. 만든 APK 는 실행 화면의 Artifacts 에서 받는다(디버그 서명 — 시험용).
+# native/ 가 바뀌어 main 에 들어가거나 그런 PR 이 열릴 때. 만든 APK 는 실행 화면의 Artifacts 에서 받는다(디버그 서명 — 시험용).
 # 마켓에 올릴 서명 빌드는 native/README.md 의 '출시 빌드'를 따른다(서명 열쇠는 저장소에 두지 않는다).
 name: 안드로이드 APK
 
@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths: ['native/**', '.github/workflows/android.yml']
+  # 설치형 앱 설정을 고친 PR 은 빌드가 되는지 PR 화면에서 바로 본다
+  pull_request:
     paths: ['native/**', '.github/workflows/android.yml']
 
 permissions:

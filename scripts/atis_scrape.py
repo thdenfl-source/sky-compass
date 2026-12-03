@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 URL = "https://atis.guru/atis/{}"
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/126.0 Safari/537.36 (+https://github.com/thdenfl-source/Map)")
+      "Chrome/126.0 Safari/537.36 (+https://github.com/thdenfl-source/sky-compass)")
 
 BLOCK_RE = re.compile(r'<div[^>]*class="[^"]*\batis\b[^"]*"[^>]*>(.*?)</div>', re.S | re.I)
 SUB_RE = re.compile(r'card-subtitle[^>]*>([^<]+)<', re.I)

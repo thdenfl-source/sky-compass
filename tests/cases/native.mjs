@@ -77,7 +77,7 @@ export async function run(page, t) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'native/package.json'), 'utf8'));
   const cap = JSON.parse(fs.readFileSync(path.join(ROOT, 'native/capacitor.config.json'), 'utf8'));
   const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/android.yml'), 'utf8');
-  t.ok(pkg.dependencies['@capacitor-community/background-geolocation'] && pkg.dependencies['capacitor-udp-socket'] && /^\^7\./.test(pkg.dependencies['@capacitor/core']), 'native/ — Capacitor 7 · 두 플러그인');
+  t.ok(pkg.dependencies['@capacitor-community/background-geolocation'] && pkg.dependencies['capacitor-udp-socket'] && /^\^8\./.test(pkg.dependencies['@capacitor/core']), 'native/ — Capacitor 8 · 두 플러그인');
   t.ok(cap.webDir === 'www' && cap.android.useLegacyBridge === true, '백그라운드 5분 뒤 멈춤을 막는 설정(useLegacyBridge)');
   t.ok(/java-version: 21/.test(wf) && /assembleDebug/.test(wf) && /upload-artifact/.test(wf) && /workflow_dispatch/.test(wf), 'CI 에서 디버그 APK 를 만들어 올린다');
   // 스토어 자료

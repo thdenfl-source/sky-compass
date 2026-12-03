@@ -8,12 +8,12 @@ export async function run(page, t) {
   await page.setViewportSize({ width: 390, height: 844 });
   // 바깥 자료는 가짜로 — 뒤에 건 것이 먼저 돈다
   const now = Date.now();
-  await page.route('https://raw.githubusercontent.com/thdenfl-source/Map/wx-data/sigmet.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({
+  await page.route('https://raw.githubusercontent.com/*/*/wx-data/sigmet.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({
     generated: new Date(now).toISOString(), list: [
       { id: 'A3', fir: 'RKRR', haz: 'TURB', qual: 'SEV', from: now - 3600e3, to: now + 3600e3, base: 15000, top: 30000, raw: 'RKRR SIGMET A3 VALID', poly: [[37.2, 126.6], [37.7, 126.6], [37.7, 127.6], [37.2, 127.6]] },
       { id: 'E9', fir: 'EDGG', haz: 'ICE', to: now + 3600e3, poly: [[50, 8], [51, 9], [50, 10]] },
       { id: 'OLD', fir: 'RKRR', haz: 'TS', to: now - 60e3, poly: [[34, 126], [35, 127], [34, 128]] }] }) }));
-  await page.route('https://raw.githubusercontent.com/thdenfl-source/Map/wx-data/lightning.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({
+  await page.route('https://raw.githubusercontent.com/*/*/wx-data/lightning.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({
     generated: new Date(now).toISOString(), strikes: [[37.52, 126.86, now - 5 * 60e3, -20.1], [36.0, 128.5, now - 20 * 60e3, 10], [37.0, 127.0, now - 3 * 3600e3, 5]] }) }));
   await page.route('https://api.rainviewer.com/public/weather-maps.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify({
     host: 'https://tilecache.rainviewer.com', radar: { past: [{ time: Math.floor(now / 1000) - 600, path: '/v2/radar/a' }, { time: Math.floor(now / 1000) - 300, path: '/v2/radar/b' }], nowcast: [] } }) }));
@@ -266,7 +266,7 @@ export async function run(page, t) {
     const fav = document.querySelector('.ch-fav');
     const r = { fav: fav && fav.textContent };
     toggleExpand('RKSS');
-    const star = document.querySelector('#charts-scroll [onclick^="openChart("] .ch-star');
+    const star = document.querySelector('#charts-scroll [data-onclick^="openChart("] .ch-star');
     r.star = star && star.textContent;
     star.click();
     r.after = JSON.parse(localStorage.getItem('chartFavs')).length;

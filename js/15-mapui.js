@@ -625,7 +625,7 @@ window.addEventListener('resize', () => { try { databarRender(true); if (mapMore
 
 // 거리 링 · 경보 기록 · 단계 · 글자 크기 — 레이어 창과 Setting 에서
 function ringsToggle() { toggleRangeRings(); try { if (typeof _lyPanelSync === 'function') _lyPanelSync(); } catch (e) { _swallow(e); } }
-appOn('layers:rows', () => `<label class="aspc-item"><input type="checkbox" ${rangeRingsOn ? 'checked' : ''} onchange="ringsToggle()">` +
+appOn('layers:rows', () => `<label class="aspc-item"><input type="checkbox" ${rangeRingsOn ? 'checked' : ''} data-onchange="ringsToggle()">` +
   `<span style="color:#00e5ff;">◎</span> 거리 링 <span style="color:#8a97a5;font-size:11px;">축척에 맞춰 저절로</span></label>`);
 if (typeof _SETTINGS_EXTRA !== 'undefined') {
   _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('uiScaleCycle'), `🔠 글자 크기 ${Math.round(uiScaleGet() * 100)}%`, '지도 화면의 버튼 · 칩 · 정보 줄 · 좌표 · 시트 — 누를 때마다 90 → 100 → 115 → 130%') });

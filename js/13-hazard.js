@@ -609,11 +609,11 @@ try { leafMap.on('zoomend', () => { try { msaDraw(); } catch (e) { _swallow(e); 
 
 // ── 레이어 패널 · 설정 ───────────────────────────────────────────
 appOn('layers:rows', () =>
-      `<label class="aspc-item"><input type="checkbox" ${obstLayerOn ? 'checked' : ''} onchange="obstToggle()">` +
+      `<label class="aspc-item"><input type="checkbox" ${obstLayerOn ? 'checked' : ''} data-onchange="obstToggle()">` +
         `<span style="color:#ff7043;">■</span> 장애물 · 송전선 <span style="color:#8a97a5;font-size:11px;">OSM · 줌 ${HZ_OBST_Z}+</span></label>` +
-      `<label class="aspc-item"><input type="checkbox" ${heliLayerOn ? 'checked' : ''} onchange="heliToggle()">` +
+      `<label class="aspc-item"><input type="checkbox" ${heliLayerOn ? 'checked' : ''} data-onchange="heliToggle()">` +
         `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span style="color:#8a97a5;font-size:11px;">OSM · 줌 ${HZ_HELI_Z}+</span></label>` +
-      `<label class="aspc-item"><input type="checkbox" ${msaGridOn ? 'checked' : ''} onchange="msaToggle()">` +
+      `<label class="aspc-item"><input type="checkbox" ${msaGridOn ? 'checked' : ''} data-onchange="msaToggle()">` +
         `<span style="color:#9fb3c8;">■</span> 최저 안전 고도 격자 <span style="color:#8a97a5;font-size:11px;">0.1° · 줌 ${MSA_MIN_Z}~${MSA_MAX_Z}</span></label>`);
 
 try { hzRequestTick(); hzDraw(); } catch (e) { _swallow(e); }

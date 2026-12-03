@@ -259,7 +259,7 @@ function fpRefApply() {
 function _refBtnHtml(slot) {
   const r = slot === 2 ? fpRef.r2 : fpRef.r1;
   return `<div class="hold-btn${r ? ' on' : ''}" style="text-align:left;padding-left:8px;"
-            onclick="fpRefPick(${slot})">${r ? r.cat + ' · ' + r.ident : '▸ 참조점 선택'}</div>`;
+            data-onclick="fpRefPick(${slot})">${r ? r.cat + ' · ' + r.ident : '▸ 참조점 선택'}</div>`;
 }
 // 값 칸 — 누르면 숫자판이 열린다(참조점 고르는 칸과 같은 생김새)
 function _refNumHtml(key) {
@@ -318,7 +318,7 @@ function fpRenderRefPick(area, title, footer) {
   const cats = ['ALL','VOR','FIX','APT','FPL'];
   const rows = shown.map(c => `
     <div class="fp-wp-row" style="grid-template-columns:34px 1fr 60px;"
-         onclick="fpRefChoose('${c.cat}','${c.ident}')">
+         data-onclick="fpRefChoose('${c.cat}','${c.ident}')">
       <span style="font-size:10px;color:#8ac6ff;">${c.cat}</span>
       <span class="fp-wp-ident">${c.ident}<span style="color:#567;font-size:10px;font-weight:normal;">
         ${c.name ? ' · ' + c.name : ''}</span></span>
@@ -328,7 +328,7 @@ function fpRenderRefPick(area, title, footer) {
   area.innerHTML = `
     <div style="display:flex;gap:4px;margin-bottom:5px;">
       ${cats.map(c => `<div class="hold-btn${fpRefCat===c?' on':''}"
-         onclick="fpRefSetCat('${c}')">${c}</div>`).join('')}
+         data-onclick="fpRefSetCat('${c}')">${c}</div>`).join('')}
     </div>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
       <div class="fp-disp-box" style="flex:1;">${fpRefQ || '<span style="color:#222">검색</span>'}</div>
@@ -336,14 +336,14 @@ function fpRenderRefPick(area, title, footer) {
     </div>
     <div class="fp-key-grid" style="grid-template-columns:repeat(9,1fr);gap:3px;">
       ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'.split('').map(k =>
-        `<div class="fp-key" style="height:26px;font-size:11px;" onclick="fpRefType('${k}')">${k}</div>`).join('')}
+        `<div class="fp-key" style="height:26px;font-size:11px;" data-onclick="fpRefType('${k}')">${k}</div>`).join('')}
     </div>
     <div class="fp-panel-border" style="padding:0;margin-top:5px;max-height:230px;overflow-y:auto;">
       ${rows}
     </div>
     <div style="color:#567;font-size:10px;padding:3px 2px;">${list.length}개 중 가까운 순 ${shown.length}개</div>`;
   footer.innerHTML = `
-    <div class="fp-nav-btn" onclick="fpGo('${fpRefMode}')"><span>↩</span>Back</div>`;
+    <div class="fp-nav-btn" data-onclick="fpGo('${fpRefMode}')"><span>↩</span>Back</div>`;
 }
 
 // ══════════════════════════════════════════════════════
@@ -693,7 +693,7 @@ function fpRenderList(area, title, footer) {
         <span class="fp-wp-ident">${badge}${wp.ident}</span>
         <span class="fp-wp-hdg">${fmtA(toMag(b))}°</span>
         <span class="fp-wp-dist">${d.toFixed(0)}NM</span>
-        <button class="fp-wp-hold${wp.hold?' active':''}" onclick="event.stopPropagation();fpHoldOpen(${i})" title="홀딩 패턴" aria-label="홀딩 패턴(HOLD)">${icon('hold', 's')}<span class="fp-wp-hold-t">HOLD</span></button>
+        <button class="fp-wp-hold${wp.hold?' active':''}" data-onclick="event.stopPropagation();fpHoldOpen(${i})" title="홀딩 패턴" aria-label="홀딩 패턴(HOLD)">${icon('hold', 's')}<span class="fp-wp-hold-t">HOLD</span></button>
         <span class="fp-wp-sub">${sub}</span>
       </div>`;
     });
@@ -1021,7 +1021,7 @@ function fpRenderIdent(area, title, footer) {
       <div class="fp-bksp-btn" data-act="fpBksp">⬅<br><span style="font-size:10px;">BKSP</span></div>
     </div>
     <div class="fp-key-grid">
-      ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/.'.split('').map(k=>`<div class="fp-key" onclick="fpType('${k}')">${k}</div>`).join('')}
+      ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/.'.split('').map(k=>`<div class="fp-key" data-onclick="fpType('${k}')">${k}</div>`).join('')}
     </div>
     ${typeof identSuggestHtml === 'function' ? identSuggestHtml(disp) : ''}
     <div style="color:#6b7a88;font-size:10px;margin-top:6px;line-height:1.4;">공항 · VOR · 픽스 · NDB · 헬기장 · 내 포인트 — 또는 방위·거리 지점 <b style="color:#8ac6ff">SEL270/15</b> (SEL 에서 270°M 15NM)</div>`;
@@ -1043,7 +1043,7 @@ function fpRenderCoord(area, title, footer, field) {
         <div class="fp-bksp-btn" data-act="fpBksp">⬅<br><span style="font-size:10px;">BKSP</span></div>
       </div>
       <div class="fp-numpad-grid">
-        ${[1,2,3,4,5,6,7,8,9].map(n=>`<div class="fp-num-circ" onclick="fpType('${n}')">${n}</div>`).join('')}
+        ${[1,2,3,4,5,6,7,8,9].map(n=>`<div class="fp-num-circ" data-onclick="fpType('${n}')">${n}</div>`).join('')}
         <div class="fp-num-circ" data-act="fpType" data-arg='["."]'>.</div>
         <div class="fp-num-circ" data-act="fpType" data-arg='["0"]'>0</div>
         <div class="fp-num-circ" data-act="fpType" data-arg='["-"]'>−</div>
@@ -1051,25 +1051,25 @@ function fpRenderCoord(area, title, footer, field) {
     </div>`;
   footer.innerHTML = `
     <div class="fp-nav-btn" data-act="fpGo" data-arg='["ADD"]'><span>↩</span>Cancel</div>
-    <div class="fp-nav-btn fp-nav-enter" onclick="fpConfirmCoord('${field}')"><span>↩</span>Enter</div>`;
+    <div class="fp-nav-btn fp-nav-enter" data-onclick="fpConfirmCoord('${field}')"><span>↩</span>Enter</div>`;
 }
 
 function fpRenderIfr(area, title, footer) {
   title.textContent = 'IFR PROCEDURES';
   const tabs = ['DEP','ENR','APP'];
-  const tabsHtml = tabs.map(t=>`<div class="fp-ifr-tab${fpIfrPhase===t.toLowerCase()?' active':''}" onclick="fpSetIfrPhase('${t.toLowerCase()}')">${t}</div>`).join('');
+  const tabsHtml = tabs.map(t=>`<div class="fp-ifr-tab${fpIfrPhase===t.toLowerCase()?' active':''}" data-onclick="fpSetIfrPhase('${t.toLowerCase()}')">${t}</div>`).join('');
   let panelHtml = '';
   if(fpIfrPhase==='dep'){
     panelHtml=
       `<div class="fp-ifr-lbl">Departure Airport</div>` +
-      `<select class="fp-ifr-sel" id="dep-icao" onchange="loadSids()"></select>` +
+      `<select class="fp-ifr-sel" id="dep-icao" data-onchange="loadSids()"></select>` +
       `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">` +
-        `<div><div class="fp-ifr-lbl">RWY 필터</div><select class="fp-ifr-sel" id="dep-rwy" onchange="loadSids()"></select></div>` +
+        `<div><div class="fp-ifr-lbl">RWY 필터</div><select class="fp-ifr-sel" id="dep-rwy" data-onchange="loadSids()"></select></div>` +
         `<div><div class="fp-ifr-lbl">추가 방식</div><select class="fp-ifr-sel" id="dep-mode">` +
           `<option value="append">현재 플랜 뒤에</option><option value="replace">플랜 비우고</option></select></div>` +
       `</div>` +
       `<div class="fp-ifr-lbl">SID Procedure</div>` +
-      `<select class="fp-ifr-sel" id="dep-sid" onchange="onSidSelect()"></select>` +
+      `<select class="fp-ifr-sel" id="dep-sid" data-onchange="onSidSelect()"></select>` +
       `<div id="sid-detail"></div>` +
       `<button class="fp-ifr-add" data-act="addSidWps">＋ ADD SID TO PLAN</button>` +
       `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:4px;">` +
@@ -1078,11 +1078,11 @@ function fpRenderIfr(area, title, footer) {
         `<div class="fp-ifr-add" style="margin:0;font-size:10px;" data-act="deleteUserSid">🗑 삭제</div>` +
       `</div>`;
   } else if(fpIfrPhase==='enr'){
-    panelHtml=`<div class="fp-ifr-lbl">Airway</div><select class="fp-ifr-sel" id="enr-airway" onchange="loadAirwayFixes()"></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;"><div><div class="fp-ifr-lbl">Entry Fix</div><select class="fp-ifr-sel" id="enr-entry"></select></div><div><div class="fp-ifr-lbl">Exit Fix</div><select class="fp-ifr-sel" id="enr-exit"></select></div></div><button class="fp-ifr-add" data-act="addAirwaySegment">＋ ADD AIRWAY SEG</button><div class="fp-ifr-lbl" style="border-top:1px solid #152515;padding-top:5px;margin-top:5px;">Single Fix</div><select class="fp-ifr-sel" id="enr-fix"></select><button class="fp-ifr-add" data-act="addSingleFix">＋ ADD FIX</button>`;
+    panelHtml=`<div class="fp-ifr-lbl">Airway</div><select class="fp-ifr-sel" id="enr-airway" data-onchange="loadAirwayFixes()"></select><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;"><div><div class="fp-ifr-lbl">Entry Fix</div><select class="fp-ifr-sel" id="enr-entry"></select></div><div><div class="fp-ifr-lbl">Exit Fix</div><select class="fp-ifr-sel" id="enr-exit"></select></div></div><button class="fp-ifr-add" data-act="addAirwaySegment">＋ ADD AIRWAY SEG</button><div class="fp-ifr-lbl" style="border-top:1px solid #152515;padding-top:5px;margin-top:5px;">Single Fix</div><select class="fp-ifr-sel" id="enr-fix"></select><button class="fp-ifr-add" data-act="addSingleFix">＋ ADD FIX</button>`;
   } else {
     panelHtml=`
       <div class="fp-ifr-lbl">Arrival Airport</div>
-      <select class="fp-ifr-sel" id="app-icao" onchange="loadStars();loadApproaches()"></select>
+      <select class="fp-ifr-sel" id="app-icao" data-onchange="loadStars();loadApproaches()"></select>
       <div class="fp-ifr-lbl">STAR Procedure</div>
       <select class="fp-ifr-sel" id="app-star"></select>
       <button class="fp-ifr-add" data-act="addStarWps">＋ ADD STAR</button>
@@ -1161,7 +1161,7 @@ function fpRenderSidNew(area, title, footer) {
         `<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 6px;margin-bottom:3px;` +
         `border:1px solid #1e3a2a;border-radius:4px;background:#08140e;">` +
         `<span style="color:#9fe6c0;font-size:11px;font-weight:bold;">${i+1}. ${id}</span>` +
-        `<span onclick="sidNewDelFix(${i})" style="color:#ff8a65;font-size:12px;cursor:pointer;padding:0 4px;">✕</span></div>`).join('')
+        `<span data-onclick="sidNewDelFix(${i})" style="color:#ff8a65;font-size:12px;cursor:pointer;padding:0 4px;">✕</span></div>`).join('')
     : `<div style="color:#567;font-size:10px;padding:6px 2px;">아래에서 픽스를 골라 순서대로 추가하세요.</div>`;
   area.innerHTML =
     `<div class="fp-panel-border" style="overflow-y:auto;">` +
