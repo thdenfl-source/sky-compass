@@ -120,7 +120,7 @@ export async function run(page, t) {
     gpsMode = true; updateGpsBtn(); const lit = getComputedStyle(g.querySelector('.tab-t'), '::before').boxShadow; gpsMode = false; updateGpsBtn();
     const all = [...tabs, document.getElementById('phone-ahrs-btn'), g];
     const cs = all.map(b => getComputedStyle(b));
-    gpsMode = true; updateGpsBtn(); const gOn = getComputedStyle(g); const gLine = gOn.boxShadow, gCol = gOn.color; gpsMode = false; updateGpsBtn();
+    gpsMode = true; updateGpsBtn(); const gOn = getComputedStyle(g); const gLine = getComputedStyle(g, '::after').backgroundColor, gCol = gOn.color; gpsMode = false; updateGpsBtn();
     return { svg: all.some(b => b.querySelector('svg')), fs: [...new Set(fs2)], lit, gLine, gCol,
              col: [...new Set(cs.map(c => c.color))], bg: [...new Set(cs.map(c => c.backgroundColor))],
              split: (document.querySelector('#phone-split-btn svg') || {}).dataset?.ic,
