@@ -198,8 +198,8 @@ appOn('cdu:screen', (mode, container) => {
   const scroll = container.querySelector('#charts-scroll');
   // 목록 줄마다 ★
   const favs = chartFavs();
-  container.querySelectorAll('#charts-scroll [onclick^="openChart("]').forEach(row => {
-    const m = row.getAttribute('onclick').match(/^openChart\('([^']*)','([^']*)'/);
+  container.querySelectorAll('#charts-scroll [data-onclick^="openChart("]').forEach(row => {
+    const m = row.getAttribute('data-onclick').match(/^openChart\('([^']*)','([^']*)'/);
     if (!m || row.querySelector('.ch-star')) return;
     const on = favs.includes(`${m[1]}|${m[2]}`);
     const s = document.createElement('div');
