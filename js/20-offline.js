@@ -218,7 +218,7 @@ appOn('cdu:screen', (mode, container) => {
     const c = _chartFind(k), local = localPdfKeys.has(k), [icao, num] = k.split('|');
     const safe = String(c.url || '').replace(/'/g, '%27');
     return `<div class="ch-fav-r"><span class="ch-star on" ${act('chartFavToggle', icao, num)} aria-label="즐겨찾기 빼기">★</span>` +
-      `<span class="ch-fav-n" ${local ? `onclick="openChart('${escHtml(icao)}','${escHtml(num)}','${escHtml(safe)}')"` : ''}><b>${escHtml(icao)} (${escHtml(num)})</b> ${escHtml(c.chartName || '')}` +
+      `<span class="ch-fav-n" ${local ? `data-onclick="openChart('${escHtml(icao)}','${escHtml(num)}','${escHtml(safe)}')"` : ''}><b>${escHtml(icao)} (${escHtml(num)})</b> ${escHtml(c.chartName || '')}` +
       `<small class="${local ? 'ok' : 'no'}">${local ? '기기에 있음 · 인터넷 없이 열림' : '기기에 없음 — 인터넷이 있어야 열림'}</small></span>` +
       (local ? '' : `<span class="ui-btn sm" ${act('chartFetchStore', icao, num)}>받기</span><span class="ui-btn sm" ${act('chartPdfPut', icao, num)}>PDF 넣기</span>`) + `</div>`;
   }).join('');

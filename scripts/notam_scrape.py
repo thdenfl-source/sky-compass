@@ -56,7 +56,7 @@ import xml.etree.ElementTree as ET
 
 HOSTS = ("https://aim.koca.go.kr", "http://aim.koca.go.kr")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/126.0 Safari/537.36 (+https://github.com/thdenfl-source/Map)")
+      "Chrome/126.0 Safari/537.36 (+https://github.com/thdenfl-source/sky-compass)")
 PAGE = 100          # IBSheet 한 쪽
 MAX_PAGES = 20      # 2,000건 — 그 이상은 무언가 잘못된 것
 KML_CHUNK = 100

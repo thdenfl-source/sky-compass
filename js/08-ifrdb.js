@@ -28,7 +28,7 @@ async function _getAptInfo(icao) {
     if (!key) return null;
     const blob = await idbGet(key);
     if (!blob) return null;
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';   // 앱 안의 사본 — 오프라인(비행 중)에서도 읽는다
     const doc = await pdfjsLib.getDocument({ data: await blob.arrayBuffer() }).promise;
     const info = { elevM: null, arp: '', rwys: [], freqs: {} };
     let sec = '';

@@ -10,15 +10,18 @@
 //  · 활주로별 정풍 · 측풍, 밀도고도: METAR(13-route)에서 계산 — PLAN 기상 줄과 브리핑에.
 // 모두 참고용이다. 공식 기상 브리핑을 대신하지 않는다.
 
-const WXD_RELAY = 'https://raw.githubusercontent.com/thdenfl-source/Map/wx-data/';
+const WXD_BRANCH = 'wx-data';   // 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
 const _wxOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
 const _wxSave = (k, on) => { try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) { _swallow(e); } };
 const _wxHm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-async function _wxJson(url, ms) {
+// 'https://…' 이면 그 주소를, 아니면 중계 가지(wx-data)의 파일 이름으로 받는다
+async function _wxJson(src, ms) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 8000);
   try {
-    const r = await fetch(url, { signal: ctl.signal, cache: 'no-cache' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const init = { signal: ctl.signal, cache: 'no-cache' };
+    let r;
+    if (/^https?:\/\//.test(src)) { r = await fetch(src, init); if (!r.ok) throw new Error('HTTP ' + r.status); }
+    else r = await relayFetch(WXD_BRANCH, src, init);
     return await r.json();
   } finally { clearTimeout(tm); }
 }
@@ -151,7 +154,7 @@ async function sigmetFetch(force) {
   if (!force && _sig.t && Date.now() - _sig.t < SIG_TTL_MS) return _sig;
   _sigP = (async () => {
     try {
-      const j = await _wxJson(WXD_RELAY + 'sigmet.json');
+      const j = await _wxJson('sigmet.json');
       _sig = { list: sigmetParse(j), t: Date.now(), src: '중계' + (j.generated ? ' ' + _wxHm(Date.parse(j.generated)) : ''), err: '' };
     } catch (e) {
       try {
@@ -274,7 +277,7 @@ function lightningParse(j, now) {
 async function lightningFetch(force) {
   if (!force && _lgt.t && Date.now() - _lgt.t < LGT_TTL_MS) return _lgt;
   try {
-    const j = await _wxJson(WXD_RELAY + 'lightning.json');
+    const j = await _wxJson('lightning.json');
     _lgt = { list: lightningParse(j), t: Date.now(), t0: Date.now(), err: j.note ? String(j.note) : '' };
   } catch (e) { _lgt = Object.assign({}, _lgt, { t: Date.now(), err: '받지 못함' }); }
   _lgtDraw(); _radTag();
@@ -326,9 +329,9 @@ function lightningToggle(on) {
 
 // ── 레이어 패널 줄 ───────────────────────────────────────────────
 appOn('layers:rows', () => `<div class="aspc-grp" style="color:#ffcc44;">기상</div>` +
-  `<label class="aspc-item"><input type="checkbox" ${radarOn ? 'checked' : ''} onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span style="color:#8a97a5;font-size:11px;">RainViewer · 5분마다</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${lgtOn ? 'checked' : ''} onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span style="color:#8a97a5;font-size:11px;">기상청 · 최근 1시간</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${sigmetOn ? 'checked' : ''} onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span style="color:#8a97a5;font-size:11px;">인천 FIR · 뇌우·난류·착빙</span></label>`);
+  `<label class="aspc-item"><input type="checkbox" ${radarOn ? 'checked' : ''} data-onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span style="color:#8a97a5;font-size:11px;">RainViewer · 5분마다</span></label>` +
+  `<label class="aspc-item"><input type="checkbox" ${lgtOn ? 'checked' : ''} data-onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span style="color:#8a97a5;font-size:11px;">기상청 · 최근 1시간</span></label>` +
+  `<label class="aspc-item"><input type="checkbox" ${sigmetOn ? 'checked' : ''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span style="color:#8a97a5;font-size:11px;">인천 FIR · 뇌우·난류·착빙</span></label>`);
 
 // ── 브리핑 · PLAN ─────────────────────────────────────────────────
 appOn('brief:data', B => {

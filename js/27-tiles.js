@@ -55,7 +55,7 @@ function tileProv(slot, cfg) {
     if (!key) return Object.assign(base(slot === 'sat' ? 'esri' : 'osm'), { fallback: 'VWorld 인증키가 없습니다' });
     const [lyr, ext] = TILE_PROVIDERS.vworld.layer[slot];
     return Object.assign(base('vworld'), {
-      url: `https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(key)}/${lyr}/{z}/{y}/{x}.${ext}`,
+      url: `https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(key)}/${lyr}/{z}/{y}/{x}.${ext}${typeof vworldTileQuery === 'function' ? vworldTileQuery() : ''}`,
       offline: !!c.vwOffline, why: 'VWorld 약관에서 미리 받기(오프라인 저장) 허용 여부를 확인한 뒤 지도 공급처 설정에서 켜 주세요.',
     });
   }

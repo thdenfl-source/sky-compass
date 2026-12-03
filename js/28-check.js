@@ -15,11 +15,12 @@ async function devCheck() {
   R.push(_ckRow('앱', '보안 연결(HTTPS)', window.isSecureContext ? 'ok' : 'bad', window.isSecureContext ? '예 — 위치 · 카메라 · 화면 꺼짐 막기를 쓸 수 있습니다' : '아니오 — 위치 등 주요 기능이 막힙니다'));
   let standalone = false; try { standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { _swallow(e); }
   const native = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  R.push(_ckRow('앱', '앱 버전', 'ok', await appVersionLabel()));
   R.push(_ckRow('앱', '실행 방식', standalone || native ? 'ok' : 'warn', native ? '설치형 앱(백그라운드 기록 가능)' : standalone ? '홈 화면 앱' : '브라우저 탭 — 홈 화면에 추가하면 화면이 넓고 오프라인이 안정적입니다'));
   let swv = '';
   try {
     const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (ctl && window.caches) { const k = (await caches.keys()).filter(x => /^skycompass-app-v\d+$/.test(x)).sort().pop(); if (k) swv = `${k.replace('skycompass-app-', '')} · 파일 ${(await (await caches.open(k)).keys()).length}개`; }
+    if (ctl && window.caches) { const v = await appCacheVer(); if (v) swv = `${v} · 파일 ${(await (await caches.open('skycompass-app-' + v)).keys()).length}개`; }
     R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', ctl ? 'ok' : 'warn', ctl ? `준비됨 ${swv}` : '아직 준비 전 — 인터넷이 될 때 한 번 다시 여세요'));
   } catch (e) { R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', 'bad', e.message)); }
   // 저장
@@ -157,7 +158,7 @@ async function errFlush() {
   const q = _errQ.splice(0);
   if (!q.length || navigator.onLine === false) return 0;
   let ver = '';
-  try { ver = ((await caches.keys()).filter(k => /^skycompass-app-v\d+$/.test(k)).sort().pop() || '').replace('skycompass-app-', ''); } catch (e) { _swallow(e); }
+  try { ver = await appVersionLabel(); } catch (e) { _swallow(e); }
   const plat = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iOS' : /Windows/i.test(navigator.userAgent) ? 'Windows' : /Mac/i.test(navigator.userAgent) ? 'Mac' : 'etc';
   let n = 0;
   for (const e of q) {
@@ -197,7 +198,7 @@ function errRepPreview() {
 
 SET_TOGGLES.errRep = () => { errRepToggle().then(() => { try { if (window.currentMode === 'SETTINGS') switchMode('SETTINGS'); } catch (e) { _swallow(e); } }); return errRepOn; };
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) =>
-  ACT(act('devCheckOpen'), '기기 점검', '위치 권한 · GPS · 센서 · 화면 꺼짐 막기 · 저장 · 연결이 이 기기에서 되는지 — 보고서 복사') +
+  ACT(act('devCheckOpen'), `기기 점검 · 버전 ${APP_VERSION}`, '위치 권한 · GPS · 센서 · 화면 꺼짐 막기 · 저장 · 연결이 이 기기에서 되는지 — 보고서 복사') +
   TOG('errRep', '오류 보고 보내기(익명)', `앱 오류가 나면 오류 문장만 개발자에게 — 위치 · 숫자는 지우고, 하루 ${ERR_DAY_MAX}건까지. 기본 꺼짐`, errRepOn) +
   ACT(act('errRepPreview'), '오류 보고 — 보내는 내용 보기', '켜기 전에 무엇이 가는지 봅니다') });
 appRegister({ devCheckOpen, devCheckGps, devCheckCopy, errRepPreview });

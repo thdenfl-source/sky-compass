@@ -143,7 +143,7 @@ export async function run(page, t) {
     await new Promise(r => setTimeout(r, 100));
     const pp = document.querySelector('.leaflet-popup-content');
     const r = { lblFont: [...new Set(lbls.map(c => c.fontSize + ' ' + c.borderRadius))], popIc: pp.querySelectorAll('svg.ic').length,
-                popEmoji: /[📋✈ℹ]/u.test(pp.textContent), btnH: Math.round(pp.querySelector('span[onclick]').getBoundingClientRect().height) };
+                popEmoji: /[📋✈ℹ]/u.test(pp.textContent), btnH: Math.round(pp.querySelector('span[data-onclick]').getBoundingClientRect().height) };
     leafMap.closePopup();
     legendOpen();
     const lg = document.getElementById('legend-sheet').textContent;

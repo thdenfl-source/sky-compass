@@ -2,6 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- 보안 정책 — 앱 파일 밖의 스크립트 · HTML 에 적힌 인라인 스크립트(onclick 속성 등)를 막는다.
+     바깥에서 들어온 글(NOTAM · ATIS · 공개 중계를 거친 자료)에 스크립트가 섞여도 돌지 않게 하는 마지막 방어막.
+     · 화면 글의 버튼은 data-act · data-onclick 으로 잇는다(js/00-app.js) — onclick 속성은 쓰지 않는다
+     · script-src 의 api.vworld.kr: 주소 검색이 CORS 로 막힐 때 쓰는 JSONP(js/10-tools.js)
+     · img-src · connect-src 의 https: — 지도 공급처 · 자료 API 가 많고 사용자가 직접 넣는 주소도 있다
+     · worker-src blob: — 3D 지도(MapLibre)가 작업 스레드를 blob 으로 만든다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://api.vworld.kr; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: wss:; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2094,8 +2101,8 @@ svg.ic.cat-wx { color: var(--cat-wx); } svg.ic.cat-tool { color: var(--cat-tool)
   background: rgba(6,10,14,0.74) !important; text-shadow: none !important; }
 #map .leaflet-marker-icon > svg, #map .ndb-sym > svg, #map .heli-sym { filter: drop-shadow(0 0 1.2px rgba(0,0,0,.95)) drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
 /* 지도 설명창 단추 — 아이콘 + 글, 손가락 크기 */
-.leaflet-popup-content span[onclick] { display: inline-flex !important; align-items: center; justify-content: center; gap: 4px; min-height: 30px; box-sizing: border-box; }
-.leaflet-popup-content span[onclick] svg.ic { width: 14px; height: 14px; color: inherit !important; }
+.leaflet-popup-content span[data-onclick] { display: inline-flex !important; align-items: center; justify-content: center; gap: 4px; min-height: 30px; box-sizing: border-box; }
+.leaflet-popup-content span[data-onclick] svg.ic { width: 14px; height: 14px; color: inherit !important; }
 /* 아이콘만 있는 단추를 길게 누르면 뜨는 이름표 */
 .ic-tip { position: fixed; z-index: 3300; pointer-events: none; padding: 5px 9px; border-radius: 6px; background: #0d2a36; border: 1px solid #00e5ff;
   color: #e0f7fa; font: 700 12px/1.3 -apple-system, 'Segoe UI', Roboto, sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.5); white-space: nowrap; }
@@ -2685,15 +2692,15 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
       <!-- ＋ 메뉴 — 다른 하위 창과 같은 자리에 둔다(#map-wrap 직속).
            툴바 안에 두면 기준점이 툴바가 되어 자리 셈이 어긋난다. -->
       <div id="pp-menu">
-        <button onclick="ppAddWaypoint();togglePpMenu(false)">PP 현재위치</button>
-        <button onclick="chAddWaypoint();togglePpMenu(false)">＋ 십자위치</button>
-        <button onclick="openGeoSearch();togglePpMenu(false)">🔎 주소 검색</button>
+        <button data-onclick="ppAddWaypoint();togglePpMenu(false)">PP 현재위치</button>
+        <button data-onclick="chAddWaypoint();togglePpMenu(false)">＋ 십자위치</button>
+        <button data-onclick="openGeoSearch();togglePpMenu(false)">🔎 주소 검색</button>
       </div>
       <div id="aspc-panel"></div>
       <div id="fix-panel"></div>
       <div id="awy-panel"></div>
       <div id="notam-panel"></div>
-      <input type="file" id="notamFileInput" accept=".kml,.gpx" style="display:none" onchange="loadNotamFile(this)">
+      <input type="file" id="notamFileInput" accept=".kml,.gpx" style="display:none" data-onchange="loadNotamFile(this)">
       <!-- 지도 중앙 십자마크 + 중앙(1인칭: 항공기) 좌표 표시 -->
       <div id="map-crosshair"><div class="ch-h"></div><div class="ch-v"></div></div>
       <!-- 아래 묶음 — 다음 지점 카드 · 좌표 한 줄(GPS 위치, 지도를 옮기면 십자 자리) -->
@@ -2773,6 +2780,7 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
   <script src="js/data/runways.js"></script>
   <script src="js/data/vfr-points.js"></script>
   <!-- 앱 코드 -->
+  <script src="js/00-app.js"></script>
   <script src="js/00-splash.js"></script>
   <script src="js/00-storage.js"></script>
   <script src="js/00-ui.js"></script>
@@ -2841,5 +2849,5 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
   <script src="js/30-mapkind.js"></script>
   <link rel="stylesheet" href="css/theme.css">
 
-<input type="file" id="zipFileInput" accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream" style="display:none" onchange="handleZipFile(this.files[0]); this.value='';"></body>
+<input type="file" id="zipFileInput" accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream" style="display:none" data-onchange="handleZipFile(this.files[0]); this.value='';"></body>
 </html>

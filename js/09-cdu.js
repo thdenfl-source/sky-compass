@@ -688,7 +688,7 @@ function _parseAtisGuru(body, icao) {
 // ① GitHub Actions 가 모아 둔 국내 공항 ATIS (scripts/atis_scrape.py → atis-data 가지).
 // 한 장에 모든 공항이 들어 있으므로 한 번 받아 여러 공항에 쓴다(2분 캐시 —
 // 수집이 10분 간격이라 그보다 자주 받을 까닭이 없다).
-const ATIS_RELAY_URL = 'https://raw.githubusercontent.com/thdenfl-source/Map/atis-data/atis.json';
+// 'atis-data' 가지의 atis.json — 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
 let _atisRelayCache = null;   // { ts, data }
 async function _atisRelay(icao, sig) {
   let data = _atisRelayCache && Date.now() - _atisRelayCache.ts < 2 * 60 * 1000 ? _atisRelayCache.data : null;
@@ -698,8 +698,7 @@ async function _atisRelay(icao, sig) {
     if (sig) sig.addEventListener('abort', stop, { once: true });
     const to = setTimeout(stop, 5000);
     try {
-      const r = await fetch(ATIS_RELAY_URL, { signal: ctl.signal, cache: 'no-cache' });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const r = await relayFetch('atis-data', 'atis.json', { signal: ctl.signal, cache: 'no-cache' });
       data = JSON.parse(await r.text());
     } finally { clearTimeout(to); if (sig) sig.removeEventListener('abort', stop); }
     _atisRelayCache = { ts: Date.now(), data };

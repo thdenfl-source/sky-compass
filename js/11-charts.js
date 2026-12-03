@@ -1977,8 +1977,8 @@ function renderChartsScreen(container, footer, title) {
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
             ${impBtn('data-act="openAimPackage"', '🌐', 'AIM eAIP', '공식 배포처', '#4caf50', '#0a2a0a')}
-            ${impBtn('onclick="triggerZipImport()"', '📂', 'ZIP 가져오기', 'AIRAC 묶음', '#29b6f6', '#0a1a2a')}
-            ${impBtn('onclick="triggerFolderImport()"', '📁', '폴더 가져오기', '메모리 부족시', '#ffb74d', '#1a140a')}
+            ${impBtn('data-onclick="triggerZipImport()"', '📂', 'ZIP 가져오기', 'AIRAC 묶음', '#29b6f6', '#0a1a2a')}
+            ${impBtn('data-onclick="triggerFolderImport()"', '📁', '폴더 가져오기', '메모리 부족시', '#ffb74d', '#1a140a')}
         </div>
     </div>`;
 
@@ -2026,13 +2026,13 @@ function renderChartsScreen(container, footer, title) {
                 : `${icao} <span style="color:#aaa;font-size:10px;font-weight:normal;">${grp.name}</span>`;
             html += `
             <div id="chart-grp-${icao}" style="margin-bottom:4px;border:1px solid ${section ? section.color : '#333'};border-radius:4px;overflow:hidden;">
-                <div id="chart-hdr-${icao}" onclick="toggleExpand('${icao}')" style="display:flex;align-items:center;padding:6px 6px;background:#151515;cursor:pointer;gap:4px;">
+                <div id="chart-hdr-${icao}" data-onclick="toggleExpand('${icao}')" style="display:flex;align-items:center;padding:6px 6px;background:#151515;cursor:pointer;gap:4px;">
                     <div style="color:#0ff;font-size:11px;font-weight:bold;">${isOpen ? '▼' : '▶'}</div>
                     <div style="flex:1;min-width:0;">
                         <div style="color:#fff;font-size:11px;font-weight:bold;">${headTitle}</div>
                         <div style="color:#666;font-size:10px;">${grp.charts.length}개</div>
                     </div>
-                    <div onclick="event.stopPropagation(); deleteAirportCharts('${icao}')" style="color:#f44336;font-size:10px;cursor:pointer;padding:2px 5px;border:1px solid #f44336;border-radius:3px;white-space:nowrap;">삭제</div>
+                    <div data-onclick="event.stopPropagation(); deleteAirportCharts('${icao}')" style="color:#f44336;font-size:10px;cursor:pointer;padding:2px 5px;border:1px solid #f44336;border-radius:3px;white-space:nowrap;">삭제</div>
                 </div>`;
             if (isOpen) {
                 grp.charts.forEach(c => {
@@ -2057,7 +2057,7 @@ function renderChartsScreen(container, footer, title) {
                         ? `uiOpenExternal('${safeUrl}')`
                         : `openChart('${c.icao}','${c.chartNum}','${safeUrl}')`;
                     html += `
-                    <div onclick="${onclickAction}" style="display:flex;align-items:center;padding:7px 8px;border-top:1px solid #222;gap:5px;background:${bgColor};cursor:pointer;-webkit-tap-highlight-color:rgba(41,182,246,0.15);">
+                    <div data-onclick="${onclickAction}" style="display:flex;align-items:center;padding:7px 8px;border-top:1px solid #222;gap:5px;background:${bgColor};cursor:pointer;-webkit-tap-highlight-color:rgba(41,182,246,0.15);">
                         ${leftIcon}
                         <span style="background:${catColor}22;color:${catColor};border:1px solid ${catColor}55;border-radius:3px;font-size:10px;padding:1px 4px;min-width:30px;text-align:center;font-weight:bold;flex-shrink:0;">${cat}</span>
                         <div style="flex:1;min-width:0;">
@@ -2065,7 +2065,7 @@ function renderChartsScreen(container, footer, title) {
                             <div style="color:${isLocal ? '#1e6a8a' : '#555'};font-size:10px;">${subLine}</div>
                         </div>
                         <span style="color:${arrowColor};font-size:10px;flex-shrink:0;">${isLocal ? '▶' : '↗'}</span>
-                        <div onclick="event.stopPropagation(); deleteSavedChart('${c.icao}','${c.chartNum}')" style="color:#f44336;font-size:14px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;">✕</div>
+                        <div data-onclick="event.stopPropagation(); deleteSavedChart('${c.icao}','${c.chartNum}')" style="color:#f44336;font-size:14px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;">✕</div>
                     </div>`;
                 });
             }
