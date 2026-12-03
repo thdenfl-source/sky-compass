@@ -56,6 +56,18 @@ export async function run(page, t) {
   t.ok(r.sent.length === 1 && r.sent[0].m === 'POST' && /^https:\/\/ntfy\.sh\//.test(r.sent[0].u) && /^SkyCompass .* · uncaught\nboom at #, #\n@ x\.js:3:4$/.test(r.sent[0].b), `보내는 내용 — ${JSON.stringify(r.sent[0] && r.sent[0].b)}`);
   t.ok(r.nLimit === 4, `하루 5건까지 (${1 + r.nLimit}건)`);
   t.ok(/보내는 내용|위치/.test(r.pv) && r.off, '보내는 내용 미리 보기 · 다시 끄기');
+  // 설정 → 앱 — 안드로이드 APK 받기(늘 같은 주소)
+  const apk = await page.evaluate(() => {
+    let opened = null; const keep = uiOpenExternal; uiOpenExternal = u => { opened = u; };
+    switchMode('SETTINGS');
+    const b = [...document.querySelectorAll('[data-act="apkDownload"]')][0];
+    const txt = b ? b.textContent.replace(/\s+/g, ' ').trim() : '';
+    if (b) b.click();
+    uiOpenExternal = keep;
+    return { txt, opened };
+  });
+  t.ok(/안드로이드 앱\(APK\) 받기/.test(apk.txt) && apk.opened === 'https://github.com/thdenfl-source/sky-compass/releases/download/android-latest/SkyCompass.apk',
+    `설정에서 안드로이드 앱(APK)을 받는다 (${apk.opened})`);
   const doc = fs.readFileSync(path.join(ROOT, 'docs/device-checklist.md'), 'utf8');
   t.ok(['GPS', 'QR', 'USB', '화면 끄기', 'iOS', 'Android'].every(k => doc.includes(k)), '손으로 해 볼 점검 목록(docs/device-checklist.md)');
   t.ok(page.errors.length === 0, '페이지 오류 없음' + (page.errors.length ? ': ' + page.errors.join(' | ') : ''));

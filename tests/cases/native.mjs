@@ -81,6 +81,10 @@ export async function run(page, t) {
   t.ok(cap.webDir === 'www' && cap.android.useLegacyBridge === true, '백그라운드 5분 뒤 멈춤을 막는 설정(useLegacyBridge)');
   t.eq(cap.appId, 'io.github.thdenfl_source.skycompass', '앱 식별자는 출시용 이름(스토어에 올린 뒤에는 바꿀 수 없다)');
   t.ok(/java-version: 21/.test(wf) && /assembleDebug/.test(wf) && /upload-artifact/.test(wf) && /workflow_dispatch/.test(wf), 'CI 에서 디버그 APK 를 만들어 올린다');
+  t.ok(/push:\s*\n\s*branches: \[main\]\s*\n\s*paths-ignore:/.test(wf) && /gh release create android-latest SkyCompass\.apk/.test(wf),
+    '앱을 고쳐 main 에 들어갈 때마다 APK 를 만들어 늘 같은 주소(android-latest)에 올린다');
+  t.ok(/actions\/cache\/restore@v4/.test(wf) && /actions\/cache\/save@v4/.test(wf) && /schedule:/.test(wf) && /keep-key:/.test(wf) && !/\.jks|base64 -d/.test(wf),
+    'APK 는 늘 같은 열쇠로 서명(캐시 · 매주 살려 두기) — 덮어 설치가 된다 · 열쇠는 저장소에 없다');
   // 스토어 자료
   const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   const png = f => { const b = fs.readFileSync(path.join(ROOT, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)].join('x'); };

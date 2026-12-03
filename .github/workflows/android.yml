@@ -1,24 +1,43 @@
-# 설치형 앱(안드로이드) 시험용 APK — 손으로 돌리거나(Actions → 안드로이드 APK → Run workflow)
-# native/ 가 바뀌어 main 에 들어가거나 그런 PR 이 열릴 때. 만든 APK 는 실행 화면의 Artifacts 에서 받는다(디버그 서명 — 시험용).
-# 마켓에 올릴 서명 빌드는 native/README.md 의 '출시 빌드'를 따른다(서명 열쇠는 저장소에 두지 않는다).
+# 설치형 앱(안드로이드) APK — 앱을 고쳐 main 에 들어갈 때마다 저절로 만든다.
+#
+# · 받는 곳(늘 같은 주소, 새로 만들면 덮어쓴다):
+#     https://github.com/thdenfl-source/sky-compass/releases/download/android-latest/SkyCompass.apk
+#   휴대폰에서 이 주소를 열어 받고 설치한다("출처를 알 수 없는 앱" 허용이 필요하다).
+# · 서명: 시험용(디버그) 열쇠. 매번 새 열쇠로 서명하면 휴대폰에서 '업데이트'가 안 되고
+#   지웠다 다시 깔아야 한다(비행 기록 등 앱 안 자료가 지워진다). 그래서 처음 만든 열쇠를
+#   Actions 캐시에 두고 계속 같은 열쇠로 서명한다. 캐시는 7일 동안 안 쓰면 지워지므로,
+#   매주 한 번 열쇠만 꺼내 보는 작업(keep-key)으로 살려 둔다. 열쇠는 저장소에 두지 않는다.
+# · 마켓에 올릴 서명 빌드는 '안드로이드 출시 빌드'(android-release.yml)를 따른다.
 name: 안드로이드 APK
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['native/**', '.github/workflows/android.yml']
-  # 설치형 앱 설정을 고친 PR 은 빌드가 되는지 PR 화면에서 바로 본다
+    paths-ignore: ['docs/**', 'tests/**', '**.md', 'scripts/**']   # 앱에 들어가지 않는 것만 바뀌면 건너뛴다
+  # 설치형 앱 설정을 고친 PR 은 빌드가 되는지 PR 화면에서 바로 본다(받는 곳에는 올리지 않는다)
   pull_request:
     paths: ['native/**', '.github/workflows/android.yml']
+  schedule:
+    - cron: '17 3 * * 1'      # 매주 월요일 — 서명 열쇠 캐시 살려 두기
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  KEY_CACHE: android-sideload-debug-keystore-v1
+
 jobs:
   apk:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write          # 받는 곳(Release) 에 올리기
     steps:
       - uses: actions/checkout@v4
 
@@ -30,6 +49,35 @@ jobs:
         with:
           distribution: temurin
           java-version: 21          # capacitor-udp-socket 이 Java 21 로 컴파일한다
+
+      # 늘 같은 열쇠로 서명해야 휴대폰에서 덮어 설치(업데이트)가 된다
+      - name: 서명 열쇠 꺼내기
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ${{ env.KEY_CACHE }}
+
+      - name: 서명 열쇠 만들기(처음 한 번)
+        if: steps.key.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.android
+          keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: 서명 열쇠 보관
+        if: steps.key.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ${{ env.KEY_CACHE }}
+
+      - name: 버전
+        id: ver
+        working-directory: native
+        run: |
+          node scripts/app-version.mjs >> "$GITHUB_OUTPUT"
+          node scripts/app-version.mjs
 
       - name: 의존성
         working-directory: native
@@ -43,12 +91,39 @@ jobs:
           node scripts/patch-android.mjs
           npx cap sync android
 
-      - name: APK 빌드(디버그)
+      - name: APK 빌드
         working-directory: native/android
         run: ./gradlew --no-daemon assembleDebug
 
+      - name: 이름 붙이기
+        run: cp native/android/app/build/outputs/apk/debug/app-debug.apk SkyCompass.apk
+
       - uses: actions/upload-artifact@v4
         with:
-          name: skycompass-debug-apk
-          path: native/android/app/build/outputs/apk/debug/*.apk
+          name: skycompass-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-apk
+          path: SkyCompass.apk
           if-no-files-found: error
+
+      # main 에 들어간 것만 받는 곳에 올린다(늘 같은 주소 — 옛것은 지우고 새것으로)
+      - name: 받는 곳(android-latest)에 올리기
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.ver.outputs.name }}
+          CODE: ${{ steps.ver.outputs.code }}
+        run: |
+          gh release delete android-latest --cleanup-tag --yes || true
+          gh release create android-latest SkyCompass.apk --target "$GITHUB_SHA" --prerelease \
+            --title "SkyCompass 안드로이드 APK — $NAME (v$CODE)" \
+            --notes "웹앱과 같은 최신 버전(커밋 ${GITHUB_SHA:0:7})을 감싼 설치형 앱입니다. 휴대폰에서 SkyCompass.apk 를 받아 설치하세요('출처를 알 수 없는 앱' 허용 필요). 시험용 서명이라 Play 스토어 앱과는 따로입니다."
+
+  # 서명 열쇠 캐시는 7일 동안 안 쓰면 지워진다 — 매주 꺼내 보기만 해서 살려 둔다
+  keep-key:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: ${{ env.KEY_CACHE }}
