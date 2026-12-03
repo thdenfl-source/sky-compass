@@ -220,6 +220,8 @@ function _v3Sig(ref) {
   return [w, S.awp, typeof planAltFt === 'number' ? planAltFt : '', on, typeof vfrLayerOn === 'undefined' ? 1 : +vfrLayerOn, cell].join('|');
 }
 function _v3Ref() {
+  const v = typeof vfState === 'function' ? vfState() : null;
+  if (v) return [v.lat, v.lon];                       // 가상 비행 중이면 그 자리 둘레를 세운다
   if (followMode || !_ml3d) return [S.lat, S.lon];
   try { const c = _ml3d.getCenter(); return [c.lat, c.lng]; } catch (e) { return [S.lat, S.lon]; }
 }
@@ -262,71 +264,24 @@ function _v3AcAlt(lat, lon, altFt) {
   return { alt, agl: alt - g, g };
 }
 
-// ── 매끄럽게 — GPS 측정 사이를 지금 속도 · 항적으로 이어 그린다 ──────────
-// GPS 는 1~3초마다 한 번 온다. 그대로 카메라를 옮기면 그때마다 툭툭 뛴다.
-//   · 측정 사이: 마지막 측정에서 항적 방향으로 '속도 × 지난 시간' 만큼 나아간 자리(추측 위치)
-//     — 승강률로 고도도. 다음 측정이 늦어도 측정 간격의 1.5배(최대 5초)까지만 내다본다.
-//   · 새 측정이 오면: 그 순간 보이던 자리와 새 자리의 차이를 0.5초에 걸쳐 녹여 없앤다(뛰지 않게)
-//   · 기수: 측정마다 바뀌는 값을 0.35초에 걸쳐 따라 돈다
-//   · 1NM 넘게 뛰면(모의 비행 · 위치 고침) 녹이지 않고 기수까지 바로 옮긴다
-// 화면에 보이는 것만 바꾼다 — S(항법 · 경보 · 기록)는 그대로 측정값이다.
-const V3S_TAU = 0.5, V3S_HDG_TAU = 0.35, V3S_MAX_S = 5, V3S_MIN_KT = 5;
-const V3S = { fix: null, off: [0, 0, 0], offT: 0, hdg: null, t: 0, raf: 0, last: 0, shown: null };
-// 그 시각에 보일 자리(추측 위치 + 녹고 있는 어긋남)
-function _v3sPos(now) {
-  const p = _v3sPred(V3S.fix, now), k = Math.exp(-Math.max(0, now - V3S.offT) / 1000 / V3S_TAU), o = V3S.off;
-  return { lat: p.lat + o[0] * k, lon: p.lon + o[1] * k, alt: p.alt + o[2] * k };
-}
-function _v3sPred(f, now) {
-  if (!f.run) return { lat: f.lat, lon: f.lon, alt: f.alt };
-  const dt = Math.min((now - f.t) / 1000, f.cap);
-  const p = destPoint(f.lat, f.lon, f.trk, f.gs * dt / 3600);
-  return { lat: p[0], lon: p[1], alt: f.alt + f.vs * dt / 60 };
-}
-function _v3sFix(now) {
-  const f = V3S.fix;
-  if (f && f.lat === S.lat && f.lon === S.lon && f.alt === S.alt) return;
-  const n = { lat: S.lat, lon: S.lon, alt: S.alt || 0, t: now, trk: Number.isFinite(S.hdg) ? S.hdg : 0, gs: 0, vs: 0, cap: 0, run: false };
-  if (f) {
-    const dt = (now - f.t) / 1000, dNM = distance(f.lat, f.lon, n.lat, n.lon);
-    const gs = Number.isFinite(S.spd) && S.spd > 0 ? S.spd : (dt > 0 ? dNM / dt * 3600 : 0);
-    const meas = dt > 0 ? dNM / dt * 3600 : 0;
-    n.trk = dNM > 0.001 ? bearing(f.lat, f.lon, n.lat, n.lon) : f.trk;
-    // 측정이 꾸준히 오고(0.2~10초) · 움직임이 속도와 맞을 때만 내다본다(정지 · 제자리 비행 · 순간이동은 아님)
-    n.run = dt >= 0.2 && dt <= 10 && gs >= V3S_MIN_KT && meas > gs * 0.5 && meas < gs * 2;
-    if (n.run) { n.gs = gs; n.vs = Number.isFinite(S.vs) ? S.vs : 0; n.cap = Math.min(V3S_MAX_S, dt * 1.5); }
-  }
-  // 지금 보일 자리 → 새 자리의 차이는 녹여 없앤다(1NM · 2,000ft 넘게 뛰면 바로)
-  // (마지막으로 그린 자리가 아니라 '지금' 보일 자리와 견준다 — 그리기가 잠시 쉬었어도 어긋나지 않게)
-  const d = f ? _v3sPos(now) : null;
-  V3S.off = [0, 0, 0];
-  if (d && distance(d.lat, d.lon, n.lat, n.lon) < 1 && Math.abs(d.alt - n.alt) < 2000) V3S.off = [d.lat - n.lat, d.lon - n.lon, d.alt - n.alt];
-  else V3S.hdg = null;                               // 처음 · 순간이동 — 기수도 바로 맞춘다
-  V3S.offT = now;
-  V3S.fix = n;
-}
-// 지금 보일 자리 { lat, lon, alt(ft), hdg }
-function v3Smooth(now) {
-  if (now == null) now = performance.now();
-  _v3sFix(now);
-  const p = _v3sPos(now);
-  const h = Number.isFinite(S.hdg) ? S.hdg : 0;
-  if (V3S.hdg == null || !V3S.t || now - V3S.t > 2000) V3S.hdg = h;
-  else V3S.hdg = normA(V3S.hdg + normAS(h - V3S.hdg) * (1 - Math.exp(-Math.max(0, now - V3S.t) / 1000 / V3S_HDG_TAU)));
-  V3S.t = now;
-  V3S.shown = { lat: p.lat, lon: p.lon, alt: p.alt, hdg: V3S.hdg };
-  return V3S.shown;
+// 보일 항공기 자리 — 가상 비행(33-vflight) 중이면 그 자리, 아니면 GPS 측정 사이를 이어 준 자리(32-smooth)
+function _v3Shown() {
+  const v = typeof vfState === 'function' ? vfState() : null;
+  return v || acSmooth();
 }
 // 조종석 · 외부 보기인 동안 화면마다(초당 30번 · 절전이면 15번) 카메라를 옮긴다
+// (고리는 하나만 — 도는 동안 V3.raf 를 비우지 않는다. 비우면 v3CamApply → _v3Run 이 고리를 하나 더 건다)
 function _v3Frame(ts) {
-  V3S.raf = 0;
-  if (!v3CamActive()) return;                       // 다시 잡으면 _v3Run 이 건다
+  if (!v3CamActive()) { V3.raf = 0; return; }       // 다시 잡으면 _v3Run 이 건다
   const gap = typeof batSaverOn === 'function' && batSaverOn() ? 66 : 33;
   const dark = typeof appDark === 'function' && appDark();
-  if (ts - V3S.last >= gap - 4 && !dark) { V3S.last = ts; v3CamApply(); }
-  V3S.raf = requestAnimationFrame(_v3Frame);
+  if (ts - V3.last >= gap - 4 && !dark) {
+    if (typeof vfStep === 'function') vfStep(V3.last ? (ts - V3.last) / 1000 : 0);   // 가상 비행 한 걸음
+    V3.last = ts; v3CamApply();
+  }
+  V3.raf = requestAnimationFrame(_v3Frame);
 }
-function _v3Run() { if (!V3S.raf && v3CamActive()) V3S.raf = requestAnimationFrame(_v3Frame); }
+function _v3Run() { if (!V3.raf && v3CamActive()) { V3.last = 0; V3.raf = requestAnimationFrame(_v3Frame); } }
 // 카메라 자리와 바라볼 곳(MSL m · 지면)
 //   조종석: 항공기 자리 · 눈높이에서 기수 쪽 땅을 본다(기울기 85° 안쪽 — 수평선이 화면 위쪽에 보인다)
 //   외부:   항공기 뒤 · 위에서 항공기를 지나 그 너머 땅을 본다 → 항공기가 화면 가운데
@@ -368,7 +323,7 @@ function v3CamActive() { return !!followMode && _view3dOn && !!_ml3d && _ml3dRea
 // 04/05 의 따라가기(_applyFollow)가 매 화면마다 부른다. 시점을 잡았으면 true.
 function v3CamApply() {
   if (!v3CamActive()) { _v3Marker(true); return false; }
-  const s = v3Smooth(), A = _v3AcAlt(s.lat, s.lon, s.alt);
+  const s = _v3Shown(), A = _v3AcAlt(s.lat, s.lon, s.alt);
   const st = { lat: s.lat, lon: s.lon, hdg: s.hdg, alt: A.alt, agl: A.agl };
   const p = v3CamPose(V3.cam, st);
   try {
@@ -437,13 +392,14 @@ function v3UiSync() {
   }
   const tilt = document.getElementById('tilt-ctrl');
   if (tilt) tilt.style.visibility = live ? 'hidden' : '';   // 조종석 · 외부는 기울기를 스스로 잡는다
-  // 지도 ＋/− (18-design) — 외부 보기에서는 카메라 손잡이가 대신한다
+  // 지도 ＋/− (18-design) — 조종석 · 외부 보기는 카메라가 줌을 잡으니 숨긴다(그 자리에 손잡이가 나온다)
   const chase = live && V3.cam === 'chase';
   const z = document.getElementById('ds-zoom');
-  if (z) z.style.visibility = chase ? 'hidden' : '';
+  if (z) z.style.visibility = live ? 'hidden' : '';
   const pad = document.getElementById('v3-pad');
   if (pad) pad.classList.toggle('active', chase);
   _v3PadSync();
+  if (typeof vfUiSync === 'function') vfUiSync(live);   // 조종석의 가상 비행 손잡이 · 'GOD 모드' 표시(33-vflight)
   _v3Layout();
   _v3Run();
 }
@@ -476,19 +432,57 @@ function _v3Layout() {
   if (w > R - L) { top = (st ? st.b : top0) + 6; R = H.width - 8; }
   const left = Math.max(L, Math.min(R - w, (L + R) / 2 - w / 2));
   bar.style.left = Math.round(left) + 'px'; bar.style.top = Math.round(top) + 'px';
-  const pad = document.getElementById('v3-pad');
-  if (pad && pad.classList.contains('active')) {
+  // 가상 비행 표시(33-vflight) — 시점 단추 바로 아래 가운데. 오른쪽 손잡이는 그 아래.
+  // 낮은 화면(가로 폰 · 분할)이라 손잡이가 아래 묶음(다음 지점/좌표)에 닿으면, 손잡이를 위로 올리고
+  // 표시는 손잡이 왼쪽 자리로 좁힌다(줄을 바꿔 쓴다).
+  const barB = top + bar.offsetHeight, cx = left + w / 2;
+  const god = document.getElementById('v3-god'), godOn = !!(god && god.classList.contains('active'));
+  const placeGod = maxR => {
+    god.style.maxWidth = Math.max(160, maxR - L) + 'px';
+    const gw = god.offsetWidth;
+    god.style.left = Math.round(Math.max(L, Math.min(maxR - gw, cx - gw / 2))) + 'px';
+    god.style.top = Math.round(barB + 4) + 'px';
+    return god.offsetHeight;
+  };
+  let below = barB;
+  if (godOn) below += 4 + placeGod(H.width - 8);
+  // 오른쪽 손잡이 — 외부 보기 카메라(#v3-pad) 또는 조종석 가상 비행(#v3-fly)
+  for (const pad of host.querySelectorAll('.v3-padbox.active')) {
     pad.classList.remove('compact');
-    const a = Math.max(top + bar.offsetHeight + 8, st ? st.b + 8 : 0);
     const z = dock && dock.l < H.width - pad.offsetWidth - 16 ? dock.t - 8 : H.height - 40;
-    if (pad.offsetHeight > z - a) pad.classList.add('compact');      // 낮은 화면(가로 폰 · 분할) — 작게 옆으로
-    const ph = pad.offsetHeight;
-    pad.style.top = Math.round(Math.max(a, Math.min(z - ph, (a + z) / 2 - ph / 2))) + 'px';
+    const fit = a => {
+      if (pad.offsetHeight > z - a) pad.classList.add('compact');     // 낮은 화면 — 작게 옆으로
+      const ph = pad.offsetHeight;
+      pad.style.top = Math.round(Math.max(a, Math.min(z - ph, (a + z) / 2 - ph / 2))) + 'px';
+      return ph <= z - a;
+    };
+    const a0 = st ? st.b + 8 : 0;
+    if (!fit(Math.max(below + 8, a0)) && godOn) {
+      pad.classList.remove('compact');
+      fit(Math.max(barB + 8, a0));
+      placeGod(pad.getBoundingClientRect().left - H.left - 8);
+    }
   }
   // MapLibre 출처 글은 넓은 화면에서 펼쳐져 아래를 덮는다 — (i) 단추로 접어 둔다(누르면 다시 보인다)
   // (화면 크기가 바뀌면 MapLibre 가 다시 펼친다 — 사람이 (i) 를 눌러 편 게 아니면 다시 접는다)
   const at = host.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show');
   if (at && !V3.attrUser) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
+}
+// 손잡이 단추 — 누르면 한 걸음, 누르고 있으면 0.38초 뒤부터 0.09초마다 계속(once 에 든 것은 한 번만)
+function v3Hold(box, key, fn, once) {
+  let rep = null;
+  const stop = () => { if (rep) { clearTimeout(rep); rep = null; } };
+  box.addEventListener('pointerdown', ev => {
+    const b = ev.target.closest(`[data-${key}]`); if (!b) return;
+    ev.preventDefault(); stop();
+    const d = b.dataset[key]; fn(d);
+    if (once && once.includes(d)) return;
+    const again = ms => { rep = setTimeout(() => { fn(d); again(90); }, ms); };
+    again(380);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => box.addEventListener(t, stop));
+  // 키보드(Enter · 스페이스)로 누른 click 만 — 손가락 · 마우스는 pointerdown 이 맡는다
+  box.addEventListener('click', ev => { const b = ev.target.closest(`[data-${key}]`); if (b && ev.detail === 0) fn(b.dataset[key]); });
 }
 (function v3Ui() {
   const host = document.getElementById('map3d');
@@ -505,7 +499,7 @@ function _v3Layout() {
   // 외부 보기 손잡이 — 시뮬레이터의 외부 카메라처럼 가깝게 · 멀리 · 위 · 아래 · 좌 · 우(누르고 있으면 계속)
   if (host && !document.getElementById('v3-pad')) {
     const pad = document.createElement('div');
-    pad.id = 'v3-pad';
+    pad.id = 'v3-pad'; pad.className = 'v3-padbox';
     pad.setAttribute('role', 'group');
     pad.setAttribute('aria-label', '외부 보기 카메라');
     const B = (d, t, lbl, cls) => `<button type="button" data-v3pad="${d}" class="${cls || ''}" aria-label="${lbl}" title="${lbl}">${t}</button>`;
@@ -518,19 +512,7 @@ function _v3Layout() {
       `<div class="v3-pad-zoom">${B('in', '＋', '가깝게')}${B('out', '−', '멀리')}</div>` +
       `<div class="v3-pad-read"></div>`;
     host.appendChild(pad);
-    let rep = null;
-    const stop = () => { if (rep) { clearTimeout(rep); rep = null; } };
-    pad.addEventListener('pointerdown', ev => {
-      const b = ev.target.closest('[data-v3pad]'); if (!b) return;
-      ev.preventDefault(); stop();
-      const d = b.dataset.v3pad; v3ChaseStep(d);
-      if (d === 'reset') return;
-      const again = ms => { rep = setTimeout(() => { v3ChaseStep(d); again(90); }, ms); };
-      again(380);
-    });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => pad.addEventListener(t, stop));
-    // 키보드(Enter · 스페이스)로 누른 click 만 — 손가락 · 마우스는 pointerdown 이 맡는다
-    pad.addEventListener('click', ev => { const b = ev.target.closest('[data-v3pad]'); if (b && ev.detail === 0) v3ChaseStep(b.dataset.v3pad); });
+    v3Hold(pad, 'v3pad', v3ChaseStep, ['reset']);
   }
   window.addEventListener('resize', () => { try { _v3Layout(); } catch (e) { _swallow(e); } });
   if (host) host.addEventListener('click', ev => { if (ev.target.closest('.maplibregl-ctrl-attrib-button')) V3.attrUser = true; }, true);
@@ -553,25 +535,25 @@ function _v3Layout() {
   color:#cfe3f7; font-size:13px; font-weight:600; cursor:pointer; }
 #v3-bar button:last-child { border-right:0; }
 #v3-bar.narrow button { min-width:44px; padding:0 8px; }
-#v3-pad { position:absolute; right:8px; top:40%; z-index:5; display:none; flex-direction:column; align-items:center; gap:6px; padding:7px;
+.v3-padbox { position:absolute; right:8px; top:40%; z-index:5; display:none; flex-direction:column; align-items:center; gap:6px; padding:7px;
   border-radius:14px; background:rgba(4,12,24,.78); border:1px solid rgba(138,198,255,.35); box-shadow:0 2px 10px rgba(0,0,0,.45);
   touch-action:none; user-select:none; -webkit-user-select:none; }
-#v3-pad.active { display:flex; }
-#v3-pad .v3-pad-dir { display:grid; grid-template-columns:repeat(3, 40px); grid-auto-rows:40px; gap:4px; }
-#v3-pad .v3-pad-zoom { display:grid; grid-template-columns:repeat(2, 62px); gap:4px; }
-#v3-pad .v3-pad-zoom button { height:40px; font-size:22px; }
-#v3-pad button { border-radius:8px; border:1px solid #0b0d10; color:#eaf2fa; font-size:15px; font-weight:800; cursor:pointer; padding:0;
+.v3-padbox.active { display:flex; }
+.v3-padbox .v3-pad-dir { display:grid; grid-template-columns:repeat(3, 40px); grid-auto-rows:40px; gap:4px; }
+.v3-padbox .v3-pad-zoom { display:grid; grid-template-columns:repeat(2, 62px); gap:4px; }
+.v3-padbox .v3-pad-zoom button { height:40px; font-size:22px; }
+.v3-padbox button { border-radius:8px; border:1px solid #0b0d10; color:#eaf2fa; font-size:15px; font-weight:800; cursor:pointer; padding:0;
   background:linear-gradient(180deg,#454c54 0%,#30353b 45%,#23272c 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 0 rgba(0,0,0,.35), 0 3px 0 #0d0f12, 0 4px 6px rgba(0,0,0,.5);
   -webkit-tap-highlight-color:transparent; transition:transform .05s, box-shadow .05s; }
-#v3-pad button:active { transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 1px 0 #0d0f12; filter:brightness(1.15); }
-#v3-pad .v3-pad-c { color:#8ac6ff; font-size:18px; }
-#v3-pad.compact { flex-direction:row; padding:5px; gap:4px; }
-#v3-pad.compact .v3-pad-dir { grid-template-columns:repeat(3, 34px); grid-auto-rows:34px; gap:3px; }
-#v3-pad.compact .v3-pad-zoom { grid-template-columns:38px; gap:3px; }
-#v3-pad.compact .v3-pad-zoom button { height:52px; }
-#v3-pad.compact .v3-pad-read { display:none; }
-#v3-pad .v3-pad-read { font:600 10px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#8fa6bd; white-space:nowrap; }
+.v3-padbox button:active { transform:translateY(2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 1px 0 #0d0f12; filter:brightness(1.15); }
+.v3-padbox .v3-pad-c { color:#8ac6ff; font-size:18px; }
+.v3-padbox.compact { flex-direction:row; padding:5px; gap:4px; }
+.v3-padbox.compact .v3-pad-dir { grid-template-columns:repeat(3, 34px); grid-auto-rows:34px; gap:3px; }
+.v3-padbox.compact .v3-pad-zoom { grid-template-columns:38px; gap:3px; }
+.v3-padbox.compact .v3-pad-zoom button { height:52px; }
+.v3-padbox.compact .v3-pad-read { display:none; }
+.v3-padbox .v3-pad-read { font:600 10px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#8fa6bd; white-space:nowrap; }
 #v3-bar button.on { background:rgba(68,136,255,.35); color:#fff; }
 #dim-btn.active { background:rgba(0,30,80,.92); border-color:#4488ff; color:#88ccff; }
 .v3-lbl { font:700 11px/1 -apple-system, Segoe UI, Roboto, sans-serif; color:#fff; padding:3px 5px; border-radius:4px;
