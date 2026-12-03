@@ -55,7 +55,10 @@ export async function run(page, t) {
     const hiddenV = v;
     delete document.visibilityState;
     await new Promise(r => setTimeout(r, 900));
-    const shownV = v, slowF = f;
+    const slowF = f;
+    // 그리기는 200ms 마다 — 바쁜 기계(전체 검사)에서는 0.9초에 두 번밖에 못 돌 때가 있다. 세 번 돌 때까지 3초까지 기다린다
+    for (let t0 = Date.now(); v - hiddenV < 3 && Date.now() - t0 < 3000;) await new Promise(r => setTimeout(r, 100));
+    const shownV = v;
     gpsMode = true; lastGpsMs = Date.now();
     const f0 = f;
     // 날 때는 200ms 마다 — 정해진 0.9초만 재면 바쁜 기계(전체 검사)에서 한 번 늦어 모자란다. 3초까지 기다린다
