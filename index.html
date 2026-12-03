@@ -1134,44 +1134,35 @@ body.map-read-open #map-lsk { visibility: hidden; }
         .enter-btn-blue:active { background: linear-gradient(to bottom, #3a64a0, #1e3a66, #10203f); border-color: #c4e2ff; }
 
         
-        /* Home Grid */
-        /* 홈 — 실기 CDU 처럼 회색 베젤 위에 검은 사각 버튼(밝은 테두리 · 아이콘 위 · 글자는 버튼 안 아래).
-           묶음마다 색 하나(--sec)는 제목 칩과 아이콘 선에만 쓴다 */
-        #mainContentArea:has(> .home-sec) {
-            background: radial-gradient(ellipse at 30% 15%, #75787b 0%, #5e6164 45%, #4a4d50 100%); }
-        /* 한 화면에 다 — 여섯 칸 격자에 묶음을 얹는다. 비상(한 칸)은 비행 준비(네 칸) 옆 빈자리로
-           올라가(dense) 네 줄로 끝난다. 버튼 높이는 CDU 화면 높이(100cqh)에서 묶음 제목 · 틈을 뺀
-           나머지를 네 줄로 나눈다 — 화면이 낮으면 줄이고(최소 48px), 높으면 키우되 74px 에서 멈춘다
-           (더 키우면 폭보다 훨씬 긴 막대가 된다 — 남는 높이는 줄 사이로 고르게 나눈다) */
-        #mainContentArea:has(> .home-sec) {
-            container-type: size; overflow: hidden;
-            display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row dense;
-            column-gap: 5px; row-gap: var(--home-row-gap); align-content: space-evenly;
-            --home-rows: 4; --home-hdr: 21px; --home-row-gap: 6px;
-            --home-btn-h: clamp(48px, calc((100cqh - var(--home-rows) * var(--home-hdr) - (var(--home-rows) - 1) * var(--home-row-gap)) / var(--home-rows)), 74px); }
-        .home-sec { margin: 0; min-width: 0; grid-column: span var(--span, 6); }
-        .home-sec-h { display: flex; align-items: center; gap: 6px; margin: 0 1px 4px; height: 17px; }
-        .home-sec-h > span { color: var(--sec); font-size: 10px; font-weight: bold; letter-spacing: 1px;
-                              background: linear-gradient(to bottom, #15191d, #050607); border: 1px solid #2c3238; border-left: 3px solid var(--sec);
-                              border-radius: 3px; padding: 2px 7px 2px 5px; box-shadow: 0 1px 2px rgba(0,0,0,0.5); white-space: nowrap; }
-        .home-sec-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, rgba(0,0,0,0.35), transparent); }
-        .home-grid { display: grid; grid-template-columns: repeat(var(--span, 6), minmax(0, 1fr)); gap: 5px; }
-        .home-ext { position: absolute; top: 2px; right: 4px; font-size: 9px; color: #7f8b97; line-height: 1; pointer-events: none; }
-        .home-icon-wrapper { position: relative; min-width: 0; height: var(--home-btn-h, 62px); box-sizing: border-box;
-            display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 1px 5px;
-            background: linear-gradient(to bottom, #20262c 0%, #07090b 55%, #000 100%); border: 2px solid #d4d8db; border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+        /* Home — CDU 키(정사각형 · 도톰한 입체) 네 칸 × 네 줄
+           키 한 변은 CDU 화면의 폭 · 높이(컨테이너 단위) 중 좁은 쪽에 맞춘다 — 폰 세로에서도 태블릿 가로에서도
+           스크롤 없이 한 화면에 정사각형으로. 너무 커지지 않게 120px 에서 멈춘다 */
+        #mainContentArea:has(> .home-keys) { container-type: size; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 10px; }
+        .home-keys { --gap: clamp(8px, 2.6cqmin, 14px);
+            --sq: min(120px, calc((100cqw - 20px - 3 * var(--gap)) / 4), calc((100cqh - 20px - 3 * var(--gap) - 6px) / 4));
+            display: grid; grid-template-columns: repeat(4, var(--sq)); grid-auto-rows: var(--sq); gap: var(--gap); }
+        .home-icon-wrapper { position: relative; min-width: 0; width: var(--sq, 72px); height: var(--sq, 72px); aspect-ratio: 1; box-sizing: border-box;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; padding: 6% 3% 9%;
+            /* 키 윗면 — 위가 밝고 아래로 어두워지는 면 · 윗 모서리 하이라이트 · 아랫단(키 옆면)과 바닥 그림자 */
+            background: linear-gradient(180deg, #454c54 0%, #30353b 42%, #23272c 100%);
+            border: 1px solid #0b0d10; border-radius: 8px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -2px 0 rgba(0,0,0,0.35),
+                        inset 1px 0 0 rgba(255,255,255,0.07), inset -1px 0 0 rgba(0,0,0,0.25),
+                        0 4px 0 #0d0f12, 0 6px 9px rgba(0,0,0,0.6);
             cursor: pointer; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
-            transition: transform 0.05s, border-color 0.1s, box-shadow 0.1s; }
-        .home-icon-wrapper:active { transform: scale(0.95); border-color: var(--sec, #2fe0e0);
-            box-shadow: 0 1px 2px rgba(0,0,0,0.6), 0 0 6px color-mix(in srgb, var(--sec, #2fe0e0) 55%, transparent), inset 0 1px 0 rgba(255,255,255,0.12); }
-        .home-icon-wrapper[data-home="emerg"] { border-color: #ffb3ad; }
-        .icon-box { color: var(--sec, #00e5ff); width: 100%; height: clamp(18px, calc(var(--home-btn-h, 62px) * 0.4), 32px); flex: none; display: flex; align-items: center; justify-content: center;
-                    filter: drop-shadow(0 0 2px color-mix(in srgb, var(--sec, #00e5ff) 35%, transparent)); }
+            transition: transform 0.05s, box-shadow 0.05s, filter 0.1s; }
+        .home-icon-wrapper:active { transform: translateY(3px);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.35), 0 1px 0 #0d0f12, 0 2px 3px rgba(0,0,0,0.55);
+            filter: brightness(1.12); }
+        .home-icon-wrapper[data-home="emerg"] { background: linear-gradient(180deg, #6a2a2c 0%, #4a1c1e 42%, #351315 100%); border-color: #1a0708;
+            box-shadow: inset 0 1px 0 rgba(255,190,185,0.35), inset 0 -2px 0 rgba(0,0,0,0.35), 0 4px 0 #1c0809, 0 6px 9px rgba(0,0,0,0.6); }
+        .home-ext { position: absolute; top: 5px; right: 6px; line-height: 1; pointer-events: none; color: #8f9aa6; }
+        .icon-box { color: var(--sec, #00e5ff); width: 100%; height: 34%; flex: none; display: flex; align-items: center; justify-content: center;
+                    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--sec, #00e5ff) 40%, transparent)); }
         .icon-box svg { width: auto; height: 100%; max-width: 80%; }
-        .icon-label { font-size: 10px; color: #fff; text-align: center; font-weight: bold; line-height: 1.05; pointer-events: none; letter-spacing: -0.2px; white-space: nowrap;
-                      font-family: 'Helvetica Neue', Arial, sans-serif; text-shadow: 0 1px 1px #000;
-                      display: flex; align-items: center; justify-content: center; min-height: 0; }
+        .icon-label { font-size: clamp(10px, calc(var(--sq, 72px) * 0.14), 14px); color: #f2f5f8; text-align: center; font-weight: 700; line-height: 1.1;
+                      pointer-events: none; letter-spacing: -0.2px; white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,0.85);
+                      font-family: 'Helvetica Neue', Arial, sans-serif; }
 
 
 
@@ -2411,10 +2402,10 @@ body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: inset
 
       <h3>5. CDU 홈</h3>
       <ul>
-        <li><b>비행 준비</b>: 비행계획 · PROC(절차) · 포인트 · 트랙 &nbsp; <b>비상</b>: 위치보고</li>
-        <li><b>항법</b>: 지도 · NAV 무선 · VNAV · 공항 정보 · 차트 · NRST(인근 공항)</li>
-        <li><b>기상 · NOTAM</b>: Windy · 저고도 날씨 · METAR/TAF · NOTAM · CCTV</li>
-        <li><b>도구 · 바로가기</b>: 도구(단위 환산 · TAS/IAS · 연료 · 바람 성분 · 일출/일몰 · 좌표 변환 …) · SkyVector · 조석 예보 · 응급실 현황 · 산불 상황 · 서비스</li>
+        <li>CDU 키 모양의 정사각형 버튼 16개 — 아이콘 색이 묶음입니다.</li>
+        <li><span style="color:#00e07a">비행 준비</span>: 비행계획 · PROC(절차) · 포인트 · 트랙 &nbsp; <span style="color:#ff8a80">비상</span>: 위치보고</li>
+        <li><span style="color:#00e5ff">항법</span>: 지도 · NAV 무선 · VNAV · 공항 정보 · 차트 · NRST(인근 공항)</li>
+        <li><span style="color:#ffcc44">기상 · NOTAM</span>: Windy · 저고도 날씨 · METAR/TAF · NOTAM · CCTV &nbsp; <span style="color:#8ac6ff">도구</span>: 단위 환산 · TAS/IAS · 연료 · 바람 성분 · 일출/일몰 · 좌표 변환 …</li>
         <li>아래: <b>홈 · 설정 · UBIKAIS · 도우미</b>(주기 점검 알림 · 위치 보고 · 기상 · 교통 · 받아 둔 지도 · 3D 미리 날기). ↗ 표시는 바깥 사이트로 나갑니다.</li>
       </ul>
 

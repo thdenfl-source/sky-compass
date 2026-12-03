@@ -18,7 +18,7 @@ export async function run(page, t) {
     r.btnR = cs(btn).borderRadius; r.btnH = btn.getBoundingClientRect().height;
     return r;
   });
-  t.ok(st.tileR === '14px' && st.frame === '18px' && !/117, 120, 123/.test(st.homeBg) && /15, 26, 38/.test(st.homeBg), `CDU — 회색 베젤 대신 짙은 남색 판 · 둥근 카드(${st.tileR})`);
+  t.ok(st.tileR === '8px' && st.frame === '18px' && !/117, 120, 123/.test(st.homeBg) && /15, 26, 38/.test(st.homeBg), `CDU — 짙은 남색 판 위에 CDU 키(모서리 ${st.tileR})`);
   t.ok(st.tabAfter === '""' && st.tabColor === 'rgb(255, 255, 255)' && st.tabBg === 'rgb(0, 0, 0)', '위 탭 — 검은 바탕 · 흰 글자 그대로, 지금 창은 둥근 막대');
   t.ok(st.btnR === '10px' && st.btnH >= 34, `단추 — 둥근 모서리 · 손가락 크기(${st.btnH}px)`);
 

@@ -41,6 +41,7 @@ let fpMode = 'LIST'; // 'LIST'|'ADD'|'IDENT'|'LAT'|'LON'|'IFR'|'SIDNEW'|'HOLD'|'
 let fpWptIdx  = -1;    // 상세 화면을 연 웨이포인트
 let fpEditIdx = -1;    // 이름·좌표를 '새로 추가' 가 아니라 '고치는' 대상
 let fpNumFld  = null;  // 상세 화면의 숫자 입력 대상 ('VALT' | 'VOFS')
+let fpSavePick = false; // 상세 화면에서 '포인트에 저장' 폴더 고르기를 펼쳤나
 let fpInputBuf = '';
 let fpTempLat = null;
 let fpIfrPhase = 'dep';
@@ -740,6 +741,7 @@ function fpRenderList(area, title, footer) {
 function fpWptOpen(i) {
   if (i < 0 || i >= S.wps.length) return;
   fpWptIdx = i;
+  fpSavePick = false;
   fpGo('WPT');
 }
 
@@ -824,17 +826,23 @@ function fpRenderWpt(area, title, footer) {
           `<div style="color:${isA ? '#7fe07f' : '#7ac6f5'};font-size:12px;font-weight:bold;letter-spacing:0.5px;">` +
           (isA ? `✔ 활성 — ${wp.ident || 'WPT'}` : `➤ Direct To ${wp.ident || 'WPT'}`) + `</div></div>` +
       `</div>` +
-      `<div style="margin-top:5px;">` +
+      // ── 포인트에 저장 · 삭제 ──
+      `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;">` +
+        `<div data-act="fpWptSavePt" class="fp-wpt-save" style="padding:6px 4px;border-radius:5px;cursor:pointer;text-align:center;` +
+          `border:1px solid ${fpSavePick ? '#ffd54f' : '#6a5a2a'};background:${fpSavePick ? '#2e2608' : '#17140a'};">` +
+          `<div style="color:#a8975c;font-size:10px;letter-spacing:0.5px;">포인트 · 트랙에</div>` +
+          `<div style="color:#ffd54f;font-size:12px;font-weight:bold;margin-top:2px;">📍 포인트 저장</div></div>` +
         `<div data-act="fpWptDel" style="padding:6px 4px;border:1px solid #663333;border-radius:5px;` +
           `background:#1a0a0a;cursor:pointer;text-align:center;">` +
           `<div style="color:#8a6a6a;font-size:10px;letter-spacing:0.5px;">비행계획에서</div>` +
           `<div style="color:#ff6666;font-size:12px;font-weight:bold;margin-top:2px;">✕ 삭제</div></div>` +
       `</div>` +
+      (fpSavePick && !fpNumFld ? _fpSavePickHtml(wp) : '') +
 
       // ── 아래 빈 자리에 숫자판 ──
       // 값 칸은 그대로 보인 채 아래에서 친다. 숫자판만 있는 화면으로 넘어가면
       // 방금 넣은 값과 나머지 칸을 같이 볼 수가 없다.
-      (fpNumFld ? (
+      (fpSavePick && !fpNumFld ? '' : fpNumFld ? (
         `<div style="color:#00e5ff;font-size:10px;letter-spacing:0.5px;margin-top:8px;">` +
         (fpNumFld === 'VALT'
           ? 'VNAV 고도 입력 중 · 비우고 ENT 하면 해제됩니다 (-1000 ~ 45000 ft)'
@@ -858,6 +866,45 @@ function fpRenderWpt(area, title, footer) {
   appEmit('plan:wpt', area, i);        // 선회 방식(fly-by/over, 13-turn) 을 덧붙인다
 }
 
+// ── 비행계획 지점 → 포인트(Track & Point) 저장 ─────────────────────
+// 폴더를 고르면 그 폴더에 지점 이름 · 좌표로 넣고 지도에 바로 보인다.
+// 같은 폴더에 같은 이름 · 같은 자리(약 10m 안)가 이미 있으면 다시 넣지 않는다.
+function _fpSavePickHtml(wp) {
+  const f = typeof tpFolders === 'function' ? tpFolders() : [];
+  const btn = (act, arg, label, sub) =>
+    `<div data-act="${act}"${arg !== undefined ? ` data-arg='${arg}'` : ''} class="fp-save-fd" style="padding:7px 6px;border:1px solid #5a4e22;` +
+    `border-radius:5px;background:#120f06;cursor:pointer;min-width:0;">` +
+    `<div style="color:#ffe9a6;font-size:12px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${label}</div>` +
+    (sub ? `<div style="color:#8a7c4c;font-size:10px;margin-top:1px;">${sub}</div>` : '') + `</div>`;
+  return `<div style="margin-top:8px;border-top:1px solid #2a2410;padding-top:6px;">` +
+    `<div style="color:#ffd54f;font-size:10px;letter-spacing:0.5px;margin-bottom:5px;">` +
+      `📍 <b>${escHtml(wp.ident || 'WPT')}</b> 을(를) 저장할 폴더</div>` +
+    `<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">` +
+      f.map((fd, k) => btn('fpWptSaveTo', `[${k}]`, '📁 ' + escHtml(fd.name), `포인트 ${fd.pts.length}개`)).join('') +
+      btn('fpWptSaveNew', undefined, '＋ 새 폴더', '만들고 저장') +
+    `</div></div>`;
+}
+function fpWptSavePt() {
+  if (fpWptIdx < 0 || !S.wps[fpWptIdx]) return;
+  fpSavePick = !fpSavePick; fpNumFld = null; fpInputBuf = '';
+  fpRender();
+}
+function fpWptSaveTo(fi) {
+  const wp = S.wps[fpWptIdx];
+  if (!wp || typeof tpSavePointTo !== 'function') return;
+  const r = tpSavePointTo(fi, { name: wp.ident || 'WPT', lat: wp.lat, lon: wp.lon });
+  if (!r) return;
+  fpSavePick = false; fpRender();
+  uiToast(r.dup ? `"${r.name}" 은(는) 이미 "${r.folder}" 폴더에 있습니다` : `"${r.name}" 을(를) 포인트 "${r.folder}" 폴더에 저장했습니다`, r.dup ? 'warn' : 'info');
+}
+async function fpWptSaveNew() {
+  if (typeof tpFolderCreate !== 'function') return;
+  const n = (typeof tpFolders === 'function' ? tpFolders().length : 0) + 1;
+  const name = ((await uiPrompt('새 폴더 이름', '폴더' + n)) || '').trim();
+  if (!name) return;
+  const fi = tpFolderCreate(name);
+  if (fi >= 0) fpWptSaveTo(fi);
+}
 function fpWptNoop() { /* 레그 코스는 읽기 전용 — 앞뒤 지점에서 저절로 정해진다 */ }
 
 // Direct To — 지금 있는 자리에서 그 지점으로.
