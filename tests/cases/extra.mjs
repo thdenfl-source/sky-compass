@@ -46,12 +46,15 @@ export async function run(page, t) {
     const row = document.querySelector('#fp-wx .rwx'), dar = document.querySelector('#fp-wx .da');
     const v0 = daWarnFt; daWarnCycle(); const v1 = daWarnFt; while (daWarnFt !== v0) daWarnCycle();
     return { first: L[0].rwy, heads: L.map(x => x.head), tail: L.some(x => x.head < 0), n: L.length, tq, tq2, d, lv: da && da.lv,
-             row: !!row && row.querySelectorAll('.rwx-c').length, best: !!(row && row.querySelector('.rwx-c.best')), dar: dar && dar.textContent, v0, v1,
+             row: row && (row.querySelector('.rwx-w') || {}).textContent, chips: row ? row.querySelectorAll('.rwx-c').length : -1, dar: dar && dar.textContent, v0, v1,
+             txt: [rwyWindText({ dir: 320, kt: 15, gust: 25 }), rwyWindText({ dir: null, kt: 3 }), rwyWindText({ dir: 0, kt: 0 }), rwyWindText({ dir: 50, kt: 7 })],
+             mag: Math.round(toMag(320)), mag50: Math.round(toMag(50)),
              vrb: rwyWindAll('RKSS', { dir: null, kt: 8, gust: null })[0] };
   });
   t.ok(/^32/.test(w.first) && w.n === 4 && w.tail, `활주로 끝 4곳을 정풍 순으로 — 맨 앞 ${w.first} (${w.heads.join(',')}) · 배풍 끝도 보인다`);
   t.ok(w.heads.every((h, i) => i === 0 || h <= w.heads[i - 1]), '정풍이 큰 끝부터 줄 선다');
-  t.ok(w.row === 4 && w.best, 'PLAN 기상 줄에 활주로별 칸 4개 · 가장 좋은 끝 표시');
+  t.ok(w.chips === 0 && w.row === `${String(w.mag).padStart(3, '0')}° 15G25kt`, `PLAN 기상 줄의 RWY 는 바람만 '000° 00kt' (${w.row})`);
+  t.eq(w.txt.join(' | '), `${String(w.mag).padStart(3, '0')}° 15G25kt | VRB 03kt | 000° 00kt | ${String(w.mag50).padStart(3, '0')}° 07kt`, '돌풍 · 변동 · 무풍 · 한 자리 풍속도 같은 꼴(자방위)');
   t.ok(w.tq.t === -5 && w.tq.dp === -10 && Math.abs(w.tq.qnh - 1013.2) < 0.2 && w.tq2.t === 12 && w.tq2.qnh === 998, 'METAR 기온(M) · QNH(Q · A) 읽기');
   t.ok(Math.abs(w.d.da - 2540) <= 20 && w.d.pa === 307, `밀도고도 33°C · Q1005 · 59ft → ${w.d.da}ft (기압고도 ${w.d.pa})`);
   t.ok(w.lv === 'warn' && /호버/.test(w.dar || ''), '밀도고도가 기준을 넘으면 PLAN 에 "호버 · 상승 성능 확인"');
