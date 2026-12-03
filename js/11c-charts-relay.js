@@ -15,7 +15,11 @@ const CHART_RELAY_RUN_UTC = [1, 17];               // 수집기가 매일 깨는
 const CHART_RELAY_VER_KEY = 'chartRelayVer';       // { 'RKSS|2-1': sha1(없으면 원본 주소) }
 const CHART_RELAY_STATE_KEY = 'chartRelayState';   // { at, published, pending, bytes, total } — 마지막 확인
 const CHART_RELAY_RECHECK_MS = 3 * 3600e3;         // CHART 화면을 열 때 이만큼 지났으면 조용히 다시 확인
+// 장애물 차트(AD OBSTACLE CHART TYPE A · B)는 한 장에 50~90MB(모두 합치면 전체의 절반)라 기본으로 받지 않는다.
+// '⛰ 장애물 차트 고르기'에서 고른 것만 받고, 한 번 받은 것(받은 판 기록이 있는 것)은 다음 AIRAC 에도 함께 갱신한다.
+const CHART_RELAY_OPT_RE = /OBSTACLE/i;
 let chartRelayBusy = false;
+function _chartRelayOptional(c) { return CHART_RELAY_OPT_RE.test(c.name || '') || CHART_RELAY_OPT_RE.test(c.file || ''); }
 
 function _chartRelayPath(file) { return String(file).split('/').map(encodeURIComponent).join('/'); }
 // relayFetch 의 'HTTP 404' 오류에 status 를 붙인다(까닭을 가려 알리려고)
@@ -135,20 +139,31 @@ async function _chartRelayWatchTick() {
   try { renderCduContent(); } catch (e) { _swallow(e); }
 }
 
-// 받을 것 · 지울 것 — haveKeys: 기기(IndexedDB)에 있는 열쇠들
-function chartRelayDiff(d, verMap, haveKeys) {
-  const want = [], keep = new Set();
+// 받을 것 · 지울 것 — haveKeys: 기기(IndexedDB)에 있는 열쇠들 · pick: 이번에 고른 장애물 차트 열쇠(Set)
+// opt: 장애물 차트 모두 [{ c, m, have, fresh, chosen }] · optOff: 고르지 않아 받지 않는 개수(optOffBytes)
+function chartRelayDiff(d, verMap, haveKeys, pick) {
+  const want = [], keep = new Set(), opt = [];
   for (const c of d.charts) {
     const m = _chartRelayMeta(c); if (!m || keep.has(m.key)) continue;
     keep.add(m.key);
-    if (verMap[m.key] !== _chartRelayStamp(c) || !haveKeys.has(m.key)) want.push({ c, m });
+    const fresh = verMap[m.key] === _chartRelayStamp(c) && haveKeys.has(m.key);
+    if (_chartRelayOptional(c)) {
+      const chosen = !!verMap[m.key] || !!(pick && pick.has(m.key));
+      opt.push({ c, m, have: haveKeys.has(m.key), fresh, chosen });
+      if (!chosen) continue;
+    }
+    if (!fresh) want.push({ c, m });
   }
   const gone = Object.keys(verMap || {}).filter(k => !keep.has(k));
-  return { want, gone, bytes: want.reduce((s, w) => s + (+w.c.size || 0), 0), total: keep.size };
+  const off = opt.filter(o => !o.chosen);
+  const sum = a => a.reduce((s, w) => s + (+w.c.size || 0), 0);
+  return { want, gone, bytes: sum(want), total: keep.size - off.length, opt, optOff: off.length, optOffBytes: sum(off) };
 }
+function _chartRelayMb(b) { return (b / 1048576).toFixed(b < 10485760 ? 1 : 0); }
 
 function _chartRelaySetState(d, diff) {
-  _chartRelaySave(CHART_RELAY_STATE_KEY, { at: Date.now(), published: d.published, pending: diff.want.length + diff.gone.length, bytes: diff.bytes, total: diff.total });
+  _chartRelaySave(CHART_RELAY_STATE_KEY, { at: Date.now(), published: d.published, pending: diff.want.length + diff.gone.length, bytes: diff.bytes, total: diff.total,
+    optN: diff.opt.length, optOn: diff.opt.length - diff.optOff, optOffBytes: diff.optOffBytes });
 }
 
 // CHART 화면을 열면 조용히 확인한다(3시간에 한 번) — 새 차트가 있으면 단추에 표시
@@ -189,7 +204,11 @@ function chartRelayBtnHtml() {
     background:${busy ? '#1a1a1a' : bg};color:${busy ? '#555' : color};border:1px solid ${busy ? '#333' : color};">
     <span style="font-size:13px;">${chartRelayBusy ? '⏳' : '🔄'}</span>
     <span style="font-size:10px;font-weight:bold;white-space:nowrap;">차트 갱신</span>
-    <span style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sub}</span></div>`;
+    <span style="font-size:10px;opacity:0.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sub}</span></div>` + (st.at && st.optN > 0 ? `
+  <div id="chart-obst-btn" ${busy ? '' : 'data-act="chartObstPick"'} title="장애물 차트(TYPE A · B)는 커서 기본으로 받지 않습니다 — 필요한 비행장만 골라 받기"
+    style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:3px;padding:3px 4px;border-radius:4px;cursor:${busy ? 'default' : 'pointer'};
+    background:${busy ? '#1a1a1a' : '#14121f'};color:${busy ? '#555' : '#b39ddb'};border:1px dashed ${busy ? '#333' : '#7e57c2'};font-size:10px;white-space:nowrap;overflow:hidden;">
+    ⛰ 장애물 차트 고르기 · ${st.optOn || 0}/${st.optN}개 받음</div>` : '');
 }
 
 async function _chartRelayFetchPdf(c) {
@@ -221,14 +240,16 @@ async function _chartRelayDelete(keys) {
 }
 
 // '🔄 차트 갱신' — 목록 확인 → (물어본 뒤) 바뀐 것만 받기 → 없어진 것 지우기
+// opts: yes(묻지 않음) · index(받아 둔 목록) · pick(고른 장애물 차트 열쇠) · only(고른 것만 받기) · drop(지울 열쇠)
 async function chartRelayUpdate(opts) {
   if (chartRelayBusy || importProgress) return;
-  const ask = !(opts && opts.yes);
+  opts = opts || {};
+  const ask = !opts.yes;
   chartRelayBusy = true; renderCduContent();
   let d;
   try {
     let st = null;
-    try { d = await chartRelayIndex(); }
+    try { d = opts.index || await chartRelayIndex(); }
     catch (e) {
       st = await chartRelayServerStatus();                       // 왜 못 받았나 — 서버가 모으는 중 · 실패 · 첫 수집 전 · 통신
       if (_chartRelayRunning(st)) chartRelayWatch(st);
@@ -238,25 +259,32 @@ async function chartRelayUpdate(opts) {
     }
     await refreshLocalPdfKeys();
     const ver = _chartRelayLoad(CHART_RELAY_VER_KEY);
-    const diff = chartRelayDiff(d, ver, localPdfKeys);
+    const pick = opts.pick ? new Set(opts.pick) : null;
+    const diff = chartRelayDiff(d, ver, localPdfKeys, pick);
     _chartRelaySetState(d, diff);
+    if (opts.only) {                                             // 장애물 차트 고르기 — 고른 것만 받고 다른 것은 건드리지 않는다
+      diff.want = diff.want.filter(w => pick && pick.has(w.m.key));
+      diff.gone = []; diff.bytes = diff.want.reduce((s, w) => s + (+w.c.size || 0), 0);
+    }
+    const drop = (opts.drop || []).filter(k => !diff.gone.includes(k));
     const id = _chartRelayAiracId(d.published);
-    if (!diff.want.length && !diff.gone.length) {
+    if (opts.only && !diff.want.length && !drop.length) { uiToast('장애물 차트 — 바꿀 것이 없습니다', 'ok'); return; }
+    if (!diff.want.length && !diff.gone.length && !drop.length) {
       st = await chartRelayServerStatus();                       // 새 판을 모으는 중이면 함께 알린다
       if (_chartRelayRunning(st)) { chartRelayWatch(st); uiToast(`차트가 최신입니다 — AIRAC ${id} · ${diff.total}개\n(서버가 새 차트를 모으는 중: ${_chartRelayProgLine(st)})`, 'ok', 6000); }
       else uiToast(`차트가 최신입니다 — AIRAC ${id} · ${diff.total}개`, 'ok');
       return;
     }
     if (ask) {
-      const mb = (diff.bytes / 1048576).toFixed(diff.bytes < 10485760 ? 1 : 0);
       const ok = await uiConfirm(`AIRAC ${id} 차트 (eAIP ${d.published})\n\n` +
-        (diff.want.length ? `· 새로 받을 차트 ${diff.want.length}개 — 약 ${mb} MB\n` : '') +
+        (diff.want.length ? `· 새로 받을 차트 ${diff.want.length}개 — 약 ${_chartRelayMb(diff.bytes)} MB\n` : '') +
         (diff.gone.length ? `· AIP 에서 빠진 차트 ${diff.gone.length}개는 지웁니다\n` : '') +
+        (diff.optOff ? `· 장애물 차트 ${diff.optOff}개(약 ${_chartRelayMb(diff.optOffBytes)} MB)는 받지 않습니다 — ⛰ 장애물 차트 고르기로 골라 받을 수 있습니다\n` : '') +
         `\n받을까요? (처음 한 번은 크니 Wi-Fi 를 권합니다)`);
       if (!ok) return;
     }
-    await _chartRelayDelete(diff.gone);
-    diff.gone.forEach(k => { delete ver[k]; });
+    await _chartRelayDelete([...diff.gone, ...drop]);
+    [...diff.gone, ...drop].forEach(k => { delete ver[k]; });
     // ZIP 가져오기와 같은 저장 — 하나씩 받아 곧바로 넣는다(메모리를 적게 쓴다)
     const okKeys = new Set();
     // 진행 막대에 받은 MB · 지금 받는 차트를 보인다(importProgress.totalBytes · bytes · cur)
@@ -270,7 +298,8 @@ async function chartRelayUpdate(opts) {
       },
     }));
     chartRelayBusy = false;                    // 진행 막대(importProgress)가 이어받는다
-    if (entries.length) await _saveChartEntries(entries, { title: '🔄 차트 갱신', head: `AIRAC ${id} 차트 갱신`, totalBytes: diff.bytes, renderEach: true });
+    if (entries.length) await _saveChartEntries(entries, { title: opts.only ? '⛰ 장애물 차트' : '🔄 차트 갱신', head: opts.only ? `AIRAC ${id} 장애물 차트` : `AIRAC ${id} 차트 갱신`, totalBytes: diff.bytes, renderEach: true });
+    else if (drop.length) uiToast(`장애물 차트 ${drop.length}개를 기기에서 지웠습니다`, 'ok');
     // 받은 판을 적고, 목록의 이름 · 주소 · AIRAC 을 새 판으로
     const today = new Date().toISOString().slice(0, 10);
     const byKey = new Map(diff.want.map(w => [w.m.key, w.c]));
@@ -293,4 +322,90 @@ async function chartRelayUpdate(opts) {
   }
 }
 
-appRegister({ chartRelayUpdate });
+// '⛰ 장애물 차트 고르기' — 목록을 받아 비행장별로 고르게 하고, 고른 것만 받고 푼 것은 지운다
+async function chartObstPick() {
+  if (chartRelayBusy || importProgress) return;
+  chartRelayBusy = true; renderCduContent();
+  let d;
+  try {
+    try { d = await chartRelayIndex(); await refreshLocalPdfKeys(); }
+    catch (e) {
+      const st = await chartRelayServerStatus();
+      if (_chartRelayRunning(st)) chartRelayWatch(st);
+      chartRelayBusy = false; renderCduContent();
+      await uiAlert(chartRelayExplain(e, st));
+      return;
+    }
+  } finally { chartRelayBusy = false; try { renderCduContent(); } catch (e) { _swallow(e); } }
+  const diff = chartRelayDiff(d, _chartRelayLoad(CHART_RELAY_VER_KEY), localPdfKeys);
+  _chartRelaySetState(d, diff);
+  if (!diff.opt.length) { await uiAlert('이번 AIRAC 에는 장애물 차트가 없습니다.'); return; }
+  const res = await _chartObstDialog(diff.opt);
+  if (!res) return;
+  await chartRelayUpdate({ yes: true, only: true, index: d, pick: res.pick, drop: res.drop });
+}
+
+// 고르기 창 — 고른 것 [열쇠] · 풀어서 지울 것 [열쇠] 를 돌려준다(취소면 null)
+function _chartObstDialog(opt) {
+  return new Promise((resolve) => {
+    const back = document.createElement('div'); back.className = 'ui-dlg-back'; back.id = 'chart-obst-dlg';
+    const dlg = document.createElement('div'); dlg.className = 'ui-dlg';
+    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+    dlg.style.maxWidth = '440px'; dlg.style.width = 'calc(100vw - 32px)';
+    const head = document.createElement('div'); head.className = 'ui-dlg-msg';
+    head.textContent = '⛰ 장애물 차트 고르기\n\n장애물 차트(TYPE A · B)는 한 장에 수십 MB 라 기본으로 받지 않습니다. ' +
+      '필요한 것만 고르세요. 고른 차트는 다음 AIRAC 에도 함께 갱신되고, 체크를 풀면 기기에서 지웁니다.';
+    dlg.appendChild(head);
+    const list = document.createElement('div');
+    list.style.cssText = 'max-height:46vh;overflow-y:auto;margin:8px 0;border-top:1px solid #333;border-bottom:1px solid #333;text-align:left;';
+    const rows = opt.slice().sort((a, b) => a.m.key.localeCompare(b.m.key, undefined, { numeric: true }));
+    const boxes = rows.map(o => {
+      const row = document.createElement('label');
+      row.style.cssText = 'display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:12px;cursor:pointer;border-bottom:1px solid #222;';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = o.chosen || o.have; cb.dataset.key = o.m.key;
+      cb.style.cssText = 'width:18px;height:18px;flex-shrink:0;';
+      const nm = document.createElement('span'); nm.style.cssText = 'flex:1;min-width:0;';
+      const short = String(o.c.name || o.m.chartName || '').replace(/^AD OBSTACLE CHART\s*/i, '').replace(/_\d{6,}$/, '') || '장애물';
+      nm.textContent = `${o.m.icao} (${o.m.num}) ${short}`;
+      const sz = document.createElement('span'); sz.style.cssText = 'color:#999;font-size:11px;white-space:nowrap;';
+      sz.textContent = `${_chartRelayMb(+o.c.size || 0)} MB` + (o.have ? ' · 받음' : '');
+      row.append(cb, nm, sz); list.appendChild(row);
+      cb.addEventListener('change', sumUp);
+      return { o, cb };
+    });
+    dlg.appendChild(list);
+    const foot = document.createElement('div'); foot.id = 'chart-obst-sum'; foot.style.cssText = 'font-size:12px;color:#ccc;margin-bottom:8px;';
+    dlg.appendChild(foot);
+    function sumUp() {
+      const on = boxes.filter(b => b.cb.checked);
+      const get = on.filter(b => !b.o.fresh), del = boxes.filter(b => !b.cb.checked && b.o.have);
+      foot.textContent = `고른 것 ${on.length}/${boxes.length}개 · 새로 받을 양 약 ${_chartRelayMb(get.reduce((s, b) => s + (+b.o.c.size || 0), 0))} MB` +
+        (del.length ? ` · 지울 것 ${del.length}개` : '');
+    }
+    sumUp();
+    const btns = document.createElement('div'); btns.className = 'ui-dlg-btns';
+    const all = document.createElement('button'); all.type = 'button'; all.className = 'ui-dlg-extra'; all.textContent = '모두 고르기 / 풀기';
+    all.onclick = () => { const v = !boxes.every(b => b.cb.checked); boxes.forEach(b => { b.cb.checked = v; }); sumUp(); };
+    const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = '취소';
+    const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'ui-dlg-ok'; ok.textContent = '적용';
+    btns.append(all, cancel, ok); dlg.appendChild(btns);
+    let done = false;
+    const close = (v) => {
+      if (done) return; done = true;
+      document.removeEventListener('keydown', onKey, true);
+      try { back.remove(); } catch (e) { _swallow(e); }
+      resolve(v);
+    };
+    cancel.onclick = () => close(null);
+    ok.onclick = () => close({
+      pick: boxes.filter(b => b.cb.checked).map(b => b.o.m.key),
+      drop: boxes.filter(b => !b.cb.checked && (b.o.have || b.o.chosen)).map(b => b.o.m.key),
+    });
+    back.onclick = (ev) => { if (ev.target === back) close(null); };
+    function onKey(ev) { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); close(null); } }
+    document.addEventListener('keydown', onKey, true);
+    back.appendChild(dlg); document.body.appendChild(back);
+  });
+}
+
+appRegister({ chartRelayUpdate, chartObstPick });

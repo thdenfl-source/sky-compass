@@ -172,6 +172,50 @@ export async function run(page, t) {
   await pr;
   t.ok(/받는 중 0\/2 · 0\.0 \/ 0\.0 MB/.test(mid.box) && /⬇ RKPC \(2-1\) AD CHART/.test(mid.box) && /받는 중 0\/2/.test(mid.btn), `받는 동안 진행 막대에 MB · 지금 받는 차트 · 단추에 n/N (${(mid.box.match(/받는 중[^⬇]*⬇[^·]*/) || [''])[0].trim()})`);
 
+  // ── 장애물 차트 — 기본으로 받지 않고 '⛰ 장애물 차트 고르기'로 골라 받는다 ──
+  const OB1 = ch('RKSS', '2-11', 'AD OBSTACLE CHART TYPE B', 'o1', { size: 70 * 1048576 });
+  const OB2 = ch('RKPC', '2-5', 'AD OBSTACLE CHART TYPE A_1760589223', 'o2', { size: 30 * 1048576 });
+  const C = [...B, ch('RKTU', '2-1', 'AD CHART', 'd1'), ch('RKTU', '2-2', 'PARKING CHART', 'e1'), OB1, OB2];
+  await mock(page, idx(C));
+  await page.evaluate(() => chartRelayUpdate());
+  const ob0 = await page.evaluate(async () => ({ c: window.__confirms.slice(-1)[0] || '', pdf: window.__crHits.filter(h => h.endsWith('.pdf')),
+    obst: document.getElementById('chart-obst-btn')?.textContent.replace(/\s+/g, ' ').trim() || '', k: (await idbGetAllKeys()).filter(k => /2-11|2-5/.test(k)) }));
+  t.ok(/장애물 차트 2개\(약 100 MB\)는 받지 않습니다/.test(ob0.c) && /새로 받을 차트 1개/.test(ob0.c) && ob0.pdf.join() === 'AD/RKTU/(2-2) PARKING CHART.pdf' && !ob0.k.length,
+    `장애물 차트는 기본으로 받지 않는다 — 묻는 창에 알린다 (${(ob0.c.split('\n').find(l => /장애물/.test(l)) || '').trim()})`);
+  t.ok(/장애물 차트 고르기 · 0\/2개 받음/.test(ob0.obst) && /data-act="chartObstPick"/.test(await page.evaluate(() => document.getElementById('chart-obst-btn')?.outerHTML || '')), `CHART 화면에 '${ob0.obst}' 단추`);
+
+  // 고르기 창 — RKSS 것만 고른다
+  const pickDlg = async (fn) => {
+    await page.evaluate(() => { window.__crHits = []; window.__op = chartObstPick(); });
+    await page.waitForSelector('#chart-obst-dlg', { timeout: 5000 });
+    const r = await page.evaluate(fn);
+    await page.evaluate(async () => { document.querySelector('#chart-obst-dlg .ui-dlg-ok').click(); await window.__op; });
+    return r;
+  };
+  const dlg1 = await pickDlg(() => {
+    const rows = [...document.querySelectorAll('#chart-obst-dlg label')].map(l => l.textContent.replace(/\s+/g, ' ').trim());
+    const cb = document.querySelector('#chart-obst-dlg input[data-key="RKSS|2-11"]'); cb.checked = true; cb.dispatchEvent(new Event('change'));
+    return { rows, sum: document.getElementById('chart-obst-sum').textContent, checked: [...document.querySelectorAll('#chart-obst-dlg input:checked')].length };
+  });
+  const ob1 = await page.evaluate(async () => ({ pdf: window.__crHits.filter(h => h.endsWith('.pdf')), k: (await idbGetAllKeys()).filter(k => /2-11|2-5/.test(k)),
+    v: JSON.parse(localStorage.getItem('chartRelayVer'))['RKSS|2-11'], obst: document.getElementById('chart-obst-btn')?.textContent.replace(/\s+/g, ' ').trim() || '' }));
+  t.ok(dlg1.rows.length === 2 && /RKPC \(2-5\) TYPE A ?30 MB/.test(dlg1.rows.join('|')) && /RKSS \(2-11\) TYPE B ?70 MB/.test(dlg1.rows.join('|')) && /고른 것 1\/2개 · 새로 받을 양 약 70 MB/.test(dlg1.sum),
+    `고르기 창 — 비행장 · 종류 · 크기 · 고른 양 (${dlg1.rows.join(' / ')} — ${dlg1.sum})`);
+  t.ok(ob1.pdf.join() === 'AD/RKSS/(2-11) AD OBSTACLE CHART TYPE B.pdf' && ob1.k.join() === 'RKSS|2-11' && ob1.v === 'o1' && /1\/2개 받음/.test(ob1.obst), `고른 것만 받는다 (${ob1.pdf.join(', ')} · ${ob1.obst})`);
+
+  // 고른 것은 다음 판에도 함께 갱신한다(고르지 않은 것은 여전히 받지 않는다)
+  await mock(page, idx(C.map(x => x === OB1 ? { ...OB1, sha1: 'o1b' } : x)));
+  await page.evaluate(() => chartRelayUpdate());
+  const ob2 = await page.evaluate(() => window.__crHits.filter(h => h.endsWith('.pdf')));
+  t.ok(ob2.join() === 'AD/RKSS/(2-11) AD OBSTACLE CHART TYPE B.pdf', `받은 장애물 차트는 판이 바뀌면 함께 갱신 (${ob2.join(', ')})`);
+
+  // 체크를 풀면 지운다
+  await mock(page, idx(C.map(x => x === OB1 ? { ...OB1, sha1: 'o1b' } : x)));
+  await pickDlg(() => { const cb = document.querySelector('#chart-obst-dlg input[data-key="RKSS|2-11"]'); cb.checked = false; cb.dispatchEvent(new Event('change')); });
+  const ob3 = await page.evaluate(async () => ({ k: (await idbGetAllKeys()).filter(k => /2-11|2-5/.test(k)), v: 'RKSS|2-11' in JSON.parse(localStorage.getItem('chartRelayVer')),
+    saved: loadSavedCharts().some(c => c.icao === 'RKSS' && c.chartNum === '2-11'), toast: window.__toasts.slice(-1)[0] || '', pdf: window.__crHits.filter(h => h.endsWith('.pdf')).length }));
+  t.ok(!ob3.k.length && !ob3.v && !ob3.saved && ob3.pdf === 0 && /1개를 기기에서 지웠습니다/.test(ob3.toast), `체크를 풀면 기기 · 목록에서 지운다 — '${ob3.toast}'`);
+
   await page.evaluate(async () => {
     ['savedCharts', 'chartRelayVer', 'chartRelayState'].forEach(k => localStorage.removeItem(k));
     for (const p of ['RKSS|', 'RKSI|', 'RKPC|', 'RKTU|', 'ENRT|']) await idbDeleteByPrefix(p);
