@@ -49,16 +49,24 @@ function rwyWindAll(icao, wind) {
   }));
   return out.sort((x, y) => (y.head == null ? -99 : y.head) - (x.head == null ? -99 : x.head));
 }
+// 바람 글 — '000° 00kt'(돌풍 '000° 15G25kt', 변동 'VRB 03kt'). 활주로와 같은 자방위로 적는다.
+function rwyWindText(wind) {
+  if (!wind) return '';
+  const p2 = n => String(Math.max(0, Math.round(n || 0))).padStart(2, '0');
+  const spd = p2(wind.kt) + (wind.gust ? 'G' + p2(wind.gust) : '') + 'kt';
+  if (wind.dir == null) return `VRB ${spd}`;
+  if (!wind.kt && !wind.gust) return '000° 00kt';   // 무풍
+  const m = ((Math.round(toMag(wind.dir)) % 360) + 360) % 360;
+  return `${String(m === 0 && wind.dir ? 360 : m).padStart(3, '0')}° ${spd}`;
+}
+// PLAN 기상 줄의 RWY — 바람만 '000° 00kt' 로. 쓸 만한 활주로가 하나도 없으면(측풍 한계 · 배풍) 빨갛게.
 function rwyWindHtml(icao, wind) {
   const L = rwyWindAll(icao, wind);
   if (!L.length) return '';
   const M = wxMins();
-  const cell = r => {
-    const bad = r.cross > M.xwind || (r.head != null && r.head < -5), tail = r.head != null && r.head < 0;
-    return `<span class="rwx-c${bad ? ' bad' : r === L[0] && !tail ? ' best' : ''}"><b>${escHtml(r.rwy)}</b>` +
-      (r.vrb ? `<i>측풍 최대 ${r.cross}</i>` : `<i>${tail ? '배풍 ' + (-r.head) : '정풍 ' + r.head}</i><i>측풍 ${r.cross}${r.cross ? (r.left ? '좌' : '우') : ''}</i>`) + `</span>`;
-  };
-  return `<div class="fp-wx-row rwx" data-rwx="${escHtml(icao)}"><span class="wx-cat rwx-h">RWY</span><span class="rwx-l">${L.map(cell).join('')}</span></div>`;
+  const ok = L.some(r => r.cross <= M.xwind && !(r.head != null && r.head < -5));
+  return `<div class="fp-wx-row rwx" data-rwx="${escHtml(icao)}"><span class="wx-cat rwx-h">RWY</span>` +
+    `<span class="rwx-w${ok ? '' : ' bad'}" title="활주로 바람(자방위)${ok ? '' : ' — 측풍 한계 · 배풍으로 쓸 만한 활주로가 없다'}">${rwyWindText(wind)}</span></div>`;
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -382,6 +390,7 @@ appOn('cdu:screen', mode => {
 .rwx-c b { color:#fff; } .rwx-c i { font-style:normal; color:#9fb3c8; }
 .rwx-c.best { border-color:#2e7d55; } .rwx-c.best b { color:#7fe0b0; }
 .rwx-c.bad { border-color:#ff5252; } .rwx-c.bad i { color:#ff8a80; }
+.rwx-w { font-size:13px; font-weight:800; color:#e8f1f8; font-variant-numeric:tabular-nums; letter-spacing:.3px; } .rwx-w.bad { color:#ff8a80; }
 .rwx-i { display:inline-block; margin:1px 4px 1px 0; color:#cdd6df; } .rwx-i.bad { color:#ff8a80; }
 #wxr-tag { position:absolute; left:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 96px); z-index:1100; background:rgba(8,14,20,.88);
   border:1px solid #3a4653; border-radius:8px; color:#cdd6df; font:600 11px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; padding:4px 8px;
