@@ -268,25 +268,25 @@ export async function run(page, t) {
   // ── 매끄럽게 계산만 따로(시각을 정해 넣는다 — 화면 그리기 속도와 무관) ─────
   const ds = await page.evaluate(() => {
     const keep = { lat: S.lat, lon: S.lon, hdg: S.hdg, spd: S.spd, vs: S.vs, alt: S.alt };
-    V3S.fix = null; V3S.shown = null; V3S.hdg = null; V3S.t = 0;
-    const T0 = 1e6, mv = (t, nm, dAlt) => { const p = destPoint(S.lat, S.lon, 90, nm); S.lat = p[0]; S.lon = p[1]; S.alt += dAlt || 0; return v3Smooth(T0 + t); };
+    ACS.fix = null; ACS.shown = null; ACS.hdg = null; ACS.t = 0;
+    const T0 = 1e6, mv = (t, nm, dAlt) => { const p = destPoint(S.lat, S.lon, 90, nm); S.lat = p[0]; S.lon = p[1]; S.alt += dAlt || 0; return acSmooth(T0 + t); };
     S.lat = 37.0; S.lon = 127.0; S.hdg = 90; S.spd = 120; S.vs = 600; S.alt = 2000;
-    v3Smooth(T0);
+    acSmooth(T0);
     for (let k = 1; k <= 3; k++) mv(k * 1000, 120 / 3600, 10);       // 1초마다 120kt · 600fpm(10ft/초)
-    const xs = []; for (let k = 0; k <= 9; k++) xs.push(v3Smooth(T0 + 3000 + k * 100));
-    const before = v3Smooth(T0 + 4000), after = mv(4000, 120 / 3600 + 0.01, 10);   // 다음 측정은 18m 더 앞(오차)
-    const settle = v3Smooth(T0 + 6500), want = _v3sPred(V3S.fix, T0 + 6500);
+    const xs = []; for (let k = 0; k <= 9; k++) xs.push(acSmooth(T0 + 3000 + k * 100));
+    const before = acSmooth(T0 + 4000), after = mv(4000, 120 / 3600 + 0.01, 10);   // 다음 측정은 18m 더 앞(오차)
+    const settle = acSmooth(T0 + 6500), want = _acsPred(ACS.fix, T0 + 6500);
     // 3초 넘게 측정이 끊기면 거기서 멈춘다(끝없이 내다보지 않는다)
-    const far1 = v3Smooth(T0 + 20000), far2 = v3Smooth(T0 + 30000);
+    const far1 = acSmooth(T0 + 20000), far2 = acSmooth(T0 + 30000);
     // 순간이동(1NM 넘게) — 녹이지 않고 바로
-    S.lat = 37.5; S.hdg = 200; const tp = v3Smooth(T0 + 30100);
+    S.lat = 37.5; S.hdg = 200; const tp = acSmooth(T0 + 30100);
     const out = { steps: xs.slice(1).map((x, i) => distance(xs[i].lat, xs[i].lon, x.lat, x.lon) * 1852),
       dAlt: xs[9].alt - xs[0].alt,
       jump: distance(before.lat, before.lon, after.lat, after.lon) * 1852,
       settle: distance(settle.lat, settle.lon, want.lat, want.lon) * 1852,
       stop: distance(far1.lat, far1.lon, far2.lat, far2.lon) * 1852,
       tp: [Math.abs(tp.lat - 37.5) < 1e-9, Math.round(tp.hdg)] };
-    Object.assign(S, keep); V3S.fix = null; V3S.shown = null;
+    Object.assign(S, keep); ACS.fix = null; ACS.shown = null;
     return out;
   });
   const m01 = 120 * 1852 / 3600 * 0.1;      // 0.1초에 6.2m
