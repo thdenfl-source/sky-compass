@@ -19,7 +19,7 @@ async function devCheck() {
   let swv = '';
   try {
     const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (ctl && window.caches) { const k = (await caches.keys()).filter(x => /^navaid-app-v\d+$/.test(x)).sort().pop(); if (k) swv = `${k.replace('navaid-app-', '')} · 파일 ${(await (await caches.open(k)).keys()).length}개`; }
+    if (ctl && window.caches) { const k = (await caches.keys()).filter(x => /^skycompass-app-v\d+$/.test(x)).sort().pop(); if (k) swv = `${k.replace('skycompass-app-', '')} · 파일 ${(await (await caches.open(k)).keys()).length}개`; }
     R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', ctl ? 'ok' : 'warn', ctl ? `준비됨 ${swv}` : '아직 준비 전 — 인터넷이 될 때 한 번 다시 여세요'));
   } catch (e) { R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', 'bad', e.message)); }
   // 저장
@@ -157,7 +157,7 @@ async function errFlush() {
   const q = _errQ.splice(0);
   if (!q.length || navigator.onLine === false) return 0;
   let ver = '';
-  try { ver = ((await caches.keys()).filter(k => /^navaid-app-v\d+$/.test(k)).sort().pop() || '').replace('navaid-app-', ''); } catch (e) { _swallow(e); }
+  try { ver = ((await caches.keys()).filter(k => /^skycompass-app-v\d+$/.test(k)).sort().pop() || '').replace('skycompass-app-', ''); } catch (e) { _swallow(e); }
   const plat = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iOS' : /Windows/i.test(navigator.userAgent) ? 'Windows' : /Mac/i.test(navigator.userAgent) ? 'Mac' : 'etc';
   let n = 0;
   for (const e of q) {
