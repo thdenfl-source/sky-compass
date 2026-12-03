@@ -1,0 +1,509 @@
+// ─────────────────────────────────────────────────────────────
+// 07-sim.js — CRS 조작 · 화면 루프(PFD 그리기 · 스톱워치) · 초기화 · 솔로모드
+// index.html 에서 분리한 조각. 클래식 스크립트라 전역 스코프를 공유하므로
+// 로드 순서가 곧 실행 순서다. 순서를 바꾸면 동작이 달라진다.
+//
+// 예전에는 이 파일이 비행 시뮬레이터(비행 물리 · AFCS 자동비행 · GSPD/호버 · 트림 ·
+// 배속 · 바람 · FLY)였다. 조작부는 진작 화면에서 걷어 냈고 코드도 이제 걷어 냈다 —
+// 위치 · 속도 · 고도 · 헤딩은 GPS(05-gps.js)와 추측항법이 정한다.
+// 남은 조작은 CRS(코스 선택)뿐이다. 루프는 PFD 를 그리고 스톱워치를 흘린다.
+// ─────────────────────────────────────────────────────────────
+// ══════════════════════════════════════════════════════
+// CRS 조작
+// ══════════════════════════════════════════════════════
+function applyDelta(field, d){
+  if (field !== 'crs') return;
+  if (navSrc !== 'FMS') {
+    vorObsCrs = normA(vorObsCrs + d); updateNav();
+  } else if (obsOn) {
+    S.crs = normA(S.crs + d); updateNav();
+  }
+}
+
+// CRS 라벨 누름: 현재 위치에서 NAV 소스(VOR/LOC 국 · FMS 활성 웨이포인트)로의 코스 세팅(Direct-To)
+function fcpSync(which) {
+  if (which !== 'crs') return;
+  S.dtoLive = false;   // 코스를 손으로 정하는 순간 '현 위치 기준' 은 끝난다
+  // 코스선은 '그 지점을 지나고, 그 지점에서의 방위가 CRS 인 대권' 이다.
+  // 그래서 지금 자리를 지나게 하려면 '지점에서 본 항공기 방위의 반대' 를 넣어야
+  // 한다. 항공기에서 본 지점 방위를 그대로 넣으면 대권의 방위가 양 끝에서
+  // 다른 만큼(수렴각) 어긋나, 먼 거리에서는 코스선이 항공기를 비켜 간다
+  // (82NM 에서 1° ≈ 1.4NM — 지도에서 눈에 띄게 벌어진다).
+  // 반올림도 하지 않는다. 1° 를 버리면 그 거리에서 0.7NM 이 다시 벌어진다.
+  if ((navSrc !== 'FMS') && navLat !== null) {
+    vorObsCrs = normA(bearing(navLat, navLon, S.lat, S.lon) + 180);
+    updateNav();
+  } else if (navSrc === 'FMS' && S.awp >= 0) {
+    const _w = S.wps[S.awp];
+    S.crs = normA(bearing(_w.lat, _w.lon, S.lat, S.lon) + 180);
+    S.fwp = -1;   // 이전 leg 대신 활성 WP 를 지나는 S.crs 선을 추적
+    updateNav();
+  } else {
+    return;   // 세팅할 NAV 소스 없음 → 피드백 없이 무시
+  }
+  // 시각 피드백(짧은 초록 플래시)
+  const el = document.getElementById('crs-lbl-btn');
+  if (el) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 350); }
+}
+
+// ── 키보드 — 5/6: CRS 좌/우 1° ──
+// 키를 누르고 있으면 OS 키 반복으로 연속 조작. 입력창 포커스 중에는 무시.
+const _keyMap = { '5': ['crs', -1], '6': ['crs', 1] };
+// 물리 키보드 단축키(DeX·데스크톱에서 오작동 시 설정에서 끌 수 있음)
+let kbdShortcuts = true;
+try { kbdShortcuts = localStorage.getItem('kbdShortcuts') !== '0'; } catch(e) { _swallow(e); }
+function toggleKbdShortcuts() {
+  kbdShortcuts = !kbdShortcuts;
+  try { localStorage.setItem('kbdShortcuts', kbdShortcuts ? '1' : '0'); } catch(e) { _swallow(e); }
+  stopAllHolds();
+}
+document.addEventListener('keydown', e => {
+  if (!kbdShortcuts) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  const m = _keyMap[e.key];
+  if (!m) return;
+  e.preventDefault();
+  applyDelta(m[0], m[1]);
+});
+
+const btnMap = { 'crs-dn': ['crs', -1], 'crs-up': ['crs', 1] };
+// Per-button independent hold state using PointerEvent.
+// ── 홀드(연속 조작) 안전 장치 ──
+// DeX·데스크톱처럼 창 포커스가 바뀌는 환경에서는 pointerup 을 놓칠 수 있고,
+// 그러면 반복 타이머가 살아남아 값이 계속 돈다. 활성 홀드만 등록해 두고
+// 전역 이벤트에서 일괄 해제한다.
+const _holdStops = new Set();
+const HOLD_MAX_MS = 20000;      // 어떤 홀드도 20초를 넘기지 않음(런어웨이 방지)
+function stopAllHolds() {
+  Array.from(_holdStops).forEach(fn => { try { fn(); } catch(e) { _swallow(e); } });
+}
+window.addEventListener('blur', stopAllHolds);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllHolds(); });
+document.addEventListener('pointerup', stopAllHolds);
+document.addEventListener('pointercancel', stopAllHolds);
+
+Object.entries(btnMap).forEach(([id,[f,d]])=>{
+  const el=document.getElementById(id);
+  if(!el) return;
+  let timer=null, interval=null, guard=null;
+  function start(e){
+    e.preventDefault();
+    if(timer||interval) return;
+    if (el.classList.contains('dis')) {          // FMS 소스 · OBS 꺼짐 — 코스는 비행계획이 정한다
+      if (Date.now() - (start._hintAt || 0) > 3000) { start._hintAt = Date.now(); try { uiToast('FMS 코스는 비행계획이 정합니다 — OBS 를 켜면 CRS 를 돌릴 수 있습니다'); } catch (er) { _swallow(er); } }
+      return;
+    }
+    applyDelta(f,d);
+    _holdStops.add(stop);
+    guard = setTimeout(stop, HOLD_MAX_MS);          // 런어웨이 방지
+    timer=setTimeout(()=>{interval=setInterval(()=>applyDelta(f,d),80);},350);
+  }
+  function stop(){
+    clearTimeout(timer); timer=null;
+    clearInterval(interval); interval=null;
+    clearTimeout(guard); guard=null;
+    _holdStops.delete(stop);
+  }
+  el.addEventListener('pointerdown',start);
+  el.addEventListener('pointerup',stop);
+  el.addEventListener('pointercancel',stop);
+  el.addEventListener('pointerleave',stop);
+});
+
+// CRS button initial state (OBS off, FMS mode → disabled)
+updateCrsButtons();
+
+// ══════════════════════════════════════════════════════
+// 화면 루프 — PFD 그리기 · 스톱워치 · SUSP 단추
+// ══════════════════════════════════════════════════════
+let _swPrevTs = null;   // 스톱워치에 시간을 흘려 넣기 위한 직전 프레임 시각
+let _simLastTick = 0;   // 렌더 루프 생존 감시용
+let _pfdDrawLast = 0;   // PFD 10fps 제한용
+const PFD_FRAME_MS = 100;
+// 배터리 — 루프는 '그릴 때' 만 깬다. 종전에는 PFD 가 보이면 화면 주사율(60번/초)로 돌며
+// 그리기만 10fps 로 걸렀다 — 그리지 않는 55번도 스톱워치 글자를 고쳐 쓰며 화면을 다시 칠했다.
+//   · 자세(AHRS) · 나침반 센서가 들어오면 10fps — 바늘이 부드럽게
+//   · 센서가 없으면 4fps — 값은 GPS(3초) · 추측항법(1초)으로만 바뀐다
+//   · 절전 모드(배터리가 적을 때 저절로)면 각각 5fps · 2fps
+//   · PFD 가 화면에 없으면 1초에 1번(스톱워치 · 단추 상태만)
+const SIM_IDLE_MS = 1000;
+function pfdFrameMs() {
+  const live = (typeof ahrsOn !== 'undefined' && ahrsOn) || (typeof _devHdgBound !== 'undefined' && _devHdgBound && _devHdg != null);
+  const saver = typeof batSaverOn === 'function' && batSaverOn();
+  return live ? (saver ? 200 : PFD_FRAME_MS) : (saver ? 500 : 250);
+}
+let _simRaf = 0, _simSlowTimer = 0;
+let _simSlow = false;           // 지금 느린 걸음인가(검사·진단용)
+// 다음 걸음은 언제나 하나만 걸어 둔다. 어디서든 simStep 을 직접 불러도(시험 등)
+// 루프가 늘어나지 않는다.
+let _simPending = false;
+function _simFromFrame(ts) { _simPending = false; simStep(ts); }
+// 창을 바꾸면 곧바로 한 걸음 — 느린 걸음(1초)을 기다리지 않고 PFD 를 그린다
+function simWake() {
+  if (_simSlowTimer) { clearTimeout(_simSlowTimer); _simSlowTimer = 0; }
+  if (_simRaf) { cancelAnimationFrame(_simRaf); _simRaf = 0; }
+  _simPending = false; _pfdDrawLast = 0;
+  _simSchedule(false);
+}
+function _simSchedule(slow) {
+  _simSlow = !!slow;
+  if (_simPending) return;
+  _simPending = true;
+  // 다음 그릴 때까지 쉬었다가, 화면 주사에 맞춰 한 번 깬다
+  const wait = slow ? SIM_IDLE_MS : Math.max(0, pfdFrameMs() - (performance.now() - _pfdDrawLast) - 4);
+  _simSlowTimer = setTimeout(() => { _simSlowTimer = 0; _simRaf = requestAnimationFrame(_simFromFrame); }, wait);
+}
+function simStep(ts){
+  _simLastTick = performance.now();
+  let _slow = false;
+  try {
+  try { updateSuspBtn(); } catch(e) { _swallow(e); }
+  try { fpWptLiveTick(ts); } catch(e) { _swallow(e); }
+  // 스톱워치 — 실제 시간으로 흐른다
+  if (_swPrevTs !== null) {
+    const _swReal = ts - _swPrevTs;
+    if (_swReal > 0 && _swReal < 2000) swAddMs(_swReal);
+  }
+  _swPrevTs = ts;
+  swRender();
+  // 발열 저감: PFD 는 10fps 로 그린다(위치는 3초, 나침반·자세는 센서 주기로 들어온다).
+  // 지도만 보고 있으면 PFD 는 그리지 않는다 — 보이지 않는 그림에 전지를 쓰지 않는다.
+  // 다시 보이면 바로 다음 프레임에 그린다.
+  const _pw = document.getElementById('pfd-wrap');
+  const _pfdShown = (!_pw || _pw.clientHeight > 0) && !(typeof appDark === 'function' && appDark());   // 화면 끄기 중에는 그리지 않는다
+  if (_pfdShown && performance.now() - _pfdDrawLast >= pfdFrameMs() - 8) {
+    _pfdDrawLast = performance.now();
+    // 자가치유: PFD가 보이는데 캔버스 크기가 표시영역과 어긋나면 재조정.
+    // (풀스크린→분할 복귀 시 레이아웃이 늦게 잡혀 캔버스가 0크기로 남아
+    //  PFD가 검게 되는 경우를 감지해 자동 복구)
+    if (_pw && (cvs.width !== _pw.clientWidth || cvs.height !== _pw.clientHeight)) resizePFD();
+    drawPFD();
+  }
+  _slow = !_pfdShown;
+  } catch(e) {
+    // 한 프레임의 예외로 rAF 체인이 끊겨 PFD가 검게 멈추는 것을 방지
+    console.warn('simStep error:', e);
+  }
+  _simSchedule(_slow);
+}
+// 이중 안전장치: 루프가 어떤 이유로든 3초 이상 멈추면 재기동
+// (백그라운드 탭에서는 rAF가 원래 멈추므로 visible일 때만, 중복 기동 방지 포함)
+setInterval(() => {
+  if (document.visibilityState === 'visible' && performance.now() - _simLastTick > 3000) {
+    console.warn('simStep watchdog: 렌더 루프 재기동');
+    _simLastTick = performance.now();
+    // 걸려 있던 다음 걸음은 거둔다 — 남겨 두면 루프가 둘이 되어 두 배로 돈다
+    if (_simSlowTimer) { clearTimeout(_simSlowTimer); _simSlowTimer = 0; }
+    if (_simRaf) cancelAnimationFrame(_simRaf);
+    _simPending = false;
+    _simSchedule(false);
+  }
+}, 2000);
+
+// ══════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════
+let currentPage = 0;
+let leftPage = 0;
+// 354×567 규격의 화면(CDU · Flight Plan)을 패널 크기에 맞춰 축소·중앙정렬
+// CDU 화면(354×567 규격)이 패널 안에서 실제로 차지하는 사각형.
+// 폭에 맞춰 배율이 정해지면(세로로 긴 폰 — 흔한 경우) 위아래가 남는다.
+// 그 자리를 빈 칸으로 두지 않고 계기 틀 자체의 높이를 그만큼 늘린다 —
+// 안쪽 목록·본문은 이미 flex:1 + overflow-y:auto 라 늘어난 높이를 그대로
+// 받아 낸다. 높이에 맞춰 배율이 정해지는 경우(넓은 화면)는 원래도 위아래가
+// 남지 않으므로 그대로 둔다 — 그때 남는 것은 좌우이고, 요청받은 것은 위아래뿐이다.
+function cduFrameRect(wrapId) {
+  const wrap = document.getElementById(wrapId);
+  if (!wrap) return null;
+  void wrap.offsetWidth;
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  if (!w || !h) return null;
+  const s = Math.min(w / 354, h / 567);
+  const frameH = Math.max(567, h / s);
+  return { left: (w - 354*s)/2, top: (h - frameH*s)/2, w: 354*s, h: frameH*s, scale: s, frameH };
+}
+function _scaleFrame(wrapId, scalerId) {
+  const scaler = document.getElementById(scalerId);
+  const r = cduFrameRect(wrapId);
+  if (!scaler || !r) return;
+  scaler.style.height = r.frameH + 'px';
+  scaler.style.transform = `translate(${r.left}px,${r.top}px) scale(${r.scale})`;
+  const frame = scaler.querySelector('.cdu-frame');
+  if (frame) frame.style.height = r.frameH + 'px';
+}
+function scaleCdu() {
+  _scaleFrame('cdu-wrap', 'cdu-scaler');
+  _scaleFrame('fp-wrap',  'fp-scaler');   // Flight Plan도 같은 규격
+}
+
+// ── 화면 선택 — 한 번에 한 창만 띄운다 ────────────────────────────
+// 이 앱은 폰·패드를 세로로 들고 쓴다. 그 폭에 창을 둘·셋 세우면 계기가
+// 손바닥만 해져 읽을 수가 없다. 그래서 분할(2·3분할)을 두지 않는다 —
+// PC 에서 열어도 마찬가지다.
+//
+// pfd-wrap / map-wrap / cdu-wrap 은 각 하나뿐이라, 고른 창을 보이는 패널로
+// 옮기고 나머지는 접는다. 좌·우 두 패널이 남아 있는 것은 마크업 구조 때문이며
+// (PFD·MAP 은 좌측, CDU·PLAN 은 우측), 동시에 보이는 일은 없다.
+let leftSel = 'pfd', rightSel = 'map';   // 옛 호출부가 읽는 값(호환용)
+
+function selectPanel(side, sel, force) {
+  // 어느 쪽을 말하든 결국 그 창 하나를 띄운다(side 는 옛 호출부 호환용)
+  setSolo(sel);
+}
+
+// 보이는 창에 맞춰 wrap 들을 제자리로 옮긴다
+function applyPanels() {
+  const L = document.getElementById('left-panel');
+  const R = document.getElementById('right-panel');
+  if (!L || !R) return;
+  const cur = _soloCurrent || 'map';
+  const split = typeof splitActive === 'function' && splitActive();
+  // 나눠 보기면 왼쪽 칸 하나(PFD·MAP)와 오른쪽 칸 하나(CDU·PLAN)가 함께 보인다
+  const shown = k => split ? (k === _splitLeft || k === _splitRight) : k === cur;
+  const wrapIds = { pfd: 'pfd-wrap', map: 'map-wrap', cdu: 'cdu-wrap' };
+  ['pfd', 'map', 'cdu'].forEach(k => {
+    const el = document.getElementById(wrapIds[k]);
+    if (!el) return;
+    const host = (k === 'cdu') ? R : L;
+    if (el.parentElement !== host) host.appendChild(el);
+    el.classList.toggle('page-hidden', !shown(k));
+  });
+  const fp = document.getElementById('fp-wrap');
+  if (fp) fp.classList.toggle('page-hidden', !shown('plan'));
+
+  // 레거시 상태 동기화(옛 호출부가 읽는다)
+  leftSel  = (cur === 'map') ? 'map' : 'pfd';
+  rightSel = (cur === 'cdu' || cur === 'plan') ? cur : 'map';
+  leftPage = cur === 'map' ? 1 : 0;
+  currentPage = cur === 'map' ? 0 : cur === 'plan' ? 1 : cur === 'cdu' ? 2 : 0;
+
+  // 조작부 폭에 따라 REC 버튼을 세울지부터 정한다 — 조작부 높이가 정해져야
+  // 계기 높이가 정해진다(14-navaid.js fitPfdRecBtn). 창이 바뀌어 조작부가
+  // 이제야 보이는 참이라, 여기서 한 번 더 재야 제 폭으로 잡힌다.
+  requestAnimationFrame(() => {
+    try { if (typeof fitPfdRecBtn === 'function') fitPfdRecBtn(); } catch (e) { _swallow(e); }
+    resizePFD(); drawPFD(); scaleCdu();
+  });
+  setTimeout(() => {
+    try { leafMap.invalidateSize(); } catch(e) { _swallow(e); }
+    try { if (_ml3d) _ml3d.resize(); } catch(e) { _swallow(e); }
+    scaleCdu();
+  }, 60);
+}
+
+// 레거시 래퍼 — 기존 호출부(CDU 버튼 등) 호환
+function setPage(n) { setSolo(['map', 'plan', 'cdu'][n] || 'map'); }
+
+
+// CDU 홈의 MAP 버튼 — MAP 창으로 갈아 끼운다.
+function cduOpenMap() { setSolo('map'); }
+
+
+// ══════════════════════════════════════════════════════
+// RULER — 지도에서 두 점 이상을 찍어 거리·방위 측정
+// ══════════════════════════════════════════════════════
+let _rulerOn = false, _rulerPts = [], _rulerLayer = null;
+// RULER_VAR(자기편차)는 HOVER PAGE 판독에서도 쓰이므로 D2R 옆(상단)에 선언한다.
+
+function toggleRuler() {
+  _rulerOn = !_rulerOn;
+  const b = document.getElementById('map-ruler-btn');
+  if (b) b.classList.toggle('ruler-active', _rulerOn);
+  if (_rulerOn) {
+    leafMap.on('click', _rulerClick);
+    try { leafMap.getContainer().style.cursor = 'crosshair'; } catch(e) { _swallow(e); }
+    _rulerRender();
+  } else {
+    leafMap.off('click', _rulerClick);
+    try { leafMap.getContainer().style.cursor = ''; } catch(e) { _swallow(e); }
+    _rulerClearAll();
+  }
+}
+function _rulerClick(e) { _rulerPts.push([e.latlng.lat, e.latlng.lng]); _rulerRender(); }
+function _rulerUndo() { _rulerPts.pop(); _rulerRender(); }
+function _rulerReset() { _rulerPts = []; _rulerRender(); }
+function _rulerClearAll() {
+  _rulerPts = [];
+  if (_rulerLayer) { try { leafMap.removeLayer(_rulerLayer); } catch(e) { _swallow(e); } _rulerLayer = null; }
+  const el = document.getElementById('ruler-readout');
+  if (el) el.style.display = 'none';
+}
+function _rulerRender() {
+  if (_rulerLayer) { try { leafMap.removeLayer(_rulerLayer); } catch(e) { _swallow(e); } _rulerLayer = null; }
+  const g = L.layerGroup();
+  const P = _rulerPts;
+  // 점 표시
+  P.forEach((p, i) => {
+    L.circleMarker(p, { radius: 4, color: '#ffd54f', weight: 2, fillColor: '#000', fillOpacity: 1, interactive: false }).addTo(g);
+    if (i === 0) L.marker(p, { interactive: false, icon: L.divIcon({ className:'', iconSize:[0,0],
+      html:`<div style="transform:translate(6px,-16px);color:#ffd54f;font-size:10px;font-weight:bold;text-shadow:1px 1px 2px #000;">START</div>` }) }).addTo(g);
+  });
+  let total = 0;
+  for (let i = 1; i < P.length; i++) {
+    const a = P[i-1], b = P[i];
+    const d = distance(a[0], a[1], b[0], b[1]);
+    const brg = bearing(a[0], a[1], b[0], b[1]);
+    total += d;
+    L.polyline([a, b], { color: '#ffd54f', weight: 2, opacity: 0.95, dashArray: '6 4', interactive: false }).addTo(g);
+    // 구간 라벨(중점)
+    const mid = [(a[0]+b[0])/2, (a[1]+b[1])/2];
+    L.marker(mid, { interactive: false, icon: L.divIcon({ className:'', iconSize:[0,0],
+      html:`<div style="transform:translate(-50%,-50%);background:rgba(8,10,14,0.85);border:1px solid #ffd54f88;border-radius:3px;` +
+           `padding:1px 4px;color:#ffd54f;font-size:10px;font-weight:bold;white-space:nowrap;">` +
+           `${fmtA(toMag(brg))}° · ${d.toFixed(1)}NM</div>` }) }).addTo(g);
+  }
+  _rulerLayer = g.addTo(leafMap);
+
+  // 판독창
+  const el = document.getElementById('ruler-readout');
+  if (!el) return;
+  if (!_rulerOn) { el.style.display = 'none'; return; }
+  const R = (l, v) => `<div class="rr-row"><span class="rr-lbl">${l}</span><span class="rr-val">${v}</span></div>`;
+  let html = '';
+  if (P.length < 2) {
+    html = `<div style="color:#8a9aa8;font-size:10px;line-height:1.5;">지도를 탭해 점을 찍으세요.<br>두 점 이상이면 거리·방위가 표시됩니다.</div>`;
+  } else {
+    const a = P[P.length-2], b = P[P.length-1];
+    const legD = distance(a[0], a[1], b[0], b[1]);
+    const legB = bearing(a[0], a[1], b[0], b[1]);
+    const magB = ((Math.round(legB - RULER_VAR) % 360) + 360) % 360;
+    html = R('구간 방위', `${String(Math.round(legB)).padStart(3,'0')}°T / ${String(magB).padStart(3,'0')}°M`)
+         + R('구간 거리', `${legD.toFixed(2)} NM`)
+         + R('합계', `${total.toFixed(2)} NM · ${(total*1.852).toFixed(2)} km`);
+    if (P.length > 2) {
+      const dd = distance(P[0][0], P[0][1], b[0], b[1]);
+      html += R('직선(시작→끝)', `${dd.toFixed(2)} NM`);
+    }
+  }
+  html += `<div class="rr-btns"><button data-act="_rulerUndo">⟲ 취소</button>` +
+          `<button data-act="_rulerReset">↺ 초기화</button>` +
+          `<button data-act="toggleRuler">✕ 닫기</button></div>`;
+  el.innerHTML = html;
+  el.style.display = 'block';
+  appEmit('ruler:render', el, P, total);   // 소요 시간 · 기체에서(13-ops)
+}
+
+// 창 전환 뒤에 딸려 오는 일들 — 종전 updateSoloBtn 이 하던 자리다.
+// 분할이 없어져 '단독 ⇄ 분할' 버튼은 사라졌지만, 창이 바뀔 때마다 해야 하는
+// 일은 그대로 남는다(상단 탭 표시 갱신).
+function updateSoloBtn() {
+  try { if (typeof updateNavBar === 'function') updateNavBar(); } catch(e) { _swallow(e); }
+}
+
+// Flight Plan 하단 Home 버튼 — CDU 홈 화면으로 전환
+function fpGoCduHome() {
+  setSolo('cdu');
+  try { switchMode('HOME'); } catch(e) { _swallow(e); }
+}
+
+// PLAN 버튼 — Flight Plan 화면 열기
+function openFlightPlan() {
+  // 직전에 PROC(IFR) 등을 열어 fpMode가 남아있으면 플랜 목록으로 되돌림
+  try { fpMode = 'LIST'; fpRender(); } catch(e) { _swallow(e); }
+  setSolo('plan');
+}
+// Flight Plan 화면의 BACK — CDU(직전 화면)로 복귀
+function fpBackToCdu() { setSolo('cdu'); }
+// 표준 CDU 푸터: HOME · FULL/HALF · PLAN · BACK (+ 필요 시 Enter 등 extra)
+// backOnclick이 비어있으면 BACK 버튼은 생략(예: HOME 화면)
+// back 인자는 두 가지를 받는다.
+//   · 문자열 : 인라인 onclick 으로 그대로 넣는다(전역 함수만 가능).
+//   · 함수   : data-act 위임으로 실행한다. CDU 캡슐화 IIFE 안의 함수(clBack 등)는
+//             전역에 없어 인라인 onclick 으로는 "not defined" 가 나므로 이쪽을 써야 한다.
+let _cduBackFn = null;
+function cduFooter(back, extra) {
+  // FULL/HALF 자리는 없앴다 — 화면은 늘 하나뿐이라 오갈 곳이 없다
+  let h = `<div class="nav-btn" data-act="switchMode" data-arg='["HOME"]'><span>🏠</span>홈</div>`
+        + `<div class="nav-btn" data-act="switchMode" data-arg='["SETTINGS"]'><span>⚙</span>설정</div>`;
+  if (extra) h += extra;
+  // BACK은 항상 제일 우측
+  if (typeof back === 'function') {
+    _cduBackFn = back;
+    h += `<div class="nav-btn" data-act="cduBack"><span>↩</span>뒤로</div>`;
+  } else if (back) {
+    h += `<div class="nav-btn" onclick="${back}"><span>↩</span>뒤로</div>`;
+  }
+  return h;
+}
+
+// ══════════════════════════════════════════════════════
+// 화면 전환 — 한 번에 한 창
+// ══════════════════════════════════════════════════════
+// 분할이 없으므로 '단독' 이라는 별도 상태가 없다. 늘 한 창만 떠 있고,
+// setSolo(screen) 이 그 창을 갈아 끼운다. _soloActive 는 늘 참이다 —
+// 옛 호출부가 이 값을 보고 갈래를 나누던 자리가 아직 남아 있어 그대로 둔다.
+const _soloActive = true;
+let _soloCurrent = 'map';
+
+// ── 나눠 보기 — 태블릿을 가로로 눕혔을 때만 ─────────────────────────
+// 폰·세로 화면은 종전처럼 한 창이다(계기가 손바닥만 해지지 않게). 폭 900px 이상의
+// 가로 화면에서 ◫ 를 켜면 왼쪽에 지도·PFD, 오른쪽에 PLAN·CDU 를 나란히 둔다.
+// 탭을 누르면 그 창이 자기 쪽 칸에 들어간다. 세로로 돌리면 저절로 한 창으로 돌아간다.
+const SPLIT_MIN_W = 900;
+let splitOn = false;
+try { splitOn = localStorage.getItem('splitView') === '1'; } catch (e) { _swallow(e); }
+let _splitLeft = 'map', _splitRight = 'plan';
+function splitAvailable() { return window.innerWidth >= SPLIT_MIN_W && window.innerWidth > window.innerHeight; }
+function splitActive() { return splitOn && splitAvailable(); }
+function toggleSplitView(force) {
+  splitOn = (typeof force === 'boolean') ? force : !splitOn;
+  try { localStorage.setItem('splitView', splitOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  setSolo(_soloCurrent || 'map');
+  try { if (typeof fitAppViewport === 'function') fitAppViewport(); } catch (e) { _swallow(e); }
+}
+
+function setSolo(screen) {
+  _soloCurrent = screen;
+  if (screen === 'pfd' || screen === 'map') _splitLeft = screen; else if (screen === 'cdu' || screen === 'plan') _splitRight = screen;
+  const leftPanel  = document.getElementById('left-panel');
+  const rightPanel = document.getElementById('right-panel');
+  if (!leftPanel || !rightPanel) return;
+  const split = splitActive();
+  document.body.classList.toggle('split-mode', split);
+  if (split) {
+    [leftPanel, rightPanel].forEach(p => { p.style.display = ''; p.classList.add('solo-panel-visible'); });
+    document.body.classList.add('solo-mode');
+    applyPanels();
+    void leftPanel.offsetHeight;
+    try { resizePFD(); } catch (e) { _swallow(e); }
+    setTimeout(() => { try { leafMap.invalidateSize(); } catch (e) { _swallow(e); } try { scaleCdu(); } catch (e) { _swallow(e); } }, 80);
+    updateSoloBtn();
+    _refreshCduFooters();
+    try { simWake(); } catch (e) { _swallow(e); }
+    return;
+  }
+
+  // PFD·MAP 은 좌측 패널, CDU·PLAN 은 우측 패널에 들어 있다. 쓰는 쪽만 펴고
+  // 나머지는 접는다(마크업이 그렇게 짜여 있을 뿐, 나란히 보이는 일은 없다).
+  const useRight = (screen === 'cdu' || screen === 'plan');
+  const show = useRight ? rightPanel : leftPanel;
+  const hide = useRight ? leftPanel  : rightPanel;
+  hide.classList.remove('solo-panel-visible');
+  hide.style.display = 'none';
+  show.style.display = '';
+  show.classList.add('solo-panel-visible');
+  document.body.classList.add('solo-mode');
+
+  applyPanels();
+
+  if (screen === 'pfd') {
+    void leftPanel.offsetHeight;
+    resizePFD();
+  } else if (screen === 'map') {
+    setTimeout(() => { try { leafMap.invalidateSize(); } catch (e) { _swallow(e); } }, 80);
+  } else {
+    setTimeout(() => { try { scaleCdu(); } catch (e) { _swallow(e); } }, 80);
+  }
+  updateSoloBtn();
+  _refreshCduFooters();
+  try { if (screen === 'pfd') simWake(); } catch (e) { _swallow(e); }
+}
+
+// 창이 바뀌면 CDU·Flight Plan 푸터를 다시 그린다
+function _refreshCduFooters() {
+  try { renderCduContent(); } catch (e) { _swallow(e); }
+  try { if (typeof fpRender === 'function') fpRender(); } catch (e) { _swallow(e); }
+}
+
