@@ -1,8 +1,14 @@
 # SkyCompass(배포판) — Claude 작업 지침
 
-이 저장소는 **SkyCompass 배포판**이다. 개발판은 `thdenfl-source/Map`이며, 기능은 보통 Map에서 먼저 만들고 이곳으로 옮긴다.
+이 저장소는 **SkyCompass 배포판**이다. 개발판은 `thdenfl-source/Map`이며, 두 저장소의 앱 코드는 같게 유지한다.
 
 ## 항상 따를 규칙
+
+### 개발판(Map)과 함께 PR 만들기
+- 앱을 고치는 작업은 **배포판(sky-compass)과 개발판(Map) 두 저장소에 같은 변경을 넣고 PR을 하나씩 함께 만든다.**
+- 한쪽에서 먼저 고치고 테스트한 뒤, 같은 변경을 다른 쪽에 옮겨(`git diff | git apply`) 그쪽 테스트도 돌린다.
+- Map 쪽 규칙(브랜치 `claude/keen-darwin-9c4ek`, 캐시 `navaid-app-`, 중계 순서, 설치 ID `/Map/` 등)은 Map 저장소의 `CLAUDE.md`를 따른다.
+- 사용자에게 알릴 때는 두 PR 링크를 함께 준다.
 
 ### 작업 단위 완료 시 Push + PR 생성
 **하나의 작업 단위(기능/수정 요청)가 끝났을 때** 아래 순서를 실행한다.
