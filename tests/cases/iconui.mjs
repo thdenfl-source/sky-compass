@@ -128,7 +128,7 @@ export async function run(page, t) {
   });
   t.ok(!tab.svg && tab.fs.length === 1, `창 탭 · AHRS · GPS 는 그림 없이 글자만 · 같은 크기 (${tab.fs})`);
   t.ok(tab.col.join() === 'rgb(255, 255, 255)' && tab.bg.join() === 'rgb(0, 0, 0)', `꺼진 것은 검은 바탕 · 흰 글자로 통일 (${tab.col} · ${tab.bg})`);
-  t.ok(/0, 224, 122/.test(tab.gLine) && tab.gCol === 'rgb(0, 0, 0)', `GPS 가 켜지면 테두리 안이 초록 · 글자는 검정 (${tab.gLine} · ${tab.gCol})`);
+  t.ok(/0, 204, 68/.test(tab.gLine) && tab.gCol === 'rgb(0, 0, 0)', `GPS 가 켜지면 테두리 안이 초록 · 글자는 검정 (${tab.gLine} · ${tab.gCol})`);
   t.eq(tab.split, 'split', '나눠 보기는 아이콘 그대로');
   t.ok(tab.reload === 'refresh' && /새로고침/.test(tab.reloadLbl), '⟳ 는 새로고침 아이콘 · 이름표');
 

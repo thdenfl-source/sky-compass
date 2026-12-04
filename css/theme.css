@@ -55,12 +55,12 @@ body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: 
 #phone-bar button::before {
   content: ''; position: absolute; inset: 5px 4px; z-index: -1; border: 1.5px solid #fff; border-radius: 8px;
   background: transparent; pointer-events: none; }
-/* 지금 창 · 켜진 센서 · 나눠 보기 켜짐 — 밑줄 대신 테두리 안을 초록으로 채운다(글자 · 그림은 검정) */
+/* 지금 창 · 켜진 센서 · 나눠 보기 켜짐 — 밑줄 대신 테두리 안을 초록(NO2 바늘색 #00cc44)으로 채운다(글자 · 그림은 검정) */
 #phone-bar button[data-nav].active, #phone-bar #phone-ahrs-btn.on, #phone-bar #phone-gps-btn.active, #phone-bar #phone-split-btn.active,
 body.phone-mode.tabs-bottom #phone-bar button[data-nav].active, body.phone-mode.tabs-bottom #phone-bar #phone-ahrs-btn.on,
 body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none !important; }
 #phone-bar button[data-nav].active::before, #phone-bar #phone-ahrs-btn.on::before,
-#phone-bar #phone-gps-btn.active::before, #phone-bar #phone-split-btn.active::before { background: #00e07a; border-color: #00e07a; }
+#phone-bar #phone-gps-btn.active::before, #phone-bar #phone-split-btn.active::before { background: #00cc44; border-color: #00cc44; }   /* PFD NO2(BRG2) 바늘과 같은 초록 */
 #phone-bar button[data-nav].active::after { content: none; }
 #phone-bar button[data-nav].active, #phone-bar button[data-nav].active .tab-t,
 #phone-bar #phone-ahrs-btn.on, #phone-bar #phone-ahrs-btn.on .tab-t,
