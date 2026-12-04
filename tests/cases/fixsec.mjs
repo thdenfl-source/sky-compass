@@ -396,7 +396,7 @@ export async function run(page, t) {
   t.ok(hit.ratio >= 4.5, `OBS · SUSP 꺼짐 글자 대비 4.5:1 이상 (${hit.ratio}:1)`);
 
   // ══ 6 · 10 · 11. 글 ═══════════════════════════════════════════════════
-  const all = ['privacy.html', 'terms.html', 'README.md', ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)];
+  const all = ['privacy.html', 'terms.html', 'README.md'].filter(f => fs.existsSync(path.join(ROOT, f))).concat([...fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f)]);
   const old = all.filter(f => /동반 (비행 )?(위치 )?공유/.test(read(f)));
   t.ok(old.length === 0, `옛 이름 '동반 비행 공유' 가 남지 않았다${old.length ? ' — ' + old.join(', ') : ''}`);
   const share = read('js/21-share.js');

@@ -120,10 +120,12 @@ async function runSw(t) {
   {
     // 활성화 — 이 앱의 옛 캐시만 지운다
     const sw = makeSw(srcFull, async () => mkRes(200, 'x'));
-    await sw.caches.open('skycompass-app-v1'); await sw.caches.open('navaid-tiles'); await sw.caches.open('navaid-app-v9'); await sw.caches.open(CACHE);
+    // 배포판은 skycompass-app- · 개발판(Map)은 navaid-app- — 제 이름의 옛 캐시만 지우고 다른 앱 것은 둔다
+    const OWN = CACHE.replace(/v\d+$/, ''), OTHER = OWN === 'skycompass-app-' ? 'navaid-app-' : 'skycompass-app-';
+    await sw.caches.open(OWN + 'v1'); await sw.caches.open('navaid-tiles'); await sw.caches.open(OTHER + 'v9'); await sw.caches.open(CACHE);
     const ev = { waitUntil(p) { this.p = p; } };
     await sw.fire('activate', ev); await ev.p;
-    t.eq((await sw.caches.keys()).filter(k => k !== 'navaid-meta').sort().join(','), [CACHE, 'navaid-app-v9', 'navaid-tiles'].sort().join(','), '활성화: 이 앱의 옛 앱 캐시만 지운다');
+    t.eq((await sw.caches.keys()).filter(k => k !== 'navaid-meta').sort().join(','), [CACHE, OTHER + 'v9', 'navaid-tiles'].sort().join(','), '활성화: 이 앱의 옛 앱 캐시만 지운다');
   }
 
   // ── 앱 파일 ──
@@ -225,11 +227,11 @@ export async function run(page, t) {
     Date.now = () => realNow() + off;
     window.fetch = async u => {
       seen.push(String(u));
-      if (String(u).includes('/sky-compass/') && String(u).includes('a.json')) return new Response('nf', { status: 404 });
+      if (String(u).includes('/' + DATA_RELAY_REPOS[0] + '/') && String(u).includes('a.json')) return new Response('nf', { status: 404 });
       return new Response('{"ok":1}', { status: 200 });
     };
     const out = {};
-    const go = async f => { seen.length = 0; await relayFetch('fix-data', f, {}); return seen.map(u => /\/Map\//.test(u) ? 'M' : 'S').join(''); };
+    const go = async f => { seen.length = 0; await relayFetch('fix-data', f, {}); return seen.map(u => u.includes('/' + DATA_RELAY_REPOS[0] + '/') ? 'S' : 'M').join(''); };   // S = 이 저장소 · M = 다른 저장소
     try {
       out.a1 = await go('a.json');        // S(404) → M
       out.a2 = await go('a.json');        // 기억 — M 부터
