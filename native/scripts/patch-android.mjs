@@ -58,4 +58,31 @@ fs.writeFileSync(path.join(dr, 'ic_tracking.xml'), `<vector xmlns:android="http:
     <path android:fillColor="#FFFFFFFF" android:pathData="M12,2L17,20L12,16L7,20Z"/>
 </vector>
 `);
-console.log('AndroidManifest · strings.xml · SDK · 버전을 고쳤습니다' + (add ? ` (+ ${PERMS.length} 권한)` : '') + ` — ${ver.name} (${ver.code})`);
+// 앱 아이콘 — 웹앱 링크 아이콘과 같은 그림(native/res/android, make-icons.py 가 만든다).
+// Capacitor 기본 아이콘(파란 로고)을 덮어쓰고, 적응형 아이콘은 같은 바탕색 위에 그 그림을 얹는다.
+const RES = path.resolve(here, '..', 'res', 'android');
+const resOut = path.join(AND, 'res');
+let nIcon = 0;
+if (fs.existsSync(RES)) {
+  for (const d of fs.readdirSync(RES)) {
+    fs.mkdirSync(path.join(resOut, d), { recursive: true });
+    for (const f of fs.readdirSync(path.join(RES, d))) { fs.copyFileSync(path.join(RES, d, f), path.join(resOut, d, f)); nIcon++; }
+  }
+  const any = path.join(resOut, 'mipmap-anydpi-v26');
+  fs.mkdirSync(any, { recursive: true });
+  const adaptive = `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>
+`;
+  fs.writeFileSync(path.join(any, 'ic_launcher.xml'), adaptive);
+  fs.writeFileSync(path.join(any, 'ic_launcher_round.xml'), adaptive);
+  fs.mkdirSync(path.join(resOut, 'values'), { recursive: true });
+  fs.writeFileSync(path.join(resOut, 'values', 'ic_launcher_background.xml'), `<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#05090D</color>
+</resources>
+`);
+}
+console.log((nIcon ? `아이콘 ${nIcon}장 · ` : '') + 'AndroidManifest · strings.xml · SDK · 버전을 고쳤습니다' + (add ? ` (+ ${PERMS.length} 권한)` : '') + ` — ${ver.name} (${ver.code})`);

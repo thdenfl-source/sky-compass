@@ -196,17 +196,12 @@ function errRepPreview() {
   return rows.length;
 }
 
-// 안드로이드 설치형 앱(APK) — 앱을 고쳐 main 에 들어갈 때마다 저절로 만들어 늘 같은 주소에 둔다(.github/workflows/android.yml)
-const APK_URL = 'https://github.com/thdenfl-source/sky-compass/releases/download/android-latest/SkyCompass.apk';
-function apkDownload() { uiOpenExternal(APK_URL); }
 SET_TOGGLES.errRep = () => { errRepToggle().then(() => { try { if (window.currentMode === 'SETTINGS') switchMode('SETTINGS'); } catch (e) { _swallow(e); } }); return errRepOn; };
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) =>
-  ACT(act('apkDownload'), (typeof nativeOn === 'function' && nativeOn()) ? '안드로이드 앱 — 새 버전 받기' : '안드로이드 앱(APK) 받기',
-    '웹앱과 같은 최신 버전의 설치형 앱(화면이 꺼져도 위치 기록 · Wi-Fi 수신기). 받은 파일을 열어 설치 — 덮어 설치하면 기록은 그대로') +
   ACT(act('devCheckOpen'), `기기 점검 · 버전 ${APP_VERSION}`, '위치 권한 · GPS · 센서 · 화면 꺼짐 막기 · 저장 · 연결이 이 기기에서 되는지 — 보고서 복사') +
   TOG('errRep', '오류 보고 보내기(익명)', `앱 오류가 나면 오류 문장만 개발자에게 — 위치 · 숫자는 지우고, 하루 ${ERR_DAY_MAX}건까지. 기본 꺼짐`, errRepOn) +
   ACT(act('errRepPreview'), '오류 보고 — 보내는 내용 보기', '켜기 전에 무엇이 가는지 봅니다') });
-appRegister({ devCheckOpen, devCheckGps, devCheckCopy, errRepPreview, apkDownload });
+appRegister({ devCheckOpen, devCheckGps, devCheckCopy, errRepPreview });
 
 (function checkCss() {
   const st = document.createElement('style');

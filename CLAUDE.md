@@ -10,6 +10,8 @@
 1. 변경 파일을 `git add` → `git commit`(의미 있는 단위로 커밋)
 2. `git push -u origin claude/gps-navigation-aid-jbg2sl`
 3. PR 생성(REST): `gh api repos/thdenfl-source/sky-compass/pulls -f title=… -f head=claude/gps-navigation-aid-jbg2sl -f base=main -F body=@파일`
+   - 앱 파일을 고친 PR이면 Actions('안드로이드 APK')가 그 PR의 APK를 Artifacts로 만든다. 끝나면 받아(`gh api …/actions/artifacts/{id}/zip`) 풀어서 `SkyCompass.apk`를 **사용자에게 파일로 건넨다.**
+   - APK를 Release · 공개 주소 · 앱 안 받기 단추로 **배포하지 않는다**(사용자가 원하지 않는다).
 4. **PR 머지는 사용자가 직접 GitHub에서 한다. Claude는 절대 머지하지 않는다.**
    - 사용자가 GitHub에서 머지하면 Actions가 정상 트리거되고 GitHub Pages에 배포된다.
    - Claude가 API로 머지하면 Actions가 트리거되지 않아 사이트에 반영되지 않는다.
