@@ -262,12 +262,14 @@ function divertTo(ident, lat, lon) {
   S.wps = [{ ident: 'PPOS', lat: S.lat, lon: S.lon }, { ident: String(ident).slice(0, 12), lat, lon }];
   S.awp = 1; S.fwp = -1; S.dtoLive = true;
   try { if (typeof obsOn === 'undefined' || !obsOn) S.crs = bearing(S.lat, S.lon, lat, lon); } catch (e) { _swallow(e); }
+  try { if (typeof dtoMarkOrigin === 'function') dtoMarkOrigin(); } catch (e) { _swallow(e); }
   updateWpMarkers(); updateNav();
   try { _fplPersist(); fpRender(); } catch (e) { _swallow(e); }
   try { leafMap.closePopup(); } catch (e) { _swallow(e); }
   const d = distance(S.lat, S.lon, lat, lon), gs = _flGsKt() > 20 ? _flGsKt() : (typeof fpPlanKt === 'function' ? fpPlanKt() : 90);
   const min = d / gs * 60;
   let fuel = '';
+  // 도착 연료 — fpFuel().fob 는 넣은 양이 아니라 '지금 실린 양'(비행 중 쓴 만큼 뺀 값)이다
   try { const F = fpFuel(); if (F) { const left = F.fob - F.burn * min / 60; fuel = ` · 도착 연료 ${Math.round(left)} ${F.unit}${left < F.burn * F.reserveMin / 60 ? ' ⚠예비 부족' : ''}`; } } catch (e) { _swallow(e); }
   const msg = `↪ 회항 ${ident} · ${_op3(toMag(bearing(S.lat, S.lon, lat, lon)))}° ${uDist(d)} · ${_opDur(min)}${fuel}`;
   const undo = () => { if (typeof _reRestore === 'function') _reRestore(snap); else { S.wps = snap.wps; S.awp = snap.awp; S.fwp = snap.fwp; updateWpMarkers(); updateNav(); } uiToast('원래 계획으로 되돌렸습니다'); };
