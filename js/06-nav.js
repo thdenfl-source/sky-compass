@@ -584,7 +584,7 @@ function fpPlanWind() {
   return null;
 }
 function fpFuel() {
-  try { const f = JSON.parse(localStorage.getItem('fplFuel') || 'null'); if (f && +f.fob > 0 && +f.burn > 0) return { fob: +f.fob, burn: +f.burn, reserveMin: +f.reserveMin || 30, unit: f.unit || 'L' }; }
+  try { const f = JSON.parse(localStorage.getItem('fplFuel') || 'null'); if (f && +f.fob > 0 && +f.burn > 0) return { fob: +f.fob, burn: +f.burn, reserveMin: +f.reserveMin || 30, unit: typeof fuelUnitNorm === 'function' ? fuelUnitNorm(f.unit) : (f.unit || 'L') }; }
   catch (e) { _swallow(e); }
   return null;
 }
@@ -614,13 +614,13 @@ async function fpSetFuel() {
   // 내 기체(18-design)에 소모 · 예비 · 단위를 넣어 두었으면 실린 양만 넣으면 된다
   let ac = null; try { ac = typeof dsAircraft === 'function' ? dsAircraft() : null; } catch (e) { _swallow(e); }
   const def = cur ? `${cur.fob}/${cur.burn}/${cur.reserveMin}/${cur.unit}` : ac && ac.burn ? `/${ac.burn}/${ac.reserve}/${ac.unit}` : '';
-  const v = await uiPrompt('연료 — 지금 실린 양 / 시간당 소모 / 예비(분) / 단위\n예: 400/180/30/L  · 지우려면 0' +
+  const v = await uiPrompt('연료 — 지금 실린 양 / 시간당 소모 / 예비(분) / 단위(lb 또는 L)\n예: 400/180/30/L  · 지우려면 0' +
     (!cur && ac && ac.burn ? `\n(내 기체 값이 들어 있습니다 — 맨 앞에 지금 실린 양만 넣으세요)` : ''), def, { numeric: false });
   if (v === null) return;
   const p = String(v).split(/[\/ ,]+/).map(x => x.trim()).filter(Boolean);
   const fob = parseFloat(p[0]), burn = parseFloat(p[1]);
   if (!(fob > 0) || !(burn > 0)) { try { localStorage.removeItem('fplFuel'); } catch (e) { _swallow(e); } fpRender(); return; }
-  const f = { fob, burn, reserveMin: parseFloat(p[2]) > 0 ? parseFloat(p[2]) : 30, unit: (p[3] || 'L').slice(0, 4), at: Date.now() };
+  const f = { fob, burn, reserveMin: parseFloat(p[2]) > 0 ? parseFloat(p[2]) : 30, unit: typeof fuelUnitNorm === 'function' ? fuelUnitNorm(p[3] || (ac && ac.unit)) : (p[3] || 'L').slice(0, 4), at: Date.now() };
   try { localStorage.setItem('fplFuel', JSON.stringify(f)); } catch (e) { _swallow(e); }
   fpRender();
 }

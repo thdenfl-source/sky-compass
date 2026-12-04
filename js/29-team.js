@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════════════
-//  29-team — 편대 · 동반 비행 위치 공유(암호화 중계)
+//  29-team — 편대 · 비행 위치 공유(암호화 중계)
 // ══════════════════════════════════════════════════════════════════
 // 팀 QR(팀 열쇠)을 나눈 기기끼리만 서로의 위치를 본다. QR 동기화(24-sync)와 같은 길:
 //   · 위치를 팀 열쇠로 암호화(AES-GCM)해 공개 중계(ntfy.sh)의 팀 주제에 올린다 — 중계는 내용을 볼 수 없다
@@ -160,7 +160,7 @@ appEvery('teamDraw', 5000, () => { if (TEAM.members.size) _teamDraw(); }, { visu
 // ── 화면 ───────────────────────────────────────────────────────────
 function teamOpen() {
   if (!TEAM.id) {
-    uiSheetOpen('team', '동반 비행 위치 공유', `<div class="sh-sub">같은 팀 QR 을 가진 기기끼리 서로의 위치를 지도에 봅니다(편대 · 동반 비행 · 지상 지원).</div>` +
+    uiSheetOpen('team', '비행 위치 공유', `<div class="sh-sub">같은 팀 QR 을 가진 기기끼리 서로의 위치를 지도에 봅니다(편대 · 동반 비행 · 지상 지원).</div>` +
       `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block primary" ${act('teamCreate')}>팀 만들기</div><div class="ui-btn block" ${act('qrScanStart')}>팀 QR 비추기(합류)</div></div>` +
       `<div class="rm-note">위치는 팀 열쇠로 암호화해 공개 중계(ntfy.sh)를 거칩니다. 중계가 늦거나 끊길 수 있어 참고용입니다 — 보는 눈과 무선 교신을 대신하지 않습니다.</div>`);
     return;
@@ -168,7 +168,7 @@ function teamOpen() {
   let svg = ''; try { svg = qrSvg(teamUrl(), 4); } catch (e) { _swallow(e); }
   const now = Date.now();
   const mem = [...TEAM.members.values()].sort((a, b) => b.t - a.t);
-  uiSheetOpen('team', '동반 비행 위치 공유', `<div class="sy-qr">${svg}</div>` +
+  uiSheetOpen('team', '비행 위치 공유', `<div class="sy-qr">${svg}</div>` +
     `<div class="sh-sub">함께 날 사람이 이 QR 을 비추면 팀에 들어옵니다(카메라 앱으로 비춰도 됩니다). QR 을 팀 밖에 보이지 마세요.</div>` +
     `<div class="tm-st ${TEAM.on ? 'on' : ''}">${TEAM.on ? `● 공유 중 — ${escHtml(teamCallsign())}${typeof gpsMode !== 'undefined' && gpsMode ? '' : ' · GPS 가 꺼져 있어 보내지 않음'}` : TEAM.view ? '공유 꺼짐 — 팀원 위치만 봅니다' : '공유 · 보기 꺼짐'}${TEAM.err ? ` · ${TEAM.err}` : ''}</div>` +
     (mem.length ? mem.map(m => `<div class="tm-row"><b>${escHtml(m.name)}</b><span>${distance(S.lat, S.lon, m.lat, m.lon).toFixed(1)}NM · ${(m.alt || 0).toLocaleString()}ft · ${Math.round((now - m.t) / 1000)}초 전</span></div>`).join('')
@@ -188,7 +188,7 @@ function teamCheckHash() {
 setTimeout(teamCheckHash, 1500);
 window.addEventListener('hashchange', teamCheckHash);
 
-_SETTINGS_EXTRA.push({ grp: 'nav', fn: (TOG, ACT) => ACT(act('teamOpen'), '동반 비행 위치 공유', TEAM.id ? (TEAM.on ? `공유 중 · 팀원 ${TEAM.members.size}명` : `팀 있음 · 공유 꺼짐`) : '팀 QR 을 나눈 기기끼리 서로의 위치를 지도에(암호화 중계)') });
+_SETTINGS_EXTRA.push({ grp: 'nav', fn: (TOG, ACT) => ACT(act('teamOpen'), '비행 위치 공유', TEAM.id ? (TEAM.on ? `공유 중 · 팀원 ${TEAM.members.size}명` : `팀 있음 · 공유 꺼짐`) : '팀 QR 을 나눈 기기끼리 서로의 위치를 지도에(암호화 중계)') });
 appRegister({ teamOpen, teamCreate, teamStart, teamStop, teamLeave, teamNameSet, teamViewToggle });
 
 (function teamCss() {

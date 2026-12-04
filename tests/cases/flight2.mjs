@@ -1,4 +1,4 @@
-// 다시 보기 그래프 · 3D · 출발 시각 경로 예보 · 동반 비행 위치 공유(13-logbook · 29-fcst · 29-team)
+// 다시 보기 그래프 · 3D · 출발 시각 경로 예보 · 비행 위치 공유(13-logbook · 29-fcst · 29-team)
 export const name = '다시 보기 · 경로 예보 · 동반 공유';
 
 export async function run(page, t) {
@@ -59,7 +59,7 @@ export async function run(page, t) {
   t.ok(fc.far === null, '예보 범위 밖은 비운다');
   t.ok(fc.entry, 'PLAN 목록에 "출발 시각 경로 예보"');
 
-  // ── 동반 비행 위치 공유 ──
+  // ── 비행 위치 공유 ──
   const tm = await page.evaluate(async () => {
     localStorage.removeItem('teamCfg'); Object.assign(TEAM, { id: '', key: '', on: false }); TEAM.members.clear();
     const url = teamCreate();

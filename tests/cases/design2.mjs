@@ -163,6 +163,28 @@ export async function run(page, t) {
   });
   t.ok(ac.kt === 140 && ac.prof.name === 'AW139' && ac.prof.burn === 500, '내 기체 — 계획 속도가 PLAN 에 그대로');
   t.eq(ac.def, '/500/30/L', 'PLAN 연료 넣기는 내 기체 값이 미리 들어 있어 실린 양만 넣는다');
+  // 연료 단위 — 파운드 · 리터 고르기(설정 · 처음 설정), 바꾸면 양도 바꾼다(Jet A-1 0.8kg/L)
+  const fu = await page.evaluate(async () => {
+    localStorage.setItem('dsAircraft', JSON.stringify({ name: 'AW139', tas: 140, burn: 500, reserve: 30, unit: 'L' }));
+    localStorage.setItem('fplFuel', JSON.stringify({ fob: 1000, burn: 500, reserveMin: 30, unit: 'L' }));
+    switchMode('SETTINGS');
+    const chips = [...document.querySelectorAll('#mainContentArea [data-act="dsFuelUnitSet"]')].map(b => b.textContent + (b.classList.contains('on') ? '*' : ''));
+    document.querySelector('#mainContentArea [data-act="dsFuelUnitSet"][data-arg*="lb"]').click();
+    await new Promise(r => setTimeout(r, 50));
+    const lb = dsAircraft(), flb = fpFuel();
+    const onLb = [...document.querySelectorAll('#mainContentArea [data-act="dsFuelUnitSet"].on')].map(b => b.textContent);
+    dsFuelUnitSet('L'); const back = dsAircraft(), fback = fpFuel();
+    dsSetupOpen(); await new Promise(r => setTimeout(r, 30));
+    const setup = document.querySelectorAll('#ui-sheet [data-act="dsFuelUnitSet"]').length; uiSheetClose();
+    const norm = [fuelUnitNorm('lbs'), fuelUnitNorm('LB'), fuelUnitNorm('kg'), fuelUnitNorm('')];
+    localStorage.removeItem('dsAircraft'); localStorage.removeItem('fplFuel'); switchMode('HOME');
+    return { chips, lb, flb, onLb, back, fback, setup, norm };
+  });
+  t.ok(fu.chips.join() === '파운드(lb),리터(L)*' && fu.setup === 2, `연료 단위 고르기 — 설정 · 처음 설정 (${fu.chips})`);
+  t.ok(fu.lb.unit === 'lb' && fu.lb.burn === 882 && fu.flb.unit === 'lb' && fu.flb.fob === 1764 && fu.flb.burn === 882 && fu.onLb.join() === '파운드(lb)',
+    `리터 → 파운드: 소모 500L/h → ${fu.lb.burn}lb/h · 실린 1000L → ${fu.flb.fob}lb`);
+  t.ok(fu.back.unit === 'L' && fu.back.burn === 500 && fu.fback.fob === 1000, `파운드 → 리터로 되돌리면 원래 양 (${fu.back.burn} · ${fu.fback.fob})`);
+  t.eq(fu.norm.join(), 'lb,lb,L,L', '단위는 lb · L 둘 중 하나로');
 
   // ── 17. 처음 설정 ──────────────────────────────────────────────
   const su = await page.evaluate(async () => {

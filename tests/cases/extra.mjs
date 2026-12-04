@@ -156,23 +156,24 @@ export async function run(page, t) {
   t.ok(/비상 착륙 후보/.test(el.sec || ''), '브리핑 — 후보 수 · 후보 없는 구간');
   t.ok(el.marks >= 2, '지도 층 — 경로 후보 표시');
 
-  // ── 3. 새 버전 알림 · 바뀐 내용 ──────────────────────────────────
+  // ── 3. 새 버전 알림(바뀐 내용 창은 없앴다) ──────────────────────
   const up = await page.evaluate(async () => {
-    const l = whatsNewList(APP_CHANGES[2].id).length, l0 = whatsNewList('없는 것').length;
-    localStorage.setItem('chgSeen', JSON.stringify(APP_CHANGES[1].id)); localStorage.setItem('fplSave', '{}');
-    chgForce = true; const shown = whatsNewCheck(); chgForce = false;
-    const sh = document.querySelector('#ui-sheet[data-id="whatsnew"]'), txt = sh && sh.textContent;
-    uiSheetClose();
-    const again = whatsNewCheck();
+    localStorage.setItem('chgSeen', JSON.stringify('옛것')); localStorage.setItem('fplSave', '{}');
+    await new Promise(r => setTimeout(r, 2700));
+    const sheet = !!document.querySelector('#ui-sheet[data-id="whatsnew"]');
+    switchMode('SETTINGS'); const setTxt = document.getElementById('mainContentArea').textContent;
+    switchMode('XTRA'); const xtTxt = document.getElementById('mainContentArea').textContent;
+    switchMode('HOME');
     appUpdateReady();
     const bar = document.getElementById('upd-bar');
-    const r = { l, l0, shown, txt: txt && txt.slice(0, 40), again, bar: bar && bar.textContent };
+    const r = { gone: typeof whatsNewOpen === 'undefined' && typeof APP_CHANGES === 'undefined', sheet, inSet: /바뀐 내용/.test(setTxt), kbd: /키보드 단축키/.test(setTxt) || !!document.querySelector('[data-tog="kbd"]'), share: /비행 위치 공유/.test(setTxt) && !/동반 비행 위치 공유/.test(setTxt), inXt: /바뀐 내용/.test(xtTxt), bar: bar && bar.textContent };
     appUpdateLater();
     r.barGone = !document.getElementById('upd-bar');
     return r;
   });
-  t.ok(up.l === 2 && up.l0 === 1, '본 것 뒤의 바뀐 내용만 고른다');
-  t.ok(up.shown && /바뀐 내용|보강/.test(up.txt || '') && !up.again, '새로 열면 바뀐 내용을 한 번만 보여 준다');
+  t.ok(up.gone && !up.sheet && !up.inSet && !up.inXt, `바뀐 내용 창 · 설정 · 도우미 줄이 없다 (${JSON.stringify(up)})`);
+  t.ok(!up.kbd, '설정에 키보드 단축키 줄이 없다');
+  t.ok(up.share, '설정의 위치 공유 이름은 "비행 위치 공유"');
   t.ok(/새 버전/.test(up.bar || '') && up.barGone, '새 버전을 받으면 띠 — 다시 열기 · 나중에');
 
   // ── 13. 주기 점검 알림 ────────────────────────────────────────────

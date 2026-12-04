@@ -49,14 +49,9 @@ function fcpSync(which) {
 // ── 키보드 — 5/6: CRS 좌/우 1° ──
 // 키를 누르고 있으면 OS 키 반복으로 연속 조작. 입력창 포커스 중에는 무시.
 const _keyMap = { '5': ['crs', -1], '6': ['crs', 1] };
-// 물리 키보드 단축키(DeX·데스크톱에서 오작동 시 설정에서 끌 수 있음)
+// (설정의 '키보드 단축키' 켜고 끄기는 없앴다 — 전에 꺼 두었던 기기는 그대로 꺼져 있다)
 let kbdShortcuts = true;
 try { kbdShortcuts = localStorage.getItem('kbdShortcuts') !== '0'; } catch(e) { _swallow(e); }
-function toggleKbdShortcuts() {
-  kbdShortcuts = !kbdShortcuts;
-  try { localStorage.setItem('kbdShortcuts', kbdShortcuts ? '1' : '0'); } catch(e) { _swallow(e); }
-  stopAllHolds();
-}
 document.addEventListener('keydown', e => {
   if (!kbdShortcuts) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
