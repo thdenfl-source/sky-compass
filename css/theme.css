@@ -48,21 +48,24 @@ body { background: var(--c-bg); }
 body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: auto; top: 5px; }
 #phone-bar button[data-nav].active .tab-t { color: #fff; }
 #phone-bar button:active { background: #0d141b !important; }
-/* 위 탭 단추는 모두 노란 테두리 — 창(PFD · MAP · CDU) · 센서(AHRS · GPS) · 나눠 보기 · 새로고침.
-   칸 안쪽에 그려 탭 크기 · 줄 높이는 그대로다(::after 는 지금 창 막대가 쓴다). */
+/* 위 탭 단추는 모두 흰 테두리 — 창(PFD · MAP · CDU) · 센서(AHRS · GPS) · 나눠 보기 · 새로고침.
+   칸 안쪽에 그려 탭 크기 · 줄 높이는 그대로다. 단추마다 쌓임 맥락(isolation)을 만들어
+   테두리 상자(::before)를 글자 아래 · 검은 바탕 위에 둔다. */
+#phone-bar button { isolation: isolate; }
 #phone-bar button::before {
-  content: ''; position: absolute; inset: 5px 4px; border: 1.5px solid #ffd54f; border-radius: 8px;
-  pointer-events: none; }
-#phone-bar button[data-nav].active::after { bottom: 9px; }
-body.phone-mode.tabs-bottom #phone-bar button[data-nav].active::after { bottom: auto; top: 9px; }
-/* 켜진 센서(AHRS · GPS) 밑줄도 테두리 안으로 — 창 막대보다 넓고 빛 번짐 없이(모양으로 가른다) */
-#phone-bar #phone-ahrs-btn.on, #phone-bar #phone-gps-btn.active,
-body.phone-mode.tabs-bottom #phone-bar #phone-ahrs-btn.on, body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none !important; }
-#phone-bar #phone-ahrs-btn.on::after, #phone-bar #phone-gps-btn.active::after {
-  content: ''; position: absolute; left: 10px; right: 10px; bottom: 9px; height: 3px; border-radius: 2px;
-  background: #00e07a; pointer-events: none; }
-body.phone-mode.tabs-bottom #phone-bar #phone-ahrs-btn.on::after,
-body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active::after { bottom: auto; top: 9px; }
+  content: ''; position: absolute; inset: 5px 4px; z-index: -1; border: 1.5px solid #fff; border-radius: 8px;
+  background: transparent; pointer-events: none; }
+/* 지금 창 · 켜진 센서 · 나눠 보기 켜짐 — 밑줄 대신 테두리 안을 초록으로 채운다(글자 · 그림은 검정) */
+#phone-bar button[data-nav].active, #phone-bar #phone-ahrs-btn.on, #phone-bar #phone-gps-btn.active, #phone-bar #phone-split-btn.active,
+body.phone-mode.tabs-bottom #phone-bar button[data-nav].active, body.phone-mode.tabs-bottom #phone-bar #phone-ahrs-btn.on,
+body.phone-mode.tabs-bottom #phone-bar #phone-gps-btn.active { box-shadow: none !important; }
+#phone-bar button[data-nav].active::before, #phone-bar #phone-ahrs-btn.on::before,
+#phone-bar #phone-gps-btn.active::before, #phone-bar #phone-split-btn.active::before { background: #00e07a; border-color: #00e07a; }
+#phone-bar button[data-nav].active::after { content: none; }
+#phone-bar button[data-nav].active, #phone-bar button[data-nav].active .tab-t,
+#phone-bar #phone-ahrs-btn.on, #phone-bar #phone-ahrs-btn.on .tab-t,
+#phone-bar #phone-gps-btn.active, #phone-bar #phone-gps-btn.active .tab-t, #phone-bar #phone-split-btn.active { color: #000 !important; }
+#phone-bar #phone-ahrs-btn.on .tab-t::before, #phone-bar #phone-gps-btn.active .tab-t::before { background: #000 !important; box-shadow: none !important; }
 
 /* ── 공통 단추 ─────────────────────────────────────────────────── */
 .ui-btn {
