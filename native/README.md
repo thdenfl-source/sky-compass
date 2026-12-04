@@ -14,22 +14,24 @@
 
 바탕은 **Capacitor 8**입니다(안드로이드 대상 API 36). Google Play는 해마다 8월 말에 최소 대상 API를 올리므로, 출시 전에 Play Console의 요구를 확인하십시오. `scripts/patch-android.mjs`가 SDK 하한(minSdk 24 · compileSdk 36 · targetSdk 36)을 맞춥니다.
 
-## 설치용 APK 받기(가장 쉬운 길 — 저절로 만들어짐)
+## 설치용 APK 받기(PR 마다 파일로 — 공개 배포하지 않음)
 
-앱을 고쳐 main 에 머지할 때마다 GitHub Actions('안드로이드 APK')가 APK 를 새로 만듭니다. 만든 APK 는 늘 같은 주소에 올라갑니다.
+앱을 고친 PR을 만들 때마다 GitHub Actions('안드로이드 APK')가 APK를 새로 만듭니다.
 
-**https://github.com/thdenfl-source/sky-compass/releases/download/android-latest/SkyCompass.apk**
-
-- 앱 안에서는 **설정 → 앱 → 안드로이드 앱(APK) 받기**로 받습니다.
+- 만든 APK는 **공개 주소(Release)에 올리지 않습니다.** 앱 설정에도 받기 단추가 없습니다.
+- APK는 그 PR의 Actions 실행 화면 아래 **Artifacts**(`skycompass-…-apk`)에 14일 동안 있습니다.
+  - Claude가 PR을 만들면 이 파일을 받아 사용자에게 직접 건넵니다.
 - 휴대폰에서 받은 파일을 열어 설치합니다.
   - 처음 한 번은 "출처를 알 수 없는 앱" 설치를 허용해야 합니다.
 - 새 버전도 같은 방법으로 받아 **덮어 설치**합니다. 비행 기록 같은 앱 안 자료는 그대로 남습니다.
   - 늘 같은 서명 열쇠로 서명하기 때문입니다.
-  - 열쇠는 Actions 캐시에 두고, 매주 한 번 꺼내 보아 지워지지 않게 합니다.
+  - 열쇠는 Actions 캐시(main)에 두고, 매주 한 번 꺼내 보아 지워지지 않게 합니다.
   - 열쇠는 저장소에 두지 않습니다.
 - 만드는 데 10분쯤 걸립니다.
   - 진행은 **Actions → 안드로이드 APK** 에서 봅니다.
   - 손으로 돌리려면 **Run workflow** 를 누릅니다.
+- 앱 아이콘은 웹앱 링크 아이콘과 같은 그림입니다(`res/android`, `scripts/make-icons.py`가 만듭니다).
+  - 루트의 `icon-maskable-512.png` · `icon-512.png`를 바꾸면 `python3 native/scripts/make-icons.py`를 한 번 돌려 함께 커밋합니다.
 
 시험용(디버그) 서명이라 Play 스토어용 빌드와는 다릅니다. 마켓에는 아래의 출시 빌드로 올립니다.
 
