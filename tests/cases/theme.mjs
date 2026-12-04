@@ -12,14 +12,16 @@ export async function run(page, t) {
     const cs = e => getComputedStyle(e);
     const tab = document.querySelector('#phone-bar button[data-nav].active');
     const r = { tileR: cs(tile).borderRadius, homeBg: cs(home).backgroundImage, frame: cs(document.querySelector('.cdu-frame')).borderRadius,
-      tabAfter: getComputedStyle(tab, '::after').content, tabColor: cs(tab).color, tabBg: cs(tab).backgroundColor };
+      tabAfter: getComputedStyle(tab, '::after').content, tabFill: getComputedStyle(tab, '::before').backgroundColor, tabColor: cs(tab).color, tabBg: cs(tab).backgroundColor,
+      offLine: getComputedStyle(document.querySelector('#phone-bar button[data-nav]:not(.active)'), '::before').borderTopColor };
     navGo('plan'); fpGo('LIST');
     const btn = document.querySelector('#fp-content-area .ui-btn');
     r.btnR = cs(btn).borderRadius; r.btnH = btn.getBoundingClientRect().height;
     return r;
   });
   t.ok(st.tileR === '8px' && st.frame === '18px' && !/117, 120, 123/.test(st.homeBg) && /15, 26, 38/.test(st.homeBg), `CDU — 짙은 남색 판 위에 CDU 키(모서리 ${st.tileR})`);
-  t.ok(st.tabAfter === '""' && st.tabColor === 'rgb(255, 255, 255)' && st.tabBg === 'rgb(0, 0, 0)', '위 탭 — 검은 바탕 · 흰 글자 그대로, 지금 창은 둥근 막대');
+  t.ok(st.tabAfter === 'none' && st.tabFill === 'rgb(0, 224, 122)' && st.tabColor === 'rgb(0, 0, 0)' && st.offLine === 'rgb(255, 255, 255)',
+    `위 탭 — 흰 테두리, 지금 창은 테두리 안이 초록(글자 검정) (${st.tabAfter} · ${st.tabFill} · ${st.tabColor} · ${st.offLine})`);
   t.ok(st.btnR === '10px' && st.btnH >= 34, `단추 — 둥근 모서리 · 손가락 크기(${st.btnH}px)`);
 
   // 비행계획 지점 목록이 한 줄로 눌리지 않는다
