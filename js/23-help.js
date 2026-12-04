@@ -137,7 +137,7 @@ _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'
 // ══════════════════════════════════════════════════════════════════
 //  30. 새 기능 둘러보기
 // ══════════════════════════════════════════════════════════════════
-// 화면을 차례로 옮기며 그 단추를 밝히고 말풍선으로 짧게 알린다. 바뀐 내용 창 · 설정 · 도우미에서 연다.
+// 화면을 차례로 옮기며 그 단추를 밝히고 말풍선으로 짧게 알린다. 설정 · 도우미에서 연다.
 const TOUR_STEPS = [
   { go: () => { navGo('map'); try { mapMoreToggle(true); } catch (e) { _swallow(e); } }, sel: '#flight-start-btn', t: '비행 시작', d: 'GPS · 항적 녹화 · 따라가기를 한 번에. 비행 종료를 누르면 녹화가 저장되고 비행 요약이 뜹니다.' },
   { go: () => { navGo('map'); try { mapMoreToggle(true); } catch (e) { _swallow(e); } }, sel: '#xtra-btn', t: '비행 도우미', d: '주기 점검 알림 · 위치 보고 · 받아 둔 지도 · 3D 미리 날기 · QR 받기를 한 곳에.' },
@@ -172,12 +172,6 @@ function _tourShow(s) {
     `<div class="tour-btns"><button data-act="tourEnd">그만</button><button class="pri" data-act="tourNext">${_tourI === TOUR_STEPS.length - 1 ? '마치기' : '다음'}</button></div></div>`;
 }
 function tourEnd() { _tourI = -1; const o = document.getElementById('tour'); if (o) o.remove(); try { mapMoreToggle(false); } catch (e) { _swallow(e); } }
-// 바뀐 내용 창에 '둘러보기' 단추
-(function () {
-  if (typeof whatsNewHtml !== 'function') return;
-  const base = whatsNewHtml;
-  whatsNewHtml = function () { return base.apply(this, arguments).replace(/<div class="ui-btns" style="margin-top:8px;">/, `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block" ${act('tourStart')}>둘러보기</div>`); };
-})();
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('tourStart'), '새 기능 둘러보기', '비행 시작 · 도우미 · TAWS · 레이어 · 위치보고 · 공유를 화면에서 짚어 줍니다') });
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('perfOpen'), '기기 성능 진단', 'GPS 간격 · 정확도 · 멈칫함 · 계기 그리기 · 배터리를 몇 분 재서 보고서로') });
 appOn('cdu:screen', (mode, container) => {
