@@ -616,7 +616,6 @@ function _tcTile(key, x, y) {
   return null;
 }
 // 이 자리의 타일을 받으려다 실패했는가(다시 받기를 기다리는 중)
-function _tcTileFailed(lat, lon) { return _TC.tiles[_tcKeyXY(lat, lon).key] === null; }
 function _tcElev(lat, lon) {
   const k = _tcKeyXY(lat, lon);
   const t = _tcTile(k.key, k.tx, k.ty);

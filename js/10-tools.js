@@ -507,7 +507,7 @@ function _afldIndexOf(icao) {
 function _mapOpenWpt(i) {
   try { leafMap.closePopup(); } catch(e) { _swallow(e); }
   if (i < 0 || i >= S.wps.length) return;
-  if (leftSel !== 'cdu' && rightSel !== 'cdu') selectPanel(leftSel === 'map' ? 'right' : 'left', 'cdu');
+  if (_soloCurrent !== 'cdu') setSolo('cdu');
   try { openFlightPlan(); fpWptOpen(i); } catch(e) { _swallow(e); }
 }
 // 지도의 비행계획 지점 → CDU 지점 화면을 열고 '포인트 저장' 폴더 고르기를 펼친다
@@ -519,7 +519,7 @@ function _mapOpenAirfield(icao) {
   try { leafMap.closePopup(); } catch(e) { _swallow(e); }
   const i = _afldIndexOf(icao);
   if (i < 0) return;
-  if (leftSel !== 'cdu' && rightSel !== 'cdu') selectPanel(leftSel === 'map' ? 'right' : 'left', 'cdu');
+  if (_soloCurrent !== 'cdu') setSolo('cdu');
   try { openAirfield(i); } catch(e) { _swallow(e); }
 }
 // INFO 목록에 있고, 공개 비행장이거나 잠금 해제된 경우에만 '공항 정보' 버튼을 준다(보안)

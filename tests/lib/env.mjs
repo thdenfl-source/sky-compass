@@ -53,7 +53,7 @@ export async function openApp(browser, { cdu = false } = {}) {
     () => typeof S === 'object' && S !== null && typeof distance === 'function' && typeof leafMap === 'object',
     null, { timeout: 20000 });
   await page.waitForTimeout(200);
-  if (cdu) { await page.evaluate(() => selectPanel('right', 'cdu')); await page.waitForTimeout(300); }
+  if (cdu) { await page.evaluate(() => setSolo('cdu')); await page.waitForTimeout(300); }
   return page;
 }
 

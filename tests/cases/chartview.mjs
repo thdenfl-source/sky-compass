@@ -30,7 +30,7 @@ const mkOverlay = () => {
 
 export async function run(page, t) {
   // CDU 를 좌측 패널에 띄운다
-  await page.evaluate(() => { try { selectPanel('left', 'cdu'); } catch (e) { setPage(2); } });
+  await page.evaluate(() => { setSolo('cdu'); });
   await page.waitForTimeout(300);
 
   // 넓은 창(태블릿·덱스) · 좁은 창(폰) 양쪽에서 확인
@@ -129,7 +129,7 @@ export async function runRealPdf(page, t) {
 
   await page.setViewportSize({ width: 1400, height: 900 });
   // 차트는 넓게 놓고 읽는다 — CDU 를 띄우면 그 창이 화면을 다 쓴다.
-  await page.evaluate(() => { try { selectPanel('left', 'cdu'); } catch (e) { setPage(2); } });
+  await page.evaluate(() => { setSolo('cdu'); });
   await page.waitForTimeout(300);
   await page.evaluate(() => switchMode('CHARTS'));
   await page.waitForTimeout(300);

@@ -67,7 +67,6 @@ function rmFire(it) {
   uiToast(`${it.name} — ${_o2Hm(Date.now())}`, 'warn', 15000, { action: { label: pos ? '보고 열기' : '확인', fn: () => { if (pos) posReportOpen(); } } });
   try { voiceSay(it.name + '.', 'rm-' + it.id, 60000); } catch (e) { _swallow(e); }
   try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) { _swallow(e); }
-  appEmit('remind:fire', it);
 }
 let _rmWasFlying = false;
 function rmTick(nowMs) {

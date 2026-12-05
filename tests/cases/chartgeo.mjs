@@ -255,7 +255,7 @@ async function runViewer(page, t) {
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
     await idbPut('ZZZZ|G-1', new Blob([u], { type: 'application/pdf' }));
     try { localStorage.removeItem('chartCalib'); } catch (e) {}
-    try { selectPanel('left', 'cdu'); } catch (e) { setPage(2); }
+    setSolo('cdu');
   }, pdf.toString('base64'));
   await page.waitForTimeout(300);
 

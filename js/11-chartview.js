@@ -737,7 +737,6 @@ appRegister({
   hardReload,
   oatInfo,
   openAimPackage,
-  selectPanel,
   setNavSrc,
   setRnp,
   setSolo,

@@ -1138,7 +1138,7 @@ switchMode('HOME');
       openAirfield,
       openFlightPlan,
       openNavSel,
-      openProc: () => { setPage(1); fpGo('IFR'); },
+      openProc: () => { setSolo('plan'); fpGo('IFR'); },
       openUbikais,
       pickNavVor,
       prefetchTiles,

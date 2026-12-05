@@ -184,7 +184,7 @@ async function sigmetFetch(force) {
     _sig = relay || Object.assign({}, _sig, { tryAt, err: '받지 못함' });
     return _sig;
   })();
-  try { return await _sigP; } finally { _sigP = null; _sigDraw(); appEmit('wx:sigmet', _sig); }
+  try { return await _sigP; } finally { _sigP = null; _sigDraw(); }
 }
 // 지금 유효한 것만 — 받아 둔 목록이라도 그리고 · 견줄 때 끝난 것은 뺀다
 function sigmetActive(now) {

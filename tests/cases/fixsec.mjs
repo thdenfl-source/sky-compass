@@ -332,7 +332,7 @@ export async function run(page, t) {
     const bin = atob(b64), u = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
     await idbPut('ZZZZ|T-1', new Blob([u], { type: 'application/pdf' }));
-    try { selectPanel('left', 'cdu'); } catch (e) { setPage(2); }
+    setSolo('cdu');
     await new Promise(r => setTimeout(r, 300));
     const out = {};
     await openChart('ZZZZ', 'T-1', '');

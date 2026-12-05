@@ -200,8 +200,6 @@ setInterval(() => {
 // ══════════════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════════════
-let currentPage = 0;
-let leftPage = 0;
 // 354×567 규격의 화면(CDU · Flight Plan)을 패널 크기에 맞춰 축소·중앙정렬
 // CDU 화면(354×567 규격)이 패널 안에서 실제로 차지하는 사각형.
 // 폭에 맞춰 배율이 정해지면(세로로 긴 폰 — 흔한 경우) 위아래가 남는다.
@@ -245,20 +243,13 @@ function scaleCdu() {
   _scaleFrame('fp-wrap',  'fp-scaler');   // Flight Plan도 같은 규격
 }
 
-// ── 화면 선택 — 한 번에 한 창만 띄운다 ────────────────────────────
+// ── 화면 선택 — 보통은 한 번에 한 창 ────────────────────────────────
 // 이 앱은 폰·패드를 세로로 들고 쓴다. 그 폭에 창을 둘·셋 세우면 계기가
-// 손바닥만 해져 읽을 수가 없다. 그래서 분할(2·3분할)을 두지 않는다 —
-// PC 에서 열어도 마찬가지다.
+// 손바닥만 해져 읽을 수가 없다. 그래서 늘 한 창(setSolo)을 띄우고, 폭 900px 이상의
+// 가로 화면에서 '나눠 보기'를 켰을 때만 두 창을 나란히 둔다(아래 splitActive).
 //
 // pfd-wrap / map-wrap / cdu-wrap 은 각 하나뿐이라, 고른 창을 보이는 패널로
-// 옮기고 나머지는 접는다. 좌·우 두 패널이 남아 있는 것은 마크업 구조 때문이며
-// (PFD·MAP 은 좌측, CDU·PLAN 은 우측), 동시에 보이는 일은 없다.
-let leftSel = 'pfd', rightSel = 'map';   // 옛 호출부가 읽는 값(호환용)
-
-function selectPanel(side, sel, force) {
-  // 어느 쪽을 말하든 결국 그 창 하나를 띄운다(side 는 옛 호출부 호환용)
-  setSolo(sel);
-}
+// 옮기고 나머지는 접는다. 좌·우 두 패널은 나눠 보기 때 왼쪽(PFD·MAP) · 오른쪽(CDU·PLAN) 칸이다.
 
 // 보이는 창에 맞춰 wrap 들을 제자리로 옮긴다
 function applyPanels() {
@@ -280,12 +271,6 @@ function applyPanels() {
   const fp = document.getElementById('fp-wrap');
   if (fp) fp.classList.toggle('page-hidden', !shown('plan'));
 
-  // 레거시 상태 동기화(옛 호출부가 읽는다)
-  leftSel  = (cur === 'map') ? 'map' : 'pfd';
-  rightSel = (cur === 'cdu' || cur === 'plan') ? cur : 'map';
-  leftPage = cur === 'map' ? 1 : 0;
-  currentPage = cur === 'map' ? 0 : cur === 'plan' ? 1 : cur === 'cdu' ? 2 : 0;
-
   // 조작부 폭에 따라 REC 버튼을 세울지부터 정한다 — 조작부 높이가 정해져야
   // 계기 높이가 정해진다(14-navaid.js fitPfdRecBtn). 창이 바뀌어 조작부가
   // 이제야 보이는 참이라, 여기서 한 번 더 재야 제 폭으로 잡힌다.
@@ -299,10 +284,6 @@ function applyPanels() {
     scaleCdu();
   }, 60);
 }
-
-// 레거시 래퍼 — 기존 호출부(CDU 버튼 등) 호환
-function setPage(n) { setSolo(['map', 'plan', 'cdu'][n] || 'map'); }
-
 
 // CDU 홈의 MAP 버튼 — MAP 창으로 갈아 끼운다.
 function cduOpenMap() { setSolo('map'); }
@@ -438,10 +419,7 @@ function cduFooter(back, extra) {
 // ══════════════════════════════════════════════════════
 // 화면 전환 — 한 번에 한 창
 // ══════════════════════════════════════════════════════
-// 분할이 없으므로 '단독' 이라는 별도 상태가 없다. 늘 한 창만 떠 있고,
-// setSolo(screen) 이 그 창을 갈아 끼운다. _soloActive 는 늘 참이다 —
-// 옛 호출부가 이 값을 보고 갈래를 나누던 자리가 아직 남아 있어 그대로 둔다.
-const _soloActive = true;
+// '단독' 이라는 별도 상태는 없다. setSolo(screen) 이 보이는 창을 갈아 끼운다.
 let _soloCurrent = 'map';
 
 // ── 나눠 보기 — 태블릿을 가로로 눕혔을 때만 ─────────────────────────

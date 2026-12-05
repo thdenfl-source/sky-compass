@@ -29,7 +29,7 @@ export async function run(page, t) {
   const look = p => p.evaluate(() => {
     const host = id => { const e = document.getElementById(id); return e && e.parentElement ? e.parentElement.id : null; };
     const wide = id => { const e = document.getElementById(id); return !!e && e.getBoundingClientRect().width > 0; };
-    return { cur: _soloCurrent, solo: _soloActive,
+    return { cur: _soloCurrent, solo: document.body.classList.contains('solo-mode'),
              shown: ['pfd-wrap', 'map-wrap', 'cdu-wrap'].filter(wide),
              pfdHost: host('pfd-wrap'), mapHost: host('map-wrap'), cduHost: host('cdu-wrap'),
              activeTab: (document.querySelector('#phone-bar button.active') || {}).dataset?.nav,
