@@ -137,6 +137,9 @@ iOS에서 UDP를 받으려면 로컬 네트워크 권한이 필요합니다. 처
 - 알림 채널 이름과 알림 아이콘
 - SDK 하한: minSdk 24 · compileSdk 36 · targetSdk 36
 - 앱 버전(versionCode · versionName)
+- 창 바탕 검정(`styles.xml` 의 `AppTheme.NoActionBar`) — 밝은 모드 폰에서 시스템 바 자리에 흰 띠가 남지 않게
+
+`capacitor.config.json`의 `plugins.SystemBars.style: "DARK"`는 시스템 바(상태 줄 · 내비게이션 바) 글자를 흰색으로 둡니다. 앱 화면이 늘 검은 바탕이라, 폰이 밝은 모드여도 시계 · 배터리 표시가 묻히지 않습니다. `insetsHandling: "css"`(기본값)는 Android 15 이상에서 앱을 화면 끝까지 그리고 안전영역을 CSS(`env(safe-area-inset-*)`)로 알려 줍니다 — 화면 아래 띠는 앱이 직접 채우고 단추만 띠 위에 둡니다.
 
 `capacitor.config.json`의 `android.useLegacyBridge: true`는 꺼야 하는 설정이 아닙니다. 이 설정이 없으면 백그라운드에서 5분이 지난 뒤 위치 갱신이 멈춥니다(플러그인 안내).
 
