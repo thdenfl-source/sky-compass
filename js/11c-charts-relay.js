@@ -28,8 +28,8 @@ function _chartRelayErr(e) {
   if (m && !e.status) e.status = +m[1];
   return e;
 }
-function _chartRelayLoad(key) { try { return JSON.parse(localStorage.getItem(key) || 'null') || {}; } catch (e) { return {}; } }
-function _chartRelaySave(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { _swallow(e); } }
+function _chartRelayLoad(key) { return appStore.get(key, null) || {}; }
+function _chartRelaySave(key, v) { appStore.set(key, v); }
 // 수집기 목록의 한 줄 → ZIP 가져오기와 같은 풀이(같은 저장 열쇠 'ICAO|번호')
 function _chartRelayMeta(c) {
   const m = _parseChartPath(c.file || '');

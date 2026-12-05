@@ -373,7 +373,7 @@ function _rxTagSync() {
 }
 function trafficListOpen() {
   const rows = [];
-  const ac = typeof adsbList === 'function' ? adsbList() : [];
+  const ac = adsbList();
   ac.forEach(a => { const r = trafficRel(a, S.lat, S.lon, S.alt); rows.push({ d: r.d, html:
     `<div class="tl-row ${r.lv}"><span class="tl-k" style="color:#4fc3f7">✈</span><b>${escHtml(a.cs || a.hex)}</b>` +
     `<span>${Math.round(r.brg)}° ${r.d.toFixed(1)}NM${r.dAlt != null ? ` · ${r.dAlt >= 0 ? '+' : '−'}${Math.abs(r.dAlt).toLocaleString()}ft` : ''}${a.gs != null ? ` · ${a.gs}kt` : ''}${a.trk != null ? ` · ${Math.round(a.trk)}°` : ''}</span><i>${escHtml(a.src || '')}</i></div>` }); });

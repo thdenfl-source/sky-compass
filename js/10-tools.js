@@ -109,7 +109,7 @@ function _trkPosLive() {
   return !!(gpsMode && _gpsPrev && Date.now() - _gpsPrev.ms < TRK_FIX_FRESH_MS);
 }
 function _trkCapture() {
-  if (typeof S === 'undefined' || S.lat == null) return;
+  if (S.lat == null) return;
   if (!_trkPosLive()) return;
   const last = _trkPts[_trkPts.length - 1];
   // 정지 상태 중복 기록 방지(약 5m 미만 이동 시 60초에 1점만)
@@ -349,7 +349,7 @@ const ASPC_VERT_BUF_FT = 300;      // 경계 위·아래 이만큼은 '안' 으�
 // 지금 고도로 이 공역의 높이 안에 드는가 — 'in' | 'above' | 'below' | 'unknown'
 // 고도를 모르면(ALT N/A) 'unknown' — 높이로 비켜 간다고 하지 않고 평면 경보를 그대로 낸다.
 function aspcVertical(a, altFt) {
-  if (typeof altValid === 'function' && !altValid()) return 'unknown';
+  if (!altValid()) return 'unknown';
   let terr = null;
   try { const e = _tcElev(S.lat, S.lon); if (e != null) terr = Math.max(0, e) * 3.28084; } catch (e) { _swallow(e); }
   const r = aspcAltRange(a.alt, terr);
@@ -497,7 +497,7 @@ function _afldIndexOf(icao) {
   try {
     let i = AIRFIELD_INFO.findIndex(a => _afldIcao(a) === icao);
     if (i >= 0) return i;
-    const nm = (typeof APT_NAME !== 'undefined') ? APT_NAME[icao] : '';
+    const nm = APT_NAME[icao];
     if (nm) i = AIRFIELD_INFO.findIndex(a => a.name === nm || a.name.startsWith(nm));
     return i;
   } catch(e) { return -1; }

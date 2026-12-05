@@ -169,7 +169,7 @@ function fplLibDelete(id) {
 // 지울 때도 묻는데, 계획 전체를 손 한 번에 날리는 쪽이 덜 지켜졌다.
 function fpClearInFlight() {
   let gs = 0;
-  try { gs = typeof _flGsKt === 'function' ? _flGsKt() : (S.spd || 0); } catch (e) { _swallow(e); }
+  try { gs = _flGsKt(); } catch (e) { _swallow(e); }
   return typeof gpsMode !== 'undefined' && !!gpsMode && gs > 30;
 }
 async function fpClearUndo() {
@@ -650,7 +650,7 @@ function _replayGraphDraw() {
 // ── 3D 로 다시 보기 ───────────────────────────────────────────────
 // 3D 가 켜져 있으면 재생 위치에 주황 기체를 두고, 따라가기면 카메라가 진행 방향으로 뒤따른다
 function replay3d() {
-  if (typeof toggle3dMap !== 'function' || typeof maplibregl === 'undefined') { uiToast('3D 지도를 쓸 수 없습니다', 'warn'); return; }
+  if (typeof maplibregl === 'undefined') { uiToast('3D 지도를 쓸 수 없습니다', 'warn'); return; }
   toggle3dMap();
   const b = document.getElementById('rp-3d'); if (b) b.classList.toggle('on', !!_view3dOn);
   setTimeout(() => { if (RP.pts) _replayRender(); }, 400);
@@ -725,7 +725,7 @@ async function replayOpen(idOrFlight) {
   RP.mark = L.marker([RP.pts[0].lat, RP.pts[0].lon], { icon: _replayIcon(null), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(leafMap);
   try { setSolo('map'); } catch (e) { _swallow(e); }
   // 다시 보는 동안 지도가 내 비행기를 쫓아가면 재생 위치를 놓친다
-  try { if (typeof followMode !== 'undefined' && followMode && typeof toggleFollow === 'function') toggleFollow(); } catch (e) { _swallow(e); }
+  try { if (typeof followMode !== 'undefined' && followMode) toggleFollow(); } catch (e) { _swallow(e); }
   const bar = _replayBar();
   bar.classList.add('on');
   document.getElementById('rp-speed').textContent = '×' + RP.speed;

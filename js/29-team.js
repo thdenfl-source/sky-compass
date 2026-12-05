@@ -397,7 +397,7 @@ async function teamPushPoints(pts, to, nm) {
 async function teamPushTrack(trk, to) {
   let pts = ((trk && trk.pts) || []).filter(p => p && Number.isFinite(+p.lat) && Number.isFinite(+p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180);
   if (!TEAM.id || pts.length < 2) return false;
-  if (pts.length > TEAM_TRK_MAX && typeof trackSimplify === 'function') {
+  if (pts.length > TEAM_TRK_MAX) {
     let tol = 0.01; let out = trackSimplify(pts, tol);
     while (out.length > TEAM_TRK_MAX && tol < 50) { tol *= 1.6; out = trackSimplify(pts, tol); }
     pts = out;
@@ -550,13 +550,13 @@ function _teamGotItem(o, att) {
 // 받은 포인트 · 트랙은 포인트 · 트랙 폴더('받은 …')에 넣고 지도에 바로 보인다
 function _teamImport(it) {
   try {
-    if (it.ty === 'pt' && typeof tpFolders === 'function') {
+    if (it.ty === 'pt') {
       let fi = tpFolders().findIndex(f => f.name === TEAM_PT_FOLDER);
       if (fi < 0) fi = tpFolderCreate(TEAM_PT_FOLDER);
       it.pts.forEach(p => tpSavePointTo(fi, { name: p.n, lat: p.la, lon: p.lo }));
       return TEAM_PT_FOLDER;
     }
-    if (it.ty === 'trk' && typeof tpTrkFolders === 'function') {
+    if (it.ty === 'trk') {
       const f = tpTrkFolders();
       let fd = f.find(x => x.name === TEAM_TRK_FOLDER);
       if (!fd) { fd = { name: TEAM_TRK_FOLDER, st: Object.assign({}, TRK_DEFAULT_ST, { color: '#e040fb', arrows: true }), trks: [] }; f.push(fd); }
@@ -759,7 +759,7 @@ function teamTrackOn(id) {
   if (all && !TEAM.members.size) { uiToast('따라갈 그룹 항공기가 없습니다', 'warn'); return false; }
   try { if (typeof followMode !== 'undefined' && followMode) toggleFollow(); } catch (e) { _swallow(e); }
   try { leafMap.closePopup(); } catch (e) { _swallow(e); }
-  if (!uiSheetIsOpen() && typeof _soloCurrent !== 'undefined' && _soloCurrent !== 'map' && !(typeof splitActive === 'function' && splitActive())) { try { navGo('map'); } catch (e) { _swallow(e); } }
+  if (!uiSheetIsOpen() && typeof _soloCurrent !== 'undefined' && _soloCurrent !== 'map' && !(splitActive())) { try { navGo('map'); } catch (e) { _swallow(e); } }
   TRK.id = all ? '' : id; TRK.all = all; TRK.lastName = all ? '' : TEAM.members.get(id).name; TRK.at = 0;
   _followBtnRender(); _teamDragSync();
   _teamTrackApply(true);
@@ -867,7 +867,7 @@ appOn('status:chips', () => {
   if (TEAM.unread) h += `<span class="st-chip tm-chip tm-new" title="새 메시지 — 누르면 대화" data-act="teamChatOpen">💬 ${TEAM.unread}</span>`;
   return h;
 });
-function _teamChipRefresh() { try { if (typeof _mapStatusTick === 'function') _mapStatusTick(); } catch (e) { _swallow(e); } }
+function _teamChipRefresh() { try { _mapStatusTick(); } catch (e) { _swallow(e); } }
 // 무엇이 바뀌면 — 칩 · CDU 홈 띠 · 열린 화면을 고친다(대화 칸에 쓰던 글은 그대로 둔다)
 function _teamChanged(kind) {
   _teamChipRefresh();
@@ -1432,7 +1432,7 @@ function _tmPushRender() {
     body = `<textarea id="tm-ptx" rows="3" maxlength="${TEAM_TX_MAX}" placeholder="항공기에 보낼 메시지">${escHtml(_tmPush.tx)}</textarea>` +
       `<div class="ui-btns" style="margin-top:6px;"><div class="ui-btn block primary" ${act('teamPushGo')}>보내기</div></div>`;
   } else if (_tmPush.tab === 'pt') {
-    const f = typeof tpFolders === 'function' ? tpFolders() : [];
+    const f = tpFolders();
     let rows = '', n = 0;
     f.forEach((fd, fi) => {
       if (!fd.pts.length || n >= 200) return;
@@ -1440,7 +1440,7 @@ function _tmPushRender() {
       fd.pts.forEach((p, pi) => {
         if (n++ >= 200) return;
         const k = `${fi}:${pi}`;
-        rows += `<div class="sh-row tm-pick" ${act('teamPushPick', k)}><span class="rm-chk${_tmPush.sel.has(k) ? ' on' : ''}"></span><span><b>${escHtml(p.name)}</b><small>${_tpDMS(p.lat, true)} ${_tpDMS(p.lon, false)}</small></span></div>`;
+        rows += `<div class="sh-row tm-pick" ${act('teamPushPick', k)}><span class="rm-chk${_tmPush.sel.has(k) ? ' on' : ''}"></span><span><b>${escHtml(p.name)}</b><small>${decToDMS(p.lat, true)} ${decToDMS(p.lon, false)}</small></span></div>`;
       });
     });
     body = `<div class="ui-btns"><div class="ui-btn block sm" ${act('teamPushCenter')}>지도 가운데를 포인트로</div><div class="ui-btn block sm" ${act('teamPushFile', 'pt')}>파일에서(GPX · KML)</div></div>` +
@@ -1450,7 +1450,7 @@ function _tmPushRender() {
     body = `<div class="ui-btns"><div class="ui-btn block primary" ${act('teamPhotoPick', 'push')}>📷 사진 찍기 · 고르기</div></div>` +
       `<div class="sh-note">고른 사진을 미리 보고 설명을 붙여 보냅니다. 긴 변 ${TEAM_IMG_SIDE}px 안팎으로 줄이고 위치 정보(EXIF)를 지운 뒤 그룹 열쇠로 암호화해 올립니다.</div>`;
   } else {
-    const f = typeof tpTrkFolders === 'function' ? tpTrkFolders() : [];
+    const f = tpTrkFolders();
     let rows = '';
     f.forEach((fd, fi) => {
       if (!fd.trks.length) return;
@@ -1504,7 +1504,7 @@ async function teamPushGo() {
 // 지도 가운데 — 지도를 그 자리로 옮기고 누른다(수색 지점 등)
 async function teamPushCenter() {
   let c; try { c = leafMap.getCenter(); } catch (e) { return false; }
-  const name = await uiPrompt(`지도 가운데(${_tpDMS(c.lat, true)} ${_tpDMS(c.lng, false)})를 보냅니다 — 포인트 이름`, 'PT1');
+  const name = await uiPrompt(`지도 가운데(${decToDMS(c.lat, true)} ${decToDMS(c.lng, false)})를 보냅니다 — 포인트 이름`, 'PT1');
   if (name === null) return false;
   return _tmPushed(await teamPushPoints([{ name: name || 'PT1', lat: c.lat, lon: c.lng }], _tmPush.to), '포인트');
 }
@@ -1530,7 +1530,7 @@ function teamCheckHash() {
   const g = /[#&]grp=([^&]+)/.exec(location.hash || ''), m = /[#&]team=([^&]+)/.exec(location.hash || '');
   if (!g && !m) return false;
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { _swallow(e); }
-  try { if (typeof splashStart === 'function') splashStart(); } catch (e) { _swallow(e); }
+  try { splashStart(); } catch (e) { _swallow(e); }
   return g ? teamJoinLink(decodeURIComponent(g[1])) : teamJoin(m[1]);
 }
 setTimeout(teamCheckHash, 1500);

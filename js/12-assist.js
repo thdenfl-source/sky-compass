@@ -96,8 +96,8 @@ async function diagCollect() {
   try { const J = appJobs().filter(j => j.runs).sort((a, b) => b.avgMs * b.runs - a.avgMs * a.runs).slice(0, 6);
     if (J.length) sec.push({ t: '주기 작업(많이 쓴 순)', rows: J.map(j => [j.name, `${j.runs}회 · 평균 ${j.avgMs}ms · ${j.ms / 1000}초마다${j.visual ? ' · 화면' : ''}${j.flying ? ' · 비행' : ''}`]) }); } catch (e) { _swallow(e); }
   // 오류
-  const log = (typeof _swallowed === 'function') ? _swallowed() : [];
-  const sum = (typeof _swallowSummary === 'function') ? _swallowSummary() : [];
+  const log = _swallowed();
+  const sum = _swallowSummary();
   return { sec, log, sum, at: Date.now() };
 }
 

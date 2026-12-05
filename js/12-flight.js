@@ -77,7 +77,7 @@ function nrstList(n) {
   const gs = _flGsKt();
   return AIRPORTS_KR.map(a => {
     const d = distance(S.lat, S.lon, a.lat, a.lon);
-    const rw = (typeof RUNWAYS !== 'undefined' ? RUNWAYS.find(r => r.apt === a.icao) : null);
+    const rw = RUNWAYS.find(r => r.apt === a.icao);
     let longest = 0;
     (rw && rw.rwys || []).forEach(r => { longest = Math.max(longest, distance(r.a[0], r.a[1], r.b[0], r.b[1]) * 1852 * 3.28084); });
     let twr = '';
@@ -120,7 +120,6 @@ function nrstOpen() { try { setSolo('cdu'); } catch (e) { _swallow(e); } switchM
 //  비상 화면 — 무전으로 위치를 불러 주기 좋게
 // ──────────────────────────────────────────────────────────────────
 function nearestVor() {
-  if (typeof ENR_VORS === 'undefined') return null;
   let best = null;
   ENR_VORS.forEach(v => {
     if (!Number.isFinite(v.lat)) return;
@@ -241,7 +240,7 @@ CDU_SCREENS.EMERG = renderEmergScreen;
 async function emergencyCopy(el) {
   const txt = emergencyText(emergencyInfo());
   let ok = false;
-  try { if (typeof _diagCopyText === 'function') ok = await _diagCopyText(txt); } catch (e) { _swallow(e); }
+  try { ok = await _diagCopyText(txt); } catch (e) { _swallow(e); }
   uiToast(ok ? '위치를 복사했습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   if (el) { const o = el.textContent; el.textContent = ok ? '✓ 복사됨' : '복사 실패'; setTimeout(() => { el.textContent = o; }, 1200); }
 }
@@ -330,7 +329,7 @@ function sunAlertTick() {
     const k = day + ':' + min;
     if (left <= min * 60000 && left > (min - 5) * 60000 && !_sunSaid[k]) {
       _sunSaid[k] = true;
-      try { if (typeof voiceSay === 'function') voiceSay(msg, 'sun-' + min, 0); } catch (e) { _swallow(e); }
+      try { voiceSay(msg, 'sun-' + min, 0); } catch (e) { _swallow(e); }
       uiToast('🌆 ' + msg, 'warn', 5000);
     }
   });

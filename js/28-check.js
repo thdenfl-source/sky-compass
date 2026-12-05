@@ -188,7 +188,7 @@ async function errRepToggle() {
 }
 // 보낼 내용 미리 보기 — 지금까지 기록된 잡히지 않은 오류를 다듬은 모양으로
 function errRepPreview() {
-  const log = (typeof _swallowed === 'function' ? _swallowed() : []).filter(r => r.kind === 'uncaught' || r.kind === 'promise').slice(-10).reverse();
+  const log = _swallowed().filter(r => r.kind === 'uncaught' || r.kind === 'promise').slice(-10).reverse();
   const rows = log.map(r => errScrub(r.msg, r.at));
   uiSheetOpen('errrep', '오류 보고 — 보내는 내용', `<div class="sh-sub">오류가 나면 아래 모양으로 보냅니다(켜 둔 경우만). 위치 · 숫자는 # 로 지웁니다.</div>` +
     (rows.length ? rows.map(s => `<pre class="er-pre">${escHtml(s.msg)}${s.at ? '\n@ ' + escHtml(s.at) : ''}</pre>`).join('') : `<div class="sh-sub">기록된 오류가 없습니다.</div>`) +

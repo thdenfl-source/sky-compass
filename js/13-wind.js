@@ -60,6 +60,7 @@ function windFeed(s, now) {
     _windToastAt = now;
     try { uiToast(`🌬 바람 추정 ${windEstText()} (TAS ${Math.round(r.tas)}kt) — 상태줄 칩을 누르면 계획 바람에`, 'info', 7000); } catch (e) { _swallow(e); }
   }
+  appEmit('wind:est', windEst, now);   // 24-route: 바람이 크게 바뀌면 알림
   return windEst;
 }
 function windEstText(w) {

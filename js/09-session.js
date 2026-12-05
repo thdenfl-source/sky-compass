@@ -78,6 +78,7 @@ function toggleNightMode() {
   nightMode = !nightMode;
   try { localStorage.setItem('nightMode', nightMode ? '1' : '0'); } catch(e) { _swallow(e); }
   applyNightMode();
+  appEmit('night:toggled', nightMode);   // 햇빛 모드와 엇갈리지 않게(18-design)
 }
 
 // ── 근처 공항 자동 METAR → OAT/QNH 자동 반영 ──

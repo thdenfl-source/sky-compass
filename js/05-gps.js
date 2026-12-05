@@ -425,18 +425,7 @@ function applyGPS(pos) {
 // GPS 상태줄에서 접히면 안 되는 덩이 하나. 좌표는 한 벌이 붙어 있어야 읽힌다.
 function _gsPart(txt) { return `<span class="gs-part">${txt}</span>`; }
 
-function decToDMS(deg, isLat) {
-  const abs = Math.abs(deg);
-  let d = Math.floor(abs);
-  const mTotal = (abs - d) * 60;
-  let m = Math.floor(mTotal);
-  let s = Math.round((mTotal - m) * 60);
-  // 초를 반올림하면 60 이 될 수 있다. 올려 주지 않으면 126.8 이 126°47′60″ 로 나온다.
-  if (s === 60) { s = 0; m++; }
-  if (m === 60) { m = 0; d++; }
-  const dir = isLat ? (deg >= 0 ? 'N' : 'S') : (deg >= 0 ? 'E' : 'W');
-  return `${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″${dir}`;
-}
+// decToDMS(도·분·초 표기)는 02-math 의 '좌표' 한 곳에 있다.
 
 function showGpsError(msg) {
   // GPS 버튼은 맨 위 탭바에 있다(#phone-gps-btn). 지도 툴바의 것(#gps-btn)은
@@ -758,7 +747,7 @@ function terrainProfile(N, DIST) {
 function nearField(lat, lon, maxNm) {
   let best = null;
   try {
-    (typeof AIRPORTS_KR !== 'undefined' ? AIRPORTS_KR : []).forEach(a => {
+    AIRPORTS_KR.forEach(a => {
       const d = distance(lat, lon, a.lat, a.lon);
       if (d <= maxNm && (!best || d < best.d)) best = { id: a.icao, lat: a.lat, lon: a.lon, d, elevFt: typeof aptElevFt === 'function' ? aptElevFt(a.icao) : null };
     });

@@ -258,7 +258,7 @@ function applyPanels() {
   const R = document.getElementById('right-panel');
   if (!L || !R) return;
   const cur = _soloCurrent || 'map';
-  const split = typeof splitActive === 'function' && splitActive();
+  const split = splitActive();
   // 나눠 보기면 왼쪽 칸 하나(PFD·MAP)와 오른쪽 칸 하나(CDU·PLAN)가 함께 보인다
   const shown = k => split ? (k === _splitLeft || k === _splitRight) : k === cur;
   const wrapIds = { pfd: 'pfd-wrap', map: 'map-wrap', cdu: 'cdu-wrap' };
@@ -490,6 +490,6 @@ function setSolo(screen) {
 // 창이 바뀌면 CDU·Flight Plan 푸터를 다시 그린다
 function _refreshCduFooters() {
   try { renderCduContent(); } catch (e) { _swallow(e); }
-  try { if (typeof fpRender === 'function') fpRender(); } catch (e) { _swallow(e); }
+  try { fpRender(); } catch (e) { _swallow(e); }
 }
 

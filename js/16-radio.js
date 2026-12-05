@@ -59,7 +59,6 @@ function _radioVhf(str) {
   return f || null;
 }
 function radioNearAtc(n) {
-  if (typeof AIRFIELD_INFO === 'undefined' || typeof AIRPORTS_KR === 'undefined') return [];
   const out = [];
   const add = a => {
     if (!a || out.some(o => o.icao === a.icao)) return;
@@ -88,7 +87,7 @@ function _radioNavCard(k) {
   const r = navRadios[k] || {};
   const d = Number.isFinite(r.lat) && Number.isFinite(r.lon) ? distance(S.lat, S.lon, r.lat, r.lon) : null;
   const b = d != null ? fmtA(toMag(bearing(S.lat, S.lon, r.lat, r.lon))) + '°' : '---';
-  const v = (typeof ENR_VORS !== 'undefined' ? ENR_VORS : []).find(x => x.id === r.id);
+  const v = ENR_VORS.find(x => x.id === r.id);
   const name = r.loc ? '로컬라이저' : v ? v.name : '';
   return `<div class="rd-nav" ${act('openNavSel', k.toLowerCase())}>` +
     `<div class="rd-k">${k}</div>` +

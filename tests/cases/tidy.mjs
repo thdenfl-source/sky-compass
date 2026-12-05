@@ -51,6 +51,54 @@ export async function run(page, t) {
   t.ok(always.length === 1 && always[0][0] === '01-events.js',
     `맨 바깥(늘 도는) setInterval 은 주기 작업의 심장(01-events) 하나뿐 (${always.map(a => a[0] + ':' + a[1]).join(', ')})`);
 
+  // ── 좌표 해석 · 표기 한 곳(02-math) ───────────────────────────────
+  const co = await page.evaluate(() => {
+    const ax = (s, lon) => { const v = coordAxis(s, lon); return Number.isFinite(v) ? +v.toFixed(5) : null; };
+    const r = {
+      dec: [ax('37.4631', false), ax('-33.9', false), ax('126.4407', true)],
+      dms: [ax('37 27 47 N', false), ax("N37°27′", false), ax('126 26 27 E', true), ax(`37°27'47.5"N`, false)],
+      compact: [ax('3700N', false), ax('370000N', false), ax('12700E', true), ax('1270000E', true), ax('N3730', false), ax('E12730', true), ax('3730S', false), ax('W12700', true)],
+      bad: [ax('37E', false), ax('126N', true), ax('95', false), ax('N-37', false), ax('abc', false), ax('', false), ax('37 61 N', false)],
+      notam: [_parseDms('370000N'), _parseDms('1273000E'), _parseDms('N3730'), _parseDms('E12730'), _parseDms('3700X')],
+      sixty: [decToDMS(126.8, false), decToDMS(-37.99999, true)],
+      geo: geoParseLatLon('3712.5N 12548.3E'), geoDec: geoParseLatLon('37.5, 127'),
+      gone: ['_tpDMS', '_parseLatLonInput'].filter(n => typeof window[n] === 'function'),
+    };
+    return r;
+  });
+  const near = (a, b) => a !== null && Math.abs(a - b) < 1e-4;
+  t.ok(near(co.dec[0], 37.4631) && near(co.dec[1], -33.9) && near(co.dec[2], 126.4407), `한 축 — 십진 · 부호 (${co.dec})`);
+  t.ok(near(co.dms[0], 37 + 27 / 60 + 47 / 3600) && near(co.dms[1], 37.45) && near(co.dms[2], 126 + 26 / 60 + 27 / 3600) && near(co.dms[3], 37 + 27 / 60 + 47.5 / 3600),
+    `한 축 — 도·분(·초) 띄어 쓰기 · 기호 · 반구 앞뒤 (${co.dms})`);
+  t.ok(co.compact.join() === [37, 37, 127, 127, 37.5, 127.5, -37.5, -127].join(), `한 축 — NOTAM 붙여 쓰기(3700N · 1270000E · N3730 …) (${co.compact})`);
+  t.ok(co.bad.every(v => v === null), `한 축 — 축과 맞지 않는 반구 · 범위 밖 · 60분 이상 · 글자는 거른다 (${co.bad})`);
+  t.ok(co.notam.slice(0, 4).join() === [37, 127.5, 37.5, 127.5].join() && co.notam[4] === null, `NOTAM 좌표 토큰도 같은 규칙 (${co.notam})`);
+  t.ok(co.sixty[0] === '126°48′00″E' && co.sixty[1] === '38°00′00″S', `도·분·초 표기 — 60초 · 60분은 올린다 (${co.sixty})`);
+  t.ok(co.geo && Math.abs(co.geo.lat - 37.2083) < 1e-3 && co.geoDec && co.geoDec.lat === 37.5 && co.geoDec.lon === 127, '주소 검색 좌표도 같은 해석(도·분 · 십진)');
+  t.ok(co.gone.length === 0, `따로 놀던 표기 · 해석 함수(_tpDMS · _parseLatLonInput)는 걷었다${co.gone.length ? ' — ' + co.gone : ''}`);
+
+  // ── 저장 도우미 · 키 등록표 ────────────────────────────────────────
+  const st = await page.evaluate(() => {
+    const r = {};
+    appStore.set('zzSt', { a: 1 }); r.get = appStore.get('zzSt', null);
+    localStorage.setItem('zzSt', '{깨진'); r.broken = appStore.get('zzSt', 'D');
+    appStore.del('zzSt'); r.miss = appStore.get('zzSt', 'D');
+    r.flag0 = appStore.flag('zzFl', true); appStore.setFlag('zzFl', false); r.flag1 = appStore.flag('zzFl', true); r.raw = localStorage.getItem('zzFl'); appStore.del('zzFl');
+    r.backup = ['trkRecBackup', 'teamGroups', 'consentV', 'aipUpd'].every(k => BACKUP_SKIP.test(k)) && !BACKUP_SKIP.test('fplLib') && !BACKUP_SKIP.test('unitDist');
+    r.sync = ['fplLib', 'tpPoints', 'lm:74:254', 'syncX', 'elc:1', 'uiScale'].every(k => SYNC_SKIP.test(k)) && !SYNC_SKIP.test('unitDist') && !SYNC_SKIP.test('voiceOn');
+    r.superset = STORE_DEVICE.every(k => SYNC_SKIP.test(k.replace('*', 'x')));
+    return r;
+  });
+  t.ok(st.get && st.get.a === 1 && st.broken === 'D' && st.miss === 'D', 'appStore.get/set — JSON 으로, 깨졌거나 없으면 기본값');
+  t.ok(st.flag0 === true && st.flag1 === false && st.raw === '0', "appStore.flag/setFlag — '1' · '0'");
+  t.ok(st.backup && st.sync && st.superset, '키 등록표 — 기기 것은 백업 · 동기화 모두 빼고, 큰 자료 · 화면 설정은 동기화만 뺀다');
+  const skipDefs = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))
+    .filter(f => /const (BACKUP_SKIP|SYNC_SKIP) =/.test(read('js/' + f)));
+  t.ok(skipDefs.join() === '00-storage.js', `백업 · 동기화 제외 규칙은 등록표 한 곳(00-storage)에서만 만든다 (${skipDefs.join()})`);
+  const dupHelpers = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))
+    .flatMap(f => [...read('js/' + f).matchAll(/^(?:const|function) (_\w+(?:Get|Set|Save))\b.*try \{ (?:const v = )?localStorage\.(?:get|set)Item\(k/gm)].map(m => `${f}:${m[1]}`));
+  t.ok(dupHelpers.length === 0, `모듈마다 따로 만든 저장 도우미가 없다(appStore 를 쓴다)${dupHelpers.length ? ' — ' + dupHelpers.join(', ') : ''}`);
+
   // ── 두 저장소 차이 — js/ 는 00-app.js 맨 위 한 덩어리만 ──────────────
   const app = read('js/00-app.js');
   const block = app.slice(app.indexOf('// ── 배포판 · 개발판이 다른 곳'), app.indexOf('// ── 앱 버전'));

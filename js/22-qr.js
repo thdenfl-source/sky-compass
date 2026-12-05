@@ -40,6 +40,8 @@ const nxUrl = packed => `${location.origin}${location.pathname}#nx=${packed}`;
 
 // ── 받은 것 넣기 ─────────────────────────────────────────────────
 async function nxImport(o) {
+  const own = appCollect('nx:import', o)[0];   // 다른 기능이 맡는 자료(24-sync: 동기화) — 약속(Promise)을 돌려준다
+  if (own) return await own;
   if (!o || !o.k) { uiAlert('받은 자료를 읽지 못했습니다.'); return null; }
   if (o.k === 'pt' || o.k === 'trk') return folderImportData(o);
   if (o.k === 'fpl') {
@@ -55,6 +57,8 @@ async function nxImport(o) {
 // 읽은 글 하나 — 주소(#nx= · #fpl= · #tpf=) 또는 여러 장 QR 의 한 조각
 const _qrParts = new Map();          // 묶음 → { n, got: Map(차례 → 조각) }
 async function qrHandleText(txt, onProgress) {
+  const own = appCollect('qr:text', txt)[0];   // 다른 기능이 맡는 글(24-sync: #sync= 요청 주소)
+  if (own) return own;
   const s = String(txt || '').trim();
   let m = /^NXQ:([\w-]{2,12}):(\d+):(\d+):(.+)$/s.exec(s);
   if (m) {

@@ -149,7 +149,7 @@ appEvery('dataUpd', 3600e3, () => {
 appOn('data:updated', () => {
   try { if (typeof _idIdx !== 'undefined') _idIdx = null; } catch (e) { _swallow(e); }
   try { if (typeof _aspcBox !== 'undefined') _aspcBox.clear(); } catch (e) { _swallow(e); }
-  try { if (typeof _ndbDraw === 'function') _ndbDraw(); if (typeof _rwyDraw === 'function') _rwyDraw(); } catch (e) { _swallow(e); }
+  try { _ndbDraw(); _rwyDraw(); } catch (e) { _swallow(e); }
 });
 // 자료 유효기간 화면 — 받은 판 · 새로 받기
 appOn('cdu:screen', (mode, container) => {

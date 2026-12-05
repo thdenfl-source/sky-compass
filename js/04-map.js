@@ -70,22 +70,8 @@ const FP_PRESET_ICAOS = ['RKSI','RKSS','RKPK','RKPC','RKTU','RKJJ','RKJK','RKJY'
 const FP_PRESETS = FP_PRESET_ICAOS.map(ic => AIRPORTS.find(a => a.ident === ic)).filter(Boolean);
 
 
-function toggleLayer() {
-  const btn = document.getElementById('layer-btn');
-  if (currentLayer === 'osm') {
-    leafMap.removeLayer(osmLayer);
-    satLayer.addTo(leafMap);
-    currentLayer = 'sat';
-    btn.textContent = 'MAP';
-    btn.classList.add('sat');
-  } else {
-    leafMap.removeLayer(satLayer);
-    osmLayer.addTo(leafMap);
-    currentLayer = 'osm';
-    btn.textContent = 'SAT';
-    btn.classList.remove('sat');
-  }
-}
+// 예전 MAP ↔ SAT 단추(단축키 · 다른 화면에서 부르는 것) — 일반 ↔ 위성. 지도 종류는 30-mapkind 가 다룬다.
+function toggleLayer() { return mapKindSet(mapKind === 'sat' ? 'map' : 'sat', true); }
 
 // ══════════════════════════════════════════════════════
 // 3D TERRAIN MAP  (Maplibre GL JS)
@@ -382,7 +368,7 @@ function _makeWindIcon(dir, spd) {
 // 글자를 영어 이름으로 덮어써 아이콘과 '바람' 이 사라졌다(18-design.js 가 처음에 붙인 모양).
 function _windBtnLabel(btn, busy) {
   if (!btn) return;
-  btn.innerHTML = (typeof icon === 'function' ? icon('wind') : '') + `<span>${busy ? '…' : '바람'}</span>`;
+  btn.innerHTML = icon('wind') + `<span>${busy ? '…' : '바람'}</span>`;
 }
 async function toggleWind() {
   const btn = document.getElementById('wind-btn');

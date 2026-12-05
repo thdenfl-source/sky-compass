@@ -84,7 +84,7 @@ function _uxFlightSet(on) {
 // 브리핑에서 짚을 것 — 짧은 글 목록
 function uxBriefIssues() {
   const out = [];
-  let B = null; try { B = typeof briefData === 'function' ? briefData() : null; } catch (e) { _swallow(e); }
+  let B = null; try { B = briefData(); } catch (e) { _swallow(e); }
   if (!B) return out;
   if (B.fuelLow) out.push('연료 — 도착 시 예비 연료 부족');
   if (B.sun && B.sun.etaAfterDusk) out.push('일몰 — 도착 예정이 시민박명 뒤');
@@ -109,6 +109,7 @@ async function flightStart() {
   try { if (!followMode) { toggleFollow(); did.push('따라가기'); } } catch (e) { _swallow(e); }
   _uxFlightSet(true);
   uiToast(`✈ 비행 시작${did.length ? ' — ' + did.join(' · ') + ' 켬' : ''} · 화면이 꺼지지 않습니다`);
+  appEmit('flight:started');   // 26-dark: 화면 끄기 안내
   return true;
 }
 async function flightEnd() {
@@ -117,6 +118,7 @@ async function flightEnd() {
   _uxFlightSet(false);
   try { if (_trkRec) await _trkStop(); } catch (e) { _swallow(e); }
   uiToast('비행 종료 — 기록은 CDU → 포인트·트랙 → ✈ 비행 기록에');
+  appEmit('flight:ended');     // 23-logpdf: 비행 요약
   return true;
 }
 function flightToggle() { return uxFlightOn ? flightEnd() : flightStart(); }
@@ -228,7 +230,7 @@ appOn('cdu:screen', (mode, container) => {
   const top = document.createElement('div');
   top.className = 'set-top';
   const chip = (attrs, label, on) => `<span class="set-qk${on ? ' on' : ''}" ${attrs}>${label}</span>`;
-  const voice = typeof voiceEnabled === 'function' && voiceEnabled();
+  const voice = voiceEnabled();
   top.innerHTML = `<input id="set-q" type="search" autocomplete="off" placeholder="설정 찾기 — 예: 단위, 경보, 백업" value="${String(_uxSetQ).replace(/"/g, '&quot;')}">` +
     `<div class="set-quick"><span class="set-qh">자주 쓰는 것</span>` +
       chip(`data-act="_setToggle" data-arg='["night"]'`, `${icon('moon', 's')} 야간`, nightMode) +

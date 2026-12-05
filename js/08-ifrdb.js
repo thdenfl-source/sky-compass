@@ -160,12 +160,13 @@ function _atisAgeTxt(min) {
 }
 
 function _atisBlock(d) {
+  const top = appCollect('atis:top', d).join('');   // 맨 위 한눈 요약(23-terrain)
   const acars = d.src !== 'FAA';
   const age = (typeof _atisAgeMin === 'function') ? _atisAgeMin(d) : null;
   const stale = acars && (age === null || age > ATIS_FRESH_MIN);
   const tag = [d.type, d.code ? `INFO ${d.code}` : '', d.time].filter(Boolean).map(escHtml).join(' · ');
   const ageTxt = _atisAgeTxt(age);
-  return `<div style="margin-top:8px;">` +
+  return top + `<div style="margin-top:8px;">` +
     `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">` +
       `<span style="color:#00ff88;font-size:16px;font-weight:bold;">D-ATIS</span>` +
       (tag ? `<span style="color:#77aa88;font-size:15px;">${tag}</span>` : '') +
@@ -584,14 +585,14 @@ function addAppWps() {
 const APP_VOR_NEAR_NM = 25, APP_VOR_MAX_NM = 30;
 function appTuneTargets(icao, app) {
   const apt = AIRPORTS.find(a => a.ident === icao) || null;
-  const vors = (typeof ENR_VORS !== 'undefined' ? ENR_VORS : []).filter(v => v.freq && Number.isFinite(v.lat));
+  const vors = ENR_VORS.filter(v => v.freq && Number.isFinite(v.lat));
   let vor = null;
   for (const w of (app.wps || [])) {                                  // ①
     const v = vors.find(x => x.id === w.ident);
     if (v) { vor = v; break; }
   }
   if (!vor && apt) {
-    const info = (typeof AIRFIELD_INFO !== 'undefined' ? AIRFIELD_INFO : []).find(f => 'RK' + f.code === icao);
+    const info = AIRFIELD_INFO.find(f => 'RK' + f.code === icao);
     const freqs = (info && info.vor && info.vor.match(/\b1[01]\d\.\d{1,3}\b/g)) || [];
     for (const f of freqs) {                                         // ②
       const v = vors.find(x => Math.abs(parseFloat(x.freq) - parseFloat(f)) < 0.001 &&
@@ -605,7 +606,7 @@ function appTuneTargets(icao, app) {
   }
   const m = /RWY\s*(\d{2}[LRC]?)/i.exec(app.name || '');
   const rwy = m ? m[1].toUpperCase() : null;
-  const locs = (typeof LOC_STATIONS !== 'undefined' ? LOC_STATIONS : []).filter(L => L.apt === icao);
+  const locs = LOC_STATIONS.filter(L => L.apt === icao);
   const loc = (rwy && locs.find(L => L.rwy === rwy)) ||
               (rwy && locs.find(L => String(L.rwy).slice(0, 2) === rwy.slice(0, 2))) || locs[0] || null;
   return { vor, loc, rwy };

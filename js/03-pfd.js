@@ -482,7 +482,7 @@ function drawAI(x, y, w, h) {
 // 세운다. ILS 를 잡았을 때만 뜬다.
 function drawGlidePath(x, y, w, h) {
   let gsv = null;
-  try { gsv = (typeof gsDeviation === 'function') ? gsDeviation() : null; } catch (e) { _swallow(e); }
+  try { gsv = gsDeviation(); } catch (e) { _swallow(e); }
   if (!gsv) return;
   ctx.save();
   const gx   = x + w - Math.max(10, Math.round(12 * pfdFontScale));   // 눈금 중심선

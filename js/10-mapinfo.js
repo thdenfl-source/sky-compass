@@ -318,7 +318,7 @@ function _drawAwyLayer() {
   _drawVorGroup(aptVorList(),  '#ffb74d', '#ffcc80');   // 비행장 VOR (호박색)
   _drawLocGroup(locList());                             // 로컬라이저 (분홍)
 }
-function locList() { return awyCat.loc ? (typeof LOC_STATIONS !== 'undefined' ? LOC_STATIONS : []) : []; }
+function locList() { return awyCat.loc ? LOC_STATIONS : []; }
 // 로컬라이저 — VOR 처럼 심볼 + 식별부호를 띄운다. 다만 LOC 는 '방향을 가진'
 // 시설이라 접근 코스 쪽으로 뾰족한 삼각형으로 그려 VOR 육각형과 구별한다.
 // 안테나는 접근하는 쪽의 반대편 끝(활주로 너머)에 있다 — 그림에서 그렇게 보인다.
@@ -400,7 +400,7 @@ function _awySave() { try { localStorage.setItem('awyCat', JSON.stringify(awyCat
 function _awyUpdateBtn() {
   const any = awyCat.conv || awyCat.rnav || awyCat.vor || awyCat.aptvor || awyCat.loc ||
     (typeof fixLayerOn !== 'undefined' && fixLayerOn) ||
-    (typeof AIRSPACE_DB !== 'undefined' && typeof aspcOn !== 'undefined' && AIRSPACE_DB.some(a => aspcOn[a.id]));
+    (typeof aspcOn !== 'undefined' && AIRSPACE_DB.some(a => aspcOn[a.id]));
   const p = document.getElementById('awy-panel'), btn = document.getElementById('awy-btn');
   if (btn) btn.classList.toggle('active', !!any || !!(p && p.classList.contains('open')));
 }
@@ -422,7 +422,7 @@ function _awyRenderPanel() {
     ['vor',    '항로(ENR) VOR', '#aed581', ENR_VORS.filter(v=>!v.apt).length + '개소'],
     ['aptvor', '비행장 VOR',    '#ffb74d', ENR_VORS.filter(_aptVorVisible).length + '개소'],
     ['loc',    '로컬라이저(LOC)', '#f06292',
-      (typeof LOC_STATIONS !== 'undefined' ? LOC_STATIONS.length : 0) + '개소'],
+      LOC_STATIONS.length + '개소'],
   ];
   const top = p.scrollTop;
   p.innerHTML = _fixRows() +

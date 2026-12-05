@@ -89,3 +89,39 @@ function appDbName(base) { return APP_IS_DEV ? `${base}-dev` : String(base); }
   try { Object.defineProperty(window, 'localStorage', { configurable: true, enumerable: true, get: () => ns }); }
   catch (e) { /* 바꿔 끼우지 못하는 브라우저 — 예전처럼 이름표 없이 쓴다 */ }
 })();
+
+// ── 저장값 도우미 — 곳곳의 try · JSON.parse 되풀이를 한곳으로 ───────────
+//   appStore.get(키, 기본값)     JSON 으로 읽는다(없거나 깨졌으면 기본값)
+//   appStore.set(키, 값)         JSON 으로 적는다(꽉 차서 못 적으면 false)
+//   appStore.flag(키, 기본값)    '1' · '0' 켜짐 값(없으면 기본값)
+//   appStore.setFlag(키, 켬)
+//   appStore.del(키)
+const appStore = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { _storeErr(e); return false; } },
+  flag(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } },
+  setFlag(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); return true; } catch (e) { _storeErr(e); return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { _storeErr(e); } },
+};
+function _storeErr(e) { if (typeof _swallow === 'function') _swallow(e); }   // 01-state 가 뒤에 읽힌다
+
+// ── 저장 키 등록표 — 백업 · 동기화에서 뺄 키를 한곳에 ───────────────────
+// 새 키를 만들 때 여기만 보면 된다(종전에는 13-data BACKUP_SKIP · 24-sync SYNC_SKIP 두 곳을 따로 고쳤다).
+// 여기 없는 키는 백업 파일에도 담고, 다른 기기로 설정 동기화도 한다.
+//   STORE_DEVICE  — 이 기기에서만 뜻이 있다: 백업에도, 동기화에도 넣지 않는다
+//   STORE_NO_SYNC — 백업에는 담되 설정 동기화로는 보내지 않는다: 큰 자료(폴더 · 계획은 따로 보낸다) · 기기마다 다른 화면 설정 · 캐시
+//   끝이 '*' 이면 그 앞부분으로 시작하는 모든 키
+// (위의 옮기기 목록 KEYS 는 예전 이름을 한 번 옮겨 오는 것 — 새 키를 넣지 않는다)
+const STORE_DEVICE = ['trkRecBackup', 'flightSession', 'gpsDenied', 'consentV', 'consentAt', 'teamCfg', 'teamMsgs', 'teamGroups',
+  'errRepDay', 'debug', 'vwKeyCheck',
+  'hzIndex', 'dataUpd', 'aipUpd'];   // 기기 안 캐시 목록(자료는 다시 받는다)
+const STORE_NO_SYNC = ['tpFolders', 'tpTrkFolders', 'tpPoints', 'tpTracks', 'fplLib', 'fplSave', 'ftLog', 'ftCur', 'flightLogLS',
+  'savedCharts', 'chartCalib', 'chartFavs', 'mapAreas', 'rmRun', 'uxFlightOn', 'chgSeen', 'curNoticed',
+  'phoneScreen', 'uiScale', 'uiState', 'setShut', 'lyrGroupOpen', 'dsTabsBottom', 'verifyFix_v1', 'aptInfoDB2',
+  'lm:*', 'elc:*', 'sync*'];
+function _storeKeyRe(list) {
+  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('^(' + list.map(k => k.endsWith('*') ? esc(k.slice(0, -1)) + '.*' : esc(k)).join('|') + ')$');
+}
+const BACKUP_SKIP = _storeKeyRe(STORE_DEVICE);                         // 13-data 백업 · 복원
+const SYNC_SKIP = _storeKeyRe(STORE_DEVICE.concat(STORE_NO_SYNC));     // 24-sync 설정 보내기 · 받기

@@ -60,7 +60,7 @@ function gpsAltCalibrate() {
   if (I.rawM == null || typeof gpsMode === 'undefined' || !gpsMode) { uiAlert('GPS 고도가 아직 없습니다 — GPS 를 켜고 잠시 기다려 주십시오.'); return; }
   if (_flGsKt() >= 5) { uiAlert('땅에 서 있을 때만 맞출 수 있습니다(지상속도 5kt 미만).'); return; }
   let best = null;
-  (typeof RUNWAYS !== 'undefined' ? RUNWAYS : []).forEach(r => {
+  RUNWAYS.forEach(r => {
     const a = AIRPORTS_KR.find(x => x.icao === r.apt);
     if (!a || !Number.isFinite(r.elev)) return;
     const d = distance(S.lat, S.lon, a.lat, a.lon);

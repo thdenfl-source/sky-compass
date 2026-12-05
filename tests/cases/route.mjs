@@ -95,7 +95,7 @@ export async function run(page, t) {
     const b = windShiftCheck({ dir: 275, kt: 12 }, t0 + 150e3);
     const c = windShiftCheck({ dir: 90, kt: 10 }, t0 + 200e3);
     const d = windShiftCheck({ dir: 180, kt: 20 }, t0 + 260e3);   // 5분 안 — 다시 말하지 않는다
-    return { a, b, c, dSaid: __toasts.filter(m => /바람 급변/.test(m)).length, toast: __toasts.find(m => /바람 급변/.test(m)), wrapped: /windShiftCheck/.test(String(windFeed)) };
+    return { a, b, c, dSaid: __toasts.filter(m => /바람 급변/.test(m)).length, toast: __toasts.find(m => /바람 급변/.test(m)), wrapped: /appEmit\('wind:est'/.test(String(windFeed)) && (_evtMap['wind:est'] || []).some(f => /windShiftCheck/.test(String(f))) };
   });
   t.ok(ws.a === null && ws.b && !ws.b.alert && ws.c && ws.c.alert && Math.round(ws.c.diff) === 20, `바람 급변 — 작은 변화는 조용히, 반대로 바뀌면 알림(${ws.c && Math.round(ws.c.diff)}kt)`);
   t.ok(/난류 · 윈드시어/.test(ws.toast || '') && ws.dSaid === 1 && ws.wrapped, `알림 한 번 · 바람 추정에 붙어 있다 — "${ws.toast}"`);

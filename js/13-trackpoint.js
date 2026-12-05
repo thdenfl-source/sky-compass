@@ -27,8 +27,8 @@ const TRK_WEIGHTS = [2, 3, 4, 6];
 // 예전 색 이름 → 버튼 종류(index.html .ui-btn)
 const _BTN_KIND = { '#00e5ff': 'primary', '#ffcc44': 'warn', '#ff8a80': 'danger', '#ff8877': 'danger' };
 const _btnKind = col => _BTN_KIND[col] || (col ? '' : 'primary');
-function _tpLoad(key) { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-function _tpSave(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) { _swallow(e); uiAlert('저장 공간이 모자라 저장하지 못했습니다.'); } }
+function _tpLoad(key) { const v = appStore.get(key, []); return Array.isArray(v) ? v : []; }
+function _tpSave(key, arr) { if (!appStore.set(key, arr)) uiAlert('저장 공간이 모자라 저장하지 못했습니다.'); }
 // 지우기 — 확인 창 대신 지우고 6초 동안 되돌릴 수 있게(저장된 글을 통째로 되살린다)
 function _tpUndoable(key, msg) {
   let before = null; try { before = localStorage.getItem(key); } catch (e) { _swallow(e); }
@@ -39,11 +39,6 @@ function _tpUndoable(key, msg) {
   });
 }
 function _tpRefresh() { try { if (window.currentMode === 'TRACKPOINT') switchMode('TRACKPOINT'); } catch (e) { _swallow(e); } }
-function _tpDMS(dd, isLat) {
-  const a = Math.abs(dd), d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round(((a - d) * 60 - m) * 60);
-  const dir = isLat ? (dd >= 0 ? 'N' : 'S') : (dd >= 0 ? 'E' : 'W');
-  return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"${dir}`;
-}
 // 어두운 색 위에는 흰 테두리, 밝은 색(흰색) 위에는 검은 테두리
 function _tpEdge(color) {
   const c = String(color || '').replace('#', '');
@@ -200,7 +195,7 @@ function _tpRenderMapPoints() {
     m.bindPopup(`<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:11px;color:#333;line-height:1.5;min-width:180px;">` +
       `<div style="color:#0077aa;font-weight:bold;font-size:12px;">${typeof ptIconInline === 'function' ? ptIconInline(sym, 16) : sym} ${escHtml(p.name)}</div>` +
       `<div style="color:#888;font-size:10px;margin-bottom:2px;">📁 ${escHtml(fd.name)}</div>` +
-      `<div>위치: ${_tpDMS(p.lat, true)} ${_tpDMS(p.lon, false)}</div>` +
+      `<div>위치: ${decToDMS(p.lat, true)} ${decToDMS(p.lon, false)}</div>` +
       `<div style="display:flex;gap:5px;margin-top:6px;">` +
         `<span data-onclick="tpMapHide(${fi},${pi})" style="${btn}background:#eee;color:#555;">숨기기</span>` +
         `<span data-onclick="tpMapAddFpl(${fi},${pi})" style="${btn}background:#e3f2ee;color:#00796b;border:1px solid #00796b55;">플랜 추가</span>` +
@@ -373,7 +368,7 @@ function _tpTrkPopup(fd, t, latlng) {
   const rows = [
     `<div style="color:#0077aa;font-weight:bold;font-size:12px;">📍 ${escHtml(name)}</div>`,
     `<div style="color:#888;font-size:10px;margin-bottom:2px;">━ ${escHtml(t.name)} · 📁 ${escHtml(fd.name)}</div>`,
-    `<div>위치: ${_tpDMS(p.lat, true)} ${_tpDMS(p.lon, false)}</div>`,
+    `<div>위치: ${decToDMS(p.lat, true)} ${decToDMS(p.lon, false)}</div>`,
   ];
   if (p.altM != null) rows.push(`<div>고도: ${Math.round(p.altM * 3.28084)} ft</div>`);
   if (p.spdKt != null) rows.push(`<div>속도: ${Math.round(p.spdKt)} kt</div>`);
@@ -936,7 +931,7 @@ function renderTrackPointScreen(container, footer, title) {
           `<div ${act('tpPickIcon', 'point', tpFolderIdx, i)} title="아이콘" style="flex:0 0 22px;display:flex;justify-content:center;cursor:pointer;">` +
             `${tpMarkerHtml(Object.assign({}, mk, { size: 'S' }), p.icon || (mk.shape === 'emoji' ? (fd.icon || '📍') : null), '', false)}</div>` +
           `<div style="flex:1;min-width:0;"><div style="color:#cdd6df;font-size:11px;font-weight:bold;">${escHtml(p.name)}</div>` +
-          `<div style="color:#667;font-size:10px;">${_tpDMS(p.lat, true)} ${_tpDMS(p.lon, false)}</div></div>` +
+          `<div style="color:#667;font-size:10px;">${decToDMS(p.lat, true)} ${decToDMS(p.lon, false)}</div></div>` +
           small(act('tpNavPoint', i), '→ 항법', '#00e5ff') +
           small(act('tpDelPoint', i), '✕', '#ff8a80', '#5a2a2a') + `</div>`;
       }).join('') : `<div class="ui-empty" style="padding:18px 6px;"><div class="ui-empty-ic">＋</div><div class="ui-empty-t">이 폴더에 포인트가 없습니다</div><div class="ui-empty-d">위의 현재위치 · 지도중심 · 좌표입력 으로 넣거나<br>GPX·KML 파일을 가져오세요.</div></div>`;

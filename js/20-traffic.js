@@ -8,7 +8,6 @@
 //    운동장, OSM). 받아 둔 칸만 쓰므로 출발 전에 '후보 받기'를 한 번 해 둔다.
 
 const _trOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
-const _trSave = (k, on) => { try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) { _swallow(e); } };
 const _trFlying = () => { try { return (typeof gpsMode !== 'undefined' && gpsMode) || S.running; } catch (e) { return false; } };
 
 // ══════════════════════════════════════════════════════════════════
@@ -66,9 +65,9 @@ function tfcQnh() {
     if (!raw) return;
     const a = AIRPORTS_KR.find(x => x.icao === icao);
     if (!a) return;
-    const om = obs || (typeof metarObsMs === 'function' ? metarObsMs(raw, now) : null);
-    if (typeof metarStale === 'function' ? metarStale(om, now) : !(om > 0)) return;
-    const q = typeof metarTempQnh === 'function' ? metarTempQnh(raw).qnh : null;
+    const om = obs || (metarObsMs(raw, now));
+    if (metarStale(om, now)) return;
+    const q = metarTempQnh(raw).qnh;
     if (!(q > 900 && q < 1100)) return;
     const d = distance(S.lat, S.lon, a.lat, a.lon);
     if (d <= TFC_QNH_NM && (!best || d < best.d)) best = { hPa: q, icao, d };
@@ -241,7 +240,7 @@ function trafficTick() {
 appEvery('adsb', ADSB_EVERY_MS, trafficTick);
 function adsbToggle(on) {
   adsbOn = typeof on === 'boolean' ? on : !adsbOn;
-  _trSave('adsbOn', adsbOn);
+  appStore.setFlag('adsbOn', adsbOn);
   if (adsbOn) { uiToast('주변 항공기 — 공개 ADS-B 자료(지연 · 누락 있음, 참고용)', '', 4000); trafficTick(); }
   _adsbDraw(); _lyPanelSync();
 }
@@ -265,7 +264,7 @@ async function adsbOwnHexSet() {
 const UA_NEAR_NM = 1;
 let droneOn = _trOn('droneOn', true), _droneLayer = null;
 const _uaWarned = new Map();
-function uaAreas() { return typeof UA_AREAS !== 'undefined' && Array.isArray(UA_AREAS) ? UA_AREAS.filter(a => a && Array.isArray(a.poly) && a.poly.length >= 3) : []; }
+function uaAreas() { return Array.isArray(UA_AREAS) ? UA_AREAS.filter(a => a && Array.isArray(a.poly) && a.poly.length >= 3) : []; }
 function _uaDist(a, lat, lon) { try { return _aspcDistNM(a, lat, lon); } catch (e) { return Infinity; } }
 function _droneDraw() {
   if (typeof leafMap === 'undefined') return;
@@ -280,7 +279,7 @@ function _droneDraw() {
 }
 function droneToggle(on) {
   droneOn = typeof on === 'boolean' ? on : !droneOn;
-  _trSave('droneOn', droneOn);
+  appStore.setFlag('droneOn', droneOn);
   _droneDraw(); _lyPanelSync();
 }
 function uaRouteHits() {
@@ -433,7 +432,7 @@ function _elcDraw() {
 }
 function elcLayerToggle(on) {
   elcLayerOn = typeof on === 'boolean' ? on : !elcLayerOn;
-  _trSave('elcOn', elcLayerOn);
+  appStore.setFlag('elcOn', elcLayerOn);
   if (elcLayerOn && navigator.onLine !== false) elcPrefetch(true).catch(_swallow);
   _elcDraw(); _lyPanelSync();
 }

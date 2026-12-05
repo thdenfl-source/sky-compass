@@ -13,7 +13,7 @@ function perfStart(min) {
   if (PERF.on) return false;
   const dur = Math.max(0.1, +min || 3) * 60e3;
   Object.assign(PERF, { on: true, t0: Date.now(), dur, gps: [], acc: [], lag: [], long: 0, longMs: 0, draws: 0, res: null,
-    jobs0: typeof appJobs === 'function' ? appJobs() : [], bat0: typeof BAT !== 'undefined' && BAT.level != null ? { t: Date.now(), level: BAT.level, charging: BAT.charging } : null });
+    jobs0: typeof appJobs === 'function' ? appJobs() : [], bat0: BAT.level != null ? { t: Date.now(), level: BAT.level, charging: BAT.charging } : null });
   // GPS — lastGpsMs 가 바뀌는 간격
   let lastG = typeof lastGpsMs !== 'undefined' ? lastGpsMs : 0;
   PERF.timers.push(setInterval(() => {
@@ -26,7 +26,7 @@ function perfStart(min) {
   // 긴 작업(50ms 넘게 막은 것) — 크롬만
   try { PERF.obs = new PerformanceObserver(l => l.getEntries().forEach(e => { PERF.long++; PERF.longMs += e.duration; })); PERF.obs.observe({ type: 'longtask', buffered: false }); } catch (e) { PERF.obs = null; }
   // 계기 그리기 수
-  if (typeof drawPFD === 'function' && !drawPFD._perf) { const d0 = drawPFD; drawPFD = function () { if (PERF.on) PERF.draws++; return d0.apply(this, arguments); }; drawPFD._perf = d0; }
+  if (!drawPFD._perf) { const d0 = drawPFD; drawPFD = function () { if (PERF.on) PERF.draws++; return d0.apply(this, arguments); }; drawPFD._perf = d0; }
   PERF.timers.push(setTimeout(() => perfStop(), dur));
   PERF.timers.push(setInterval(_perfProgress, 1000));
   _perfProgress();
@@ -45,15 +45,15 @@ function perfStop() {
 function perfReport() {
   const sec = Math.max(1, (Date.now() - PERF.t0) / 1000);
   const j0 = new Map((PERF.jobs0 || []).map(j => [j.name, j]));
-  const jobs = (typeof appJobs === 'function' ? appJobs() : []).map(j => { const a = j0.get(j.name) || { runs: 0, avgMs: 0 }; const runs = j.runs - a.runs; const ms = j.runs * j.avgMs - a.runs * a.avgMs; return { name: j.name, runs, ms }; })
+  const jobs = appJobs().map(j => { const a = j0.get(j.name) || { runs: 0, avgMs: 0 }; const runs = j.runs - a.runs; const ms = j.runs * j.avgMs - a.runs * a.avgMs; return { name: j.name, runs, ms }; })
     .filter(j => j.runs > 0).sort((a, b) => b.ms - a.ms).slice(0, 5);
   let drain = null;
-  if (PERF.bat0 && typeof BAT !== 'undefined' && BAT.level != null && !BAT.charging && !PERF.bat0.charging) { const h = (Date.now() - PERF.bat0.t) / 3600e3; if (h > 0.03) drain = Math.round((PERF.bat0.level - BAT.level) * 100 / h); }
+  if (PERF.bat0 && BAT.level != null && !BAT.charging && !PERF.bat0.charging) { const h = (Date.now() - PERF.bat0.t) / 3600e3; if (h > 0.03) drain = Math.round((PERF.bat0.level - BAT.level) * 100 / h); }
   const mem = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null;
   const gpsAvg = PERF.gps.length ? PERF.gps.reduce((s, x) => s + x, 0) / PERF.gps.length / 1000 : null;
   const r = { sec: Math.round(sec), gpsN: PERF.gps.length + (PERF.gps.length ? 1 : 0), gpsAvg, gpsMax: PERF.gps.length ? Math.max(...PERF.gps) / 1000 : null,
     acc: _pct(PERF.acc, 0.5), lag95: _pct(PERF.lag, 0.95), lagMax: PERF.lag.length ? Math.max(...PERF.lag) : null, long: PERF.long, longMs: Math.round(PERF.longMs), longOk: !!PERF.obs,
-    fps: +(PERF.draws / sec).toFixed(1), jobs, drain, mem, saver: typeof batSaverOn === 'function' && batSaverOn(), ua: navigator.userAgent.replace(/\s*\(KHTML[^)]*\)/, '').slice(0, 120) };
+    fps: +(PERF.draws / sec).toFixed(1), jobs, drain, mem, saver: batSaverOn(), ua: navigator.userAgent.replace(/\s*\(KHTML[^)]*\)/, '').slice(0, 120) };
   r.verdict = [];
   if (r.gpsAvg == null) r.verdict.push(['warn', 'GPS 위치가 한 번도 들어오지 않았습니다 — GPS 를 켜고 하늘이 보이는 곳에서 다시 재세요']);
   else if (r.gpsMax > 10) r.verdict.push(['warn', `GPS 가 ${r.gpsMax.toFixed(0)}초까지 끊겼습니다 — 기기 위치 설정(정확도 높음) · 거치 자리를 확인하세요`]);
@@ -121,16 +121,11 @@ function txtPresetSet(k) {
   uiToast(`글자 · 대비 — ${p.t}`);
 }
 function txtBoldToggle() { txtBold = !txtBold; try { localStorage.setItem('txtBold', txtBold ? '1' : '0'); } catch (e) { _swallow(e); } _txtBoldApply(); try { _dsSheetRefresh(); } catch (e) { _swallow(e); } }
-(function () {
-  if (typeof dsDisplayHtml !== 'function') return;
-  const base = dsDisplayHtml;
-  dsDisplayHtml = function () {
-    return `<div class="ds-h">한 번에 바꾸기</div><div class="ds-row txp">` +
-      Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPreset === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>` +
-      base.apply(this, arguments) +
-      `<div class="ds-h">글자 굵게</div><div class="ds-row"><div class="ds-seg sm${txtBold ? ' on' : ''}" ${act('txtBoldToggle')}><b>${txtBold ? '굵게 켬' : '굵게 끔'}</b><span>CDU · PLAN · 시트 · 값 줄</span></div></div>`;
-  };
-})();
+// 화면 시트(18-design dsDisplayHtml)의 앞뒤 칸
+appOn('ds:display:top', () => `<div class="ds-h">한 번에 바꾸기</div><div class="ds-row txp">` +
+  Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPreset === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>`);
+appOn('ds:display:bottom', () =>
+  `<div class="ds-h">글자 굵게</div><div class="ds-row"><div class="ds-seg sm${txtBold ? ' on' : ''}" ${act('txtBoldToggle')}><b>${txtBold ? '굵게 켬' : '굵게 끔'}</b><span>CDU · PLAN · 시트 · 값 줄</span></div></div>`);
 _txtBoldApply();
 _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'), `글자 · 대비 — ${TXT_PRESETS[txtPreset].t}`, '기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게') });
 

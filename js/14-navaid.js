@@ -50,7 +50,7 @@ function navGo(screen) {
 function updateNavBar() {
   const bar = document.getElementById('phone-bar');
   if (!bar) return;
-  const split = typeof splitActive === 'function' && splitActive();
+  const split = splitActive();
   // PLAN 탭은 없앴다 — 비행계획은 CDU 의 '비행계획' 단추로 연다. 그동안에는 CDU 탭이 켜져 보인다
   const tab = s => s === 'plan' ? 'cdu' : s;
   bar.querySelectorAll('[data-nav]').forEach(b =>
@@ -58,7 +58,7 @@ function updateNavBar() {
   // 나눠 보기 단추 — 넓은 가로 화면에서만 보인다
   const sb = document.getElementById('phone-split-btn');
   if (sb) {
-    const can = typeof splitAvailable === 'function' && splitAvailable();
+    const can = splitAvailable();
     sb.style.display = can ? '' : 'none';
     sb.classList.toggle('active', split);
   }
@@ -66,7 +66,7 @@ function updateNavBar() {
 // 돌리거나 창 크기가 바뀌면 나눠 보기를 다시 가린다(세로가 되면 한 창으로)
 window.addEventListener('resize', () => {
   try {
-    const want = typeof splitActive === 'function' && splitActive();
+    const want = splitActive();
     if (want !== document.body.classList.contains('split-mode')) setSolo(_soloCurrent || 'map');
     updateNavBar();
   } catch (e) { _swallow(e); }
@@ -296,7 +296,7 @@ function navAutoGps() {
   try { denied = localStorage.getItem('gpsDenied'); } catch (e) { _swallow(e); }
   if (denied === '1') return;
   // 처음 켤 때의 동의(00-consent) 전에는 붙이지 않는다 — 동의하면 다시 부른다
-  if (typeof consentOk === 'function' && !consentOk() && !navigator.webdriver) { _gpsAutoTried = false; return; }
+  if (!consentOk() && !navigator.webdriver) { _gpsAutoTried = false; return; }
   try { startGPS(); } catch (e) { _swallow(e); }
 }
 

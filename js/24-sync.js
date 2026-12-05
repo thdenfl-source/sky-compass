@@ -13,8 +13,7 @@ const SYNC_RELAY = 'https://ntfy.sh/', SYNC_CHUNK = 3000, SYNC_WAIT_MS = 10 * 60
 // 공개 중계는 한 기기에서 잦은 요청을 막는다(약 60번 몰아서, 그 뒤 5초에 1번) — 받는 쪽은 5초마다 묻고,
 // 보내는 쪽은 40조각 넘게는 5초 간격으로 보낸다. 아주 큰 자료(약 360KB 넘게)는 파일로 보내게 한다.
 const SYNC_KINDS = { set: '설정', pt: '포인트 폴더', trk: '트랙 폴더', fpl: '비행계획' };
-// 기기에 매인 것 · 캐시 · 큰 자료는 설정으로 보내지 않는다
-const SYNC_SKIP = /^(tpFolders|tpTrkFolders|tpPoints|tpTracks|fplLib|fplSave|ftLog|ftCur|flightLogLS|flightSession|trkRecBackup|savedCharts|chartCalib|chartFavs|mapAreas|rmRun|uxFlightOn|chgSeen|curNoticed|phoneScreen|uiScale|uiState|setShut|lyrGroupOpen|dsTabsBottom|gpsDenied|consentV|consentAt|teamCfg|teamMsgs|teamGroups|debug|hzIndex|dataUpd|verifyFix_v1|aptInfoDB2|vwKeyCheck|lm:.*|elc:.*|sync.*)$/;
+// 기기에 매인 것 · 캐시 · 큰 자료는 설정으로 보내지 않는다 — SYNC_SKIP 은 00-storage 의 저장 키 등록표에서 만든다
 const _syRand = n => _b64u(crypto.getRandomValues(new Uint8Array(n)));
 const _syDev = () => /Android|iPhone|iPod/.test(navigator.userAgent) ? '휴대폰' : /iPad|Tablet/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? '태블릿' : 'PC';
 
@@ -41,7 +40,7 @@ function syncCollect(kinds) {
   const ls = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
   if (k.has('set')) {
     const s = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (!SYNC_SKIP.test(key) && !(typeof BACKUP_SKIP !== 'undefined' && BACKUP_SKIP.test(key))) s[key] = localStorage.getItem(key); } } catch (e) { _swallow(e); }
+    try { for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (!SYNC_SKIP.test(key)) s[key] = localStorage.getItem(key); } } catch (e) { _swallow(e); }
     out.parts.set = s;
   }
   if (k.has('pt')) out.parts.pt = tpFolders();
@@ -224,31 +223,25 @@ async function syncSendFile() {
 
 // ── QR · 주소로 들어온 것 ────────────────────────────────────────
 // #sync= (요청 QR 을 기본 카메라로 비춘 경우) · 앱 안 QR 받기 · 동기화 QR(k:'sync')
-(function () {
-  if (typeof qrHandleText === 'function') {
-    const base = qrHandleText;
-    qrHandleText = async function (txt, onProgress) {
-      const m = /[#&]sync=([^&\s]+)/.exec(String(txt || ''));
-      if (m) { syncAccept(m[1]); return { kind: 'done', res: { kind: 'sync-req' } }; }
-      return base.apply(this, arguments);
-    };
-  }
-  if (typeof nxImport === 'function') {
-    const base = nxImport;
-    nxImport = async function (o) {
-      if (o && o.k === 'sync') {
-        if (o.id !== SYR.id || !SYR.key) { uiAlert('이 동기화 QR 은 지금 요청에 맞지 않습니다 — 이 기기에서 요청 QR 을 다시 만들어 주세요.'); return null; }
-        await syncReceived(o.enc); return { kind: 'sync' };
-      }
-      return base.apply(this, arguments);
-    };
-  }
-})();
+// 22-qr 의 qrHandleText · nxImport 가 먼저 묻는다 — 맡으면 값을 돌려준다(아니면 아무것도 돌려주지 않는다)
+appOn('qr:text', txt => {
+  const m = /[#&]sync=([^&\s]+)/.exec(String(txt || ''));
+  if (!m) return null;
+  syncAccept(m[1]);
+  return { kind: 'done', res: { kind: 'sync-req' } };
+});
+appOn('nx:import', o => {
+  if (!(o && o.k === 'sync')) return null;
+  return (async () => {
+    if (o.id !== SYR.id || !SYR.key) { uiAlert('이 동기화 QR 은 지금 요청에 맞지 않습니다 — 이 기기에서 요청 QR 을 다시 만들어 주세요.'); return null; }
+    await syncReceived(o.enc); return { kind: 'sync' };
+  })();
+});
 function syncCheckHash() {
   const m = /[#&]sync=([^&]+)/.exec(location.hash || '');
   if (!m) return false;
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { _swallow(e); }
-  try { if (typeof splashStart === 'function') splashStart(); } catch (e) { _swallow(e); }
+  try { splashStart(); } catch (e) { _swallow(e); }
   return syncAccept(m[1]);
 }
 setTimeout(syncCheckHash, 1400);

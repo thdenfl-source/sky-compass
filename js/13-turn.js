@@ -199,7 +199,7 @@ function turnAlertTick() {
     const key = `${S.awp}:${a.ident}`;
     if (_turnSaid !== key) {
       _turnSaid = key;
-      try { if (typeof voiceSay === 'function' && voiceEnabled()) voiceSay(`곧 ${dir}선회. 방위 ${voiceBearing(a.crsM)}`, 'turn:' + key, 30000); } catch (e) { _swallow(e); }
+      try { if (voiceEnabled()) voiceSay(`곧 ${dir}선회. 방위 ${voiceBearing(a.crsM)}`, 'turn:' + key, 30000); } catch (e) { _swallow(e); }
     }
   }
   if (el.className !== cls) el.className = cls;
