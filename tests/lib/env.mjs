@@ -11,12 +11,19 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '..', '..');
 
+// 시험마다 앱 사본(vendor · js · css 약 5MB)을 임시 폴더에 만든다 — 끝나면 지운다
+// (종전에는 남겨 두어 돌릴 때마다 100개 가까이 쌓였다). Ctrl+C 로 멈춰도 지운다.
+const _envDirs = [];
+process.on('exit', () => { for (const d of _envDirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* 이미 없다 */ } } });
+for (const sig of ['SIGINT', 'SIGTERM']) process.once(sig, () => process.exit(130));
+
 export function buildEnv() {
   const vendor = path.join(ROOT, 'vendor');
   if (!fs.existsSync(path.join(vendor, 'leaflet.js'))) {
     throw new Error('vendor/leaflet.js 가 없습니다 — 저장소가 온전한지 확인하세요.');
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vfrsim-test-'));
+  _envDirs.push(dir);
   for (const d of ['vendor', 'js', 'css']) {
     const src = path.join(ROOT, d);
     if (fs.existsSync(src)) fs.cpSync(src, path.join(dir, d), { recursive: true });

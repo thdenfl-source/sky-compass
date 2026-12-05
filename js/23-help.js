@@ -7,12 +7,12 @@
 // ══════════════════════════════════════════════════════════════════
 // GPS 가 얼마나 자주 · 정확히 들어오는지, 앱이 멈칫하는지(이벤트 지연 · 긴 작업), 계기를 몇 번
 // 그리는지, 일(스케줄러)마다 얼마를 쓰는지, 배터리가 얼마나 주는지. 결과는 복사해 보낼 수 있다.
-const PERF = { on: false, t0: 0, dur: 0, gps: [], acc: [], lag: [], long: 0, longMs: 0, draws: 0, jobs0: null, bat0: null, timers: [], obs: null, res: null };
+const PERF = { on: false, t0: 0, dur: 0, gps: [], acc: [], lag: [], long: 0, longMs: 0, draws0: 0, jobs0: null, bat0: null, timers: [], obs: null, res: null };
 function _pct(a, p) { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; }
 function perfStart(min) {
   if (PERF.on) return false;
   const dur = Math.max(0.1, +min || 3) * 60e3;
-  Object.assign(PERF, { on: true, t0: Date.now(), dur, gps: [], acc: [], lag: [], long: 0, longMs: 0, draws: 0, res: null,
+  Object.assign(PERF, { on: true, t0: Date.now(), dur, gps: [], acc: [], lag: [], long: 0, longMs: 0, draws0: pfdDrawN, res: null,
     jobs0: typeof appJobs === 'function' ? appJobs() : [], bat0: BAT.level != null ? { t: Date.now(), level: BAT.level, charging: BAT.charging } : null });
   // GPS — lastGpsMs 가 바뀌는 간격
   let lastG = typeof lastGpsMs !== 'undefined' ? lastGpsMs : 0;
@@ -25,8 +25,6 @@ function perfStart(min) {
   PERF.timers.push(setInterval(() => { const n = performance.now(); PERF.lag.push(Math.max(0, n - exp)); exp = n + 500; }, 500));
   // 긴 작업(50ms 넘게 막은 것) — 크롬만
   try { PERF.obs = new PerformanceObserver(l => l.getEntries().forEach(e => { PERF.long++; PERF.longMs += e.duration; })); PERF.obs.observe({ type: 'longtask', buffered: false }); } catch (e) { PERF.obs = null; }
-  // 계기 그리기 수
-  if (!drawPFD._perf) { const d0 = drawPFD; drawPFD = function () { if (PERF.on) PERF.draws++; return d0.apply(this, arguments); }; drawPFD._perf = d0; }
   PERF.timers.push(setTimeout(() => perfStop(), dur));
   PERF.timers.push(setInterval(_perfProgress, 1000));
   _perfProgress();
@@ -37,7 +35,7 @@ function perfStop() {
   PERF.on = false;
   PERF.timers.forEach(t => { clearInterval(t); clearTimeout(t); }); PERF.timers = [];
   try { if (PERF.obs) PERF.obs.disconnect(); } catch (e) { _swallow(e); }
-  if (drawPFD._perf) { drawPFD = drawPFD._perf; }
+  PERF.draws = pfdDrawN - PERF.draws0;   // 계기 그리기 수(03-pfd 가 센다)
   PERF.res = perfReport();
   _perfShow();
   return PERF.res;
@@ -74,7 +72,7 @@ function _perfProgress() {
   const el = document.getElementById('perf-prog');
   if (!el || !PERF.on) return;
   const s = Math.round((Date.now() - PERF.t0) / 1000), tot = Math.round(PERF.dur / 1000);
-  el.innerHTML = `재는 중 ${s} / ${tot}초 · GPS ${PERF.gps.length}번 · 계기 ${PERF.draws}번 <span class="ui-btn sm" ${act('perfStop')}>지금 끝내기</span>`;
+  el.innerHTML = `재는 중 ${s} / ${tot}초 · GPS ${PERF.gps.length}번 · 계기 ${pfdDrawN - PERF.draws0}번 <span class="ui-btn sm" ${act('perfStop')}>지금 끝내기</span>`;
 }
 function _perfShow() {
   const r = PERF.res;

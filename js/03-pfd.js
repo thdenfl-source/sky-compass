@@ -8,6 +8,7 @@
 // ══════════════════════════════════════════════════════
 const cvs = document.getElementById('pfd');
 const ctx = cvs.getContext('2d');
+let pfdDrawN = 0;   // 계기를 그리라고 부른 수 — 성능 진단(23-help)이 잰다(함수를 가로채지 않는다)
 
 // ── 계기 글씨 배율 ────────────────────────────────────────────────
 // 폰에서는 계기 글씨가 너무 작다. 속도·고도 테이프는 폭이 최소값(56px)에 걸려
@@ -45,6 +46,7 @@ function resizePFD() {
 }
 
 function drawPFD() {
+  pfdDrawN++;
   // 화면 끄기(26-dark) 중에는 어느 길로 불려도 그리지 않는다 — 켜질 때 simWake 가 다시 그린다
   if (typeof appDark === 'function' && appDark()) return;
   const W = cvs.width, H = cvs.height;

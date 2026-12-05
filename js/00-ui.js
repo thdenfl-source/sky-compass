@@ -231,7 +231,7 @@ function _uiToastPlace() {
 }
 // opts.action = { label, fn } — 알림 안에 단추 하나(예: 되돌리기). 그때는 조금 더 오래 띄운다.
 function uiToast(msg, kind, ms, opts) {
-  if (typeof appEmit === 'function') appEmit('toast', msg, kind);   // 26-dark: 경고 · 주의면 화면을 켠다(01-events 가 뒤에 읽힌다)
+  if (typeof appEmit === 'function') appEmit('toast:shown', msg, kind);   // 26-dark: 경고 · 주의면 화면을 켠다(01-events 가 뒤에 읽힌다)
   try {
     if (!_uiToastWrap || !_uiToastWrap.isConnected) {
       _uiToastWrap = document.createElement('div');

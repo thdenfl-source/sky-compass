@@ -62,7 +62,7 @@ function _darkHint(first) {
 }
 
 // 경고 · 주의 알림이 뜨면 화면을 켠다(보아야 할 것이 생겼다)
-appOn('toast', (msg, kind) => { if (_darkOn && (kind === 'warn' || kind === 'err')) darkStop('알림'); });
+appOn('toast:shown', (msg, kind) => { if (_darkOn && (kind === 'warn' || kind === 'err')) darkStop('알림'); });
 
 // 손대지 않으면 화면 끄기(설정 — 기본 꺼짐: 지도를 보기만 하는 동안 꺼지면 곤란하다)
 document.addEventListener('pointerdown', () => { _darkLastTouch = Date.now(); }, { capture: true, passive: true });
