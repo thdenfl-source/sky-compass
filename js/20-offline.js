@@ -188,7 +188,9 @@ appOn('cdu:screen', (mode, container) => {
   // 목록 줄마다 ★
   const favs = chartFavs();
   container.querySelectorAll('#charts-scroll [data-onclick^="openChart("]').forEach(row => {
-    const m = row.getAttribute('data-onclick').match(/^openChart\('([^']*)','([^']*)'/);
+    // 인자는 앱의 읽개(_ihParse)로 푼다 — 이름에 따옴표 · \ 가 있어도 차트를 바로 가리키게
+    let m = null;
+    try { const st = _ihParse(row.getAttribute('data-onclick'))[0]; if (st && st.fn === 'openChart') m = [null, ...st.args.map(a => a.v)]; } catch (e) { m = null; }
     if (!m || row.querySelector('.ch-star')) return;
     const on = favs.includes(`${m[1]}|${m[2]}`);
     const s = document.createElement('div');
@@ -207,7 +209,7 @@ appOn('cdu:screen', (mode, container) => {
     const c = _chartFind(k), local = localPdfKeys.has(k), [icao, num] = k.split('|');
     const safe = String(c.url || '').replace(/'/g, '%27');
     return `<div class="ch-fav-r"><span class="ch-star on" ${act('chartFavToggle', icao, num)} aria-label="즐겨찾기 빼기">★</span>` +
-      `<span class="ch-fav-n" ${local ? `data-onclick="openChart('${escHtml(icao)}','${escHtml(num)}','${escHtml(safe)}')"` : ''}><b>${escHtml(icao)} (${escHtml(num)})</b> ${escHtml(c.chartName || '')}` +
+      `<span class="ch-fav-n" ${local ? `data-onclick="openChart('${escArg(icao)}','${escArg(num)}','${escArg(safe)}')"` : ''}><b>${escHtml(icao)} (${escHtml(num)})</b> ${escHtml(c.chartName || '')}` +
       `<small class="${local ? 'ok' : 'no'}">${local ? '기기에 있음 · 인터넷 없이 열림' : '기기에 없음 — 인터넷이 있어야 열림'}</small></span>` +
       (local ? '' : `<span class="ui-btn sm" ${act('chartFetchStore', icao, num)}>받기</span><span class="ui-btn sm" ${act('chartPdfPut', icao, num)}>PDF 넣기</span>`) + `</div>`;
   }).join('');

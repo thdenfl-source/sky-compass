@@ -24,6 +24,11 @@
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+// 화면 글 속 호출 data-onclick="함수('…')" 의 '글' 인자로 바깥 글을 넣을 때 — 따옴표 · \ 를 막아(00-app 의 읽개가 푼다)
+// 인자 밖으로 새지 않게 하고, 속성 값으로도 감싼다. 바깥 글은 되도록 act()(data-arg JSON)로 넘기고, 이것은 그럴 수 없는 곳에.
+function escArg(s) {
+  return escHtml(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+}
 
 // 켜는 동안 가려 둔 화면(index.html body.booting)은 14-navaid.js 가 창을 고른
 // 뒤 연다. 중간 스크립트가 죽어 그 자리까지 못 가더라도 화면이 영영 가려진

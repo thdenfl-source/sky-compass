@@ -1320,9 +1320,6 @@ function acDraw2d(P) {
   if (!_view3dOn) _applyFollow(P);
   _hdgUpRotate(P.hdg);
 }
-// data-onclick 의 '글' 인자로 넣을 값 — 따옴표·역빗금을 막고 HTML 로도 안전하게
-// (지점 이름은 공유 링크·QR·파일에서도 온다)
-function _jsArgHtml(v) { return escHtml(String(v == null ? '' : v).replace(/[\\']/g, '\\$&')); }
 function updateWpMarkers(){
   wpMarkers.forEach(m=>leafMap.removeLayer(m));
   wpMarkers=[];
@@ -1347,7 +1344,7 @@ function updateWpMarkers(){
       sub: `비행계획 ${i + 1}번째` + (isA ? ' · 활성' : '')
            + (wp.hold ? ' · HOLD' : '')
            + (Number.isFinite(wp.vnavAlt) ? ` · VNAV ${Math.round(wp.vnavAlt).toLocaleString()}ft` : ''),
-      name: _jsArgHtml(wp.ident || 'WPT'), lat: wp.lat, lon: wp.lon,
+      name: escArg(wp.ident || 'WPT'), lat: wp.lat, lon: wp.lon,   // 지점 이름은 공유 링크 · QR · 파일에서도 온다
       noAdd: true,
       extra: [{ label: 'ℹ 정보', onclick: `_mapOpenWpt(${i})`, bg: '#e8eefb', fg: '#1f5fa9' },
               { label: '📍 포인트 저장', onclick: `_mapSaveWptPt(${i})`, bg: '#fff6dc', fg: '#8a6a00' }],
