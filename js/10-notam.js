@@ -102,7 +102,7 @@ function _notamCacheGet() {
   } catch (e) { _swallow(e); return null; }
 }
 function _notamCachePut(text) {
-  try { localStorage.setItem(NOTAM_CACHE_KEY, text); } catch (e) { _swallow(e); }
+  appStore.setStr(NOTAM_CACHE_KEY, text);
 }
 
 async function _notamFetch() {

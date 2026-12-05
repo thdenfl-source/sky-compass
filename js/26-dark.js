@@ -72,7 +72,7 @@ appEvery('darkAuto', 10000, () => {
 });
 function darkAutoToggle() {
   darkAuto = !darkAuto;
-  try { localStorage.setItem('darkAuto', darkAuto ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('darkAuto', darkAuto);
   _darkLastTouch = Date.now();
   return darkAuto;
 }

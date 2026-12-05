@@ -234,7 +234,7 @@ function voiceSay(text, key, gapMs, opts) {
 }
 function voiceToggle() {
   _voiceOn = !_voiceOn;
-  try { localStorage.setItem('voiceOn', _voiceOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('voiceOn', _voiceOn);
   if (_voiceOn) voiceSay('음성 알림을 켭니다', 'voice-test', 0);
   else { const sy = _voiceSynth(); try { sy && sy.cancel(); } catch (e) { _swallow(e); } }
   uiToast(_voiceOn ? '🔊 음성 알림 켬' : '🔇 음성 알림 끔');

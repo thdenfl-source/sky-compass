@@ -35,7 +35,7 @@ function _trkSaveBackup() {
     }));
   } catch(e) { _swallow(e); }
 }
-function _trkClearBackup() { try { localStorage.removeItem(TRK_BAK_KEY); } catch(e) { _swallow(e); } }
+function _trkClearBackup() { appStore.del(TRK_BAK_KEY); }
 function _trkLoadBackup() {
   let raw = null;
   try { raw = JSON.parse(localStorage.getItem(TRK_BAK_KEY) || 'null'); } catch(e) { _swallow(e); }
@@ -255,11 +255,11 @@ function toggleInhibMenu(force) {
 function toggleInhib(which) {
   if (which === 'aspc') {
     inhibAspc = !inhibAspc;
-    try { localStorage.setItem('inhibAspc', inhibAspc ? '1' : '0'); } catch(e) { _swallow(e); }
+    appStore.setFlag('inhibAspc', inhibAspc);
     if (inhibAspc) { const el = document.getElementById('aspc-alert'); if (el) el.className = ''; _aspcAlertState = {}; }
   } else {
     inhibTaws = !inhibTaws;
-    try { localStorage.setItem('inhibTaws', inhibTaws ? '1' : '0'); } catch(e) { _swallow(e); }
+    appStore.setFlag('inhibTaws', inhibTaws);
     if (inhibTaws) { const ta = document.getElementById('terrain-alert'); if (ta) ta.classList.remove('on'); try { _tawsNaShow(''); } catch (e) { _swallow(e); } }
   }
   _inhibRender();

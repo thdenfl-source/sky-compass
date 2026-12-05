@@ -46,7 +46,7 @@ function startGPS() {
   // 이전 watch가 남아있으면 정리(중복 방지)
   if (gpsWatchId !== null) { try { navigator.geolocation.clearWatch(gpsWatchId); } catch(e){ _swallow(e); } gpsWatchId = null; }
   // 손으로 켠 것이라면 지난번 거부 기록은 지운다(권한을 다시 물을 기회를 준다)
-  try { localStorage.removeItem('gpsDenied'); } catch(e) { _swallow(e); }
+  appStore.del('gpsDenied');
   try { if (typeof drReset === 'function') drReset(); } catch(e) { _swallow(e); }
 
   // 즉시 GPS 모드로 전환(시뮬레이션 물리와 충돌 방지) + '위치 확인 중' 표시
@@ -450,7 +450,7 @@ function gpsError(err) {
   if (err && err.code === 1) {
     // 거부한 사실을 적어 둔다. 켤 때마다 자동으로 다시 물으면 성가시기 때문이다
     // (GPS 버튼을 직접 누르면 그 기록은 지워지고 다시 요청한다).
-    try { localStorage.setItem('gpsDenied', '1'); } catch(e) { _swallow(e); }
+    appStore.setStr('gpsDenied', '1');
     showGpsError('위치 권한이 거부되었습니다<br>설정 → Safari(브라우저) → 위치 → 허용');
     stopGPS();
     return;
@@ -1267,7 +1267,7 @@ function _updateRangeRings() {
 }
 function toggleRangeRings() {
   rangeRingsOn = !rangeRingsOn;
-  try { localStorage.setItem('rangeRingsOn', rangeRingsOn ? '1' : '0'); } catch(e) { _swallow(e); }
+  appStore.setFlag('rangeRingsOn', rangeRingsOn);
   _ringLastLat = null;   // 즉시 갱신 강제
   _updateRangeRings();
 }

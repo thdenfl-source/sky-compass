@@ -76,7 +76,7 @@ try { nightMode = localStorage.getItem('nightMode') === '1'; } catch(e) { _swall
 function applyNightMode() { document.body.classList.toggle('night-mode', nightMode); }
 function toggleNightMode() {
   nightMode = !nightMode;
-  try { localStorage.setItem('nightMode', nightMode ? '1' : '0'); } catch(e) { _swallow(e); }
+  appStore.setFlag('nightMode', nightMode);
   applyNightMode();
   appEmit('night:toggled', nightMode);   // 햇빛 모드와 엇갈리지 않게(18-design)
 }
@@ -256,7 +256,7 @@ async function prefetchTiles() {
 // ⟳ 새로고침: 세션을 지우고 초기 상태로 리로드(백그라운드 복원 종료)
 function hardReload() {
   _sessOff = true;   // 새로고침 길의 pagehide 가 방금 지운 세션을 다시 적지 않게
-  try { localStorage.removeItem(SESSION_KEY); } catch(e) { _swallow(e); }
+  appStore.del(SESSION_KEY);
   _exitConfirmed = true;   // ⟳ 는 일부러 누른 것이다 — 아래 종료 확인을 다시 띄우지 않는다
   location.reload();
 }

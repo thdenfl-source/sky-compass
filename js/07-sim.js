@@ -435,7 +435,7 @@ function splitAvailable() { return window.innerWidth >= SPLIT_MIN_W && window.in
 function splitActive() { return splitOn && splitAvailable(); }
 function toggleSplitView(force) {
   splitOn = (typeof force === 'boolean') ? force : !splitOn;
-  try { localStorage.setItem('splitView', splitOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('splitView', splitOn);
   setSolo(_soloCurrent || 'map');
   try { if (typeof fitAppViewport === 'function') fitAppViewport(); } catch (e) { _swallow(e); }
 }

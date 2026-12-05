@@ -141,7 +141,7 @@ function _errDayOk() {
   let c = null; try { c = JSON.parse(localStorage.getItem('errRepDay') || 'null'); } catch (e) { c = null; }
   if (!c || c.d !== d) c = { d, n: 0 };
   if (c.n >= ERR_DAY_MAX) return false;
-  c.n++; try { localStorage.setItem('errRepDay', JSON.stringify(c)); } catch (e) { _swallow(e); }
+  c.n++; appStore.set('errRepDay', c);
   return true;
 }
 function errReport(kind, msg, at) {
@@ -182,7 +182,7 @@ async function errRepToggle() {
   if (!errRepOn && !(await uiConfirm('오류 보고를 켤까요?\n\n앱에 예상하지 못한 오류가 나면 오류 문장 · 파일 이름 · 앱 버전 · 기기 종류(안드로이드/iOS 등)만 개발자에게 보냅니다.\n' +
       '위치 · 좌표 · 숫자 · 주소 · 비행 기록 · 설정은 보내지 않습니다(지운 뒤 보냅니다).\n하루 최대 ' + ERR_DAY_MAX + '건 · 공개 중계(ntfy.sh)를 거칩니다.', { okText: '켜기' }))) return errRepOn;
   errRepOn = !errRepOn;
-  try { localStorage.setItem('errRep', errRepOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('errRep', errRepOn);
   uiToast(errRepOn ? '오류 보고를 켰습니다 — 고맙습니다' : '오류 보고를 껐습니다');
   return errRepOn;
 }

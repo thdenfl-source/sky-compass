@@ -232,7 +232,7 @@ function _lyrRender() {
 }
 function toggleLayerGroup(force) {
   lyrGroupOpen = (typeof force === 'boolean') ? force : !lyrGroupOpen;
-  try { localStorage.setItem('lyrGroupOpen', lyrGroupOpen ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('lyrGroupOpen', lyrGroupOpen);
   _lyrRender();
 }
 (function lyrInit() {

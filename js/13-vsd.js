@@ -163,7 +163,7 @@ appOn('tcut:draw', () => vsdMode === 'route' && drawVsd());
 appOn('tcut:drawn', () => { if (vsdMode !== 'route') _vsdTitle(null); });
 function vsdToggleMode() {
   vsdMode = vsdMode === 'route' ? 'fwd' : 'route';
-  try { localStorage.setItem('tcutMode', vsdMode); } catch (e) { _swallow(e); }
+  appStore.setStr('tcutMode', vsdMode);
   try { updateTerrainCut(); } catch (e) { _swallow(e); }
 }
 appRegister({ vsdToggleMode });

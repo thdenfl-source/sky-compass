@@ -20,7 +20,7 @@
 // 앱 성격 — 항법 보조(기본) · 시뮬 조작부(숨김)
 // ══════════════════════════════════════════════════════
 // 조작부와 시뮬레이터 코드는 걷어 냈다 — 다시 꺼내는 길(?sim=1)도 없다.
-try { localStorage.removeItem('simPanel'); } catch (e) { _swallow(e); }   // 예전에 켜 둔 기록
+appStore.del('simPanel');   // 예전에 켜 둔 기록
 document.body.classList.add('navaid');
 
 // ══════════════════════════════════════════════════════
@@ -41,7 +41,7 @@ function phoneStartScreen() {
 // 상단 탭 — 창을 통째로 갈아 끼운다
 function navGo(screen) {
   if (!PHONE_SCREENS.includes(screen)) screen = 'map';
-  try { localStorage.setItem('phoneScreen', screen); } catch (e) { _swallow(e); }
+  appStore.setStr('phoneScreen', screen);
   setSolo(screen);
   updateNavBar();
   try { fitAppViewport(); } catch (e) { _swallow(e); }

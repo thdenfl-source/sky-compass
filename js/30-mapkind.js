@@ -80,7 +80,7 @@ function mapKindSet(kind, quiet) {
   ls.forEach((l, i) => { if (!l) return; l.addTo(leafMap); if (i === 0) l.bringToBack(); MK.layers.push(l); });
   currentLayer = useSat ? 'sat' : 'osm';
   mapKind = kind;
-  try { localStorage.setItem(MAPKIND_KEY, kind); } catch (e) { _swallow(e); }
+  appStore.setStr(MAPKIND_KEY, kind);
   _mkBtn();
   if (!quiet) {
     if (kind === 'aero' && !_mkVwKey()) uiToast('항공도 — VWorld 키가 없어 공역 층 없이 옅은 지도만 보입니다(설정 → 지도 공급처)', 'warn', 6000);

@@ -424,7 +424,7 @@ let ptSymTabKey = 'emoji';
 try { ptSymTabKey = localStorage.getItem('ptSymTab') || 'emoji'; } catch (e) { _swallow(e); }
 function ptSymTab(k) {
   ptSymTabKey = ['emoji', 'g', 'b'].includes(k) ? k : 'emoji';
-  try { localStorage.setItem('ptSymTab', ptSymTabKey); } catch (e) { _swallow(e); }
+  appStore.setStr('ptSymTab', ptSymTabKey);
   try { _tpRefresh(); } catch (e) { _swallow(e); }
 }
 // actName: 고르면 부를 액션(인자 하나 — 고른 값) · extra: 액션 앞에 붙일 인자(예: 'emoji')

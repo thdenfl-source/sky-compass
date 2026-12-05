@@ -78,7 +78,7 @@ let uxFlightOn = false;
 try { uxFlightOn = localStorage.getItem('uxFlightOn') === '1'; } catch (e) { _swallow(e); }
 function _uxFlightSet(on) {
   uxFlightOn = !!on;
-  try { localStorage.setItem('uxFlightOn', uxFlightOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('uxFlightOn', uxFlightOn);
   flightBtnRender();
 }
 // 브리핑에서 짚을 것 — 짧은 글 목록
@@ -258,8 +258,8 @@ function _uxSetFilter(container) {
   });
 }
 if (typeof SET_TOGGLES !== 'undefined') {
-  SET_TOGGLES.haptic = () => { uxHaptic = !uxHaptic; try { localStorage.setItem('uxHaptic', uxHaptic ? '1' : '0'); } catch (e) { _swallow(e); } };
-  SET_TOGGLES.nightask = () => { uxNightAsk = !uxNightAsk; try { localStorage.setItem('uxNightAsk', uxNightAsk ? '1' : '0'); } catch (e) { _swallow(e); } };
+  SET_TOGGLES.haptic = () => { uxHaptic = !uxHaptic; appStore.setFlag('uxHaptic', uxHaptic); };
+  SET_TOGGLES.nightask = () => { uxNightAsk = !uxNightAsk; appStore.setFlag('uxNightAsk', uxNightAsk); };
 }
 if (typeof _SETTINGS_EXTRA !== 'undefined') {
   _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) =>
@@ -277,7 +277,7 @@ function setUnitSet(kind, val) {
   if (window.currentMode === 'SETTINGS') switchMode('SETTINGS');
 }
 function databarResetAll() {
-  try { localStorage.removeItem('dbFields'); } catch (e) { _swallow(e); }
+  appStore.del('dbFields');
   try { databarRender(true); } catch (e) { _swallow(e); }
   uiToast('상단 정보 줄을 기본값으로 돌렸습니다');
 }

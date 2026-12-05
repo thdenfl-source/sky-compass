@@ -117,7 +117,7 @@ function daRowHtml(x) {
 }
 function daWarnCycle() {
   daWarnFt = DA_STEPS[(DA_STEPS.indexOf(daWarnFt) + 1) % DA_STEPS.length];
-  try { localStorage.setItem('daWarnFt', String(daWarnFt)); } catch (e) { _swallow(e); }
+  appStore.setStr('daWarnFt', String(daWarnFt));
   uiToast(`밀도고도 주의 기준 ${daWarnFt.toLocaleString()}ft (경고 ${(daWarnFt + 2000).toLocaleString()}ft)`);
   try { _fpWxPaint(); } catch (e) { _swallow(e); }
   if (window.currentMode === 'SETTINGS') switchMode('SETTINGS');

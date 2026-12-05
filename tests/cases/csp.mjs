@@ -148,9 +148,10 @@ export async function run(filePage, t) {
   } finally { await app.close(); }
 
   // ── 소스 · 설정 ──
-  t.ok(!/cdnjs\.cloudflare\.com/.test(read('js/08-ifrdb.js')) && /workerSrc = 'vendor\/pdf\.worker\.min\.js'/.test(read('js/08-ifrdb.js')),
-    'pdf.js 작업 파일은 앱 안의 사본(오프라인에서도 공항 정보를 읽는다)');
+  // pdf.js 는 처음 쓸 때 붙인다(appVendor) — 작업 파일 자리도 그때 정한다(00-app.js VENDOR_LIBS.pdf.init)
   const jsAll = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js')).map(f => read('js/' + f)).join('\n');
+  t.ok(!/cdnjs\.cloudflare\.com/.test(jsAll) && /workerSrc = 'vendor\/pdf\.worker\.min\.js'/.test(read('js/00-app.js')),
+    'pdf.js 작업 파일은 앱 안의 사본(오프라인에서도 공항 정보를 읽는다)');
   t.ok(!/raw\.githubusercontent\.com\/thdenfl-source\/Map\//.test(jsAll), '앱 코드에 Map 자료 주소를 직접 적지 않는다(relayFetch 를 쓴다)');
   // onclick 속성을 data-onclick 으로 바꾼 뒤 옛 이름으로 찾는 코드가 남으면 조용히 기능이 빠진다(★ 차트 단추가 그랬다)
   const oldSel = (jsAll.match(/\[on(click|change)[\]^*=]|getAttribute\(['"]on(click|change)['"]\)/g) || []);

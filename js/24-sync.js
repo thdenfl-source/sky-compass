@@ -60,13 +60,13 @@ function syncSummary(p) {
 function syncApply(p, pick, mode) {
   const P = p.parts || {}, done = {};
   const want = k => (!pick || pick.includes(k)) && P[k];
-  if (want('set')) { Object.entries(P.set).forEach(([k, v]) => { if (typeof v === 'string' && !SYNC_SKIP.test(k)) { try { localStorage.setItem(k, v); } catch (e) { _swallow(e); } } }); done.set = Object.keys(P.set).length; }
+  if (want('set')) { Object.entries(P.set).forEach(([k, v]) => { if (typeof v === 'string' && !SYNC_SKIP.test(k)) { appStore.setStr(k, v); } }); done.set = Object.keys(P.set).length; }
   const mergeBy = (cur, inc, key) => { const have = new Set(cur.map(x => x[key])); return cur.concat(inc.filter(x => !have.has(x[key]))); };
   if (want('pt')) { const f = mode === 'replace' ? P.pt : mergeBy(tpFolders(), P.pt, 'name'); _tpSave('tpFolders', f); try { _tpRenderMapPoints(); } catch (e) { _swallow(e); } done.pt = P.pt.length; }
   if (want('trk')) { const f = mode === 'replace' ? P.trk : mergeBy(tpTrkFolders(), P.trk, 'name'); _tpSave('tpTrkFolders', f); try { tpRenderTracks(); } catch (e) { _swallow(e); } done.trk = P.trk.length; }
   if (want('fpl')) {
     _fplLibSave(mode === 'replace' ? P.fpl : mergeBy(fplLib(), P.fpl, 'id'));
-    if (P.fplCur && (mode === 'replace' || !S.wps.length)) { try { localStorage.setItem('fplSave', P.fplCur); } catch (e) { _swallow(e); } }
+    if (P.fplCur && (mode === 'replace' || !S.wps.length)) { appStore.setStr('fplSave', P.fplCur); }
     done.fpl = P.fpl.length;
   }
   return done;

@@ -53,7 +53,7 @@ function _teamCleanTx(v) {
 }
 const _teamIdOk = v => typeof v === 'string' && /^[\w-]{1,32}$/.test(v);
 function _teamSave() {
-  try { localStorage.setItem(TEAM_KEY, JSON.stringify({ id: TEAM.id, key: TEAM.key, code: TEAM.code, gname: TEAM.gname, pw: TEAM.pw, name: TEAM.name, me: TEAM.me, on: TEAM.on, mon: TEAM.mon, view: TEAM.view })); } catch (e) { _swallow(e); }
+  appStore.set(TEAM_KEY, { id: TEAM.id, key: TEAM.key, code: TEAM.code, gname: TEAM.gname, pw: TEAM.pw, name: TEAM.name, me: TEAM.me, on: TEAM.on, mon: TEAM.mon, view: TEAM.view });
   _teamGroupRemember();
 }
 // ── 내 그룹 목록 — 이 기기에서 만들었거나 들어갔던 그룹. 누르면 번호 · 비밀번호 없이 다시 들어간다 ──
@@ -68,7 +68,7 @@ function teamGroups() {
       .slice(0, TEAM_GROUPS_MAX);
   } catch (e) { return []; }
 }
-function _teamGroupsSave(list) { try { localStorage.setItem(TEAM_GROUPS_KEY, JSON.stringify(list.slice(0, TEAM_GROUPS_MAX))); } catch (e) { _swallow(e); } }
+function _teamGroupsSave(list) { appStore.set(TEAM_GROUPS_KEY, list.slice(0, TEAM_GROUPS_MAX)); }
 function _teamGroupRemember() {
   if (!TEAM.id || !TEAM.key) return;
   const list = teamGroups().filter(g => g.id !== TEAM.id);
@@ -111,7 +111,7 @@ function _teamReset() {
   _teamLiveClose();
   TEAM.members.clear(); TEAM.peers.clear(); TEAM.parts.clear(); TEAM.seen.clear(); TEAM.trails.clear(); TEAM.ackQ.clear();
   TEAM.msgs = []; TEAM.unread = 0; TEAM.since = 0; TEAM.last = null; TEAM.err = ''; TEAM.esFail = 0; TEAM.esNext = 0; TEAM.hiAt = 0;
-  try { localStorage.removeItem(TEAM_MSG_KEY); } catch (e) { _swallow(e); }
+  appStore.del(TEAM_MSG_KEY);
   _teamImgGc(true);
   _teamDraw();
 }
@@ -224,7 +224,7 @@ async function teamLeave() {
   teamStop(true);
   _teamReset();
   Object.assign(TEAM, { id: '', key: '', code: '', gname: '', pw: false, on: false, mon: false, wasOn: false });
-  try { localStorage.removeItem(TEAM_KEY); } catch (e) { _swallow(e); }
+  appStore.del(TEAM_KEY);
   _teamChanged();
   uiSheetClose('team');
 }

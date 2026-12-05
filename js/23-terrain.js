@@ -152,7 +152,7 @@ function _tawsMake() {
 }
 function tawsSet(mode) {
   tawsMode = ['off', 'taws', 'hypso'].includes(mode) ? mode : 'off';
-  try { localStorage.setItem('tawsMode', tawsMode); } catch (e) { _swallow(e); }
+  appStore.setStr('tawsMode', tawsMode);
   if (_tawsLayer) { try { leafMap.removeLayer(_tawsLayer); } catch (e) { _swallow(e); } _tawsLayer = null; }
   if (tawsMode !== 'off') { _tawsLayer = _tawsMake(); if (_tawsLayer) _tawsLayer.addTo(leafMap); _tawsBand = Math.round(tawsAltFt() / 100); }
   _tawsBtn(); _tawsLegend();
@@ -160,7 +160,7 @@ function tawsSet(mode) {
 }
 function tawsRefStep(d) {
   tawsRefFt = Math.max(0, Math.min(15000, tawsRefFt + (+d)));
-  try { localStorage.setItem('tawsRefFt', String(tawsRefFt)); } catch (e) { _swallow(e); }
+  appStore.setStr('tawsRefFt', String(tawsRefFt));
   tawsRepaint(true);
   if (uiSheetIsOpen('taws')) tawsOpen();
 }

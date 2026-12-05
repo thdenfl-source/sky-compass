@@ -34,7 +34,7 @@ function wxMinsSet(k, v) {
   const m = wxMins();
   const [lo, hi] = MINS_LIM[k];
   m[k] = Math.max(lo, Math.min(hi, v));
-  try { localStorage.setItem('wxMins', JSON.stringify(m)); } catch (e) { _swallow(e); }
+  appStore.set('wxMins', m);
   return m;
 }
 function wxMinsStep(k, dir) { wxMinsSet(k, wxMins()[k] + MINS_STEP[k] * dir); switchMode('MINS'); try { _fpWxPaint(); } catch (e) { _swallow(e); } }
@@ -101,10 +101,10 @@ function renderMinsScreen(container, footer, title) {
 // 기본값으로 — 곧장 되돌리되, 6초 동안 되돌릴 수 있게 한다(종전에는 묻지도 되돌리지도 못했다)
 function wxMinsReset() {
   let keep = null; try { keep = localStorage.getItem('wxMins'); } catch (e) { _swallow(e); }
-  try { localStorage.removeItem('wxMins'); } catch (e) { _swallow(e); }
+  appStore.del('wxMins');
   switchMode('MINS');
   if (keep != null) uiUndoToast('개인 최저 기상을 기본값으로 되돌렸습니다', () => {
-    try { localStorage.setItem('wxMins', keep); } catch (e) { _swallow(e); }
+    appStore.setStr('wxMins', keep);
     if (window.currentMode === 'MINS') switchMode('MINS');
   });
 }
@@ -442,7 +442,7 @@ let ftAutoOn = true;
 try { ftAutoOn = localStorage.getItem('ftAuto') !== '0'; } catch (e) { _swallow(e); }
 const _ft = { fastSince: 0, slowSince: 0 };
 function ftLog() { try { const a = JSON.parse(localStorage.getItem('ftLog') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-function _ftSave(a) { try { localStorage.setItem('ftLog', JSON.stringify(a.slice(0, FT_KEEP))); } catch (e) { _swallow(e); } }
+function _ftSave(a) { appStore.set('ftLog', a.slice(0, FT_KEEP)); }
 function ftCurrent() { try { return JSON.parse(localStorage.getItem('ftCur') || 'null'); } catch (e) { return null; } }
 function _ftSetCur(c) { try { if (c) localStorage.setItem('ftCur', JSON.stringify(c)); else localStorage.removeItem('ftCur'); } catch (e) { _swallow(e); } }
 function ftPlace(lat, lon) {
@@ -501,7 +501,7 @@ function ftTick(nowMs) {
 appEvery('flightTimes', 1000, ftTick);
 function ftToggle() {
   ftAutoOn = !ftAutoOn;
-  try { localStorage.setItem('ftAuto', ftAutoOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('ftAuto', ftAutoOn);
 }
 SET_TOGGLES.ftauto = ftToggle;
 function ftToggleHere() { ftToggle(); switchMode('FTIMES'); }

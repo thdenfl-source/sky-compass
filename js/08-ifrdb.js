@@ -65,7 +65,7 @@ async function _getAptInfo(icao) {
     }
     if (info.elevM == null && !info.arp && !info.rwys.length && !Object.keys(info.freqs).length) return null;
     cache[icao] = info;
-    try { localStorage.setItem('aptInfoDB2', JSON.stringify(cache)); } catch(e) { _swallow(e); }
+    appStore.set('aptInfoDB2', cache);
     return info;
   } catch(e) { return null; }
 }
@@ -309,7 +309,7 @@ function customSids() {
   try { return JSON.parse(localStorage.getItem('customSids') || '{}'); } catch(e) { return {}; }
 }
 function saveCustomSids(o) {
-  try { localStorage.setItem('customSids', JSON.stringify(o)); } catch(e) { _swallow(e); }
+  appStore.set('customSids', o);
 }
 // 해당 공항의 SID 목록(AIP + 사용자). 표시 순서 = 인덱스
 function allSids(icao) {

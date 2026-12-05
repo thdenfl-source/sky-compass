@@ -49,7 +49,7 @@ function _batSample(bat) {
 })();
 function batModeCycle() {
   batMode = { auto: 'on', on: 'off', off: 'auto' }[batMode];
-  try { localStorage.setItem('batMode', batMode); } catch (e) { _swallow(e); }
+  appStore.setStr('batMode', batMode);
   BAT.saver = batSaverOn();
   uiToast(`절전 모드 — ${batModeLabel()}`);
   if (window.currentMode === 'SETTINGS') switchMode('SETTINGS');

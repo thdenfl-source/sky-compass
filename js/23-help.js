@@ -120,7 +120,7 @@ function txtPresetSet(k) {
   try { _dsSheetRefresh(); } catch (e) { _swallow(e); }
   uiToast(`글자 · 대비 — ${p.t}`);
 }
-function txtBoldToggle() { txtBold = !txtBold; try { localStorage.setItem('txtBold', txtBold ? '1' : '0'); } catch (e) { _swallow(e); } _txtBoldApply(); try { _dsSheetRefresh(); } catch (e) { _swallow(e); } }
+function txtBoldToggle() { txtBold = !txtBold; appStore.setFlag('txtBold', txtBold); _txtBoldApply(); try { _dsSheetRefresh(); } catch (e) { _swallow(e); } }
 // 화면 시트(18-design dsDisplayHtml)의 앞뒤 칸
 appOn('ds:display:top', () => `<div class="ds-h">한 번에 바꾸기</div><div class="ds-row txp">` +
   Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPreset === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>`);

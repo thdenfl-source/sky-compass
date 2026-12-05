@@ -353,7 +353,7 @@ appEvery('aisDraw', 5000, () => { if (aisOn) _aisDraw(); }, { visual: true });
 
 function aisToggle(on) {
   aisOn = typeof on === 'boolean' ? on : !aisOn;
-  try { localStorage.setItem('aisOn', aisOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('aisOn', aisOn);
   if (aisOn) {
     if (!RX.port) uiToast('주변 선박 — 인터넷(Open Waters, 열린 수신망)으로 받습니다. 바다 · 수신국에 따라 비어 있을 수 있어요(USB AIS 수신기가 가장 확실)', '', 6000);
     aisStreamConnect();

@@ -72,10 +72,10 @@ function uSpd(kt, dec) {
   return unitSpd === 'kmh' ? Math.round(kt * 1.852) + ' km/h' : Math.round(kt) + ' kt';
 }
 function setUnit(kind, val) {
-  if (kind === 'alt')  { unitAlt  = val; try { localStorage.setItem('unitAlt',  val); } catch(e) { _swallow(e); } }
-  if (kind === 'dist') { unitDist = val; try { localStorage.setItem('unitDist', val); } catch(e) { _swallow(e); } }
-  if (kind === 'spd')  { unitSpd  = val; try { localStorage.setItem('unitSpd',  val); } catch(e) { _swallow(e); } }
-  if (kind === 'temp') { unitTemp = val; try { localStorage.setItem('unitTemp', val); } catch(e) { _swallow(e); } }
+  if (kind === 'alt')  { unitAlt  = val; appStore.setStr('unitAlt', val); }
+  if (kind === 'dist') { unitDist = val; appStore.setStr('unitDist', val); }
+  if (kind === 'spd')  { unitSpd  = val; appStore.setStr('unitSpd', val); }
+  if (kind === 'temp') { unitTemp = val; appStore.setStr('unitTemp', val); }
   try { drawPFD(); } catch(e) { _swallow(e); }
   try { updateNav(); } catch(e) { _swallow(e); }
   try { updateTerrainCut(); } catch(e) { _swallow(e); }

@@ -95,12 +95,14 @@ function appDbName(base) { return APP_IS_DEV ? `${base}-dev` : String(base); }
 //   appStore.set(키, 값)         JSON 으로 적는다(꽉 차서 못 적으면 false)
 //   appStore.flag(키, 기본값)    '1' · '0' 켜짐 값(없으면 기본값)
 //   appStore.setFlag(키, 켬)
+//   appStore.setStr(키, 글)      글 그대로 적는다(꽉 차서 못 적으면 false)
 //   appStore.del(키)
 const appStore = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { _storeErr(e); return false; } },
   flag(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } },
   setFlag(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); return true; } catch (e) { _storeErr(e); return false; } },
+  setStr(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { _storeErr(e); return false; } },   // 글 그대로(JSON 아님)
   del(k) { try { localStorage.removeItem(k); } catch (e) { _storeErr(e); } },
 };
 function _storeErr(e) { if (typeof _swallow === 'function') _swallow(e); }   // 01-state 가 뒤에 읽힌다

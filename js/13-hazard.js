@@ -111,7 +111,7 @@ function _hzDbGet(key) {
 // 넘치면 오래 안 쓴 칸부터 지운다. 30일이 지나면 새로 받는 것과 별개로 용량이 끝없이 늘지 않게.
 const HZ_MAX_BYTES = 20 * 1024 * 1024, HZ_MAX_CELLS = 600;
 function _hzIndex() { try { return JSON.parse(localStorage.getItem('hzIndex') || '{}') || {}; } catch (e) { return {}; } }
-function _hzIndexSave(ix) { try { localStorage.setItem('hzIndex', JSON.stringify(ix)); } catch (e) { _swallow(e); } }
+function _hzIndexSave(ix) { appStore.set('hzIndex', ix); }
 function _hzTouch(key, sz) {
   const ix = _hzIndex();
   ix[key] = [Date.now(), sz != null ? sz : (ix[key] ? ix[key][1] : 0)];

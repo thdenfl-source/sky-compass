@@ -162,7 +162,7 @@ function fplLibDelete(id) {
   const before = JSON.stringify(lib);
   lib.splice(i, 1);
   _fplLibSave(lib); fpRender();
-  uiUndoToast(`'${p.name}' 을(를) 지웠습니다`, () => { try { localStorage.setItem(FPL_LIB_KEY, before); } catch (e) { _swallow(e); } fpRender(); });
+  uiUndoToast(`'${p.name}' 을(를) 지웠습니다`, () => { appStore.setStr(FPL_LIB_KEY, before); fpRender(); });
 }
 // PLAN 의 ✕ 비우기 — 지상에서는 확인 없이 지우되 6초 동안 되돌릴 수 있다.
 // 날고 있을 때(GPS · 지상속도 30kt 넘음)나 D→ 로 가는 중이면 먼저 묻는다 — 지점 하나를
@@ -340,7 +340,7 @@ function _flogLsPut(f) {
   const a = _flogLsAll().filter(x => x.id !== f.id);
   a.unshift(f);
   while (a.length > 5) a.pop();
-  try { localStorage.setItem(FLOG_LS_KEY, JSON.stringify(a)); } catch (e) { _swallow(e); }
+  appStore.set(FLOG_LS_KEY, a);
 }
 async function flogAll() {
   let list = [];
@@ -370,7 +370,7 @@ async function flogPut(f) {
 }
 async function flogDelete(id) {
   try { await _flogTx('readwrite', st => st.delete(id)); } catch (e) { _swallow(e); }
-  try { localStorage.setItem(FLOG_LS_KEY, JSON.stringify(_flogLsAll().filter(f => f.id !== id))); } catch (e) { _swallow(e); }
+  appStore.set(FLOG_LS_KEY, _flogLsAll().filter(f => f.id !== id));
 }
 
 // 점 목록([{lat,lon,altM,t}]) → 저장할 기록 하나

@@ -755,7 +755,7 @@ function act(name, ...args) {
     function _setToggle(which) {
       if (which === 'night') toggleNightMode();
       else if (which === 'rings') toggleRangeRings();
-      else if (which === 'metar') { autoMetarOn = !autoMetarOn; try { localStorage.setItem('autoMetarOn', autoMetarOn ? '1' : '0'); } catch(e) { _swallow(e); } }
+      else if (which === 'metar') { autoMetarOn = !autoMetarOn; appStore.setFlag('autoMetarOn', autoMetarOn); }
       else if (which === 'aspc') toggleInhib('aspc');
       else if (which === 'taws') toggleInhib('taws');
       else if (which === 'voice' && typeof voiceToggle === 'function') voiceToggle();
@@ -770,7 +770,7 @@ function act(name, ...args) {
     function setGrpToggle(id) {
       let shut = {}; try { shut = JSON.parse(localStorage.getItem('setShut') || '{}') || {}; } catch (e) { _swallow(e); }
       shut[id] = !shut[id];
-      try { localStorage.setItem('setShut', JSON.stringify(shut)); } catch (e) { _swallow(e); }
+      appStore.set('setShut', shut);
       const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
       switchMode('SETTINGS');
       if (sc) sc.scrollTop = y;

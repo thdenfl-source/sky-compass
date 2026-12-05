@@ -43,7 +43,8 @@
      - `flying` — 비행 중에만 돈다.
    - 지금 도는 것은 `appJobs()`로 보인다. 맨 바깥 `setInterval`은 `01-events` 하나뿐이다.
 4. **저장은 `appStore`로 한다.**
-   - `appStore.get(키, 기본값)` · `set` · `flag` · `setFlag` · `del`을 쓴다.
+   - `appStore.get(키, 기본값)` · `set` · `flag` · `setFlag` · `setStr`(글자 그대로) · `del`을 쓴다.
+   - `try { localStorage.setItem(…) } catch` 를 새로 쓰지 않는다 — 저장 칸이 꽉 차거나 막혔을 때의 기록을 한 곳(`_storeErr`)에서 한다(꽉 찬 것을 따로 다뤄야 하는 곳만 직접 쓴다).
    - 새 키가 기기에만 남아야 하면(백업 · 동기화 제외) `00-storage.js`의 `STORE_DEVICE`에 적는다.
    - 동기화에서만 빼려면 `STORE_NO_SYNC`에 적는다.
 5. **큰 라이브러리는 처음 쓸 때 붙인다.**

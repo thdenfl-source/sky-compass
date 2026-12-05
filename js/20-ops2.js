@@ -53,7 +53,7 @@ function rmStart(at) {
   appStore.set('rmRun', { start: at || Date.now(), fired: {} });
   if (window.currentMode === 'REMIND') switchMode('REMIND');
 }
-function rmStop() { try { localStorage.removeItem('rmRun'); } catch (e) { _swallow(e); } if (window.currentMode === 'REMIND') switchMode('REMIND'); }
+function rmStop() { appStore.del('rmRun'); if (window.currentMode === 'REMIND') switchMode('REMIND'); }
 function rmToggleRun() { if (rmState()) { rmStop(); uiToast('주기 점검 알림을 멈췄습니다'); } else { rmStart(); uiToast('주기 점검 알림을 시작했습니다'); } }
 function rmNext(it, st, now) {
   if (!st || !it.on) return null;

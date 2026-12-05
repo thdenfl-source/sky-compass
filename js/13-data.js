@@ -240,7 +240,7 @@ async function backupExport() {
 }
 async function backupApply(b, opts) {
   if (!b || b.type !== 'navaid-backup' || typeof b.ls !== 'object') throw new Error('이 앱의 백업 파일이 아닙니다');
-  Object.entries(b.ls).forEach(([k, v]) => { if (!BACKUP_SKIP.test(k) && typeof v === 'string') { try { localStorage.setItem(k, v); } catch (e) { _swallow(e); } } });
+  Object.entries(b.ls).forEach(([k, v]) => { if (!BACKUP_SKIP.test(k) && typeof v === 'string') { appStore.setStr(k, v); } });
   let n = 0;
   for (const f of (Array.isArray(b.flights) ? b.flights : [])) {
     if (f && f.id && Array.isArray(f.pts)) { try { await flogPut(f); n++; } catch (e) { _swallow(e); } }

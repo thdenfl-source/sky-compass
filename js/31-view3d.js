@@ -344,7 +344,7 @@ function v3ChaseStep(dir) {
   else if (dir === 'reset') Object.assign(c, V3_CHASE_DEF);
   else return;
   c.k = +c.k.toFixed(3);
-  try { localStorage.setItem('v3Chase', JSON.stringify(c)); } catch (e) { _swallow(e); }
+  appStore.set('v3Chase', c);
   if (V3.cam === 'chase') v3CamApply();
   _v3PadSync();
 }
@@ -397,7 +397,7 @@ function v3SetCam(mode) {
   if (!_view3dOn && !need3d(() => v3SetCam(mode))) return;
   if (!_view3dOn) toggle3dMap();
   V3.cam = mode;
-  try { localStorage.setItem('v3Cam', mode); } catch (e) { _swallow(e); }
+  appStore.setStr('v3Cam', mode);
   // 따라가기를 켠다(항공기를 놓치지 않게) — 손으로 지도를 옮겨 꺼졌어도 다시 잡는다
   if (!followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
   try { _applyFollow(); } catch (e) { _swallow(e); }

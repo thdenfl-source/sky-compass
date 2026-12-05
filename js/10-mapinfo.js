@@ -225,7 +225,7 @@ function _clearFixLayer() {
 }
 // 접근절차 픽스(태안 RNP · IFR) 층은 걷어 냈다 — 지도에는 항로 픽스만 둔다.
 // 예전에 켜 둔 값이 남아 있으면 지운다.
-try { localStorage.removeItem('appFixOn'); } catch(e) { _swallow(e); }
+appStore.del('appFixOn');
 
 // ── 픽스(ENR 항로 픽스) — INFO 창의 한 칸(따로 있던 FIX 창은 INFO 로 합쳤다) ──
 function toggleFixPanel() { infoPanelOpen(); }   // 예전 이름 — INFO 창을 연다
@@ -233,7 +233,7 @@ function _fixUpdateBtn() { _awyUpdateBtn(); }
 function toggleFixLayer() {
   fixLayerOn = !fixLayerOn;
   if (fixLayerOn) _drawFixLayer(); else _clearFixLayer();
-  try { localStorage.setItem('fixLayerOn', fixLayerOn ? '1' : '0'); } catch(e) { _swallow(e); }
+  appStore.setFlag('fixLayerOn', fixLayerOn);
   _fixRenderPanel(); _fixUpdateBtn();
 }
 function _fixRenderPanel() { _awyRenderPanel(); }
@@ -395,7 +395,7 @@ function _clearAwyLayer() {
   _awyLayers.forEach(l => { try { leafMap.removeLayer(l); } catch(e){ _swallow(e); } });
   _awyLayers = [];
 }
-function _awySave() { try { localStorage.setItem('awyCat', JSON.stringify(awyCat)); } catch(e) { _swallow(e); } }
+function _awySave() { appStore.set('awyCat', awyCat); }
 // INFO 단추 — 픽스 · 항로 · 공역 가운데 하나라도 켜져 있거나 창이 열려 있으면 색이 들어온다
 function _awyUpdateBtn() {
   const any = awyCat.conv || awyCat.rnav || awyCat.vor || awyCat.aptvor || awyCat.loc ||

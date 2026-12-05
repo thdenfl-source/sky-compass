@@ -250,7 +250,7 @@ async function adsbOwnHexSet() {
   const h = String(v).trim().toLowerCase();
   if (h && !/^[0-9a-f]{6}$/.test(h)) { uiAlert('16진수 6자리로 넣어 주세요 (예: 71c123)'); return; }
   adsbOwnHex = h;
-  try { localStorage.setItem('adsbOwnHex', h); } catch (e) { _swallow(e); }
+  appStore.setStr('adsbOwnHex', h);
   uiToast(h ? `내 기체 ${h} 를 뺍니다` : '내 기체 코드를 지웠습니다');
 }
 
@@ -316,7 +316,7 @@ function _elcGet(k) {
   try { const v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ELC_TTL_MS) { _elcMem.set(k, v.p); return v.p; } } catch (e) { _swallow(e); }
   return null;
 }
-function _elcPut(k, p) { _elcMem.set(k, p); try { localStorage.setItem(k, JSON.stringify({ t: Date.now(), p })); } catch (e) { _swallow(e); } }
+function _elcPut(k, p) { _elcMem.set(k, p); appStore.set(k, { t: Date.now(), p }); }
 function elcQuery(b) {
   const bb = b.map(v => v.toFixed(3)).join(',');
   return `[out:json][timeout:25];(nwr["leisure"="golf_course"](${bb});nwr["leisure"="stadium"](${bb});` +

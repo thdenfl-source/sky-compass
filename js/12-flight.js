@@ -154,7 +154,7 @@ function emergRefPick(icao) {
   const a = _emAptFind(icao);
   if (!a) { uiAlert(`'${String(icao || '').trim()}' 공항을 찾지 못했습니다.\nICAO 4글자(예: RKSS)로 넣어 주세요.`); return false; }
   emergRefIcao = a.icao;
-  try { localStorage.setItem('emergRefApt', a.icao); } catch (e) { _swallow(e); }
+  appStore.setStr('emergRefApt', a.icao);
   if (window.currentMode === 'EMERG') switchMode('EMERG');
   return true;
 }
@@ -166,7 +166,7 @@ async function emergRefSet() {
 }
 function emergRefClear() {
   emergRefIcao = '';
-  try { localStorage.removeItem('emergRefApt'); } catch (e) { _swallow(e); }
+  appStore.del('emergRefApt');
   if (window.currentMode === 'EMERG') switchMode('EMERG');
 }
 // 고르기 쉽게 — 비행계획에 든 공항(출발 · 도착 …)을 단추로
@@ -346,7 +346,7 @@ try { autoRecOn = localStorage.getItem('autoRec') !== '0'; } catch (e) { _swallo
 let _arFastSince = 0, _arSlowSince = 0, _arStartedByMe = false;
 function autoRecToggle() {
   autoRecOn = !autoRecOn;
-  try { localStorage.setItem('autoRec', autoRecOn ? '1' : '0'); } catch (e) { _swallow(e); }
+  appStore.setFlag('autoRec', autoRecOn);
   uiToast(autoRecOn ? '● 자동 녹화 켬' : '자동 녹화 끔');
 }
 function autoRecTick(nowMs) {

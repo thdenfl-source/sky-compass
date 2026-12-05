@@ -325,7 +325,7 @@ async function dsAircraftEdit() {
   if (U.k !== 1 && burn > 0) burn *= U.k;
   const prof = { name: (p[0] || '').slice(0, 20), tas, burn: burn > 0 ? burn : 0, reserve: res > 0 ? res : 30, unit: U.unit };
   appStore.set('dsAircraft', prof);
-  try { localStorage.setItem('fplPlanKt', String(tas)); } catch (e) { _swallow(e); }
+  appStore.setStr('fplPlanKt', String(tas));
   // 이미 넣어 둔 연료가 있으면 소모 · 예비 · 단위를 새 값으로(실린 양은 같은 양 — 단위가 바뀌면 숫자만 바꾼다)
   try {
     const f = JSON.parse(localStorage.getItem('fplFuel') || 'null');

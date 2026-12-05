@@ -248,7 +248,7 @@ async function _chartRelayDelete(keys) {
   });
   const drop = new Set(keys);
   const saved = loadSavedCharts().filter(c => !drop.has(`${c.icao}|${c.chartNum}`));
-  try { localStorage.setItem('savedCharts', JSON.stringify(saved)); } catch (e) { _swallow(e); }
+  appStore.set('savedCharts', saved);
 }
 
 // '🔄 차트 갱신' — 목록 확인 → (물어본 뒤) 바뀐 것만 받기 → 없어진 것 지우기
@@ -325,7 +325,7 @@ async function chartRelayUpdate(opts) {
       if (c.name) s.chartName = c.name;
       if (c.src && !SECTION_GROUPS[s.icao]) s.url = 'https://aim.koca.go.kr' + c.src.split('/').map(encodeURIComponent).join('/');
     });
-    try { localStorage.setItem('savedCharts', JSON.stringify(saved)); } catch (e) { _swallow(e); }
+    appStore.set('savedCharts', saved);
     await refreshLocalPdfKeys();
     _chartRelaySetState(d, chartRelayDiff(d, ver, localPdfKeys));
   } finally {

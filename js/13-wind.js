@@ -74,7 +74,7 @@ function windEstApply() {
   const w = windEstLive();
   if (!w) { uiToast('바람 추정값이 없습니다 — GPS 로 날며 한 바퀴 선회하면 잡힙니다'); return; }
   const prev = localStorage.getItem('fplWind');
-  try { localStorage.setItem('fplWind', JSON.stringify({ dir: Math.round(w.dir), kt: Math.round(w.kt) })); } catch (e) { _swallow(e); }
+  appStore.set('fplWind', { dir: Math.round(w.dir), kt: Math.round(w.kt) });
   try { fpRender(); } catch (e) { _swallow(e); }
   const undo = () => { try { if (prev == null) localStorage.removeItem('fplWind'); else localStorage.setItem('fplWind', prev); fpRender(); } catch (e) { _swallow(e); } };
   if (typeof uiUndoToast === 'function') uiUndoToast(`계획 바람 ← ${windEstText(w)} (GPS 추정)`, undo); else uiToast(`계획 바람 ← ${windEstText(w)}`);
