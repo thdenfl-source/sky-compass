@@ -159,7 +159,8 @@ export async function run(page, t) {
     } else t.ok(true, '안전영역 흉내를 이 크로미움이 지원하지 않는다 — 건너뜀');
     await ctx.close();
   }
-  t.ok(/body\.phone-mode #app,[\s\S]{0,400}left: env\(safe-area-inset-left/.test(read('index.html')), '본문(#app)을 안전영역 안으로 들인다');
+  const allCss = fs.readdirSync(path.join(ROOT, 'css')).filter(f => f.endsWith('.css')).map(f => read('css/' + f)).join('\n');
+  t.ok(/body\.phone-mode #app,[\s\S]{0,400}left: env\(safe-area-inset-left/.test(allCss), '본문(#app)을 안전영역 안으로 들인다');
 
   // ══ 4. 알림 — 주요 숫자를 가리지 않고, 누르면 닫힌다 ═════════════════
   {

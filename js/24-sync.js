@@ -82,7 +82,7 @@ function syncRequestOpen() {
   const row = k => `<div class="sh-row" ${act('syncWantToggle', k)}><span class="rm-chk${_syWant.includes(k) ? ' on' : ''}"></span><span><b>${SYNC_KINDS[k]}</b><small>${{ set: '화면 · 경보 · 단위 · 기체 · 레이어 등(기기마다 다른 글자 크기 · 탭 위치는 빼고)', pt: '모든 포인트 폴더(이름 · 모양 · 기호)', trk: '모든 트랙 폴더(선 모양)', fpl: '비행계획 보관함 + 지금 비행계획' }[k]}</small></span></div>`;
   uiSheetOpen('syncreq', 'QR 동기화 — 요청(받기)', `<div class="sh-sub">다른 기기에서 받을 것을 고르세요. 요청 QR 을 그 기기로 비추면 보내 옵니다.</div>` +
     Object.keys(SYNC_KINDS).map(row).join('') +
-    `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block primary" ${act('syncRequestStart')}>요청 QR 만들기</div><div class="ui-btn block" ${act('syncFileImport')}>파일로 받기</div></div>`);
+    `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('syncRequestStart')}>요청 QR 만들기</div><div class="ui-btn block" ${act('syncFileImport')}>파일로 받기</div></div>`);
 }
 function syncWantToggle(k) { _syWant = _syWant.includes(k) ? _syWant.filter(x => x !== k) : _syWant.concat(k); syncRequestOpen(); }
 function syncRequestUrl() { return `${location.origin}${location.pathname}#sync=${SYR.id}.${SYR.key}.${SYR.want.join('-')}.${encodeURIComponent(_syDev())}`; }
@@ -139,7 +139,7 @@ function syncPreview() {
   uiSheetOpen('syncreq', `받음 — ${escHtml(d.from || '다른 기기')}`, `<div class="sh-sub">${new Date(d.at).toLocaleString()} 에 보낸 것입니다. 넣을 것을 고르세요.</div>` +
     Object.keys(s).map(k => `<div class="sh-row" ${act('syncPickToggle', k)}><span class="rm-chk${_syPick.includes(k) ? ' on' : ''}"></span><span><b>${SYNC_KINDS[k]}</b><small>${txt[k]}</small></span></div>`).join('') +
     `<div class="ds-row" style="margin-top:6px;"><div class="ds-seg sm${_syMode === 'merge' ? ' on' : ''}" ${act('syncModeSet', 'merge')}><b>합치기</b><span>같은 이름은 건너뜀</span></div><div class="ds-seg sm${_syMode === 'replace' ? ' on' : ''}" ${act('syncModeSet', 'replace')}><b>바꾸기</b><span>이 기기 것을 지움</span></div></div>` +
-    `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block primary" ${act('syncApplyNow')}>넣기</div><div class="ui-btn block" ${act('uiSheetClose')}>버리기</div></div>`);
+    `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('syncApplyNow')}>넣기</div><div class="ui-btn block" ${act('uiSheetClose')}>버리기</div></div>`);
 }
 function syncPickToggle(k) { _syPick = _syPick.includes(k) ? _syPick.filter(x => x !== k) : _syPick.concat(k); syncPreview(); }
 function syncModeSet(m) { _syMode = m === 'replace' ? 'replace' : 'merge'; syncPreview(); }
@@ -187,7 +187,7 @@ function syncSendPick() {
   uiSheetOpen('syncacc', `${escHtml(SYS.to)} 로 보내기`, `<div class="sh-sub">${escHtml(SYS.to)} 가 요청한 것: ${SYS.want.map(k => SYNC_KINDS[k]).join(' · ') || '전부'}. 보낼 것을 확인하세요.</div>` +
     Object.keys(SYNC_KINDS).map(k => `<div class="sh-row" ${act('syncSendToggle', k)}><span class="rm-chk${_sySend.includes(k) ? ' on' : ''}"></span><span><b>${SYNC_KINDS[k]}</b><small>${txt[k]}</small></span></div>`).join('') +
     `<div class="sy-st" id="sy-st2"></div>` +
-    `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block primary" ${act('syncSend')}>보내기</div><div class="ui-btn block" ${act('syncSendQr')}>QR 로 보내기</div><div class="ui-btn block" ${act('syncSendFile')}>파일로</div></div>` +
+    `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('syncSend')}>보내기</div><div class="ui-btn block" ${act('syncSendQr')}>QR 로 보내기</div><div class="ui-btn block" ${act('syncSendFile')}>파일로</div></div>` +
     `<div class="rm-note">보내기 — 인터넷 중계(암호화). QR 로 보내기 — 받는 기기 카메라(웹캠)로 비추게. 파일로 — 메일 · 메신저로 옮겨 "파일로 받기".</div>`);
 }
 function syncSendToggle(k) { _sySend = _sySend.includes(k) ? _sySend.filter(x => x !== k) : _sySend.concat(k); syncSendPick(); }

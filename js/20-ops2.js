@@ -120,7 +120,7 @@ function renderRemindScreen(container, footer, title) {
         `<span class="rm-step"><span class="ui-btn sm" ${act('rmSet', it.id, 'min', -1)} aria-label="줄이기">−</span><b>${it.min}분</b><span class="ui-btn sm" ${act('rmSet', it.id, 'min', 1)} aria-label="늘리기">＋</span></span>` +
         (it.user ? `<span class="ui-btn sm" ${act('rmDelete', it.id)} aria-label="지우기">${icon('x', 's')}</span>` : '') + `</div>`;
     }).join('') +
-    `<div class="ui-btns" style="margin-top:6px;"><div ${act('rmAdd')} class="ui-btn block sm">＋ 알림 보태기</div>` +
+    `<div class="ui-btns mt6"><div ${act('rmAdd')} class="ui-btn block sm">＋ 알림 보태기</div>` +
       `<div ${act('posReportOpen')} class="ui-btn block sm">위치 보고 열기</div></div>` +
     `<div class="rm-note">알림은 화면 위 띠 · 목소리(설정의 음성 안내) · 진동으로 옵니다. 앱이 화면에 떠 있어야 울립니다.</div>`;
   footer.innerHTML = cduFooter("switchMode('XTRA')");

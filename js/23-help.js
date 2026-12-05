@@ -80,7 +80,7 @@ function _perfShow() {
   const r = PERF.res;
   const body = r ? `<div class="pf-list">${r.verdict.map(v => `<div class="pf-v ${v[0]}"><i>${v[0] === 'ok' ? '✓' : v[0] === 'warn' ? '▲' : '✖'}</i>${escHtml(v[1])}</div>`).join('')}</div>` +
       `<div class="pf-jobs"><b>일마다 쓴 시간</b>${r.jobs.map(j => `<span>${escHtml(j.name)} ${j.ms.toFixed(0)}ms · ${j.runs}회</span>`).join('') || '<span>—</span>'}</div>` +
-      `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block primary" ${act('perfCopy')}>결과 복사</div><div class="ui-btn block" ${act('perfOpen')}>다시 재기</div></div>`
+      `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('perfCopy')}>결과 복사</div><div class="ui-btn block" ${act('perfOpen')}>다시 재기</div></div>`
     : '';
   if (uiSheetIsOpen('perf') || r) uiSheetOpen('perf', '기기 성능 진단', body);
 }

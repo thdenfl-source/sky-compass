@@ -206,7 +206,7 @@ function _lyPanelRows() {
   const r = RUNWAYS.reduce((s, a) => s + (a.rwys || []).length, 0);
   return `<div class="aspc-grp" style="color:#c77dff;">기타</div>` +
     `<label class="aspc-item"><input type="checkbox" ${rwyLayerOn ? 'checked' : ''} data-onchange="rwyToggle()">` +
-      `<span style="color:#d8dde3;">■</span> 활주로 · 연장선 <span style="color:#8a97a5;font-size:11px;">${r}본 · 줌 ${RWY_EXT_Z}+</span></label>` +
+      `<span style="color:#d8dde3;">■</span> 활주로 · 연장선 <span class="aspc-sub">${r}본 · 줌 ${RWY_EXT_Z}+</span></label>` +
     appCollect('layers:rows').join('');   // 장애물 · 헬기장 · MSA · 기호 보기(13-*)
 }
 function _lyPanelSync() {

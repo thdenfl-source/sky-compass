@@ -537,7 +537,7 @@ function renderFtimesScreen(container, footer, title) {
       `<div class="ft-row"><div class="ft-m"><b>${escHtml(r.from)} → ${escHtml(r.to)}</b>` +
       `<span>${new Date(r.off).toLocaleDateString()} · ${_opHm(r.off)}–${_opHm(r.on)}</span></div>` +
       `<div class="ft-d">${_opDur(r.min)}</div><div ${act('ftDelete', r.id)} class="ui-btn sm">✕</div></div>`).join('')
-      : `<div class="ui-empty" style="padding:18px 6px;"><div class="ui-empty-ic">🛫</div><div class="ui-empty-t">아직 기록이 없습니다</div><div class="ui-empty-d">GPS 를 켜고 날면 저절로 남습니다.</div></div>`);
+      : `<div class="ui-empty tight"><div class="ui-empty-ic">🛫</div><div class="ui-empty-t">아직 기록이 없습니다</div><div class="ui-empty-d">GPS 를 켜고 날면 저절로 남습니다.</div></div>`);
   footer.innerHTML = cduFooter("switchMode('FLIGHTLOG')");
 }
 CDU_SCREENS.FTIMES = renderFtimesScreen;
@@ -672,7 +672,7 @@ function renderBriefScreen(container, footer, title) {
     sec('aspc', `지나는 공역 ${B.aspc.length}곳`, aspc || li('없음', 'dim')) +
     appCollect('brief:secs', B, sec, li).join('') +     // 바람 · 밀도고도 · SIGMET · 비상 착륙 후보 …(20-*)
     sec('data', '자료', B.data.sets.map(s => li(`${escHtml(s.name)} — ${escHtml(s.asOf)}${s.note ? ` · ${escHtml(s.note)}` : ''}`, s.warn ? 'warn' : '')).join('') + li(`지금 AIRAC ${B.data.airac.id} (${B.data.airac.start}~${B.data.airac.end})`, 'dim')) +
-    `<div class="ui-btns" style="margin-top:6px;"><div ${act('briefCopy')} class="ui-btn block sm primary">📋 글로 복사</div>` +
+    `<div class="ui-btns mt6"><div ${act('briefCopy')} class="ui-btn block sm primary">📋 글로 복사</div>` +
     (navigator.share ? `<div ${act('briefShare')} class="ui-btn block sm">공유</div>` : '') +
     `<div ${act('briefRefresh')} class="ui-btn block sm">↻ 기상 새로</div></div>`;
   footer.innerHTML = cduFooter("switchMode('HOME')");

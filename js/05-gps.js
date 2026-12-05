@@ -927,8 +927,8 @@ appEvery('tcut', 1000, () => {
 }, { visual: true });
 
 // T-CUT 버튼: vertical situation(지형 단면) 패널 표시/숨김 토글.
-// 지도 높이가 80%↔100%로 바뀌므로 Leaflet/3D 리사이즈 필수 —
-// 리사이즈가 끝나야 십자마크(top:40%↔50%)와 getCenter() 좌표가 정확히 일치한다.
+// 지도 높이가 --tcut-h 만큼 바뀌므로 Leaflet/3D 리사이즈 필수 —
+// 리사이즈가 끝나야 십자마크(40%↔50%)와 getCenter() 좌표가 정확히 일치한다.
 function toggleTcut() {
   const wrap = document.getElementById('map-wrap');
   const hidden = wrap.classList.toggle('tcut-off');

@@ -127,6 +127,12 @@ const CORE  = [
   './js/31-view3d.js',
   './js/32-smooth.js',
   './js/33-vflight.js',
+  './css/base.css',
+  './css/map.css',
+  './css/cdu.css',
+  './css/layout.css',
+  './css/mapui.css',
+  './css/ui.css',
   './css/theme.css',
 ];
 

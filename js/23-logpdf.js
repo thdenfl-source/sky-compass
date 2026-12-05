@@ -146,7 +146,7 @@ function flightSummaryOpen(s) {
     `<div class="fs-g">${T(_lpDur(s.min), '비행 시간')}${T(s.dist.toFixed(1) + '<small>NM</small>', '거리')}${T(s.maxAlt != null ? s.maxAlt.toLocaleString() + '<small>ft</small>' : '—', '최고 고도')}` +
     `${T(s.avgGs ? s.avgGs + '<small>kt</small>' : '—', '평균 속도')}${T(s.fuel ? s.fuel.used + '<small>' + escHtml(s.fuel.unit) + '</small>' : '—', '연료(어림)')}${T(String(s.ldg) + (s.nldg ? `<small> 야간 ${s.nldg}</small>` : ''), '착륙')}</div>` +
     (s.night ? `<div class="fs-n">야간 비행 ${_lpDur(s.night)}</div>` : '') +
-    `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block primary" ${act('flightSummaryShare', 'img')}>그림으로 공유</div><div class="ui-btn block" ${act('flightSummaryShare', 'text')}>글로 공유</div></div>` +
+    `<div class="ui-btns mt8"><div class="ui-btn block primary" ${act('flightSummaryShare', 'img')}>그림으로 공유</div><div class="ui-btn block" ${act('flightSummaryShare', 'text')}>글로 공유</div></div>` +
     `<div class="rm-note">${s.fuel ? '연료는 기체 설정의 시간당 소모로 어림한 값입니다. ' : '기체 설정에 시간당 연료 소모를 넣으면 연료도 어림합니다. '}이·착륙 기록부(PDF)는 이·착륙 기록 화면에서.</div>`);
 }
 async function flightSummaryImage(s) {

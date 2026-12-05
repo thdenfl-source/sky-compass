@@ -152,7 +152,7 @@ function databarPick(slot) {
   uiSheetOpen('dbpick', `정보 줄 ${slot + 1}번째 칸 — ${PHASE_NAME[ph]}`,
     `<div class="sh-note">고른 칸은 지금 단계(${PHASE_NAME[ph]})에만 들어갑니다. 단계마다 따로 고를 수 있습니다.</div>` +
     `<div class="db-pick">${Object.keys(DB_FIELDS).map(k => `<div class="db-opt${k === cur ? ' on' : ''}" ${act('databarSet', k)}><b>${DB_FIELDS[k].l}</b><span>${DB_FIELDS[k].d}</span></div>`).join('')}</div>` +
-    `<div class="ui-btns" style="margin-top:8px"><div class="ui-btn block sm" ${act('databarReset')}>이 단계 기본값으로</div></div>`);
+    `<div class="ui-btns mt8"><div class="ui-btn block sm" ${act('databarReset')}>이 단계 기본값으로</div></div>`);
 }
 function databarSet(k) {
   const ph = flightPhase || 'gnd', sets = databarSets();
@@ -526,7 +526,7 @@ function alertLogHtml() {
 function alertLogOpen() {
   uiSheetOpen('alog', `${icon('list')} 경보 기록`,
     `<div class="sh-note">경보가 뜬 때와 내용 — 최근 ${ALOG_MAX}개까지 기기에 남습니다.</div><div id="al-list">${alertLogHtml()}</div>` +
-    `<div class="ui-btns" style="margin-top:8px"><div class="ui-btn block sm danger" ${act('alertLogClear')}>기록 지우기</div></div>`);
+    `<div class="ui-btns mt8"><div class="ui-btn block sm danger" ${act('alertLogClear')}>기록 지우기</div></div>`);
 }
 function alertLogClear() {
   const keep = alertLog;
@@ -676,7 +676,7 @@ window.addEventListener('resize', () => { try { databarRender(true); if (mapMore
 // 거리 링 · 경보 기록 · 단계 · 글자 크기 — 레이어 창과 Setting 에서
 function ringsToggle() { toggleRangeRings(); try { _lyPanelSync(); } catch (e) { _swallow(e); } }
 appOn('layers:rows', () => `<label class="aspc-item"><input type="checkbox" ${rangeRingsOn ? 'checked' : ''} data-onchange="ringsToggle()">` +
-  `<span style="color:#00e5ff;">◎</span> 거리 링 <span style="color:#8a97a5;font-size:11px;">축척에 맞춰 저절로</span></label>`);
+  `<span style="color:#00e5ff;">◎</span> 거리 링 <span class="aspc-sub">축척에 맞춰 저절로</span></label>`);
 if (typeof _SETTINGS_EXTRA !== 'undefined') {
   _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('uiScaleCycle'), `🔠 글자 크기 ${Math.round(uiScaleGet() * 100)}%`, '지도 화면의 버튼 · 칩 · 정보 줄 · 좌표 · 시트 — 누를 때마다 90 → 100 → 115 → 130%') });
   _SETTINGS_EXTRA.push({ grp: 'nav', fn: (TOG, ACT) => ACT(act('phaseAutoToggle'), `✈ 비행 단계 자동 전환 ${phaseAutoOn() ? '켜짐' : '꺼짐'}`, '이륙하면 지도 · 1인칭으로, 접근(목적지 8NM)에서 지도를 키운다 (GPS 비행일 때)') });

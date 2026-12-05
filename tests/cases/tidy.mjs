@@ -106,4 +106,35 @@ export async function run(page, t) {
   const stray = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))
     .flatMap(f => { let s = read('js/' + f); if (f === '00-app.js') s = s.replace(block, ''); return /(skycompass|navaid)-app-|thdenfl-source\/(Map|sky-compass)/.test(s) ? [f] : []; });
   t.ok(stray.length === 0, `그 밖의 js 에는 캐시 이름 · 저장소 이름을 직접 쓰지 않는다${stray.length ? ' — ' + stray.join(', ') : ''}`);
+
+  // ── 화면 꾸미기 — 기능별 css/ 파일 · 지형 단면 높이 한 값 ─────────────
+  const html = read('index.html'), sw = read('sw.js');
+  const CSS = ['base', 'map', 'cdu', 'layout', 'mapui', 'ui'];
+  const linked = [...html.matchAll(/<link rel="stylesheet" href="css\/(\w+)\.css">/g)].map(m => m[1]);
+  t.ok(linked.join() === [...CSS, 'theme'].join(), `css/ 파일을 정한 차례로 읽는다(뒤 것이 앞 것을 덮는다) — ${linked.join(' → ')}`);
+  t.ok([...CSS, 'theme'].every(n => sw.includes(`'./css/${n}.css'`)), 'css/ 파일은 모두 오프라인 캐시(sw.js CORE)에 있다');
+  const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].reduce((n, m) => n + m[1].split('\n').length, 0);
+  t.ok(inlineCss <= 5, `index.html 에 큰 <style> 덩어리가 없다(${inlineCss}줄)`);
+  const cssAll = CSS.map(n => read(`css/${n}.css`)).join('\n');
+  const tcut20 = cssAll.split('\n').filter(l => /calc\(20% \+|height: 80%|top: 40%/.test(l));
+  t.ok(tcut20.length === 0 && /--tcut-h: 20%/.test(cssAll) && /\.tcut-off \{ --tcut-h: 0px; \}/.test(cssAll),
+    `지형 단면 자리는 --tcut-h 한 값으로 — 20% 를 따로 더하는 자리가 없다${tcut20.length ? ' — ' + tcut20.join(' | ') : ''}`);
+  const tc = await page.evaluate(async () => {
+    const wrap = document.getElementById('map-wrap'), q = id => document.getElementById(id).getBoundingClientRect();
+    const was = wrap.classList.contains('tcut-off');
+    const look = () => {
+      const w = q('map-wrap'), cut = wrap.classList.contains('tcut-off') ? 0 : q('terrain-cut').height;
+      const mp = q('map'), ch = q('map-crosshair');
+      return { cut, mapH: Math.round(mp.height), avail: Math.round(w.height - cut), chY: Math.round(ch.top - w.top), mid: Math.round((w.height - cut) / 2),
+               dock: Math.round(w.bottom - q('map-dock').bottom - cut), scale: Math.round(w.bottom - q('map-scale').bottom - cut) };
+    };
+    const a = look(); toggleTcut(); await new Promise(r => setTimeout(r, 150)); const b = look(); toggleTcut(); await new Promise(r => setTimeout(r, 150));
+    return { a, b, back: wrap.classList.contains('tcut-off') === was };
+  });
+  const tcOk = s => s.mapH === s.avail && Math.abs(s.chY - s.mid) <= 1 && s.dock === tc.a.dock && s.scale === tc.a.scale;
+  t.ok(tc.a.cut !== tc.b.cut && tcOk(tc.a) && tcOk(tc.b) && tc.back,
+    `T-CUT 켜고 끄기 — 지도 높이 · 십자(지도 가운데) · 아래 카드와 축척이 단면 위 같은 간격 (${JSON.stringify(tc)})`);
+  const leftover = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))
+    .flatMap(f => /class="ui-btns" style="margin-top:[68]px;?"|style="color:#556;font-size:10px;letter-spacing:1px;margin:[28]px 0 4px;"|<span style="color:#8a97a5;font-size:11px;">|class="ui-empty" style="padding:18px 6px;"|<div style="display:flex;gap:4px;margin-bottom:8px;">/.test(read('js/' + f)) ? [f] : []);
+  t.ok(leftover.length === 0, `되풀이되던 고정 인라인 스타일은 클래스로(ui-btns.mt6/mt8 · cdu-sec · aspc-sub · ui-empty.tight · tp-opts)${leftover.length ? ' — ' + leftover.join(', ') : ''}`);
 }

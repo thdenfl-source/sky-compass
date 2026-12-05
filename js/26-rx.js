@@ -384,7 +384,7 @@ function trafficListOpen() {
   uiSheetOpen('tfclist', '주변 교통 — 항공기 · 선박', `<div class="sh-sub">가까운 순 · 방위/거리는 내 위치 기준 · 참고용(보는 눈을 대신하지 않습니다)</div>` +
     (rows.length ? rows.map(r => r.html).join('') : `<div class="sh-sub">받은 교통이 없습니다.</div>`) +
     (aisOn && aisAttribution().length ? `<div class="rm-note ais-attr">선박 자료: ${aisAttribution().map(escHtml).join(' · ')}</div>` : '') +
-    `<div class="ui-btns" style="margin-top:8px;"><div class="ui-btn block" ${act('rxOpen')}>수신기 · 자료 받기</div></div>`);
+    `<div class="ui-btns mt8"><div class="ui-btn block" ${act('rxOpen')}>수신기 · 자료 받기</div></div>`);
   return rows.length;
 }
 
@@ -422,7 +422,7 @@ appEvery('rxStatus', 1000, () => { const el = document.getElementById('rx-st'); 
 
 // ── 레이어 · 설정 ────────────────────────────────────────────────
 appOn('layers:rows', () =>
-  `<label class="aspc-item"><input type="checkbox" ${aisOn ? 'checked' : ''} data-onchange="aisToggle()"><span style="color:#69f0ae;">⛴</span> 주변 선박 AIS <span style="color:#8a97a5;font-size:11px;">수신기 · Open Waters · 참고용</span></label>`);
+  `<label class="aspc-item"><input type="checkbox" ${aisOn ? 'checked' : ''} data-onchange="aisToggle()"><span style="color:#69f0ae;">⛴</span> 주변 선박 AIS <span class="aspc-sub">수신기 · Open Waters · 참고용</span></label>`);
 _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG, ACT) => ACT(act('rxOpen'), `수신기 · 주변 교통 ${RX.port ? '(연결됨)' : ''}`, 'USB ADS-B(GDL90) · AIS 수신기 연결, 인터넷 AIS(Open Waters), 주변 항공기 · 선박 목록') });
 
 (function rxCss() {

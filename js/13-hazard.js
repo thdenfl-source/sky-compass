@@ -625,7 +625,7 @@ try { leafMap.on('zoomend', () => { try { msaDraw(); } catch (e) { _swallow(e); 
 // 장애물(고압선) · 안전고도 격자는 지도 버튼 줄의 Obstacle 단추에서 켠다(18-design) — 여기엔 헬기장만
 appOn('layers:rows', () =>
       `<label class="aspc-item"><input type="checkbox" ${heliLayerOn ? 'checked' : ''} data-onchange="heliToggle()">` +
-        `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span style="color:#8a97a5;font-size:11px;">OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
+        `<span style="color:#4fc3f7;">■</span> 헬기장 · 헬리패드 <span class="aspc-sub">OSM · 줌 ${HZ_HELI_Z}+</span></label>`);
 
 try { hzRequestTick(); hzDraw(); } catch (e) { _swallow(e); }
 appRegister({ obstToggle, heliToggle, msaToggle, obstWarnToggle, mapDirectToPoint });

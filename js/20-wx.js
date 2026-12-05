@@ -399,9 +399,9 @@ function lightningToggle(on) {
 
 // ── 레이어 패널 줄 ───────────────────────────────────────────────
 appOn('layers:rows', () => `<div class="aspc-grp" style="color:#ffcc44;">기상</div>` +
-  `<label class="aspc-item"><input type="checkbox" ${radarOn ? 'checked' : ''} data-onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span style="color:#8a97a5;font-size:11px;">RainViewer · 5분마다</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${lgtOn ? 'checked' : ''} data-onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span style="color:#8a97a5;font-size:11px;">기상청 · 최근 1시간</span></label>` +
-  `<label class="aspc-item"><input type="checkbox" ${sigmetOn ? 'checked' : ''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span style="color:#8a97a5;font-size:11px;">인천 FIR · 뇌우·난류·착빙</span></label>`);
+  `<label class="aspc-item"><input type="checkbox" ${radarOn ? 'checked' : ''} data-onchange="radarToggle()"><span style="color:#4fc3f7;">■</span> 기상 레이더 <span class="aspc-sub">RainViewer · 5분마다</span></label>` +
+  `<label class="aspc-item"><input type="checkbox" ${lgtOn ? 'checked' : ''} data-onchange="lightningToggle()"><span style="color:#ff9100;">●</span> 낙뢰 <span class="aspc-sub">기상청 · 최근 1시간</span></label>` +
+  `<label class="aspc-item"><input type="checkbox" ${sigmetOn ? 'checked' : ''} data-onchange="sigmetToggle()"><span style="color:#ff5252;">▨</span> SIGMET <span class="aspc-sub">인천 FIR · 뇌우·난류·착빙</span></label>`);
 
 // ── 브리핑 · PLAN ─────────────────────────────────────────────────
 appOn('brief:data', B => {

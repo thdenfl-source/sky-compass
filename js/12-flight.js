@@ -212,7 +212,7 @@ function renderEmergScreen(container, footer, title) {
     _emRefHtml(e) +
     (e.apt ? `<div class="em-apt"><div><b>${e.apt.icao}</b> ${escHtml(e.apt.name)}<span>${_fl3(e.apt.brg)}° · ${e.apt.d.toFixed(1)}NM${e.apt.twr ? ' · TWR ' + escHtml(e.apt.twr) : ''}</span></div>` +
       `<div ${act('nrstDirect', e.apt.icao)} class="ui-btn primary">D→ 가장 가까운 공항</div></div>` : '') +
-    `<div class="ui-btns" style="margin-top:6px;"><div ${act('emergencyCopy', '$el')} class="ui-btn block">📋 위치 복사</div>` +
+    `<div class="ui-btns mt6"><div ${act('emergencyCopy', '$el')} class="ui-btn block">📋 위치 복사</div>` +
       `<div ${act('switchMode', 'NRST')} class="ui-btn block">NRST 목록</div></div>` +
     `<div class="em-card"><b>비상 주파수 121.5 MHz · 트랜스폰더 7700</b>` +
       `<div class="em-sq">스쿼크 <b>7700</b> 비상 · <b>7600</b> 무선 두절 · <b>7500</b> 불법 간섭</div>` +

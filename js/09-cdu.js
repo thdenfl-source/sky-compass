@@ -656,49 +656,49 @@ function act(name, ...args) {
       let fieldsHtml = '';
       if (page.coord) {
         fieldsHtml =
-          `<div style="color:#333;font-size:10px;letter-spacing:1px;margin:2px 0 3px;">── DD ──────────────────</div>` +
+          `<div class="cdu-rule first">── DD ──────────────────</div>` +
           ROW('dd') +
-          `<div style="color:#333;font-size:10px;letter-spacing:1px;margin:4px 0 3px;">── DM ──────────────────</div>` +
+          `<div class="cdu-rule">── DM ──────────────────</div>` +
           ROW('dmd') + ROW('dmm') +
-          `<div style="color:#333;font-size:10px;letter-spacing:1px;margin:4px 0 3px;">── DMS ─────────────────</div>` +
+          `<div class="cdu-rule">── DMS ─────────────────</div>` +
           ROW('dmsd') + ROW('dmsm') + ROW('dmss');
       } else if (page.densalt) {
         fieldsHtml =
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 4px;">INPUT (값 입력 후 ENT)</div>` +
+          `<div class="cdu-sec first">INPUT (값 입력 후 ENT)</div>` +
           ROW('daIA') + ROW('daAS') + ROW('daOAT') +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:8px 0 4px;">ANSWER</div>` +
+          `<div class="cdu-sec">ANSWER</div>` +
           ROW('daOut', true);
       } else if (page.vnav) {
         fieldsHtml =
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 4px;">INPUT (값 입력 후 ENT)</div>` +
+          `<div class="cdu-sec first">INPUT (값 입력 후 ENT)</div>` +
           ROW('vnavAlt') + ROW('vnavAng') +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:8px 0 4px;">VNAV (실시간)</div>` +
+          `<div class="cdu-sec">VNAV (실시간)</div>` +
           `<div id="vnav-readout">${_vnavReadoutHtml()}</div>`;
       } else if (page.sun) {
         fieldsHtml =
           `<div data-act="utilSunHere" style="display:inline-flex;align-items:center;gap:4px;` +
             `padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;` +
             `color:#00e5ff;font-size:10px;font-weight:bold;cursor:pointer;">📍 현재 위치 사용</div>` +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 4px;">POSITION (값 입력 후 ENT)</div>` +
+          `<div class="cdu-sec first">POSITION (값 입력 후 ENT)</div>` +
           ROW('sunLat') + ROW('sunLon') +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:8px 0 4px;">SUN (오늘)</div>` +
+          `<div class="cdu-sec">SUN (오늘)</div>` +
           _sunReadoutHtml();
       } else if (page.tas) {
         fieldsHtml =
           `<div data-act="utilTasHere" style="display:inline-flex;align-items:center;gap:4px;` +
             `padding:5px 10px;margin-bottom:7px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;` +
             `color:#00e5ff;font-size:10px;font-weight:bold;cursor:pointer;">✈ 현재 비행상태 사용</div>` +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 4px;">CONDITION (값 입력 후 ENT)</div>` +
+          `<div class="cdu-sec first">CONDITION (값 입력 후 ENT)</div>` +
           ROW('tasPA') + ROW('tasOAT') +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:8px 0 4px;">SPEED (어느 쪽이든 넣으면 나머지가 나온다)</div>` +
+          `<div class="cdu-sec">SPEED (어느 쪽이든 넣으면 나머지가 나온다)</div>` +
           ROW('tasIAS') + ROW('tasTAS') +
           _tasNoteHtml();
       } else if (page.inputs) {
         // 입력 → 계산 결과(ANSWER) 형태의 범용 페이지
         fieldsHtml =
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 4px;">INPUT (값 입력 후 ENT)</div>` +
+          `<div class="cdu-sec first">INPUT (값 입력 후 ENT)</div>` +
           page.inputs.map(f => ROW(f)).join('') +
-          `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:8px 0 4px;">ANSWER</div>` +
+          `<div class="cdu-sec">ANSWER</div>` +
           page.answers.map(f => ROW(f, true)).join('');
       } else if (page.fuel) {
         fieldsHtml =
