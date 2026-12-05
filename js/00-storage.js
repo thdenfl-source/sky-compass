@@ -48,27 +48,43 @@ function appDbName(base) { return APP_IS_DEV ? `${base}-dev` : String(base); }
     'tpTrkFolders', 'trkColor', 'unitAlt', 'unitDist', 'unitSpd', 'unitTemp', 'verifyFix_v1', 'voiceOn',
     'flightSession', 'fplLib', 'flightLogLS', 'trkRecBackup', 'vworldKey', 'ndbOn', 'rwyOn',
     'tpFolders', 'tpPoints', 'tpTracks'];
+  // 옮기기는 한 번만 — 끝나면 이름표 밖의 표시(MIG_FLAG)를 남겨 다음부터는 건너뛴다(켤 때마다 42번 읽지 않게).
+  // 표시는 이름표(P)로 시작하지 않으므로 이 앱의 저장값 목록(key · length)에 끼지 않는다.
+  const MIG_FLAG = P.slice(0, -1) + '#legacyMigrated';
   try {
-    KEYS.forEach(k => {
-      const v = raw.getItem(k);
-      if (v !== null && raw.getItem(P + k) === null) raw.setItem(P + k, v);
-    });
-  } catch (e) { /* 꽉 찬 저장소 — 옮기지 못해도 앱은 돈다 */ }
+    if (raw.getItem(MIG_FLAG) === null) {
+      KEYS.forEach(k => {
+        const v = raw.getItem(k);
+        if (v !== null && raw.getItem(P + k) === null) raw.setItem(P + k, v);
+      });
+      raw.setItem(MIG_FLAG, '1');
+    }
+  } catch (e) { /* 꽉 찬 저장소 — 옮기지 못해도 앱은 돈다(표시를 못 남기면 다음에 다시 해 본다) */ }
+  // 이 앱의 저장값 이름 목록. key(i) · length 를 부를 때마다 저장소 전체를 다시 훑으면
+  // 'for (i < length) key(i)' 고리가 n² 이 되므로 목록을 기억해 둔다.
+  // 버리는 때: 이 대리인으로 지우거나 비울 때, 저장소 전체 개수가 바뀌었을 때(새 이름 · 다른 탭 · 다른 앱),
+  // 다른 탭이 바꿨다는 storage 알림이 왔을 때.
+  let _own = null, _ownN = -1;
   const own = () => {
+    const n = raw.length;
+    if (_own && _ownN === n) return _own;
     const out = [];
-    for (let i = 0; i < raw.length; i++) { const k = raw.key(i); if (k && k.startsWith(P)) out.push(k.slice(P.length)); }
+    for (let i = 0; i < n; i++) { const k = raw.key(i); if (k && k.startsWith(P)) out.push(k.slice(P.length)); }
+    _own = out; _ownN = n;
     return out;
   };
+  const forget = () => { _own = null; };
+  try { window.addEventListener('storage', forget); } catch (e) { /* 알림을 못 받는 창 — 개수 견주기로 버틴다 */ }
   const ns = {
     __navaidNs: true,
     __raw: raw,
     __prefix: P,
     getItem: k => raw.getItem(P + k),
-    setItem: (k, v) => raw.setItem(P + k, String(v)),
-    removeItem: k => raw.removeItem(P + k),
+    setItem: (k, v) => raw.setItem(P + k, String(v)),        // 새 이름이면 전체 개수가 늘어 목록을 다시 만든다
+    removeItem: k => { forget(); raw.removeItem(P + k); },
     key: i => { const a = own(); return i >= 0 && i < a.length ? a[i] : null; },
     get length() { return own().length; },
-    clear: () => own().forEach(k => raw.removeItem(P + k)),
+    clear: () => { own().slice().forEach(k => raw.removeItem(P + k)); forget(); },
   };
   try { Object.defineProperty(window, 'localStorage', { configurable: true, enumerable: true, get: () => ns }); }
   catch (e) { /* 바꿔 끼우지 못하는 브라우저 — 예전처럼 이름표 없이 쓴다 */ }

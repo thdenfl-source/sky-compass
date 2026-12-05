@@ -20,7 +20,7 @@ async function devCheck() {
   let swv = '';
   try {
     const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (ctl && window.caches) { const v = await appCacheVer(); if (v) swv = `${v} · 파일 ${(await (await caches.open('skycompass-app-' + v)).keys()).length}개`; }
+    if (ctl && window.caches) { const v = await appCacheVer(); if (v) swv = `${v} · 파일 ${(await (await caches.open(APP_CACHE_PREFIX + v)).keys()).length}개`; }
     R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', ctl ? 'ok' : 'warn', ctl ? `준비됨 ${swv}` : '아직 준비 전 — 인터넷이 될 때 한 번 다시 여세요'));
   } catch (e) { R.push(_ckRow('앱', '오프라인 사용(서비스 워커)', 'bad', e.message)); }
   // 저장

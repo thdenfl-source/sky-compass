@@ -185,7 +185,8 @@ function simStep(ts){
 }
 // 이중 안전장치: 루프가 어떤 이유로든 3초 이상 멈추면 재기동
 // (백그라운드 탭에서는 rAF가 원래 멈추므로 visible일 때만, 중복 기동 방지 포함)
-setInterval(() => {
+// 주기 작업 한곳(01-events appEvery)에서 돈다 — 진단(appJobs)에 함께 보인다
+appEvery('simWatchdog', 2000, () => {
   if (document.visibilityState === 'visible' && performance.now() - _simLastTick > 3000) {
     console.warn('simStep watchdog: 렌더 루프 재기동');
     _simLastTick = performance.now();
@@ -195,7 +196,7 @@ setInterval(() => {
     _simPending = false;
     _simSchedule(false);
   }
-}, 2000);
+});
 
 // ══════════════════════════════════════════════════════
 // INIT

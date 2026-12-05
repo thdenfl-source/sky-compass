@@ -277,7 +277,7 @@ function drTick() {
   }
   drRender(since);
 }
-setInterval(drTick, DR_TICK_MS);
+appEvery('dr', DR_TICK_MS, () => drTick());   // 주기 작업 한곳(01-events)에서 — 숨어 있어도 돈다(계산)
 
 // ══════════════════════════════════════════════════════
 // GPS 자동 연결
