@@ -93,3 +93,36 @@ export async function openAppHttp(browser, { viewport = { width: 1400, height: 9
   await page.waitForTimeout(200);
   return { page, close: async () => { await ctx.close(); srv.close(); } };
 }
+
+// 새 브라우저 문맥(저장된 것 없음)에서 앱을 처음부터 연다 — 화면 크기 · 기기마다 따로 보는 묶음들이 같이 쓴다
+// (종전에는 fix2ux · fullscreen · layout 이 저마다 거의 같은 fresh() 를 들고 있었다).
+//   touch     — 손가락 기기(hasTouch · 기기 배율 1)
+//   skipIntro — 처음 설정 · 안내 화면을 건너뛴다
+//   init      — 페이지 스크립트보다 먼저 돌릴 것
+// 반환 [ctx, page] — page.errs 에 페이지 오류가 쌓인다. 다 쓰면 ctx.close().
+export async function openFresh(browser, url, { viewport, touch = false, skipIntro = false, init = null, settle = 500 } = {}) {
+  const ctx = await browser.newContext({ viewport, ...(touch ? { deviceScaleFactor: 1, hasTouch: true } : {}) });
+  const p = await ctx.newPage();
+  await blockExternal(p);
+  await p.addInitScript(skip => { try {
+    localStorage.setItem('gpsDenied', '1');
+    if (skip) { localStorage.setItem('splashOff', '1'); localStorage.setItem('dsSetupDone', 'true'); }
+  } catch (e) {} }, skipIntro);
+  if (init) await p.addInitScript(init);
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  p.errs = errs;
+  await p.goto(url);
+  await p.waitForFunction(() => typeof S === 'object' && typeof leafMap === 'object' && typeof navGo === 'function', null, { timeout: 20000 });
+  await p.waitForTimeout(settle);
+  return [ctx, p];
+}
+
+// 화면 검사용 비행 — 김포 → WP1 → 청주, 둘째 지점으로 가는 중
+export async function demoFlight(p) {
+  await p.evaluate(() => {
+    S.wps = [{ ident: 'RKSS', lat: 37.5581, lon: 126.7911 }, { ident: 'WP1', lat: 37.25, lon: 127.05 }, { ident: 'RKTU', lat: 36.7186, lon: 127.4989 }];
+    S.awp = 1; S.lat = 37.42; S.lon = 126.93; S.alt = 3500; S.spd = 120; S.hdg = 142; S.crs = 142;
+    try { updateWpMarkers(); updateNav(); fpRender(); } catch (e) {}
+  });
+}

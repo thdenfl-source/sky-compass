@@ -155,7 +155,7 @@ export async function run(filePage, t) {
   // onclick 속성을 data-onclick 으로 바꾼 뒤 옛 이름으로 찾는 코드가 남으면 조용히 기능이 빠진다(★ 차트 단추가 그랬다)
   const oldSel = (jsAll.match(/\[on(click|change)[\]^*=]|getAttribute\(['"]on(click|change)['"]\)/g) || []);
   t.eq(oldSel.length, 0, `옛 onclick 속성으로 찾는 코드 없음${oldSel.length ? ' — ' + oldSel.join(', ') : ''}`);
-  t.ok(read('sw.js').includes("'./js/00-app.js'") && /<script src="js\/00-app\.js"><\/script>\s*<script src="js\/00-splash\.js">/.test(html),
+  t.ok(read('sw.js').includes("'./js/00-app.js'") && /<script defer src="js\/00-app\.js"><\/script>\s*<script defer src="js\/00-splash\.js">/.test(html),
     'js/00-app.js 를 맨 먼저 읽고 오프라인 캐시에 넣는다');
   for (const w of ['aip', 'atis', 'notam', 'wx']) {
     const y = read(`.github/workflows/${w}.yml`);

@@ -650,7 +650,7 @@ function _replayGraphDraw() {
 // ── 3D 로 다시 보기 ───────────────────────────────────────────────
 // 3D 가 켜져 있으면 재생 위치에 주황 기체를 두고, 따라가기면 카메라가 진행 방향으로 뒤따른다
 function replay3d() {
-  if (typeof maplibregl === 'undefined') { uiToast('3D 지도를 쓸 수 없습니다', 'warn'); return; }
+  if (!need3d(replay3d)) return;
   toggle3dMap();
   const b = document.getElementById('rp-3d'); if (b) b.classList.toggle('on', !!_view3dOn);
   setTimeout(() => { if (RP.pts) _replayRender(); }, 400);

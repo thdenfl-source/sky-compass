@@ -296,7 +296,7 @@ function _fly3dFrame(ts) {
 }
 async function fly3dStart() {
   if (!S.wps || S.wps.length < 2) { uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.'); return false; }
-  if (typeof maplibregl === 'undefined') { uiAlert('3D 지도를 불러오지 못했습니다.'); return false; }
+  try { await appVendor('maplibre'); } catch (e) { uiAlert('3D 지도를 불러오지 못했습니다.'); return false; }
   if (FLY3D.on) fly3dStop();
   try { setSolo('map'); } catch (e) { _swallow(e); }
   try { navGo('map'); } catch (e) { _swallow(e); }

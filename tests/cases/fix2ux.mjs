@@ -5,7 +5,7 @@
 //   8. 가로 폰 '더 보기' 서랍   9. 뒤로 버튼 — 안쪽부터 닫기   10. 영어 · 어긋난 이름   11. 비행 중 계획 비우기 확인
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from '../lib/env.mjs';
+import { ROOT, openFresh, demoFlight } from '../lib/env.mjs';
 export const name = '개선2 화면·조작';
 
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -16,23 +16,8 @@ export async function run(page, t) {
   const url = page.url();
   // 새 문맥(뷰포트 · 기기 배율 1) — 처음 설정 · 안내 화면은 건너뛴다
   const fresh = async (vp) => {
-    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, hasTouch: true });
-    const p = await ctx.newPage();
-    await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort('internetdisconnected'));
-    await p.addInitScript(() => { try {
-      localStorage.setItem('gpsDenied', '1'); localStorage.setItem('splashOff', '1'); localStorage.setItem('dsSetupDone', 'true');
-    } catch (e) {} });
-    const errs = [];
-    p.on('pageerror', e => errs.push(e.message));
-    p.errs = errs;
-    await p.goto(url);
-    await p.waitForFunction(() => typeof S === 'object' && typeof leafMap === 'object' && typeof navGo === 'function', null, { timeout: 20000 });
-    await p.waitForTimeout(500);
-    await p.evaluate(() => {
-      S.wps = [{ ident: 'RKSS', lat: 37.5581, lon: 126.7911 }, { ident: 'WP1', lat: 37.25, lon: 127.05 }, { ident: 'RKTU', lat: 36.7186, lon: 127.4989 }];
-      S.awp = 1; S.lat = 37.42; S.lon = 126.93; S.alt = 3500; S.spd = 120; S.hdg = 142; S.crs = 142;
-      try { updateWpMarkers(); updateNav(); fpRender(); } catch (e) {}
-    });
+    const [ctx, p] = await openFresh(browser, url, { viewport: vp, touch: true, skipIntro: true });
+    await demoFlight(p);
     return [ctx, p];
   };
   const noToasts = p => p.evaluate(() => document.querySelectorAll('.ui-toast-wrap, .ui-toast').forEach(e => e.remove()));

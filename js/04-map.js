@@ -100,17 +100,31 @@ function tiltAdj(delta) {
   }
 }
 
+// 3D 지도 라이브러리(maplibre)는 처음 3D 를 켤 때 붙인다(appVendor). 아직이면 false 를
+// 돌려주고, 다 읽히면 그동안 누른 것을 누른 차례대로 이어 간다(같은 단추를 두 번 눌렀으면 한 번).
+let _ml3dWait = null;
+function need3d(again) {
+  if (typeof maplibregl !== 'undefined') return true;
+  if (_ml3dWait) { if (!_ml3dWait.includes(again)) _ml3dWait.push(again); return false; }
+  _ml3dWait = [again];
+  appVendor('maplibre').then(() => {
+    const q = _ml3dWait; _ml3dWait = null;
+    q.forEach(f => { try { f(); } catch (e) { _swallow(e); } });
+  }, e => {
+    _ml3dWait = null;
+    const btn = document.getElementById('layer-btn-3d');
+    if (btn) { btn.textContent = '3D ✕'; setTimeout(() => btn.textContent = '3D', 1500); }
+    console.error('[3D] maplibre-gl failed to load', e);
+    uiToast('3D 지도를 불러오지 못했습니다', 'warn');
+  });
+  return false;
+}
+
 function toggle3dMap() {
+  if (!need3d(toggle3dMap)) return;
   const btn = document.getElementById('layer-btn-3d');
   const div3d = document.getElementById('map3d');
   const wrap = document.getElementById('map-wrap');
-
-  // Library must be loaded
-  if (typeof maplibregl === 'undefined') {
-    if (btn) { btn.textContent = '3D ✕'; setTimeout(() => btn.textContent = '3D', 1500); }
-    console.error('[3D] maplibre-gl failed to load');
-    return;
-  }
 
   _view3dOn = !_view3dOn;
   btn.classList.toggle('active', _view3dOn);

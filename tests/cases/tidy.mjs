@@ -137,4 +137,48 @@ export async function run(page, t) {
   const leftover = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'))
     .flatMap(f => /class="ui-btns" style="margin-top:[68]px;?"|style="color:#556;font-size:10px;letter-spacing:1px;margin:[28]px 0 4px;"|<span style="color:#8a97a5;font-size:11px;">|class="ui-empty" style="padding:18px 6px;"|<div style="display:flex;gap:4px;margin-bottom:8px;">/.test(read('js/' + f)) ? [f] : []);
   t.ok(leftover.length === 0, `되풀이되던 고정 인라인 스타일은 클래스로(ui-btns.mt6/mt8 · cdu-sec · aspc-sub · ui-empty.tight · tp-opts)${leftover.length ? ' — ' + leftover.join(', ') : ''}`);
+
+  // ── 큰 라이브러리는 처음 쓸 때 붙인다(appVendor) ───────────────────────
+  const LAZY = ['maplibre-gl.js', 'maplibre-gl.css', 'pdf.min.js', 'jszip.min.js', 'jsQR.js'];
+  t.ok(LAZY.every(f => !html.includes(`vendor/${f}"`)) && LAZY.every(f => sw.includes(`'./vendor/${f}'`)),
+    '3D 지도 · PDF · ZIP · QR 읽기 라이브러리는 index.html 이 바로 읽지 않는다(오프라인 캐시에는 미리 있다)');
+  const lz = await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const r = { start: ['maplibregl', 'pdfjsLib', 'JSZip', 'jsQR'].filter(n => typeof window[n] !== 'undefined') };
+    toggle3dMap(); toggle3dMap();                                  // 읽는 동안 두 번 눌러도 한 번
+    r.pending = typeof maplibregl === 'undefined' && !_view3dOn;
+    for (let n = 0; n < 120 && !_view3dOn; n++) await wait(50);
+    await wait(200);
+    r.on = _view3dOn;
+    const l = document.querySelector('link[href="vendor/maplibre-gl.css"]'), c = document.querySelector('link[href^="css/"]');
+    r.cssBefore = !!(l && c && (l.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (_view3dOn) toggle3dMap();
+    r.off = !_view3dOn;
+    await appVendor('pdf'); r.pdf = typeof pdfjsLib === 'object' && /pdf\.worker\.min\.js$/.test(pdfjsLib.GlobalWorkerOptions.workerSrc);
+    await appVendor('jszip'); r.zip = typeof JSZip;
+    await appVendor('jsqr'); r.qr = typeof jsQR;
+    r.once = document.querySelectorAll('script[src="vendor/jszip.min.js"]').length;
+    await appVendor('jszip'); r.once2 = document.querySelectorAll('script[src="vendor/jszip.min.js"]').length;
+    VENDOR_LIBS.zzMissing = { js: 'vendor/zz-missing.js', ok: () => false };
+    try { await appVendor('zzMissing'); r.bad = 'resolved'; } catch (e) { r.bad = 'rejected'; }
+    r.retry = !_vendorP.zzMissing && !document.querySelector('script[src="vendor/zz-missing.js"]');
+    delete VENDOR_LIBS.zzMissing;
+    return r;
+  });
+  t.ok(lz.start.length === 0, `앱을 켠 때는 넷 다 아직 없다${lz.start.length ? ' — ' + lz.start : ''}`);
+  t.ok(lz.pending && lz.on && lz.off && lz.cssBefore, `3D 단추 — 처음 누르면 라이브러리를 읽고 켠다(두 번 눌러도 한 번 · 꾸미기는 앱 css 앞) (${JSON.stringify(lz)})`);
+  t.ok(lz.pdf && lz.zip === 'function' && lz.qr === 'function' && lz.once === 1 && lz.once2 === 1, 'PDF(일꾼 주소까지) · ZIP · QR 읽기도 부르면 한 번만 붙는다');
+  t.ok(lz.bad === 'rejected' && lz.retry, '못 읽으면 거절하고, 다음에 다시 해 볼 수 있다(반쯤 붙은 채로 남지 않는다)');
+
+  // ── 스크립트는 defer — 문서를 다 읽은 뒤 적힌 차례대로 ─────────────────
+  const tags = [...html.matchAll(/<script\b([^>]*)>/g)].map(m => m[1]);
+  const notDefer = tags.filter(a => !/^ defer src="(js|vendor)\//.test(a));
+  t.ok(tags.length > 80 && !notDefer.length, `스크립트 ${tags.length}개는 모두 defer(켜는 시간이 약 절반)${notDefer.length ? ' — ' + notDefer.join(' | ') : ''}`);
+  // 파일 번호 = 묶음(차례). index.html 이 읽는 차례에서 번호가 거꾸로 가지 않고, js/ 의 파일은 모두 한 번씩 읽는다
+  const order = [...html.matchAll(/ src="js\/(?!data\/)([^"]+)"/g)].map(m => m[1]);
+  const nums = order.map(f => +f.slice(0, 2)), back = order.filter((f, i) => i && nums[i] < nums[i - 1]);
+  const onDisk = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js'));
+  const unread = onDisk.filter(f => !order.includes(f)), twice = order.filter((f, i) => order.indexOf(f) !== i);
+  t.ok(!back.length && !unread.length && !twice.length && /js\/README\.md|docs\/js-structure\.md/.test(read('js/00-app.js')),
+    `js/ 파일 번호 차례 · 빠짐 없음 · 두 번 없음 · 길잡이 문서(docs/js-structure.md)${back.length ? ' — 거꾸로 ' + back : ''}${unread.length ? ' — 안 읽음 ' + unread : ''}${twice.length ? ' — 두 번 ' + twice : ''}`);
 }

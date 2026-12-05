@@ -193,14 +193,7 @@ async function qrPasteLink() {
   try { uiSheetClose(); } catch (e) { _swallow(e); }
   try { const r = await qrHandleText(v); _qrAfter(r); return r; } catch (e) { uiAlert('받은 자료를 읽지 못했습니다.'); return null; }
 }
-// QR 읽기 — BarcodeDetector 가 있으면 그것, 없으면 jsQR(그때 불러온다)
-let _jsqrP = null;
-function _jsqrLoad() {
-  if (typeof jsQR === 'function') return Promise.resolve();
-  if (_jsqrP) return _jsqrP;
-  _jsqrP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'vendor/jsQR.js'; s.onload = res; s.onerror = () => { _jsqrP = null; rej(new Error('jsQR')); }; document.head.appendChild(s); });
-  return _jsqrP;
-}
+// QR 읽기 — BarcodeDetector 가 있으면 그것, 없으면 jsQR(그때 불러온다 — appVendor)
 let _qrDet = null;
 async function qrDecodeSource(src, w, h) {
   if (typeof BarcodeDetector !== 'undefined') {
@@ -210,7 +203,7 @@ async function qrDecodeSource(src, w, h) {
       return r.map(x => x.rawValue).filter(Boolean);
     } catch (e) { _swallow(e); }
   }
-  await _jsqrLoad();
+  await appVendor('jsqr');
   const W = Math.min(800, w), H = Math.round(h * W / w);
   const c = qrDecodeSource._c || (qrDecodeSource._c = document.createElement('canvas'));
   c.width = W; c.height = H;

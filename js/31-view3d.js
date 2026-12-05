@@ -394,6 +394,7 @@ function _v3Aircraft(p, st) {
 // ── 단추 ─────────────────────────────────────────────────────────────
 function v3SetCam(mode) {
   if (!['cockpit', 'chase'].includes(mode)) return;
+  if (!_view3dOn && !need3d(() => v3SetCam(mode))) return;
   if (!_view3dOn) toggle3dMap();
   V3.cam = mode;
   try { localStorage.setItem('v3Cam', mode); } catch (e) { _swallow(e); }
@@ -404,6 +405,7 @@ function v3SetCam(mode) {
 }
 // 맵창의 2D / 3D 전환(버튼 줄). 3D 로 들어가면 고른 시점을 다시 잡는다.
 function v3Toggle2d3d() {
+  if (!need3d(v3Toggle2d3d)) return;
   toggle3dMap();
   if (_view3dOn) setTimeout(() => { v3Build(true); v3SetCam(V3.cam); }, 0);
   v3UiSync();

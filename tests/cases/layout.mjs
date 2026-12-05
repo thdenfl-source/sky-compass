@@ -7,6 +7,7 @@
 // 기본값은 코드 여러 곳에 흩어져 있다(마지막으로 보던 창, setSolo 의 초기값,
 // CDU 초기화). 손발이 맞아야 화면에 그대로 나오므로, 실제로 어느 창이
 // 떠 있는지로 확인한다.
+import { openFresh } from '../lib/env.mjs';
 export const name = '시작 화면 구성';
 
 export async function run(page, t) {
@@ -14,17 +15,7 @@ export async function run(page, t) {
   const url = page.url();
 
   // 아무것도 저장되지 않은 새 브라우저 문맥에서 처음부터 연다
-  const fresh = async (vp, init) => {
-    const ctx = await browser.newContext({ viewport: vp });
-    const p = await ctx.newPage();
-    await p.addInitScript(() => { try { localStorage.setItem('gpsDenied', '1'); } catch (e) {} });
-    if (init) await p.addInitScript(init);
-    await p.goto(url);
-    await p.waitForFunction(() => typeof S === 'object' && typeof navGo === 'function',
-      null, { timeout: 20000 });
-    await p.waitForTimeout(900);
-    return [ctx, p];
-  };
+  const fresh = (vp, init) => openFresh(browser, url, { viewport: vp, init, settle: 900 });
 
   const look = p => p.evaluate(() => {
     const host = id => { const e = document.getElementById(id); return e && e.parentElement ? e.parentElement.id : null; };

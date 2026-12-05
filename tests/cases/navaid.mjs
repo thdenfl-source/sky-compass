@@ -157,7 +157,7 @@ export async function run(page, t) {
   // 스크립트가 돌기 전 첫 화면 — 새로고침 때 잠깐 비치는 바로 그 모습이다.
   // 스크립트를 뺀 사본을 띄워, 그때 PFD·조작부가 그려지지 않는지 본다.
   const html = fs.readFileSync(fileURLToPath(url), 'utf8')
-    .replace(/<script src="js\/[^"]*"><\/script>/g, '');
+    .replace(/<script (?:defer )?src="js\/[^"]*"><\/script>/g, '');
   const bare = fileURLToPath(url).replace(/index\.html$/, '_bare.html');
   fs.writeFileSync(bare, html);
   const bctx = await browser.newContext({ viewport: PHONE });

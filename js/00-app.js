@@ -1,5 +1,6 @@
 // ══════════════════════════════════════════════════════════════════
 //  00-app — 앱 버전 · 자료 중계 주소(다른 어떤 앱 코드보다 먼저 읽힌다)
+//  파일 차례 · 파일 사이 규칙(갈고리 · 주기 작업 · 저장 · 늦게 붙이기)은 docs/js-structure.md
 // ══════════════════════════════════════════════════════════════════
 
 // ── 배포판 · 개발판이 다른 곳 ─────────────────────────────────────────
@@ -85,6 +86,36 @@ async function relayFetch(branch, file, init, query, pin) {
     }
   }
   throw err || new Error('relay');
+}
+
+// ── 큰 라이브러리는 처음 쓸 때 불러온다 ───────────────────────────────
+// 3D 지도(maplibre 870KB) · PDF 차트(pdf.js 320KB) · ZIP 폴백(JSZip) · QR 읽기(jsQR)는
+// 그 화면을 열 때만 쓴다. 앱을 켤 때마다 읽고 해석하지 않도록 필요할 때 붙인다.
+// 파일은 오프라인 캐시(sw.js CORE)에 미리 있으므로 비행 중에도 읽힌다.
+const VENDOR_LIBS = {
+  maplibre: { js: 'vendor/maplibre-gl.js', css: 'vendor/maplibre-gl.css', ok: () => typeof maplibregl !== 'undefined' },
+  pdf: { js: 'vendor/pdf.min.js', ok: () => typeof pdfjsLib !== 'undefined',
+         init: () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; } },   // 앱 안의 사본 — 오프라인에서도
+  jszip: { js: 'vendor/jszip.min.js', ok: () => typeof JSZip !== 'undefined' },
+  jsqr: { js: 'vendor/jsQR.js', ok: () => typeof jsQR === 'function' },
+};
+const _vendorP = {};
+function appVendor(name) {
+  const v = VENDOR_LIBS[name];
+  if (v.ok()) return Promise.resolve();
+  if (_vendorP[name]) return _vendorP[name];
+  return (_vendorP[name] = new Promise((res, rej) => {
+    // 꾸미기 파일은 예전 자리(앱 css/ 앞)에 — 앱 규칙이 라이브러리 규칙을 덮는 차례를 지킨다
+    if (v.css && !document.querySelector(`link[href="${v.css}"]`)) {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = v.css;
+      document.head.insertBefore(l, document.querySelector('link[href^="css/"]'));
+    }
+    const s = document.createElement('script'); s.src = v.js;
+    const fail = () => { delete _vendorP[name]; s.remove(); rej(new Error(name + ' 라이브러리를 불러오지 못했습니다')); };
+    s.onload = () => { if (!v.ok()) return fail(); if (v.init) v.init(); res(); };
+    s.onerror = fail;
+    document.head.appendChild(s);
+  }));
 }
 
 // ── 화면 글 속 호출(data-onclick · data-onchange) ─────────────────────
