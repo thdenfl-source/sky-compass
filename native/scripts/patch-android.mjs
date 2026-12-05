@@ -31,6 +31,20 @@ if (fs.existsSync(strings)) {
   }
   fs.writeFileSync(strings, s);
 }
+// 창 바탕을 검게 — 템플릿 테마(DayNight)는 폰이 밝은 모드면 창 바탕이 흰색이다.
+// Android 15 이상에서 WebView 가 옛 판(140 미만)이면 Capacitor 가 시스템 바 높이만큼 본문을
+// 안으로 들이는데, 그 띠에 이 바탕이 비쳐 화면 아래(·위)가 흰 띠로 남는다. 앱 화면과 같은 검정으로 둔다.
+// (시스템 바 글자색은 capacitor.config.json 의 SystemBars.style = DARK — 검은 바탕에 흰 글자)
+const styles = path.join(AND, 'res', 'values', 'styles.xml');
+if (fs.existsSync(styles)) {
+  let st = fs.readFileSync(styles, 'utf8');
+  if (!/name="android:windowBackground"/.test(st)) {
+    const st2 = st.replace(/(<style\s+name="AppTheme\.NoActionBar"[^>]*>)/, `$1\n        <item name="android:windowBackground">@android:color/black</item>`);
+    if (st2 === st) console.warn('styles.xml 에 AppTheme.NoActionBar 가 없어 창 바탕을 못 바꿨습니다');
+    st = st2;
+  }
+  fs.writeFileSync(styles, st);
+}
 // SDK 하한 — 템플릿 기본값이 이보다 낮으면 올린다(높으면 둔다)
 //   · minSdk 24: UDP 플러그인(capacitor-udp-socket)이 요구한다
 //   · compileSdk · targetSdk 36: Google Play 의 대상 API 요구(해마다 8월 말에 오른다 — Play Console 에서 확인)
@@ -85,4 +99,4 @@ if (fs.existsSync(RES)) {
 </resources>
 `);
 }
-console.log((nIcon ? `아이콘 ${nIcon}장 · ` : '') + 'AndroidManifest · strings.xml · SDK · 버전을 고쳤습니다' + (add ? ` (+ ${PERMS.length} 권한)` : '') + ` — ${ver.name} (${ver.code})`);
+console.log((nIcon ? `아이콘 ${nIcon}장 · ` : '') + 'AndroidManifest · strings.xml · 창 바탕 · SDK · 버전을 고쳤습니다' + (add ? ` (+ ${PERMS.length} 권한)` : '') + ` — ${ver.name} (${ver.code})`);

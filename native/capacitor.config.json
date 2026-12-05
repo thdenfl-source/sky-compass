@@ -2,10 +2,17 @@
   "appId": "io.github.thdenfl_source.skycompass",
   "appName": "SkyCompass",
   "webDir": "www",
+  "backgroundColor": "#000000",
   "android": {
     "useLegacyBridge": true
   },
   "server": {
     "androidScheme": "https"
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "insetsHandling": "css"
+    }
   }
 }
