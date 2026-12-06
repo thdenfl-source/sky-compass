@@ -1,0 +1,21 @@
+# 임시 — 비행장 AD 2 TEXT 와 VFR 그림을 'aip-text-dump-out' 가지로 받아 둔다(조사가 끝나면 지운다)
+name: AD 2 TEXT 임시 수집
+on:
+  push:
+    branches: [claude/aip-text-dump]
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/ad2_dump.py /tmp/out
+      - run: |
+          cd /tmp/out
+          git init -q -b aip-text-dump-out
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "AD 2 TEXT dump"
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aip-text-dump-out
