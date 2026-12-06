@@ -709,7 +709,12 @@ function briefJump(k) {
   el.open = true;
   try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
 }
-function briefOpen() { try { setSolo('cdu'); } catch (e) { _swallow(e); } switchMode('BRIEF'); try { fpWxRefresh().then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); } catch (e) { _swallow(e); } }
+function briefOpen() {
+  try { setSolo('cdu'); } catch (e) { _swallow(e); }
+  switchMode('BRIEF');
+  // 기상 · 경로 NOTAM(10-notam)을 받아 오면 다시 그린다
+  try { Promise.all([fpWxRefresh(), notamPrefetch()]).then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); } catch (e) { _swallow(e); }
+}
 function briefRefresh() { fpWxRefresh(true).then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); }
 async function briefCopy() {
   const t = briefText(briefData());

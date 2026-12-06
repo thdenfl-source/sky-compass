@@ -210,6 +210,8 @@ path.re-leg { cursor: grab; }
 .hz-lbl, .heli-lbl { position: absolute; left: 15px; top: 1px; white-space: nowrap; pointer-events: none;
   font: 700 10px/1.2 -apple-system, 'Segoe UI', Arial, sans-serif; padding: 0 3px; border-radius: 3px; }
 .hz-lbl { color: #ffccbc; background: rgba(60,15,0,.7); }
+.vfr-cor-btns { display: flex; gap: 5px; margin-top: 5px; }
+.vfr-cor-btn { padding: 3px 8px; border-radius: 4px; background: #fce4ec; color: #ad1457; font-weight: bold; cursor: pointer; white-space: nowrap; }
 .hz-lbl.aip { left: 17px; color: #ffcdd2; background: rgba(90,0,10,.78); font-weight: bold; }
 .heli-sym { position: relative; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box;
   background: #01579b; border: 1.5px solid #e1f5fe; color: #fff; font: 900 10px/13px Arial, sans-serif; text-align: center;
