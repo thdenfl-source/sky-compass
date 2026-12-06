@@ -93,9 +93,13 @@ function mapLongPressAt(lat, lon) {
     `<div style="display:flex;gap:5px;margin-top:7px;">` +
       `<span class="map-lp-copy" style="${btn}background:#eef3f7;color:#3b5a70;border:1px solid #3b5a7055;">📋 좌표 복사</span>` +
       `<span class="map-lp-add" style="${btn}background:#e3f2ee;color:#00796b;border:1px solid #00796b55;">✈ PLAN 추가</span>` +
+    `</div>` +
+    `<div style="display:flex;gap:5px;margin-top:5px;">` +
+      `<span class="map-lp-sar" style="${btn}background:#fff8e1;color:#8d6e00;border:1px solid #c9a20055;">🔍 여기를 데이텀으로 수색 패턴</span>` +
     `</div>`;
   div.querySelector('.map-lp-copy').onclick = ev => fixCopyCoord(ev.currentTarget, '지도 지점', lat, lon);
   div.querySelector('.map-lp-add').onclick = () => mapLpAddToPlan(lat, lon);
+  div.querySelector('.map-lp-sar').onclick = () => sarOpen(lat, lon);        // 32-mission
 
   // 누른 자리 표시(창을 닫으면 걷는다)
   _mapLpMark = L.circleMarker([lat, lon], { radius: 7, color: '#000', weight: 2, fillColor: '#ffee00',

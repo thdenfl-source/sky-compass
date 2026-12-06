@@ -155,7 +155,7 @@ function _v3Route() {
   return { ribbon, curtain };
 }
 function _v3VfrAltFt(p) {
-  const m = String(p.alt || '').match(/(\d[\d ,]*)\s*ft\s*(AGL|AMSL)?/i);
+  const m = String(vfrAltFor(p) || '').match(/(\d[\d ,]*)\s*ft\s*(AGL|AMSL)?/i);   // 내 기체(헬기 · 고정익)에 맞는 고도
   if (!m) return null;
   return { ft: +m[1].replace(/[ ,]/g, ''), agl: /AGL/i.test(m[2] || '') };
 }

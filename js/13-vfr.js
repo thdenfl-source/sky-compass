@@ -54,6 +54,31 @@ function _vfrIcon(p, withLbl) {
       `background:rgba(45,0,35,.62);padding:0 3px;border-radius:3px;text-shadow:0 0 2px #000;">${escHtml(p.ident || p.id)}</div>` : '';
   return L.divIcon({ html: `<div class="vfr-sym" style="position:relative;">${svg}${lbl}</div>`, iconSize: [14, 14], iconAnchor: [7, 8], className: '' });
 }
+// 기체 종류에 맞는 고도 — '고정익 2 500 ft · 헬기 1 500 ft' 에서 내 기체 쪽을, 'IN … · OUT …' 에서 들어갈 때(기본) 쪽을
+//   kind: 'heli' | 'fixed'(없으면 내 기체 — 18-design dsAircraft), dir: 'in' | 'out'
+//   다른 종류 고도만 적혀 있으면 '' (그 종류에는 정해진 고도가 없다)
+function _vfrKind() { try { return dsAircraft().kind; } catch (e) { return 'heli'; } }
+function vfrAltFor(p, kind, dir) {
+  const raw = String((p && p.alt) || '').trim();
+  if (!raw) return '';
+  const T = raw.split(/\s*·\s*/).map(x => { const m = x.match(/^(헬기|고정익|IN|OUT)\s+/i); return m ? [m[1].toUpperCase(), x.slice(m[0].length)] : [null, x]; });
+  if (!T.some(t => t[0])) return raw;
+  const want = (kind || _vfrKind()) === 'fixed' ? '고정익' : '헬기';
+  const kinds = T.filter(t => t[0] === '헬기' || t[0] === '고정익');
+  if (kinds.length) {
+    const k = kinds.find(t => t[0] === want);
+    return k ? k[1] : T.filter(t => !t[0]).map(t => t[1]).join(' · ');
+  }
+  const io = T.find(t => t[0] === (dir === 'out' ? 'OUT' : 'IN'));
+  return io ? io[1] : raw;
+}
+// 팝업 · 안내의 고도 글 — 고른 값, 자료와 다르면 (헬기 기준 · 자료: …) 를 덧붙인다
+function _vfrAltHtml(p) {
+  if (!p.alt) return '';
+  const k = _vfrKind(), a = vfrAltFor(p, k), kt = k === 'fixed' ? '고정익' : '헬기';
+  if (a === p.alt) return `고도 ${escHtml(a)}`;
+  return `고도 <b>${a ? escHtml(a) : '정해진 값 없음'}</b> <span style="color:#777;">(${kt} 기준 · 자료: ${escHtml(p.alt)})</span>`;
+}
 function vfrPopupHtml(p) {
   const who = p.apt ? `${_vfrAptName(p.apt)} (${p.apt})` : (p.grp || '');
   // 같은 자리의 다른 이름(김포 K = 인천 K) — 그쪽 관제탑 · 고도 · 덧붙임도 함께
@@ -64,7 +89,7 @@ function vfrPopupHtml(p) {
   return _mapSymPopup({
     title: `▲ ${escHtml(p.ident || p.id)}`, color: '#c2185b', name: _vfrQ(p.id), lat: +p.lat, lon: +p.lon,
     sub: `VFR 보고지점 · ${escHtml(p.name)}${who ? ' · ' + escHtml(who) : ''}${aka.length ? ' · = ' + escHtml(aka.map(q => q.id).join(', ')) : ''}`,
-    note: [p.pos ? `<span style="color:#555;">${escHtml(p.pos)}</span>` : '', p.alt ? `고도 ${escHtml(p.alt)}` : '', calls.length ? '호출 ' + escHtml(calls.join(' · ')) : '',
+    note: [p.pos ? `<span style="color:#555;">${escHtml(p.pos)}</span>` : '', _vfrAltHtml(p), calls.length ? '호출 ' + escHtml(calls.join(' · ')) : '',
       p.note ? `<span style="color:#b26a00;">${escHtml(p.note)}</span>` : '',
       ...akaNote.map(t => `<span style="color:#b26a00;">${escHtml(t)}</span>`),
       _lyFromAc(+p.lat, +p.lon), `<span style="color:#777;font-size:10px;">${src} — 비행 전 최신판 확인</span>`].filter(Boolean).join('<br>'),
@@ -223,7 +248,7 @@ function vfrGuideCalc(lat, lon, trk, gs) {
   const icao = (String(best.a.name).match(/\((RK[A-Z]{2})\)/) || [])[1] || '';
   return {
     ctr: best.a.name, icao, inMin: best.m, unit, freq,
-    point: pick ? { id: pick.p.id, ident: pick.p.ident || pick.p.id, name: pick.p.name, alt: pick.p.alt || '',
+    point: pick ? { id: pick.p.id, ident: pick.p.ident || pick.p.id, name: pick.p.name, alt: vfrAltFor(pick.p),
                     lat: +pick.p.lat, lon: +pick.p.lon, brg: pick.b, dist: pick.d, unit: pick.p.unit || '', freq: pick.p.freq || '' } : null,
   };
 }
