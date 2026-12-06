@@ -127,6 +127,7 @@ const CORE  = [
   './js/30-mapkind.js',
   './js/31-view3d.js',
   './js/32-mission.js',
+  './js/32-sea.js',
   './js/32-smooth.js',
   './js/33-vflight.js',
   './css/base.css',
