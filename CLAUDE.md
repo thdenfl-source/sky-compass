@@ -7,6 +7,9 @@
 ### 개발판(Map)과 함께 PR 만들기
 - 앱을 고치는 작업은 **배포판(sky-compass)과 개발판(Map) 두 저장소에 같은 변경을 넣고 PR을 하나씩 함께 만든다.**
 - 한쪽에서 먼저 고치고 테스트한 뒤, 같은 변경을 다른 쪽에 옮겨(`git diff | git apply`) 그쪽 테스트도 돌린다.
+- `js/app.bundle.js`(묶음)는 옮기지 말고 그쪽에서 `node scripts/bundle.mjs`로 다시 묶는다(`git diff origin/main -- . ':!sw.js' ':!js/app.bundle.js'`). `js/` 파일을 고치면 묶음도 함께 올린다(CI 가 `--check`로 본다).
+- 옮긴 뒤 `node scripts/fingerprint.mjs --compare <다른 저장소 폴더>`로 두 저장소의 앱 코드(index.html · js · css · vendor · tests)가 같은지 확인한다.
+  - 지문 목록 `tests/fingerprint.json`은 `node tests/run.mjs`가 새로 써 둔다(손으로는 `--write`). CI 는 맞는지 본다.
 - Map 쪽 규칙(브랜치 `claude/keen-darwin-9c4ek`, 캐시 `navaid-app-`, 중계 순서, 설치 ID `/Map/` 등)은 Map 저장소의 `CLAUDE.md`를 따른다.
 - 사용자에게 알릴 때는 두 PR 링크를 함께 준다.
 
