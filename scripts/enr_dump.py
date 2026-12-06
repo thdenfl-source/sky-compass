@@ -5,6 +5,11 @@ out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 log = []
 tries = {
+    "kma_met_latest.html": "https://www.weather.go.kr/w/special-report/list.do?reportId=met:202612061500:60",
+    "kma_inf_latest.html": "https://www.weather.go.kr/w/special-report/list.do?reportId=inf:202612061730:17",
+    "kma_warning_js.js": "https://www.weather.go.kr/w/resources/js/app-2021/weather-warning.js?ver=202612011900",
+    "kma_app_warning_js.js": "https://www.weather.go.kr/w/resources/js/app-2021/app-weather-warning.js?ver=202612011900",
+    "kma_warning_list.html": "https://www.weather.go.kr/w/weather/warning/list.do",
     "openmeteo_marine.json": "https://marine-api.open-meteo.com/v1/marine?latitude=34.5,37.5&longitude=128.5,125.5&hourly=wave_height,wave_direction,wave_period,wind_wave_height,swell_wave_height&timezone=UTC&forecast_days=1",
     "kma_special_overall.html": "https://www.weather.go.kr/w/special-report/overall.do",
     "kma_special_list.html": "https://www.weather.go.kr/w/special-report/list.do",
