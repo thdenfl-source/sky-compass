@@ -74,6 +74,32 @@ function dataUpdApply(u) {
   if (n) appEmit('data:updated', u);
   return n;
 }
+// ── 바뀜 감시 — 앱 내장 자료가 그림 · 큰 표에서 온 것(scripts/aip_scrape.py 의 watch) ───────────
+// 내장할 때(AIRAC 2026-11-25)의 지문. 받은 aip.json 의 지문이 다르면 그 자료를 '다시 확인' 으로 표시한다.
+const AIP_WATCH_BASE = {
+  airac: '2026-11-25',
+  fig: { RKSS: '14b13fa5b87e', RKPK: '55b4d398a96a', RKJB: '030f69780bf5', RKJY: 'bee1fff12664', RKPD: 'a11214494ef2',
+         RKTL: '5f3bbe35b618', RKTH: 'f833965ed998', RKNW: '79419c45f294', RKJJ: 'f33921add3f4', RKSM: '2a17a8b8004d' },
+  enr44: '70ab83cbd343',
+};
+// → [{ file, key, txt }] — 받은 지문이 내장 때와 다른 것
+function aipWatchDiff(u) {
+  u = u || aipUpd;
+  const w = u && u.watch, out = [];
+  if (!w) return out;
+  Object.entries(w.fig || {}).forEach(([icao, sig]) => {
+    const b = AIP_WATCH_BASE.fig[icao];
+    if (b && sig && sig !== b) out.push({ file: 'vfr-points', key: icao, txt: `${icao} AD 2 그림이 바뀌었습니다 — 그림에서 옮긴 VFR 보고지점을 새 그림과 대조하세요` });
+  });
+  if (w.enr44 && w.enr44 !== AIP_WATCH_BASE.enr44)
+    out.push({ file: 'enr-routes', key: 'ENR 4.4', txt: `ENR 4.4 픽스 · 항로가 바뀌었습니다(AIRAC ${u.published}) — 앱 내장 항로는 ${AIP_WATCH_BASE.airac} 기준` });
+  return out;
+}
+// 자료 하나의 '다시 확인' 글(13-ops dataValidity 가 부른다) — 없으면 ''
+function aipWatchFor(file) {
+  const d = aipWatchDiff().filter(x => x.file === file);
+  return d.length ? `AIP 바뀜 — ${d.map(x => x.key).join(' · ')} 다시 확인` : '';
+}
 // 기준일 — 두 갱신 중 새것(날짜 글자는 YYYY-MM[-DD] 라 글자 비교로 앞뒤를 안다)
 function dataUpdAsOf(file) {
   const a = dataUpd && dataUpd.asOf && dataUpd.asOf[file] || null;
@@ -169,7 +195,8 @@ appOn('cdu:screen', (mode, container) => {
     `<div class="br-li">${u && u.published ? `받은 판 <b>${u.published}</b> · ${dataUpdApplied}건 적용` : '받은 갱신 없음 — 내장 자료를 씁니다'}</div>` +
     `<div class="br-li dim">${at ? `마지막으로 확인 ${new Date(at).toLocaleString()}` : '아직 확인하지 않았습니다'} · 온라인이면 12시간마다 확인</div>` +
     `<div class="br-li">${a ? `eAIP 자동 갱신 <b>AIRAC ${a.published}</b> 판 · ${aipUpdApplied}건 적용${a.airac && a.airac.next ? ` · 다음 판 ${a.airac.next}` : ''}` : 'eAIP 자동 갱신 아직 없음 — 내장 자료를 씁니다'}</div>` +
-    `<div class="br-li dim">${aat ? `eAIP 마지막으로 받음 ${new Date(aat).toLocaleString()}` : 'eAIP 자료를 아직 받지 않았습니다'} · 주파수 · 활주로 · 표고 · VFR 보고지점 · 초경량 비행구역</div>` +
+    `<div class="br-li dim">${aat ? `eAIP 마지막으로 받음 ${new Date(aat).toLocaleString()}` : 'eAIP 자료를 아직 받지 않았습니다'} · 주파수 · 활주로 · 표고 · VFR 보고지점 · 초경량 비행구역 · 공역 · 관제권</div>` +
+    aipWatchDiff().map(x => `<div class="br-li warn">⚠ ${escHtml(x.txt)}</div>`).join('') +
     `<div class="ui-btns" style="margin-top:5px;"><div ${act('dataUpdRefresh')} class="ui-btn block sm primary">↻ 자료 새로 받기</div></div></div>`);
 });
 

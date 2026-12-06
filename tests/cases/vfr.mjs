@@ -284,5 +284,24 @@ export async function run(page, t) {
   t.ok(asp.t1[0] && !asp.t1[1] && asp.t1[2] === 'FL 150/GND', '공역 갱신 — 원이 다각형으로 바뀌면 원을 걷는다');
   t.ok(!asp.t2 && asp.t3, '공역 갱신 — 지운 구역은 빼고 새 구역은 더한다');
   t.ok(!asp.r80 && asp.d72 && asp.gk, '내장 공역 — AIRAC 2026-11-25 대조(R80 지움 · D72 · 강릉 관제권)');
+
+  // 바뀜 감시 — 그림에서 옮긴 보고지점 · ENR 4.4 의 지문이 내장 때와 다르면 '다시 확인'
+  const wt = await page.evaluate(() => {
+    const keep = aipUpd;
+    aipUpd = { format: 1, published: '2026-12-23', patches: {}, watch: { fig: { RKSS: AIP_WATCH_BASE.fig.RKSS, RKTH: 'zzzzzzzzzzzz', RKXX: 'q' }, enr44: 'yyyyyyyyyyyy' } };
+    const diff = aipWatchDiff(), V = dataValidity();
+    const vfr = V.sets.find(x => x.file === 'vfr-points'), enr = V.sets.find(x => x.file === 'enr-routes'), asp = V.sets.find(x => x.file === 'airspace');
+    switchMode('DATAV');
+    const scr = document.getElementById('cdu-content') ? document.getElementById('cdu-content').innerText : document.body.innerText;
+    aipUpd = { format: 1, published: '2026-11-25', patches: {}, watch: { fig: AIP_WATCH_BASE.fig, enr44: AIP_WATCH_BASE.enr44 } };
+    const same = aipWatchDiff().length;
+    aipUpd = keep; switchMode('HOME');
+    return { keys: diff.map(x => x.key), vfr: [vfr.warn, vfr.note], enr: [enr.warn, enr.note], asp: asp.warn, scr: /RKTH AD 2 그림이 바뀌었습니다/.test(scr), same };
+  });
+  t.eq(wt.keys.join(','), 'RKTH,ENR 4.4', '바뀜 감시 — 지문이 다른 것만(모르는 비행장은 보지 않는다)');
+  t.ok(wt.vfr[0] && /RKTH 다시 확인/.test(wt.vfr[1]) && wt.enr[0] && /ENR 4\.4/.test(wt.enr[1]), `자료 기준일 화면에 '다시 확인' (${wt.vfr[1]})`);
+  t.ok(!wt.asp, '공역은 2026-11 대조 — 경고 없음');
+  t.ok(wt.scr, 'DATA 화면에 바뀐 곳을 적는다');
+  t.eq(wt.same, 0, '같은 지문이면 조용하다');
   t.eq(page.errors.length, 0, `페이지 오류 없음 ${page.errors.join(' / ')}`);
 }

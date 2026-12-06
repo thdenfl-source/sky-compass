@@ -723,7 +723,7 @@ const DATA_SETS = [
   { name: 'VFR 보고지점 · 회랑', file: 'vfr-points', asOf: '2026-11', src: 'AIP AD 2 · ENR 1.2 (AIRAC 2026-11-25)' },
   { name: '초경량비행장치 비행구역(UA)', file: 'ua-areas', asOf: '2026-11', src: 'AIP ENR 5.5 (AIRAC 2026-11-25)' },
   { name: '공역(TMA·관제권·제한구역 등)', file: 'airspace', asOf: '2026-11-25 (금지·제한·위험 · 관제권) · TMA·CTA 는 대조 전', src: 'AIP ENR 5.1 · AD 2.17 · ENR 2.1', ym: '2026-11' },
-  { name: '항로 · VOR · 픽스', file: 'enr-routes', asOf: '기준일 미상', src: 'AIP ENR 3 · 4' },
+  { name: '항로 · VOR · 픽스', file: 'enr-routes', asOf: '2026-11-25', src: 'AIP ENR 3 · 4.1 · 4.4 (AIRAC 2026-11-25 대조)', ym: '2026-11' },
   { name: 'NDB', file: 'ndbs', asOf: '기준일 미상', src: 'AIP ENR 4.1' },
   { name: '장애물 · 헬기장', file: 'osm', asOf: '받은 날 기준(30일마다 새로)', src: 'OpenStreetMap', live: true },
 ];
@@ -741,6 +741,8 @@ function dataValidity() {
     if (d.live) note = '';
     else if (!ym) { warn = true; note = 'AIP 최신판과 대조 필요'; }
     else { const age = _ymAge(ym); if (age >= DATA_OLD_MONTHS) { warn = true; note = `${Math.floor(age / 12)}년 ${age % 12}개월 지남 — 주파수·절차 변경 확인`; } }
+    const wd = typeof aipWatchFor === 'function' ? aipWatchFor(d.file) : '';     // 그림 · 큰 표에서 온 자료가 AIP 에서 바뀜(13-dataupd)
+    if (wd) { warn = true; note = note ? note + ' · ' + wd : wd; }
     return Object.assign({}, d, { warn, note });
   });
   return { airac, sets, warnN: sets.filter(s => s.warn).length };

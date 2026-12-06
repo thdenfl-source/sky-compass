@@ -34,6 +34,7 @@
     "status": { "ad": "ok 19/19", "enr12": "ok 47", "enr55": "ok 58", … } }
 """
 import datetime as dt
+import hashlib
 import json
 import math
 import re
@@ -569,7 +570,10 @@ def parse_ad(html, icao):
         for p in vrp:
             p.setdefault("unit", unit)
             p.setdefault("freq", f)
-    return {"icao": icao, "ad22": ad22, "rwys": rwys, "freq": freq, "vrp": vrp, "ctr": parse_ad217(sec.get(17, []))}
+    out = {"icao": icao, "ad22": ad22, "rwys": rwys, "freq": freq, "vrp": vrp, "ctr": parse_ad217(sec.get(17, []))}
+    if icao in FIG_ADS:
+        out["fig"] = fig_sig(html)
+    return out
 
 
 # ── ENR 1.2 — P73 VFR 항로 · 한강 회랑 · 수색 ────────────────────────
@@ -780,6 +784,37 @@ def airspace_upd(enr51, gone, ctr_ad, ctr_mil):
     return patches, add, [{"id": i} for i in sorted(gone)]
 
 
+# ── 바뀜 감시 — 앱 내장 자료가 표 · 글이 아니라 그림이나 큰 표에서 온 것 ────────────────────
+# 그림에서 옮겨 적은 VFR 보고지점(김포 · 김해 · 무안 · 여수 · 정석 · 울진 · 포항 · 원주 이름)과
+# 방사선 · 거리로만 적힌 곳(광주 · 서울)은 자동으로 풀 수 없다. 그 비행장 AD 2 의 그림 파일 목록(주소에
+# 올린 날이 들어 있다)으로 지문을 만들어, 앱이 내장 때의 지문과 다르면 '다시 확인' 을 띄운다.
+# ENR 4.4(픽스 이름 · 좌표 · 지나는 항로)도 같은 방법 — 앱 내장 항로 · 픽스(2026-11-25 대조)와 견준다.
+FIG_ADS = ("RKSS", "RKPK", "RKJB", "RKJY", "RKPD", "RKTL", "RKTH", "RKNW", "RKJJ", "RKSM")
+
+
+def _sig(parts):
+    return hashlib.sha1("\n".join(parts).encode("utf-8")).hexdigest()[:12]
+
+
+def fig_sig(html):
+    srcs = re.findall(r'<img\b[^>]*class="Graphic"[^>]*src="([^"]+)"|<img\b[^>]*src="([^"]+)"[^>]*class="Graphic"', strip_deleted(html))
+    return _sig(sorted({(a or b).split("/Package/")[-1] for a, b in srcs}))
+
+
+def enr44_sig(html):
+    rows = []
+    for r in (r for b in blocks(html) if b[0] == "t" for r in b[1]):
+        if len(r) >= 2 and r[0] != "#":
+            c = coords(r[1])
+            if c:
+                name = re.sub(r"\(.*", "", r[0]).strip()
+                rts = ",".join(sorted(x.strip() for x in (r[2] if len(r) > 2 else "").replace("*", "").split(",") if x.strip()))
+                rows.append(f"{name} {c[0][0]:.4f} {c[0][1]:.4f} {rts}")
+    if len(rows) < 100:
+        raise ValueError("픽스 표가 짧다")
+    return _sig(sorted(rows))
+
+
 # ── 관제권(CTR) — AD 2.17(민간 비행장) · ENR 2.1 1.5.1(군 비행장) ─────────────
 # 앱의 관제권 id. 비행장마다 반경 5NM 원(+ 확장 구역) — 높이 · 등급만 고쳐 넣는다(확장 구역 모양은 앱 내장).
 CTR_IDS = {"RKSI": "CZ_인천_5", "RKSS": "CZ_김포_5", "RKSM": "CZ_서울_5", "RKJK": "CZ_군산_5", "RKNW": "CZ_원주_5",
@@ -884,6 +919,14 @@ def build(eff, nxt, ads, enr12, enr55, now, aspc=None):
         out["asOf"]["vfr-points"] = eff
     if aspc and aspc.get("enr51"):
         out["asOf"]["airspace"] = eff
+    watch = {}
+    figs = {a["icao"]: a["fig"] for a in ads if a.get("fig")}
+    if figs:
+        watch["fig"] = figs
+    if aspc is not None and aspc.get("enr44"):
+        watch["enr44"] = aspc["enr44"]
+    if watch:
+        out["watch"] = watch
     if enr55:
         out["replace"]["UA_AREAS"] = enr55
         out["asOf"]["ua-areas"] = eff
@@ -930,6 +973,12 @@ def scrape(cli, today, prev=None):
             aspc, status["enr51"] = {}, status["enr51"] + " — 적어서 쓰지 않음"
     except Exception as e:  # noqa: BLE001
         status["enr51"] = f"fail {type(e).__name__}"
+    enr44 = None
+    try:
+        enr44 = enr44_sig(cli.get(f"{base}/KR-ENR-4.4-en-GB.html"))
+        status["enr44"] = "ok"
+    except Exception as e:  # noqa: BLE001
+        status["enr44"] = f"fail {type(e).__name__}"
     try:
         mil = parse_enr21_ctr(cli.get(f"{base}/KR-ENR-2.1-en-GB.html"))
         if aspc:
@@ -937,6 +986,8 @@ def scrape(cli, today, prev=None):
         status["enr21"] = f"ok {len(mil)}"
     except Exception as e:  # noqa: BLE001
         status["enr21"] = f"fail {type(e).__name__}"
+    if enr44:
+        aspc["enr44"] = enr44
     out = build(eff, nxt, ads, enr12, enr55, dt.datetime.now(dt.timezone.utc), aspc)
     status["requests"] = cli.n
     out["status"] = status

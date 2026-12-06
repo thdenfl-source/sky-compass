@@ -199,6 +199,18 @@ class Enroute(unittest.TestCase):
             sec = A.ad_sections(A.blocks(page(f"KR-AD-2.{icao}-en-GB.html")), icao)
             self.assertEqual(A.parse_ad217(sec.get(17, [])), {"alt": alt}, icao)
 
+    def test_fig_sig(self):
+        a = '<p><img class="Graphic" src="http://x/eaipPub/Package/2026-08-20/graphics/AD/RKJJ/a.png"></p>'
+        b = a.replace("2026-08-20", "2026-11-25")                             # 같은 그림을 새로 올리면 지문이 바뀐다
+        self.assertEqual(A.fig_sig(a), A.fig_sig(a + '<img src="../images/icon.png">'))   # 그림이 아닌 것은 보지 않는다
+        self.assertNotEqual(A.fig_sig(a), A.fig_sig(b))
+        rows = "".join(f"<tr><td>FX{i:03d}</td><td>3{i % 10}0000N 1270000E</td><td>Y{i}</td></tr>" for i in range(120))
+        s1 = A.enr44_sig(f"<table>{rows}</table>")
+        self.assertEqual(len(s1), 12)
+        self.assertNotEqual(s1, A.enr44_sig(f"<table>{rows.replace('Y5<', 'Y6<')}</table>"))
+        with self.assertRaises(ValueError):
+            A.enr44_sig("<table><tr><td>A</td><td>370000N 1270000E</td></tr></table>")
+
     def test_airspace_upd(self):
         enr = [{"id": "RA_R1", "grp": "제한구역(R)", "name": "R1 Yongmun", "alt": "6 000 ft/GND", "poly": [[1, 2], [3, 4], [5, 6]]},
                {"id": "PA_P518", "grp": "금지구역(P)", "name": "P518", "alt": "UNL/GND"}]
@@ -219,7 +231,7 @@ class Whole(unittest.TestCase):
         self.assertEqual(out["published"], "2026-11-25")
         self.assertEqual(out["airac"], {"eff": "2026-11-25", "next": "2026-12-23"})
         self.assertEqual(out["status"]["ad"], "ok 4/4")
-        self.assertEqual(len(log), 10)                         # 목록 · 목차 · AD 4 · ENR 1.2 · 5.5 · 5.1 · 2.1
+        self.assertEqual(len(log), 11)                         # 목록 · 목차 · AD 4 · ENR 1.2 · 5.5 · 5.1 · 4.4 · 2.1
         self.assertTrue(all("/2026-11-25-AIRAC/" in u for u in log[1:]))
         codes = [p["match"]["code"] for p in out["patches"]["AIRFIELD_INFO"]]
         self.assertEqual(codes, ["NY", "PC", "SS", "TU"])
@@ -235,6 +247,8 @@ class Whole(unittest.TestCase):
         self.assertEqual(sets["CZ_김포_5"], {"alt": "SFC~3,000ft AGL · B"})
         self.assertEqual(sets["CZ_오산_5"]["alt"], "SFC~2,200ft AGL · D")
         self.assertTrue(out["status"]["enr51"].startswith("ok ") and "지움" in out["status"]["enr51"])
+        self.assertEqual(sorted(out["watch"]["fig"]), ["RKSS"])                # 그림에서 옮긴 비행장만(시험 판 NY · PC · SS · TU 중)
+        self.assertTrue(out["status"]["enr44"].startswith("fail"))           # ENR 4.4 시험 판이 없다 — 지문 없이
         json.dumps(out, ensure_ascii=False)                    # JSON 으로 나간다
 
     def test_skip_same_airac(self):
