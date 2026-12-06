@@ -13,7 +13,7 @@
 //     "add":     { "NAVAID_NDB": [ { "id": "XX", "name": "…", "freq": "…", "lat": 37.1, "lon": 127.1 } ] },
 //     "remove":  { "NAVAID_NDB": [ { "id": "OLD" } ] },
 //     "replace": { "UA_AREAS": [ … ] } }                                 ← 표를 통째로 바꾼다(빈 목록이면 그대로 둔다)
-// 고칠 수 있는 표: AIRFIELD_INFO · RUNWAYS · NAVAID_NDB · ENR_VORS · AIRSPACE_DB · VFR_POINTS · VFR_CORRIDORS · UA_AREAS
+// 고칠 수 있는 표: AIRFIELD_INFO · RUNWAYS · NAVAID_NDB · ENR_VORS · AIRSPACE_DB · VFR_POINTS · VFR_CORRIDORS · UA_AREAS · AIP_OBST(통째로만)
 //
 // eAIP 자동 갱신(aip.json) — scripts/aip_scrape.py 가 하루 한 번 eAIP(AD 2 · ENR 1.2 · ENR 5.5)를
 // 받아 같은 형식으로 'aip-data' 가지에 올린다(.github/workflows/aip.yml). 앱은 그것도 받아
@@ -33,6 +33,7 @@ const DATA_TABLES = () => ({
   VFR_POINTS: typeof VFR_POINTS !== 'undefined' ? VFR_POINTS : null,
   VFR_CORRIDORS: typeof VFR_CORRIDORS !== 'undefined' ? VFR_CORRIDORS : null,
   UA_AREAS: typeof UA_AREAS !== 'undefined' ? UA_AREAS : null,
+  AIP_OBST: typeof AIP_OBST !== 'undefined' ? AIP_OBST : null,
 });
 let dataUpd = null, dataUpdApplied = 0;
 let aipUpd = null, aipUpdApplied = 0;

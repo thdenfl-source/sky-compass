@@ -602,14 +602,21 @@ function briefData() {
     const { lines, obs } = hzObstacles();
     const near = [];
     const chk = (o, lat, lon) => { for (const p of pts) if (distance(p.lat, p.lon, lat, lon) < 0.3) { near.push(o); return true; } return false; };
-    obs.forEach(o => chk(o, o.lat, o.lon));
+    const bx = pts.length ? hzBoxOf(pts, 0.5) : null;
+    obs.forEach(o => { if (hzInBox(o.lat, o.lon, bx)) chk(o, o.lat, o.lon); });
     lines.forEach(l => { l.pts.some(q => chk(l, q[0], q[1])); });
     B.obst = { n: near.length, lines: near.filter(o => o.k === 'line' || o.k === 'aerial').length,
-               maxH: near.reduce((m, o) => Math.max(m, o.h), 0) };
+               maxH: near.reduce((m, o) => Math.max(m, o.h || 0), 0),
+               aip: near.filter(o => o.aip).length, maxTop: near.reduce((m, o) => Math.max(m, o.top || 0), 0) || null };
   } catch (e) { _swallow(e); }
   B.data = dataValidity();
   appEmit('brief:data', B);
   return B;
+}
+// 장애물 한 줄의 '최고' — AIP 꼭대기 해발을 알면 그것, 아니면 OSM 높이(m)
+function _briefObstTop(o) {
+  if (!o || !o.n) return '';
+  return o.maxTop ? ` · 최고 꼭대기 해발 ${uAlt(o.maxTop)}` : o.maxH ? ` · 최고 높이 ${Math.round(o.maxH)}m` : '';
 }
 function briefText(B) {
   if (!B) return '';
@@ -624,7 +631,7 @@ function briefText(B) {
   });
   if (B.sun) L.push(`일몰 ${_opHm(B.sun.set)} · 시민박명 끝 ${_opHm(B.sun.dusk)}${B.sun.etaAfterDusk ? ' — 도착이 박명 뒤!' : B.sun.etaAfterSet ? ' — 도착이 일몰 뒤' : ''}`);
   L.push(`경로 최고 지형 ${uAlt(B.maxTerrFt)}${B.terrPartial ? '(일부 자료 없음)' : ''}${B.maxMsa ? ` · 경로 MSA 최고 ${uAltC(B.maxMsa)}` : ''}`);
-  if (B.obst) L.push(`경로 0.3NM 안 장애물 ${B.obst.n}건(송전선·삭도 ${B.obst.lines})${B.obst.n ? ` · 최고 ${Math.round(B.obst.maxH)}m` : ''} — OSM, 받아 둔 구간만`);
+  if (B.obst) L.push(`경로 0.3NM 안 장애물 ${B.obst.n}건(AIP ${B.obst.aip || 0} · 송전선·삭도 ${B.obst.lines})${_briefObstTop(B.obst)} — AIP · OSM(받아 둔 구간)`);
   L.push(`지나는 공역 ${B.aspc.length}곳`);
   B.aspc.forEach(a => L.push(` · ${a.name}${a.alt ? ` (${a.alt})` : ''}${a.freq ? ` — ${a.freq}` : ''}`));
   B.data.sets.filter(s => s.warn).forEach(s => L.push(`⚠ 자료: ${s.name} — ${s.note}`));
@@ -668,7 +675,7 @@ function renderBriefScreen(container, footer, title) {
     sec('wx', '기상 · 개인 기준', wx || li('출발·도착 공항을 찾지 못했습니다', 'dim')) +
     sec('sun', '일몰', B.sun ? li(`일몰 ${_opHm(B.sun.set)} · 박명 끝 ${_opHm(B.sun.dusk)}${B.sun.etaAfterDusk ? ' — 도착이 박명 뒤!' : B.sun.etaAfterSet ? ' — 도착이 일몰 뒤' : ''}`, B.sun.etaAfterDusk ? 'bad' : B.sun.etaAfterSet ? 'warn' : '') : li('계산할 수 없습니다', 'dim')) +
     sec('obst', '지형 · 장애물', li(`경로 최고 지형 ${uAlt(B.maxTerrFt)}${B.terrPartial ? ' (일부 자료 받는 중)' : ''}${B.maxMsa ? ` · MSA 최고 ${uAltC(B.maxMsa)}` : ''}`) +
-      (B.obst ? li(`경로 0.3NM 안 장애물 ${B.obst.n}건 (송전선·삭도 ${B.obst.lines})${B.obst.n ? ` · 최고 ${Math.round(B.obst.maxH)}m` : ''} — OSM, 받아 둔 구간만`, B.obst.n ? 'warn' : 'dim') : '')) +
+      (B.obst ? li(`경로 0.3NM 안 장애물 ${B.obst.n}건 (AIP ${B.obst.aip || 0} · 송전선·삭도 ${B.obst.lines})${_briefObstTop(B.obst)} — AIP · OSM(받아 둔 구간)`, B.obst.n ? 'warn' : 'dim') : '')) +
     sec('aspc', `지나는 공역 ${B.aspc.length}곳`, aspc || li('없음', 'dim')) +
     appCollect('brief:secs', B, sec, li).join('') +     // 바람 · 밀도고도 · SIGMET · 비상 착륙 후보 …(20-*)
     sec('data', '자료', B.data.sets.map(s => li(`${escHtml(s.name)} — ${escHtml(s.asOf)}${s.note ? ` · ${escHtml(s.note)}` : ''}`, s.warn ? 'warn' : '')).join('') + li(`지금 AIRAC ${B.data.airac.id} (${B.data.airac.start}~${B.data.airac.end})`, 'dim')) +
@@ -725,6 +732,7 @@ const DATA_SETS = [
   { name: '공역(TMA·관제권·제한구역 등)', file: 'airspace', asOf: '2026-11-25 (금지·제한·위험 · 관제권) · TMA·CTA 는 대조 전', src: 'AIP ENR 5.1 · AD 2.17 · ENR 2.1', ym: '2026-11' },
   { name: '항로 · VOR · 픽스', file: 'enr-routes', asOf: '2026-11-25', src: 'AIP ENR 3 · 4.1 · 4.4 (AIRAC 2026-11-25 대조)', ym: '2026-11' },
   { name: 'NDB', file: 'ndbs', asOf: '기준일 미상', src: 'AIP ENR 4.1' },
+  { name: 'AIP 장애물', file: 'aip-obst', asOf: '2026-11-25', src: 'AIP ENR 5.4 · AD 2.10 (AIRAC 2026-11-25)', ym: '2026-11' },
   { name: '장애물 · 헬기장', file: 'osm', asOf: '받은 날 기준(30일마다 새로)', src: 'OpenStreetMap', live: true },
 ];
 const DATA_OLD_MONTHS = 13;      // 13번 주기(약 1년)

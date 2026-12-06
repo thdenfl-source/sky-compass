@@ -217,6 +217,38 @@ class Enroute(unittest.TestCase):
         with self.assertRaises(ValueError):
             A.enr44_sig("<table><tr><td>A</td><td>370000N 1270000E</td></tr></table>")
 
+    def test_obstacles(self):
+        enr = A.parse_enr54(page("KR-ENR-5.4-en-GB.html"))                  # 시험 판은 서울 · 부산 두 표만
+        self.assertEqual(len(enr), 37)
+        self.assertEqual(enr[0], [37.50972, 127.16861, 495, 328, "T", "Seoul", "", "E"])    # 151/100 m → ft
+        self.assertEqual(enr[-1], [35.0925, 128.90556, 341, 328, "C", "Busan (Saha)", "R", "E"])
+        self.assertEqual({r[4] for r in enr} - set("TWCBKMAPG"), set())
+        unk = A.parse_enr54("<table><tr><td>1</td><td>Seoul</td><td>(Jung)</td><td>Building</td><td>373035N 1271007E</td>"
+                            "<td>Unknown/122</td><td>OBST/W &amp; R</td><td></td></tr>"
+                            "<tr><td>2</td><td>Daejeon</td><td>(Asan)</td><td>Tower</td><td>365017N 127206E</td><td>209/129</td><td>Unknown</td><td></td></tr></table>")
+        self.assertEqual(unk, [[37.50972, 127.16861, None, 400, "B", "Seoul (Jung)", "W&R", "E"]])   # 꼭대기 모름 · 좌표 오기 줄은 뺀다
+        # AD 2.10 — 두 가지 표 꼴(김포 꼴 [ID, 종류, 자리, 'ELEV/HGT'] · 광주 꼴 [활주로, '종류\\n표고\\n표시', 자리])
+        h = ("<table><tr><td>OBST ID/Designation</td><td>OBST type</td><td>OBST position</td><td>ELEV/HGT</td><td>Markings</td><td>Remarks</td></tr>"
+             "<tr><td>RKXXOB001</td><td>Tower</td><td>372642.5N<br>1265750.5E</td><td>2 287 ft/2 228 ft</td><td>LGTD</td><td>32L/R APCH</td></tr>"
+             "<tr><td>RKXXOB002</td><td>Natural High Point</td><td>372652.0N 1265551.4E</td><td>1 348 ft/1 289 ft</td><td>NIL</td><td></td></tr>"
+             "<tr><td>RKXXOB003</td><td>RVR Maintenance Structure</td><td>372700.0N 1265600.0E</td><td>60 ft/</td><td>NIL</td><td></td></tr></table>"
+             "<table><tr><td>22L/APCH</td><td>Antenna<br>957 ft<br>NIL</td><td>354402.6N<br>1263819.6E</td><td></td><td></td><td>NIL</td></tr></table>")
+        ad = A.parse_ad210(A.blocks(h), "RKXX")
+        self.assertEqual(ad, [[37.44514, 126.96403, 2287, 2228, "T", "RKXXOB001", "L", "RKXX"],      # 자연 지형 · 활주로 곁 시설은 뺀다
+                              [35.73406, 126.63878, 957, None, "A", "", "", "RKXX"]])
+        # 같은 것(100 m · 30 ft 안)은 ENR 쪽만
+        m = A.obst_merge([[37.0, 127.0, 500, 330, "T", "X", "", "E"]],
+                         [[37.0005, 127.0005, 510, None, "T", "RKXXOB001", "", "RKXX"], [37.01, 127.0, 300, None, "A", "", "", "RKXX"]])
+        self.assertEqual([r[7] for r in m], ["E", "RKXX"])
+        # build — ENR 5.4 를 넉넉히 읽었을 때만 통째로 바꾼다
+        many = [[37 + i / 1000, 127.0, 400, 330, "T", "S", "", "E"] for i in range(A.ENR54_MIN)]
+        now = dt.datetime(2026, 12, 2, tzinfo=dt.timezone.utc)
+        ok = A.build("2026-11-25", "2026-12-23", [], [], [], now, None, many)
+        self.assertEqual(len(ok["replace"]["AIP_OBST"]), A.ENR54_MIN)
+        self.assertEqual(ok["asOf"]["aip-obst"], "2026-11-25")
+        few = A.build("2026-11-25", "2026-12-23", [], [], [], now, None, enr)
+        self.assertNotIn("AIP_OBST", few["replace"])
+
     def test_airspace_upd(self):
         enr = [{"id": "RA_R1", "grp": "제한구역(R)", "name": "R1 Yongmun", "alt": "6 000 ft/GND", "poly": [[1, 2], [3, 4], [5, 6]]},
                {"id": "PA_P518", "grp": "금지구역(P)", "name": "P518", "alt": "UNL/GND"}]
@@ -237,7 +269,7 @@ class Whole(unittest.TestCase):
         self.assertEqual(out["published"], "2026-11-25")
         self.assertEqual(out["airac"], {"eff": "2026-11-25", "next": "2026-12-23"})
         self.assertEqual(out["status"]["ad"], "ok 4/4")
-        self.assertEqual(len(log), 11)                         # 목록 · 목차 · AD 4 · ENR 1.2 · 5.5 · 5.1 · 4.4 · 2.1
+        self.assertEqual(len(log), 12)                         # 목록 · 목차 · AD 4 · ENR 1.2 · 5.5 · 5.1 · 4.4 · 2.1 · 5.4
         self.assertTrue(all("/2026-11-25-AIRAC/" in u for u in log[1:]))
         codes = [p["match"]["code"] for p in out["patches"]["AIRFIELD_INFO"]]
         self.assertEqual(codes, ["NY", "PC", "SS", "TU"])
@@ -255,6 +287,8 @@ class Whole(unittest.TestCase):
         self.assertTrue(out["status"]["enr51"].startswith("ok ") and "지움" in out["status"]["enr51"])
         self.assertEqual(sorted(out["watch"]["fig"]), ["RKSS"])                # 그림에서 옮긴 비행장만(시험 판 NY · PC · SS · TU 중)
         self.assertTrue(out["status"]["enr44"].startswith("fail"))           # ENR 4.4 시험 판이 없다 — 지문 없이
+        self.assertEqual(out["status"]["enr54"], "ok 37 — 적어서 쓰지 않음")     # 시험 판은 두 표뿐 — 내장 장애물을 지킨다
+        self.assertNotIn("AIP_OBST", out["replace"])
         json.dumps(out, ensure_ascii=False)                    # JSON 으로 나간다
 
     def test_skip_same_airac(self):

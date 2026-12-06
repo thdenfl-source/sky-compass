@@ -47,6 +47,7 @@ const CORE  = [
   './js/data/ndbs.js',
   './js/data/runways.js',
   './js/data/vfr-points.js',
+  './js/data/aip-obstacles.js',
   // 앱 코드 — index.html 에서 분리한 조각들(로드 순서 = 실행 순서)
   './js/00-app.js',
   './js/00-splash.js',

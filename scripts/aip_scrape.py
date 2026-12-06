@@ -9,6 +9,9 @@
      앱 내장 자료(js/data/vfr-points.js)를 쓰고, 비행장에서 30 NM 넘게 떨어진 것은 오기로 보고 뺀다.
   ② ENR 1.2  P73 VFR 항로(CP) · 한강 회랑(용산 YP · 노들섬 JP) · 수색 비행장 구역(SP) 지점
   ③ ENR 5.5  초경량비행장치 비행구역(UA-xx) — 원은 다각형으로 펴서
+  ④ ENR 5.1 · 2.1 · AD 2.17  금지 · 제한 · 위험 구역, 관제권 높이 · 등급
+  ⑤ ENR 5.4 · AD 2.10  항행 장애물(꼭대기 해발 ft) — ENR 5.4 를 500곳 넘게 읽었을 때만 통째로 바꾼다
+  ⑥ ENR 4.4 · 그림 파일 목록  지문만(watch) — 앱 내장 자료가 옮겨 적은 것이 바뀌었는지 알린다
   를 풀어 aip.json 한 장으로 만든다. 앱(js/13-dataupd.js)이 그것을
   raw.githubusercontent.com(CORS 허용)에서 받아 내장 자료 위에 덧씌운다 —
   data/updates.json 과 같은 형식(patches · add · remove · replace · asOf)이다.
@@ -19,7 +22,7 @@
 
 사이트 부담
   앞 자료(--prev)가 같은 판이고 7일 안에 만든 것이면 판 목록 한 번만 보고 끝낸다
-  (종료 코드 3 — '바뀐 것 없음'). 새 판이면 약 22번(목차 1 · AD 2 19곳 · ENR 2) 받는다.
+  (종료 코드 3 — '바뀐 것 없음'). 새 판이면 약 26번(목차 1 · AD 2 19곳 · ENR 6) 받는다.
   요청 사이 2초를 쉰다. 워크플로는 하루 한 번 깬다.
 
 출력(표준 출력, JSON)
@@ -570,7 +573,8 @@ def parse_ad(html, icao):
         for p in vrp:
             p.setdefault("unit", unit)
             p.setdefault("freq", f)
-    out = {"icao": icao, "ad22": ad22, "rwys": rwys, "freq": freq, "vrp": vrp, "ctr": parse_ad217(sec.get(17, []))}
+    out = {"icao": icao, "ad22": ad22, "rwys": rwys, "freq": freq, "vrp": vrp, "ctr": parse_ad217(sec.get(17, [])),
+           "obst": parse_ad210(sec.get(10, []), icao)}
     if icao in FIG_ADS:
         out["fig"] = fig_sig(html)
     return out
@@ -823,6 +827,110 @@ def enr44_sig(html):
     return _sig(sorted(rows))
 
 
+# ── 장애물 — ENR 5.4(높이 100 m 이상) · AD 2.10(비행장 둘레) ─────────────────
+# 앱 AIP_OBST 한 줄: [lat, lon, 꼭대기 ft AMSL|None, 높이 ft AGL|None, 종류, 이름, 등화, 출처('E' | ICAO)]
+# 종류는 짧은 글자(앱이 한국어로 바꾼다) — 모르는 것은 영문 그대로.
+OBST_KIND = (("wind", "W"), ("chimney", "C"), ("building", "B"), ("crane", "K"), ("communication", "M"),
+             ("antenna", "A"), ("pylon", "P"), ("tower line", "P"), ("bridge", "G"), ("tower", "T"), ("mast", "A"), ("pole", "A"))
+OBST_CODES = {v for _, v in OBST_KIND}
+OBST_NATURAL = re.compile(r"natural|high\s*point|mountain|terrain|hill", re.I)
+ENR54_MIN = 500                                   # 이보다 적게 풀리면 표 모양이 바뀐 것 — 바꾸지 않는다
+FT_M = 3.28084
+
+
+def _obst_kind(t):
+    t = re.sub(r"\s+", " ", t or "").strip()
+    lo = t.lower()
+    for k, v in OBST_KIND:
+        if k in lo:
+            return v
+    return t[:30] or "?"
+
+
+def _obst_lgt(t):
+    t = re.sub(r"\s+", "", t or "").upper()
+    if "W&R" in t or "R&W" in t:
+        return "W&R"
+    if t.endswith("/R") or t == "R" or "RED" in t:
+        return "R"
+    if t.endswith("/W") or t == "W" or "WHITE" in t:
+        return "W"
+    return "L" if t in ("LGTD", "LIGHTED") else ""
+
+
+def _num(t):
+    t = re.sub(r"[\s,]", "", t or "")
+    return int(round(float(t))) if re.fullmatch(r"\d+(\.\d+)?", t) else None
+
+
+def parse_enr54(html):
+    out, seen = [], set()
+    for r in (r for b in blocks(html) if b[0] == "t" for r in b[1]):
+        if len(r) < 6:
+            continue
+        c = coords(r[4])
+        if not c:
+            continue
+        e, _, hg = r[5].partition("/")
+        em, hm = _num(e), _num(hg)
+        top = round(em * FT_M) if em is not None else None
+        hgt = round(hm * FT_M) if hm is not None else None
+        name = re.sub(r"\s+", " ", f"{r[1]} {r[2]}").strip()
+        row = [round(c[0][0], 5), round(c[0][1], 5), top, hgt, _obst_kind(r[3]), name, _obst_lgt(r[6] if len(r) > 6 else ""), "E"]
+        k = (row[0], row[1], top)
+        if k not in seen:
+            seen.add(k)
+            out.append(row)
+    return out
+
+
+def parse_ad210(sec, icao):
+    """AD 2.10 표 → AIP_OBST 줄들(자연 지형 · 높은 곳은 뺀다 — 지형은 앱이 표고 자료로 본다)."""
+    out = []
+    for b in sec:
+        if b[0] != "t":
+            continue
+        for r in b[1]:
+            for i, cell in enumerate(r):
+                c = coords(cell)
+                if not c:
+                    continue
+                nxt = r[i + 1] if i + 1 < len(r) else ""
+                prv = r[i - 1] if i > 0 else ""
+                if re.search(r"\d\s*ft", nxt):          # [ID, 종류, 자리, 'ELEV ft/HGT ft', 표시, 비고]
+                    kind, ev = prv, nxt
+                    name = r[i - 2] if i >= 2 and re.fullmatch(r"[A-Z]{4}OB\d+", (r[i - 2] or "").strip()) else ""
+                    lgt = r[i + 2] if i + 2 < len(r) else ""
+                else:                                    # [활주로, '종류\n표고 ft\n표시', 자리, …]
+                    ln = [x.strip() for x in prv.split("\n") if x.strip()]
+                    kind = " ".join(x for x in ln if not re.search(r"\d\s*ft", x) and x.upper() not in ("NIL", "LGTD"))[:60]
+                    ev = next((x for x in ln if re.search(r"\d\s*ft", x)), "")
+                    name, lgt = "", " ".join(ln)
+                k = _obst_kind(kind)
+                # 자연 지형은 앱이 표고 자료로 본다. 활주로 곁 시설(RVR · GP 쉼터 · 등화 상자)은 지도만 어지럽힌다
+                if not ev or OBST_NATURAL.search(kind or "") or k not in OBST_CODES:
+                    continue
+                fts = re.findall(r"(\d[\d ,]*)\s*ft", ev)
+                parts = ev.split("/")
+                top = _num(re.sub(r"ft.*", "", parts[0], flags=re.S)) if parts else None
+                hgt = _num(re.sub(r"ft.*", "", parts[1], flags=re.S)) if len(parts) > 1 else None
+                if top is None and fts:
+                    top = _num(fts[0])
+                out.append([round(c[0][0], 5), round(c[0][1], 5), top, hgt, k, name.strip(), _obst_lgt(lgt), icao])
+    return out
+
+
+def obst_merge(enr, ads):
+    """ENR 5.4 + 비행장 AD 2.10 — 같은 것(100 m 안 · 꼭대기 30 ft 안)은 ENR 쪽만."""
+    out = list(enr)
+    for row in ads:
+        dup = any(abs(o[0] - row[0]) < 0.001 and abs(o[1] - row[1]) < 0.0012 and
+                  (o[2] is None or row[2] is None or abs(o[2] - row[2]) <= 30) for o in out)
+        if not dup:
+            out.append(row)
+    return out
+
+
 # ── 관제권(CTR) — AD 2.17(민간 비행장) · ENR 2.1 1.5.1(군 비행장) ─────────────
 # 앱의 관제권 id. 비행장마다 반경 5NM 원(+ 확장 구역) — 높이 · 등급만 고쳐 넣는다(확장 구역 모양은 앱 내장).
 CTR_IDS = {"RKSI": "CZ_인천_5", "RKSS": "CZ_김포_5", "RKSM": "CZ_서울_5", "RKJK": "CZ_군산_5", "RKNW": "CZ_원주_5",
@@ -878,7 +986,7 @@ def parse_enr21_ctr(html):
     return out
 
 
-def build(eff, nxt, ads, enr12, enr55, now, aspc=None):
+def build(eff, nxt, ads, enr12, enr55, now, aspc=None, obst=None):
     patches = {"AIRFIELD_INFO": [], "RUNWAYS": [], "VFR_POINTS": [], "AIRSPACE_DB": []}
     add = {"VFR_POINTS": [], "AIRSPACE_DB": []}
     remove = {}
@@ -938,6 +1046,10 @@ def build(eff, nxt, ads, enr12, enr55, now, aspc=None):
     if enr55:
         out["replace"]["UA_AREAS"] = enr55
         out["asOf"]["ua-areas"] = eff
+    # 장애물 — ENR 5.4 를 제대로 읽었을 때만 통째로 바꾼다(AD 2.10 만으로 바꾸면 항로 장애물이 사라진다)
+    if obst and len(obst) >= ENR54_MIN:
+        out["replace"]["AIP_OBST"] = obst_merge(obst, [r for a in ads for r in a.get("obst") or []])
+        out["asOf"]["aip-obst"] = eff
     return out
 
 
@@ -996,7 +1108,13 @@ def scrape(cli, today, prev=None):
         status["enr21"] = f"fail {type(e).__name__}"
     if enr44:
         aspc["enr44"] = enr44
-    out = build(eff, nxt, ads, enr12, enr55, dt.datetime.now(dt.timezone.utc), aspc)
+    obst = None
+    try:
+        obst = parse_enr54(cli.get(f"{base}/KR-ENR-5.4-en-GB.html"))
+        status["enr54"] = f"ok {len(obst)}" + ("" if len(obst) >= ENR54_MIN else " — 적어서 쓰지 않음")
+    except Exception as e:  # noqa: BLE001
+        status["enr54"] = f"fail {type(e).__name__}"
+    out = build(eff, nxt, ads, enr12, enr55, dt.datetime.now(dt.timezone.utc), aspc, obst)
     status["requests"] = cli.n
     out["status"] = status
     return out, eff
