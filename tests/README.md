@@ -39,6 +39,7 @@ VERBOSE=1 node tests/run.mjs      # 통과 항목까지 출력
 | `cases/mission.mjs` | 임무 도구 — PNR · ETP 셈(바람 · 연료 · 날고 있을 때), 지도 표 · PLAN 요약 · 브리핑, 수색 패턴(SS · VS · PS · CS) 모양과 PLAN 넣기, 기체 종류(헬기 · 고정익)에 맞는 VFR 보고지점 고도 |
 | `cases/sea.mjs` | 해상 기상 — marine.json(파고 격자 · 해상 특보) 받기 · 다시 받지 않기, 칸 고르기, 지도 숫자(줌) · 색, 특보 창 차례 · 바깥 글 막기, 브리핑, 오래된 자료 · 받지 못함 |
 | `cases/vfrbrief.mjs` | P73 회랑 안내(진입점 · 회랑 고도 · 호출 주파수 · 칩 · 메모) · 회랑을 PLAN 으로(거꾸로 · 겹침 빼기), 근처만 40 NM(기억 · 지도 옮기면 다시), 브리핑 출발 · 도착 VFR · 지나는 회랑 · 경로 NOTAM(5 NM · 공항 · 예정 · 미리 받기), INFO 찾기 칸 |
+| `cases/opsdata.mjs` | 운영 — 자료 받기 · 저장 오류 모으기(어디 · 연결 끊김 · 횟수 · 30가지 · 진단 화면 · 오류 보고), 수집 상태(새 AIRAC 미반영 · 부분 실패 · 멈춘 수집기 · 이 기기가 못 받음), 두 저장소 지문(scripts/fingerprint.mjs) |
 | `cases/aipobst.mjs` | AIP 장애물(ENR 5.4 · AD 2.10) — 자료 꼴, OSM 같은 것 빼기, 꼭대기 해발로 전방 여유 · MSA, 지도 기호(줌 · 등화 · 이름표) · 팝업, 브리핑, 자동 갱신(replace) |
 
 수집기 단위 검사(사이트를 부르지 않는다): `python3 -m unittest scripts/test_notam_scrape.py scripts/test_aip_scrape.py`

@@ -154,6 +154,7 @@ async function aipUpdFetch(manual) {
     if (manual) uiToast(`eAIP AIRAC ${u.published} 판을 받았습니다 · ${aipUpdApplied}건 적용`);
     return u;
   } catch (e) {
+    if (!(e && e.message === 'older')) appErr('eAIP 갱신', e);
     if (manual) uiToast('eAIP 자동 갱신을 받지 못했습니다 — 기기에 있는 것을 씁니다', 'warn');
     try { (window._aipUpdErr = e && e.name === 'AbortError' ? '응답 없음(시간 초과)' : String(e && e.message || e)); } catch (e2) { _swallow(e2); }
     return null;
@@ -167,7 +168,7 @@ function dataUpdRefresh() {
   let rec = null;
   try { rec = JSON.parse(localStorage.getItem('dataUpd') || 'null'); } catch (e) { _swallow(e); }
   let arec = null;
-  try { arec = JSON.parse(localStorage.getItem('aipUpd') || 'null'); } catch (e) { _swallow(e); }
+  try { arec = JSON.parse(localStorage.getItem('aipUpd') || 'null'); } catch (e) { appErr('기기 eAIP 자료', e); }
   if (arec && aipUpdValid(arec.u)) { aipUpd = arec.u; aipUpdApplied = dataUpdApply(arec.u); }   // eAIP 먼저
   if (rec && rec.u) { dataUpd = rec.u; dataUpdApplied = dataUpdApply(rec.u); }                    // 손으로 고친 것을 위에
   if (!rec || Date.now() - rec.at > DATA_UPD_EVERY_MS) setTimeout(() => dataUpdFetch(false), 5000);
@@ -200,5 +201,39 @@ appOn('cdu:screen', (mode, container) => {
     aipWatchDiff().map(x => `<div class="br-li warn">⚠ ${escHtml(x.txt)}</div>`).join('') +
     `<div class="ui-btns" style="margin-top:5px;"><div ${act('dataUpdRefresh')} class="ui-btn block sm primary">↻ 자료 새로 받기</div></div></div>`);
 });
+
+// 수집 상태(13-ops dataCollect) — eAIP 수집기가 멈췄거나 일부를 못 읽었으면
+// 수집기는 하루 두 번 돌고, 같은 판이면 7일마다(aip_scrape FRESH_DAYS) 새로 만든다 — 10일 넘게 그대로면 멈춘 것.
+// 새 AIRAC 이 발효하고 이틀이 지났는데 옛 판이면 그것도 알린다. 이 기기가 사흘 넘게 받지 못하면 그 까닭도.
+const AIP_STALE_H = 10 * 24, AIP_NEW_GRACE_D = 2, AIP_DEV_STALE_D = 3;
+const AIP_PART = { ad: 'AD 2 비행장', enr12: 'ENR 1.2 VFR', enr55: 'ENR 5.5 초경량', enr51: 'ENR 5.1 공역', enr44: 'ENR 4.4 픽스',
+                   enr21: 'ENR 2.1 군 관제', enr54: 'ENR 5.4 장애물' };
+// 지금 AIRAC — 2024-01-25(2401)부터 28일마다. { id: '2612', start(ms, UTC 0시) }
+function _airacNow(now) {
+  const ref = Date.UTC(2024, 0, 25), C = 28 * 864e5, k = Math.floor((now - ref) / C);
+  return { id: String(24 + Math.floor(k / 13)) + String(k % 13 + 1).padStart(2, '0'), start: ref + k * C };
+}
+function aipCollectRow(now) {
+  now = now || Date.now();
+  const a = aipUpd, notes = [];
+  let at = null; try { at = (JSON.parse(localStorage.getItem('aipUpd') || 'null') || {}).at; } catch (e) { _swallow(e); }
+  const err = window._aipUpdErr || '';
+  if (a) {
+    // eAIP 판 이름은 발효일과 하루쯤 어긋날 수 있다(2026-11-25 판 = AIRAC 2612) — 이틀 넘게 앞서면 옛 판
+    const A = _airacNow(now), pub = Date.parse(a.published || '');
+    if (Number.isFinite(pub) && pub < A.start - 2 * 864e5 && now - A.start > AIP_NEW_GRACE_D * 864e5)
+      notes.push(`새 AIRAC ${A.id}(${new Date(A.start).toISOString().slice(0, 10)} 발효)가 ${Math.floor((now - A.start) / 864e5)}일째 들어오지 않았습니다 — 아직 ${a.published} 판`);
+    Object.entries(a.status || {}).forEach(([k, v]) => {
+      v = String(v);
+      const m = k === 'ad' && v.match(/^ok (\d+)\/(\d+)/);
+      if (m && +m[1] < +m[2]) notes.push(`${AIP_PART.ad} ${+m[2] - +m[1]}곳을 읽지 못함`);
+      else if (/^fail|쓰지 않음/.test(v)) notes.push(`${AIP_PART[k] || k} 수집 실패(${v.replace(/^fail\s+/, '')}) — 내장 자료를 씁니다`);
+    });
+  }
+  if (at && now - at > AIP_DEV_STALE_D * 864e5 && err) notes.push(`이 기기가 ${Math.floor((now - at) / 864e5)}일째 받지 못했습니다 — ${err}`);
+  else if (!a && err) notes.push(`받지 못했습니다 — ${err}`);
+  return { name: 'eAIP 자동 갱신(aip.json)', gen: a ? Date.parse(a.generated || '') : null, maxH: AIP_STALE_H, warn: notes.length > 0, note: notes.join(' · ') };
+}
+appOn('data:collect', () => aipCollectRow());
 
 appRegister({ dataUpdRefresh });

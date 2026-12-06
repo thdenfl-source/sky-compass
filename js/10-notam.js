@@ -116,6 +116,7 @@ async function _notamFetch() {
     return { d, text };
   } catch (e) {
     if (e && e.name === 'AbortError') throw new Error('응답이 없습니다(시간 초과)');
+    appErr('NOTAM 중계', e);
     throw e;
   } finally { clearTimeout(to); }
 }
@@ -216,6 +217,12 @@ appOn('brief:secs', (B, sec, li) => {
 appOn('brief:text', B => {
   const N = B.notam; if (!N || N.none) return '';
   return '\n' + (N.list.length ? `NOTAM(경로 곁 ${N.list.length}건): ` + N.list.slice(0, 12).map(x => `${x.no} ${x.loc} ${x.subj} — ${x.txt}`).join(' / ') : 'NOTAM(경로 곁) 없음');
+});
+
+// 수집 상태(13-ops) — 수집기는 3시간마다 돈다
+appOn('data:collect', () => {
+  const d = _notamData || _notamCacheGet();
+  return { name: 'NOTAM 중계', gen: d ? Date.parse(d.generated || '') : null, maxH: 12 };
 });
 
 function _notamErrTxt(e) {

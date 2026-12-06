@@ -635,6 +635,7 @@ function briefText(B) {
   L.push(`지나는 공역 ${B.aspc.length}곳`);
   B.aspc.forEach(a => L.push(` · ${a.name}${a.alt ? ` (${a.alt})` : ''}${a.freq ? ` — ${a.freq}` : ''}`));
   B.data.sets.filter(s => s.warn).forEach(s => L.push(`⚠ 자료: ${s.name} — ${s.note}`));
+  (B.data.collect || []).filter(r => r.warn).forEach(r => L.push(`⚠ 수집: ${r.name} — ${r.note}`));
   return L.join('\n') + appCollect('brief:text', B).join('');
 }
 function renderBriefScreen(container, footer, title) {
@@ -758,7 +759,28 @@ function dataValidity() {
     if (wd) { warn = true; note = note ? note + ' · ' + wd : wd; }
     return Object.assign({}, d, { warn, note });
   });
-  return { airac, sets, warnN: sets.filter(s => s.warn).length };
+  const collect = dataCollect();
+  return { airac, sets, collect, warnN: sets.filter(s => s.warn).length + collect.filter(r => r.warn).length };
+}
+// ── 수집 상태 ─────────────────────────────────────────────────────
+// 중계 자료(eAIP · NOTAM · METAR · TAF · ATIS · 해상특보)를 수집기가 언제 만들었는지 — 이 기기가 받아 본 것으로.
+// 수집기가 며칠 이어서 실패하면 자료가 그대로 멈춰 있으므로 '만든 때'가 오래되면 눈에 띄게 알린다.
+// 줄은 각 파일이 'data:collect' 갈고리로 낸다: { name, gen(ms|null), maxH(시간 — 넘으면 멈춘 것), warn, note }
+function _dcAgo(ms) {
+  const m = Math.max(0, Math.round(ms / 60000));
+  return m < 60 ? `${m}분` : m < 48 * 60 ? `${Math.round(m / 60)}시간` : `${Math.floor(m / 1440)}일`;
+}
+function dataCollect() {
+  const now = Date.now();
+  return appCollect('data:collect').flat().filter(Boolean).map(r => {
+    const age = Number.isFinite(r.gen) && r.gen > 0 ? now - r.gen : null;
+    const stale = age != null && r.maxH && age > r.maxH * 3600e3;
+    const notes = [];
+    if (stale) notes.push(`수집이 멈춘 것 같습니다 — ${r.maxH < 48 ? `${r.maxH}시간` : `${Math.round(r.maxH / 24)}일`} 넘게 새 자료가 없습니다`);
+    if (r.note) notes.push(r.note);
+    return Object.assign({}, r, { age, warn: !!(r.warn || stale), note: notes.join(' · '),
+      when: age == null ? '이 기기에서 아직 받지 않음' : `${_dcAgo(age)} 전에 만듦` });
+  });
 }
 function renderDataScreen(container, footer, title) {
   title.innerText = 'Data Validity';
@@ -769,6 +791,9 @@ function renderDataScreen(container, footer, title) {
       `<div class="br-li dim">다음 주기에 차트·절차가 바뀔 수 있습니다. 차트는 CHART 화면에서 새 AIRAC 으로 가져오십시오.</div></div>` +
     `<div class="br-sec"><div class="br-h">앱에 담긴 자료</div>` +
       V.sets.map(s => `<div class="br-li${s.warn ? ' warn' : ''}"><b>${escHtml(s.name)}</b> — ${escHtml(s.asOf)}<br><span class="dim">${escHtml(s.src)}${s.note ? ' · ' + escHtml(s.note) : ''}</span></div>`).join('') + `</div>` +
+    (V.collect.length ? `<div class="br-sec"><div class="br-h">수집 상태${V.collect.some(r => r.warn) ? ' ⚠' : ''}</div>` +
+      V.collect.map(r => `<div class="br-li${r.warn ? ' warn' : ''}"><b>${escHtml(r.name)}</b> — ${escHtml(r.when)}${r.note ? `<br><span class="dim">${escHtml(r.note)}</span>` : ''}</div>`).join('') +
+      `<div class="br-li dim">수집기는 이 저장소의 Actions 가 돌립니다. 멈춘 것 같으면 위의 [자료 새로 받기]를 눌러 보고, 그래도 그대로면 개발자에게 알려 주세요.</div></div>` : '') +
     `<div class="br-li dim" style="margin-top:6px;">이 앱의 자료는 참고용입니다. 비행 전에는 AIM Korea 의 최신 AIP · NOTAM 을 확인하십시오.</div>`;
   footer.innerHTML = cduFooter("switchMode('SETTINGS')");
 }

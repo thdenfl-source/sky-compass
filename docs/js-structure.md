@@ -54,9 +54,14 @@
 6. **두 저장소의 차이는 `js/00-app.js` 맨 위 한 덩어리뿐이다.**
    - `APP_CACHE_PREFIX` · `DATA_RELAY_REPOS`만 다르고, 나머지 `js/`는 글자 하나까지 같다.
    - 옮길 때(`git diff | git apply`) 이 덩어리는 건드리지 않는다.
+   - 같은지는 지문으로 본다 — `node scripts/fingerprint.mjs --compare <다른 저장소>`(두 줄 · 배포판 전용 시험은 빼고 견준다).
 7. **화면 글의 단추는 `data-act` / `data-onclick` / `data-onchange`로 잇는다.**
    - 보안 정책(CSP) 때문에 `onclick="…"`은 막힌다.
-8. **바깥에서 온 글(NOTAM · 팀 대화 · 파일 이름 · QR)은 `escHtml`로 감싼 뒤 HTML에 넣는다.**
+8. **자료 받기 · 저장에서 난 오류는 `appErr('어디', e)`로 모은다(01-state).**
+   - `_swallow`는 기록만 하고 넘어가지만, `appErr`는 '어디'를 붙여 기기에 최근 30가지를 남긴다(진단 화면 · 켰으면 오류 보고).
+   - 연결이 끊긴 것(비행 중 흔한 일)은 표시만 하고 보내지 않는다. `relayFetch` · 저장(`appStore`)은 이미 거친다.
+   - 수집기 상태는 `appOn('data:collect', () => ({ name, gen, maxH }))`로 자료 화면(DATAV)의 '수집 상태'에 낸다.
+9. **바깥에서 온 글(NOTAM · 팀 대화 · 파일 이름 · QR)은 `escHtml`로 감싼 뒤 HTML에 넣는다.**
    - 단추에 넘길 때는 `act('함수', 글)`이 가장 안전하다(인자를 JSON으로 넘긴다).
    - `data-onclick="함수('…')"`의 글 인자로 넣어야 하면 `escArg`로 감싼다(따옴표 · `\`까지 막는다).
 
