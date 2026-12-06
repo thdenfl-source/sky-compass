@@ -75,11 +75,11 @@ function dataUpdApply(u) {
   return n;
 }
 // ── 바뀜 감시 — 앱 내장 자료가 그림 · 큰 표에서 온 것(scripts/aip_scrape.py 의 watch) ───────────
-// 내장할 때(AIRAC 2026-11-25)의 지문. 받은 aip.json 의 지문이 다르면 그 자료를 '다시 확인' 으로 표시한다.
+// 내장할 때(AIRAC 2026-11-25)의 지문 — 그림 파일 목록 + 글의 방사선 · 거리(광주). 받은 aip.json 의 지문이 다르면 그 자료를 '다시 확인' 으로 표시한다.
 const AIP_WATCH_BASE = {
   airac: '2026-11-25',
   fig: { RKSS: '14b13fa5b87e', RKPK: '55b4d398a96a', RKJB: '030f69780bf5', RKJY: 'bee1fff12664', RKPD: 'a11214494ef2',
-         RKTL: '5f3bbe35b618', RKTH: 'f833965ed998', RKNW: '79419c45f294', RKJJ: 'f33921add3f4', RKSM: '2a17a8b8004d' },
+         RKTL: '5f3bbe35b618', RKTH: 'f833965ed998', RKNW: '79419c45f294', RKJJ: 'dd0fff1375d9', RKSM: '2a17a8b8004d' },
   enr44: '70ab83cbd343',
 };
 // → [{ file, key, txt }] — 받은 지문이 내장 때와 다른 것
@@ -89,7 +89,7 @@ function aipWatchDiff(u) {
   if (!w) return out;
   Object.entries(w.fig || {}).forEach(([icao, sig]) => {
     const b = AIP_WATCH_BASE.fig[icao];
-    if (b && sig && sig !== b) out.push({ file: 'vfr-points', key: icao, txt: `${icao} AD 2 그림이 바뀌었습니다 — 그림에서 옮긴 VFR 보고지점을 새 그림과 대조하세요` });
+    if (b && sig && sig !== b) out.push({ file: 'vfr-points', key: icao, txt: `${icao} AD 2 그림이 바뀌었습니다 — 그림 · 방사선 거리에서 옮긴 VFR 보고지점을 새 판과 대조하세요` });
   });
   if (w.enr44 && w.enr44 !== AIP_WATCH_BASE.enr44)
     out.push({ file: 'enr-routes', key: 'ENR 4.4', txt: `ENR 4.4 픽스 · 항로가 바뀌었습니다(AIRAC ${u.published}) — 앱 내장 항로는 ${AIP_WATCH_BASE.airac} 기준` });

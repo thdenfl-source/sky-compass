@@ -796,9 +796,17 @@ def _sig(parts):
     return hashlib.sha1("\n".join(parts).encode("utf-8")).hexdigest()[:12]
 
 
+# 좌표 없이 방사선 · 거리로만 적힌 보고지점(광주 'A' P.T(Unsu I.C, R 331/2.2 NM)) — 앱이 셈해 둔 근사 위치의 근거
+RADIAL_RE = re.compile(r"\bR\s*(\d{3})\s*/\s*([\d.]+)\s*NM\b")
+
+
 def fig_sig(html):
-    srcs = re.findall(r'<img\b[^>]*class="Graphic"[^>]*src="([^"]+)"|<img\b[^>]*src="([^"]+)"[^>]*class="Graphic"', strip_deleted(html))
-    return _sig(sorted({(a or b).split("/Package/")[-1] for a, b in srcs}))
+    h = strip_deleted(html)
+    srcs = re.findall(r'<img\b[^>]*class="Graphic"[^>]*src="([^"]+)"|<img\b[^>]*src="([^"]+)"[^>]*class="Graphic"', h)
+    imgs = sorted({(a or b).split("/Package/")[-1] for a, b in srcs})
+    # 글의 방사선 · 거리도 함께(있을 때만 — 없는 비행장의 지문은 그림 목록 그대로)
+    rads = sorted({f"R{m.group(1)}/{m.group(2)}" for m in RADIAL_RE.finditer(" ".join(_text_lines(h)))})
+    return _sig(imgs + rads)
 
 
 def enr44_sig(html):

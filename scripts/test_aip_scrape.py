@@ -204,6 +204,12 @@ class Enroute(unittest.TestCase):
         b = a.replace("2026-08-20", "2026-11-25")                             # 같은 그림을 새로 올리면 지문이 바뀐다
         self.assertEqual(A.fig_sig(a), A.fig_sig(a + '<img src="../images/icon.png">'))   # 그림이 아닌 것은 보지 않는다
         self.assertNotEqual(A.fig_sig(a), A.fig_sig(b))
+        # 좌표 없이 방사선 · 거리로만 적힌 보고지점(광주) — 값이 바뀌면 지문이 바뀌고, 지운 글(AmdtDeleted)은 보지 않는다
+        t = "<p>'A' P.T(Unsu I.C, R 331/2.2 NM) → 'B' P.T (Gwangju T.G, R 010/7.7 NM)</p>"
+        self.assertNotEqual(A.fig_sig(a + t), A.fig_sig(a))
+        self.assertNotEqual(A.fig_sig(a + t), A.fig_sig(a + t.replace("2.2", "2.4")))
+        self.assertEqual(A.fig_sig(a + t), A.fig_sig(a + t + '<span class="AmdtDeleted">R 999/9 NM</span>'))
+        self.assertEqual(A.fig_sig(a + t), A.fig_sig(a + t.replace("→", "/")))          # 글 모양만 바뀐 것은 같다
         rows = "".join(f"<tr><td>FX{i:03d}</td><td>3{i % 10}0000N 1270000E</td><td>Y{i}</td></tr>" for i in range(120))
         s1 = A.enr44_sig(f"<table>{rows}</table>")
         self.assertEqual(len(s1), 12)

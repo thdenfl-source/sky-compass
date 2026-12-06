@@ -181,7 +181,7 @@ function _v3Points(ref) {
       if (!(agl > 0)) continue;
       poles.push(_v3Ext(_v3Box(p.lat, p.lon, 40), 0, agl, '#ffd54f'));
       poles.push(_v3Ext(_v3Box(p.lat, p.lon, 180), agl - 12, agl + 12, '#ffd54f'));
-      labels.push({ lat: p.lat, lon: p.lon, t: p.ident, k: 'vfr' });
+      labels.push({ lat: p.lat, lon: p.lon, t: (p.approx ? '≈' : '') + p.ident, k: 'vfr' });
     }
   }
   return { poles, labels: labels.slice(0, V3_MAX_LABELS) };

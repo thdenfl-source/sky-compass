@@ -48,10 +48,10 @@ function vfrGroups() {
 function vfrShownSig() { return vfrLayerOn ? '1' + [..._vfrHide].sort().join(',') : '0'; }
 function _vfrIcon(p, withLbl) {
   const svg = `<svg width="14" height="14" viewBox="0 0 14 14" style="display:block;filter:drop-shadow(0 0 1.2px #000);">` +
-    `<path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="${VFR_COL}" fill-opacity=".35" stroke="${VFR_COL}" stroke-width="1.6"/></svg>`;
+    `<path d="M7 1.5 L12.5 12 L1.5 12 Z" fill="${VFR_COL}" fill-opacity="${p.approx ? '.12' : '.35'}" stroke="${VFR_COL}" stroke-width="1.6"${p.approx ? ' stroke-dasharray="2.2 1.6"' : ''}/></svg>`;
   const lbl = withLbl
     ? `<div class="vfr-lbl" style="position:absolute;left:15px;top:-1px;color:${VFR_LBL};font-size:10px;font-weight:bold;white-space:nowrap;` +
-      `background:rgba(45,0,35,.62);padding:0 3px;border-radius:3px;text-shadow:0 0 2px #000;">${escHtml(p.ident || p.id)}</div>` : '';
+      `background:rgba(45,0,35,.62);padding:0 3px;border-radius:3px;text-shadow:0 0 2px #000;">${p.approx ? '≈' : ''}${escHtml(p.ident || p.id)}</div>` : '';
   return L.divIcon({ html: `<div class="vfr-sym" style="position:relative;">${svg}${lbl}</div>`, iconSize: [14, 14], iconAnchor: [7, 8], className: '' });
 }
 // 기체 종류에 맞는 고도 — '고정익 2 500 ft · 헬기 1 500 ft' 에서 내 기체 쪽을, 'IN … · OUT …' 에서 들어갈 때(기본) 쪽을
@@ -87,9 +87,10 @@ function vfrPopupHtml(p) {
   const akaNote = aka.filter(q => q.alt || q.note).map(q => `${q.id}: ${[q.alt ? '고도 ' + q.alt : '', q.note || ''].filter(Boolean).join(' · ')}`);
   const src = p.apt ? `AIP AD 2 ${p.apt}` : 'AIP ENR 1.2';
   return _mapSymPopup({
-    title: `▲ ${escHtml(p.ident || p.id)}`, color: '#c2185b', name: _vfrQ(p.id), lat: +p.lat, lon: +p.lon,
+    title: `▲ ${p.approx ? '≈' : ''}${escHtml(p.ident || p.id)}`, color: '#c2185b', name: _vfrQ(p.id), lat: +p.lat, lon: +p.lon,
     sub: `VFR 보고지점 · ${escHtml(p.name)}${who ? ' · ' + escHtml(who) : ''}${aka.length ? ' · = ' + escHtml(aka.map(q => q.id).join(', ')) : ''}`,
-    note: [p.pos ? `<span style="color:#555;">${escHtml(p.pos)}</span>` : '', _vfrAltHtml(p), calls.length ? '호출 ' + escHtml(calls.join(' · ')) : '',
+    note: [p.approx ? `<b style="color:#b26a00;">≈ 근사 위치</b> <span style="color:#777;">— AIP 에 좌표가 없어 ${escHtml(p.pos || '방사선 · 거리')}로 셈한 자리 · 차트로 확인</span>` : '',
+      p.pos && !p.approx ? `<span style="color:#555;">${escHtml(p.pos)}</span>` : '', _vfrAltHtml(p), calls.length ? '호출 ' + escHtml(calls.join(' · ')) : '',
       p.note ? `<span style="color:#b26a00;">${escHtml(p.note)}</span>` : '',
       ...akaNote.map(t => `<span style="color:#b26a00;">${escHtml(t)}</span>`),
       _lyFromAc(+p.lat, +p.lon), `<span style="color:#777;font-size:10px;">${src} — 비행 전 최신판 확인</span>`].filter(Boolean).join('<br>'),
@@ -128,7 +129,7 @@ function _vfrDraw() {
   });
   _vfrDrawable(true).forEach(p => {
     const mk = L.marker([+p.lat, +p.lon], { icon: _vfrIcon(p, lbl), keyboard: false });
-    mk.bindTooltip(`${escHtml(p.ident || p.id)} · ${escHtml(p.name)}${p.freq ? `<br>${escHtml(p.unit || '')} ${escHtml(p.freq)}` : ''}`, { sticky: true });
+    mk.bindTooltip(`${p.approx ? '≈' : ''}${escHtml(p.ident || p.id)} · ${escHtml(p.name)}${p.approx ? ' (근사)' : ''}${p.freq ? `<br>${escHtml(p.unit || '')} ${escHtml(p.freq)}` : ''}`, { sticky: true });
     mk.bindPopup(() => vfrPopupHtml(p), { maxWidth: 290 });
     mk._vfr = p;
     _vfrGroup.addLayer(mk);
@@ -183,7 +184,7 @@ function _vfrRowName(g) {
 function _vfrRowSub(g) {
   if (g.k === VFR_ENR) return `${g.pts.length}곳 · 회랑 ${VFR_CORRIDORS.length}`;
   const f = g.pts.find(p => p.unit && p.freq);
-  return `${g.pts.length}곳${f ? ` · ${f.unit} ${f.freq}` : ''}`;
+  return `${g.pts.length}곳${g.pts.some(p => p.approx) ? '(≈ 근사)' : ''}${f ? ` · ${f.unit} ${f.freq}` : ''}`;
 }
 appOn('layers:rows', () => {
   const gs = vfrGroups(), nApt = gs.filter(g => g.k !== VFR_ENR).length;
@@ -235,8 +236,10 @@ function vfrGuideCalc(lat, lon, trk, gs) {
   });
   if (!best) return null;
   const pts = vfrPointsForCtr(best.a);
-  // 가는 쪽(±70°)에서 가장 가까운 것 — 없으면 그냥 가장 가까운 것
-  const cand = pts.map(p => {
+  // 가는 쪽(±70°)에서 가장 가까운 것 — 없으면 그냥 가장 가까운 것.
+  // 내 기체 종류의 고도가 없는 것(헬기에 제트기 진입점)은 그 종류 것이 하나도 없을 때만
+  const kind = _vfrKind(), mine = pts.filter(p => !p.alt || vfrAltFor(p, kind));
+  const cand = (mine.length ? mine : pts).map(p => {
     const d = distance(lat, lon, +p.lat, +p.lon), b = bearing(lat, lon, +p.lat, +p.lon);
     const off = Math.abs(((b - trk + 540) % 360) - 180);
     return { p, d, b, off };
@@ -248,7 +251,7 @@ function vfrGuideCalc(lat, lon, trk, gs) {
   const icao = (String(best.a.name).match(/\((RK[A-Z]{2})\)/) || [])[1] || '';
   return {
     ctr: best.a.name, icao, inMin: best.m, unit, freq,
-    point: pick ? { id: pick.p.id, ident: pick.p.ident || pick.p.id, name: pick.p.name, alt: vfrAltFor(pick.p),
+    point: pick ? { id: pick.p.id, ident: pick.p.ident || pick.p.id, name: pick.p.name, alt: vfrAltFor(pick.p, kind), approx: !!pick.p.approx,
                     lat: +pick.p.lat, lon: +pick.p.lon, brg: pick.b, dist: pick.d, unit: pick.p.unit || '', freq: pick.p.freq || '' } : null,
   };
 }
@@ -256,7 +259,7 @@ function vfrGuideText(g) {
   if (!g) return '';
   const ctr = String(g.ctr).replace(/\s*\d+\s*NM$/, '').replace(/\s+\(/, '(');
   const pt = g.point
-    ? `다음 보고지점 ${g.point.ident}${g.point.name && g.point.name !== g.point.ident ? ` ${g.point.name}` : ''} ${_fl3(toMag(g.point.brg))}° ${uDist(g.point.dist)}${g.point.alt ? ` (${g.point.alt})` : ''}`
+    ? `다음 보고지점 ${g.point.approx ? '≈' : ''}${g.point.ident}${g.point.name && g.point.name !== g.point.ident ? ` ${g.point.name}` : ''} ${_fl3(toMag(g.point.brg))}° ${uDist(g.point.dist)}${g.point.alt ? ` (${g.point.alt})` : ''}`
     : '보고지점 자료 없음 — 차트 확인';
   return `🧭 ${ctr} 관제권 ${g.inMin}분 앞 — ${pt}${g.freq ? ` · 호출 ${g.unit} ${g.freq}` : ''}`;
 }
@@ -278,7 +281,7 @@ function vfrGuideTap() {
 }
 function vfrGuideToggle() { vfrGuideOn = !vfrGuideOn; appStore.setFlag('vfrGuideOn', vfrGuideOn); if (!vfrGuideOn) vfrGuide = null; }
 appOn('status:chips', () => vfrGuide && vfrGuide.point
-  ? _stChip('warn', `🧭 ${escHtml(vfrGuide.point.ident)} ${_fl3(toMag(vfrGuide.point.brg))}° ${uDist(vfrGuide.point.dist)}${vfrGuide.freq ? ` · ${vfrGuide.freq}` : ''}`,
+  ? _stChip('warn', `🧭 ${vfrGuide.point.approx ? '≈' : ''}${escHtml(vfrGuide.point.ident)} ${_fl3(toMag(vfrGuide.point.brg))}° ${uDist(vfrGuide.point.dist)}${vfrGuide.freq ? ` · ${vfrGuide.freq}` : ''}`,
       `${escHtml(vfrGuide.ctr)} 관제권 진입 전 — 누르면 주파수 메모에`, 'vfrGuideTap') : '');
 appEvery('vfrGuide', 3000, vfrGuideTick, { flying: true });
 
