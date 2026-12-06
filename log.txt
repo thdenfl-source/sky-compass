@@ -1,0 +1,4 @@
+kma_wrn_frag.html ok 44727 text/html;charset=utf-8
+kma_wrn_frag_main.html ok 5742 text/html;charset=utf-8
+kma_met_dated.html ok 82529 text/html;charset=UTF-8
+kma_sea_warn.html ok 145103 text/html;charset=UTF-8

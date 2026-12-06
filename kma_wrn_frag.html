@@ -1,0 +1,627 @@
+
+
+
+
+
+
+
+
+<div class="cont-box01">
+	<h3 class="tit">
+		기상특보<i class="icon tooltip-btn" tabindex="0"><span class="tooltip">현재 발표·발효중인 육상 및 해상 기상특보를 제공합니다.</span></i>
+		
+		<a href="/w/hazard/safety-guide/heavy-rain.do;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone" target="_blank" title="새창열림" class="more-left">+ 국민행동요령 보기</a>
+		<a href="/w/forecast/guide/standard.do;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone" target="_blank" title="새창열림" class="more-side">+ 발표기준 보기</a>
+		<a href="/w/forecast/guide/wrn-area.do;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone" target="_blank" title="새창열림" class="more">+ 특보구역 보기</a>
+	</h3>
+</div>
+<div class="cont-box02">
+	<div class="accordion-con" style="display:block;">
+		<div class="tab-cont01">
+			<div class="cmp-toggle-gis"><a href="#" data-map-mode-action="gis"><span>GIS 고해상도 지도 보기</span></a></div>
+			<div class="tab-fild">
+				<div class="left-flid">
+					<img data-map-mode="img" style="display:block;"
+						src="/w/repositary/image/wrn/img/KTKO50_202612061500_108_60.png;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone"
+						alt="2026년 12월 6일(일) 17:00 이후 특보 발효현황 지도" />
+					<div class="kmap-app" data-map-mode="gis" style="display:none">
+            			<div id="legend" class="legend-position">
+							<div v-for="(legend, key) in legends" class="legend" v-if="legend.display">
+								<div class="legendWrap">
+									<div class="co">
+										<div v-for="attr in legend.attributes" v-if="attr.visible"
+											v-bind:style="{width: legend.width + 'px', height: calcHeigth(legend) + 'px',
+															margin: legend.margin + 'px', background: attr.color}"></div>
+									</div>
+									<div class="no" :class="legend.class">
+										<span v-for="attr in legend.attributes" v-if="attr.visible && attr.label">
+											<template v-if="legend.unit == 'm/s'">{{ Number((attr.label * config.unitValue).toFixed(1)) }}</template>
+											<template v-else>{{ attr.label }}</template>
+										</span>
+									</div>
+								</div>
+								<div v-show="legend.unit && legend.unit != '없음'" class="unit">
+									<template v-if="legend.unit == 'm/s'">{{ config.unit }}</template>
+									<template v-else>{{ legend.unit }}</template>
+								</div>
+							</div>
+						</div>
+						<div id="kmap" class="kmap-wrap"></div>
+					</div>
+				</div>
+				<div class="right-flid">
+					<h3 class="tit">특보 발효현황</h3>
+					<p class="txt">
+						<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 15:00</span><span><strong>발효시각
+						</strong>: 2026년 12월 6일(일) 17:00 이후</span>
+					</p>
+					<h3 class="tit">특보 내용</h3>
+					<div class="cmp-weather-cmt-txt-box">
+						<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+							<div class="inner-content">
+								<div class="paragraph">
+									<p class="tit">o 강풍주의보 : 울릉도.독도<br />o 풍랑주의보 : 동해전해상, 남해동부앞바다(부산앞바다, 거제시동부앞바다), 남해동부바깥먼바다, 남해동부안쪽먼바다, 남해동부중간먼바다, 제주도남동쪽안쪽먼바다, 제주도남동쪽바깥먼바다</p>
+									<!-- <p class="bu-hyphen">- 강풍경보 : 울릉도.독도</p>
+                                                 <p class="bu-hyphen">- 풍랑경보 : 동해중부전해상, 동해남부북쪽먼바다, 동해남부남쪽먼바다, 동해남부앞바다(경북북부 앞바다, 경북남부앞바다)</p>
+                                                 <p class="bu-hyphen">- 풍랑주의보 : 남해동부먼바다, 남해동부앞바다(거제시동부앞바다, 부산앞바다), 동해 남부앞바다 (울산앞바다)</p> -->
+								</div>
+								<div class="paragraph">
+<strong>&lt;특정관리해역 평수구역 특보사항&gt;</strong>
+<br /><div style="display:inline-block;">
+o 경북남부앞바다중 평수구역 풍랑주의보 발표 
+<br />
+o 울산앞바다중 평수구역 풍랑주의보 발표 
+<br />
+o 부산앞바다중 동부평수구역 풍랑주의보 발표 
+<br />
+o 부산앞바다중 서부평수구역 풍랑주의보 발표 
+<br />
+</div>
+</div>
+<div class="paragraph">
+<strong>&lt;특정관리해역 연안바다 특보사항&gt;</strong>
+<br /><div style="display:inline-block;">
+o 경북북부앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 경북남부앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 울산앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 강원중부앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 강원북부앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 강원남부앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 울릉도울릉읍연안바다 풍랑주의보 발표 
+<br />
+o 울릉도서면연안바다 풍랑주의보 발표 
+<br />
+o 울릉도북면연안바다 풍랑주의보 발표 
+<br />
+o 부산앞바다중 연안바다 풍랑주의보 발표 
+<br />
+o 제주도남부앞바다중 연안바다 풍랑주의보 해제 
+<br />
+o 제주도동부앞바다중 북동연안바다 풍랑주의보 해제 
+<br />
+o 제주도동부앞바다중 남동연안바다 풍랑주의보 해제 
+<br />
+o 제주도동부앞바다중 우도연안바다 풍랑주의보 해제 
+<br />
+</div>
+</div>
+
+								<div class="paragraph">
+									<p class="tit">&lt;참고사항&gt;</p>
+									<p class="txt">o 없음</p>
+								</div>
+							</div>
+						</div>
+						<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+					</div>
+					<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">특보 내용</span> <span>더보기</span></a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="noted-txt"><p>※ 특보 상세내역은 하단의 '특보 상세내역 보기' 표를 확인하시기 바랍니다.</p>
+	<p style="margin-top:7px;">※ 도서지역 및 해안가를 포함한 해상특보구역이 잘못 표현된 부분이 있을 수 있으니, 
+	보다 정확한 지도 구역 확인은 <a href="https://marine.kma.go.kr" target="_blank" title="새창열림"><strong>해양기상기후정보포털</strong></a>을 이용해주시기 바랍니다.
+	</p></div>
+	
+	
+		<h3 class="tit">
+			특보 상세내역 보기
+			<a href="list.do;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone?kind=met" target="_blank" title="새창열림" class="more">+<span class="sr-only">특보 상세내역</span> 더보기</a>
+		</h3>
+		<div class="over-scroll">
+			<table class="table-col whitespaced" id="current-warnings">
+				<caption class="hide-caption">기상특보 정보, 발령중인 기상특보에 대해 특보구분, 수준, 해당지역, 발표시각, 발효시각, 해제예고에 대해 나타낸 표입니다.</caption>
+				<colgroup>
+					<col style="width: 11%;">
+					<col style="width: 15%;">
+					<col style="width: 30%;">
+					<col style="width: auto;">
+					<col style="width: auto;">
+					<col style="width: auto;">
+				</colgroup>
+				<thead>
+					<tr>
+						<th scope="col">특보</th>
+						<th scope="col">수준</th>
+						<th scope="col">해당지역</th>
+						<th scope="col">발표시각</th>
+						<th scope="col">발효시각</th>
+						<th scope="col">해제예고</th>
+					</tr>
+				</thead>
+				<tbody>
+					
+						<tr data-type="W" data-level="2">
+							<td style="border-left:0;" >강풍</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">울릉도.독도</td>
+							<td>2026-12-05 21:00</td>
+							<td>2026-12-05 21:00</td>
+							<td>10일 밤(21시~24시)</td>
+						</tr>
+					
+						<tr data-type="W" data-level="1">
+							<td style="border-left:0;" >강풍</td>
+							
+								
+								
+									<td><span class="lev1">예비</span></td>
+								
+							
+							<td class="txt-left">제주도(제주도산지)</td>
+							<td>2026-12-06 16:00</td>
+							<td>2026-12-07 오후(12~18시)</td>
+							<td></td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">동해중부먼바다(동해중부안쪽먼바다,동해중부바깥먼바다),동해중부앞바다(강원북부앞바다,강원중부앞바다,강원남부앞바다)</td>
+							<td>2026-12-06 00:00</td>
+							<td>2026-12-06 02:00</td>
+							<td>10일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">동해남부먼바다(동해남부북쪽안쪽먼바다,동해남부북쪽바깥먼바다),동해남부앞바다(경북남부앞바다,경북북부앞바다)</td>
+							<td>2026-12-05 21:00</td>
+							<td>2026-12-05 23:00</td>
+							<td>10일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">동해남부먼바다(동해남부남쪽안쪽먼바다,동해남부남쪽바깥먼바다)</td>
+							<td>2026-12-05 20:00</td>
+							<td>2026-12-05 21:00</td>
+							<td>10일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">동해남부앞바다(울산앞바다)</td>
+							<td>2026-12-05 20:00</td>
+							<td>2026-12-05 22:00</td>
+							<td>10일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">남해동부앞바다(거제시동부앞바다)</td>
+							<td>2026-12-05 19:00</td>
+							<td>2026-12-05 20:00</td>
+							<td>7일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">남해동부앞바다(부산앞바다)</td>
+							<td>2026-12-05 19:00</td>
+							<td>2026-12-05 21:00</td>
+							<td>7일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">남해동부먼바다(남해동부안쪽먼바다,남해동부중간먼바다)</td>
+							<td>2026-12-05 18:00</td>
+							<td>2026-12-05 20:00</td>
+							<td>7일 밤(21시 ~ 24시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">남해동부먼바다(남해동부바깥먼바다)</td>
+							<td>2026-12-05 18:00</td>
+							<td>2026-12-05 20:00</td>
+							<td>8일 늦은 오후(15시 ~ 18시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="2">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">주의보</span></td>
+								
+							
+							<td class="txt-left">제주도먼바다(제주도남동쪽안쪽먼바다,제주도남동쪽바깥먼바다)</td>
+							<td>2026-12-05 12:00</td>
+							<td>2026-12-05 14:00</td>
+							<td>8일 늦은 오후(15시 ~ 18시)</td>
+						</tr>
+					
+						<tr data-type="V" data-level="1">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">예비</span></td>
+								
+							
+							<td class="txt-left">제주도먼바다(제주도남서쪽안쪽먼바다,제주도남서쪽바깥먼바다)</td>
+							<td>2026-12-06 16:00</td>
+							<td>2026-12-07 밤(18~24시)</td>
+							<td></td>
+						</tr>
+					
+						<tr data-type="V" data-level="1">
+							<td style="border-left:0;" >풍랑</td>
+							
+								
+								
+									<td><span class="lev1">예비</span></td>
+								
+							
+							<td class="txt-left">서해남부먼바다(서해남부북쪽바깥먼바다,서해남부남쪽바깥먼바다),서해중부먼바다(서해중부북쪽바깥먼바다,서해중부남쪽바깥먼바다)</td>
+							<td>2026-12-06 16:00</td>
+							<td>2026-12-07 오후(12~18시)</td>
+							<td></td>
+						</tr>
+					
+				</tbody>
+			</table>
+		</div>
+	
+	
+</div>
+<div class="cont-box02">
+	<h3 class="tit">
+		예비특보<i class="icon tooltip-btn" tabindex="0"><span class="tooltip">기상특보를
+				발표할 것으로 예상될 때 이를 사전에 알리기 위한 정보를 제공합니다.</span></i>
+	</h3>
+	<div class="accordion-con" style="display: block;">
+		<div class="tab-cont02">
+			<div class="tab-fild">
+				<div class="left-flid">
+					<img data-map-mode="img" style="display:block;"
+						src="/w/repositary/image/wrn/img/KTKO52_202612061600_108_7.png;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone"
+						alt="2026년 12월 6일(일) 16:00 발표 예비특보 현황 지도" />
+					<div class="kmap-app" data-map-mode="gis" style="display:none">
+            			<div id="legend2" class="legend-position">
+							<div v-for="(legend, key) in legends" class="legend" v-if="legend.display">
+								<div class="legendWrap">
+									<div class="co">
+										<div v-for="attr in legend.attributes" v-if="attr.visible"
+											v-bind:style="{width: legend.width + 'px', height: calcHeigth(legend) + 'px',
+															margin: legend.margin + 'px', background: attr.color}"></div>
+									</div>
+									<div class="no" :class="legend.class">
+										<span v-for="attr in legend.attributes" v-if="attr.visible && attr.label">
+											<template v-if="legend.unit == 'm/s'">{{ Number((attr.label * config.unitValue).toFixed(1)) }}</template>
+											<template v-else>{{ attr.label }}</template>
+										</span>
+									</div>
+								</div>
+								<div v-show="legend.unit && legend.unit != '없음'" class="unit">
+									<template v-if="legend.unit == 'm/s'">{{ config.unit }}</template>
+									<template v-else>{{ legend.unit }}</template>
+								</div>
+							</div>
+						</div>
+						<div id="kmap2" class="kmap-wrap"></div>
+					</div>
+				</div>
+				<div class="right-flid">
+					<h3 class="tit">특보 발효현황</h3>
+					<p class="txt">
+						<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 16:00</span>
+					</p>
+					<h3 class="tit">특보 내용</h3>
+					<div class="cmp-weather-cmt-txt-box">
+						<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+							<div class="inner-content">
+								<div class="paragraph">
+									<p class="tit">(1) 강풍 예비특보<br />o 12월 07일 오후(12시~18시) : 제주도(제주도산지)<br />(2) 풍랑 예비특보<br />o 12월 07일 오후(12시~18시) : 서해남부북쪽바깥먼바다, 서해남부남쪽바깥먼바다, 서해중부북쪽바깥먼바다, 서해중부남쪽바깥먼바다<br />o 12월 07일 밤(18시~24시) : 제주도남서쪽안쪽먼바다, 제주도남서쪽바깥먼바다</p>
+								</div>
+								<div class="paragraph">
+									<p class="tit">&lt;참고사항&gt;</p>
+									<p class="txt">o 없음</p>
+								</div>
+							</div>
+						</div>
+						<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+					</div>
+					<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">특보 내용</span> <span>더보기</span></a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="cont-box02">
+	
+	
+		<h3 class="tit">
+			기상정보<i class="icon tooltip-btn" tabindex="0"><span class="tooltip">호우, 강풍과 같은 위험기상이나 긴급 변경되는 예보정보를 수시로 제공합니다.</span></i>
+				<a class="more" href="list.do?kind=inf" target="_blank" title="새창열림">+ <span class="sr-only">기상정보</span> 더보기</a>
+		</h3>
+		<div class="accordion-con" style="display: block;">
+			<div class="tab-cont02">
+				<div class="tab-fild">
+					
+						<div class="left-flid">							
+							<div class="img-area">
+								<div class="img-area-middle">
+																		
+									<div class="img-area-cont">
+										<img src="/w/repositary/image/wrn_img/fax_rpt_202612061730_108_17_1.png;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone" alt="레이더 영상" />
+										<span>&lt; 레이더 영상 &gt;</span>
+									</div>
+									
+								</div>
+							</div>
+						</div>
+					
+
+					<div
+						class="right-flid ">
+						<p class="txt">
+							<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 17:30
+							<br /><strong class="txt-subtitle">"오늘 강원영동과 남부지방 중심 곳에 따라 비, 내일 전국 확대"</strong>
+							</span>
+						</p>
+						<div class="cmp-weather-cmt-txt-box">
+							<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+								<div class="inner-content">
+									<div class="paragraph">
+										<p class="tit"><strong>&lt;  강수 현황과 전망  &gt;</strong><br /><br />○ (현황) 현재(17시), 전국이 흐린 가운데 강원동해안.산지와 경북동해안에 시간당 10mm 안팎, 경북내륙을 중심으로 시간당 5mm 미만의 비가 내리는 곳이 있으며, 충북과 경남권에는 시간당 1mm 미만의 비가 내리거나 빗방울이 떨어지는 곳이 있습니다.<br /><br />○ (전망 및 유의 사항) 오늘(6일)은 강원동해안.산지와 충북남부, 경상권에 비가 내리겠고, 저녁(18~21시)부터 전라서해안과 제주도, 늦은 밤(21~24시)부터 충남권남부와 그 밖의 전라권에 비가 내리는 곳이 있겠습니다.<br /><br />- 한편, 오늘 비가 내리지 않는 지역에서도 0.1mm 미만의 빗방울이 떨어지는 곳이 있겠습니다.<br /><br />- 이 비는 차차 확대되어 내일(7일)은 전국에 비(강원북부 높은 산지 비 또는 눈)가 내리겠으며, 특히, 내일(7일) 오후에 전라권과 경상권, 제주도에는 돌풍과 천둥.번개를 동반한 시간당 10~20mm의 강한 비가 내리는 곳이 있겠고, 제주도에는 우박이 떨어지는 곳도 있겠으니, 다음과 같은 사항에 각별히 유의하기 바랍니다.<br /><br />o 낙엽으로 인해 배수가 원활하지 못해 저지대 침수 발생 가능성이 있으니 안전사고에 각별히 유의<br />o 하수도와 우수관, 배수구 등에서 물이 역류할 가능성에 대비<br />o 하천변 산책로 또는 지하차도 등 이용 시 고립될 수 있으니 출입 금지, 저지대 침수와 하천 범람, 급류에 각별히 유의<br />o 농경지 침수와 농수로 범람, 급류에 유의<br />o 강하고 많은 비로 인해 토사 유출, 산사태 및 낙석, 축대 붕괴 등에 유의<br />o 천둥.번개가 치고 돌풍이 부는 곳이 있겠으니, 시설물 관리와 보행자 안전사고, 낙뢰사고에 유의<br />o 가시거리가 급격히 짧아지고, 도로가 미끄럽거나 침수되는 곳이 있겠으니, 교통안전에 각별히 유의</p>
+									</div>
+								</div>
+							</div>
+							<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+						</div>
+						<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">기상정보</span> <span>더보기</span></a>
+					</div>
+				</div>
+			</div>
+		</div>
+	
+	
+
+	
+		
+		<div class="weather-cmt-tab">
+			<div><button tabindex="0" role="button"><h3 class="tit">
+				날씨해설<i class="icon tooltip-btn" tabindex="0"><span class="tooltip">주요 날씨 상황 및 전망과 상세 원인을 하루 5회(04시,10시,10시 30분,16시,22시경) 제공합니다.</span></i>
+			</h3>
+			</button>
+			</div>
+			<div><button tabindex="0" role="button">6시간전망</button></div>
+			<div><button tabindex="0" role="button">3일전망</button></div>
+			<div><button tabindex="0" role="button">10일전망</button></div>
+			
+			<a class="more" href="list.do?kind=cmt" target="_blank" title="새창열림"><span class="sr-only">날씨해설</span> <span>더보기</span></a>
+		</div>
+		<div class="accordion-con weather-cmt-content" style="display: block;">
+			<div class="tab-cont01 on"> 
+				<div class="tab-fild">
+					
+
+					<div class="right-flid no-img">
+						<p class="txt">
+							<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 18:10
+								
+									<br /><strong class="txt-subtitle">"(중기 전망) 11일 오전, 14일 강원영동 비 또는 눈 가능성"</strong>
+								
+							</span>
+						</p>
+						
+						<div class="cmp-weather-cmt-txt-box">
+							<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+								<div class="inner-content">
+									<div class="paragraph"><p>※ 12월 11일부터 12월 16일까지의 전망입니다.</p></div>
+									<div class="paragraph">
+										<p class="tit"><strong>&lt; 중점 사항 &gt;</strong> <br />○ 11일(금) 오전과 14일(월) 강원영동에 비 또는 눈이 내릴 가능성이 있겠습니다.<br />○ 14일(월)부터 기온이 낮아져 전국 대부분 지역에서 아침 기온이 영하권으로 내려가겠습니다.<br /><br /><strong>&lt; 예상 기압계 및 날씨 흐름 &gt;</strong><br />○ 11일(금)~13일(일)<br />- 중국 북동지방에 위치한 고기압의 가장자리에서 동풍이 불면서 강원영동에는 11일(금) 오전에 비 또는 눈이 내릴 가능성이 있겠고, 그 밖의 전국 대부분 지역은 대체로 흐리겠습니다.<br /><br />○ 14일(월)~15일(화)<br />- 대륙고기압이 확장하면서 북서쪽에서 건조한 공기가 남하하여 전국 대부분 지역이 대체로 맑겠고, 찬 공기의 영향으로 전국 대부분 지역에서 아침 기온이 영하권으로 내려가겠습니다.<br /><br />- 한편, 14일(월) 강원영동은 대륙고기압의 가장자리에서 불어오는 동풍의 영향으로 한때 비 또는 눈이 내릴 가능성이 있겠습니다.<br /><br />○ 16일(수)<br />- 중국 산둥반도에서 동쪽으로 이동하는 기압골의 영향으로 전국이 대체로 흐리겠습니다.<br /><br />- 전국 대부분 지역에서 아침 기온이 영하권으로 내려가겠습니다.<br /><br /><strong>&lt; 관심현상 추적 &gt;</strong><br />○ 11일(금) 동풍 강수<br />- (현재 판단) 중국 북동지방에 위치한 고기압의 가장자리에서 불어오는 동풍의 영향으로 강원영동은 11일(금) 오전에 비 또는 눈이 내릴 가능성이 있습니다.<br /><br />- (달라질 수 있는 점) 중국 북동지방의 고기압이 느리게 이동하여 예상보다 오래 머물면 강원영동의 강수 지속시간이 더 길어지고, 강수 지역이 경북동해안으로 확대될 가능성이 있습니다.<br /><br />- (직전 발표와 달라진 점) 동풍의 지속시간이 짧아져, 12일(토) 강원영동의 강수 가능성이 직전 발표의 ‘보통’에서 ‘조금’으로 낮아졌습니다.<br /><br />- (앞으로 확인할 사항) 강원영동의 강수형태 변동 가능성과 강수 지속시간을 판단하기 위해 대기 하층 찬 공기 유입 강도와 중국 북동지방 고기압의 가장자리에서 유입되는 동풍의 강도 및 지속 여부를 중점적으로 확인하고 있습니다.</p>
+									</div>
+								</div>
+							</div>
+							<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+						</div>
+						<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">날씨해설</span> <span>더보기</span></a>
+					</div>
+				</div>
+			</div>
+			
+				<div class="tab-cont02"> 
+					<div class="tab-fild">
+						
+							<div class="left-flid">
+								<div class="img-area">
+								<div class="img-area-middle">
+								
+									<div class="img-area-cont">
+									<img
+										src="/w/repositary/image/wrn_img/fax_wcmt_202612061010_108_27_1.png;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone"
+										alt="특보 현황, 레이더 영상" />
+									<span>&lt; 특보 현황, 레이더 영상 &gt;</span>
+									</div>
+								
+								</div>
+							</div>
+							</div>
+						
+	
+						<div class="right-flid ">
+							<p class="txt">
+								<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 10:10
+									
+										<br /><strong class="txt-subtitle">"(초단기 전망) 강원영동과 전라권 비, 오후부터 충청권과 경상권 차차 확대"</strong>
+									
+								</span>
+							</p>
+							<div class="cmp-weather-cmt-txt-box">
+								<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+									<div class="inner-content">
+										<div class="paragraph"><p>※ 12월 06일 10시부터 12월 06일 16시까지의 전망입니다.</p></div>
+										<div class="paragraph">
+											<p class="tit"><strong>&lt; 중점 사항 &gt;</strong> <br />○ 강원동해안.산지와 전라권, 경북동해안에 비가 내리겠고, 오전부터 경남남해안에, 오후부터 강원내륙과 충청권, 그 밖의 경상권에, 밤부터 수도권에도 비가 차차 확대되어 내리는 곳이 있겠습니다.<br />○ 오후부터 남부지방과 제주도를 중심으로 돌풍과 함께 천둥.번개를 동반한 강한 비가 내리는 곳이 있겠습니다.<br />○ 전국 대부분 지역에 바람이 강하게 불겠고, 남해상과 제주도해상, 동해상을 중심으로 물결이 매우 높게 일겠습니다.<br /><br /><strong>&lt; 강수 및 유의 사항 &gt;</strong><br />○ (현황) 현재(10시), 강원영동에 시간당 1mm 안팎, 전남광주서해안과 경북동해안에 시간당 1mm 미만의 비가 내리는 곳이 있으며, 그 밖의 지역에서는 빗방울이 떨어지는 곳이 많습니다.<br /><br />○ (전망) 강원동해안.산지와 전라권, 경북동해안에 비가 내리겠고, 오늘(6일) 오전(10~12시)부터 경남남해안에, 오후(12~18시)부터 강원내륙과 충청권, 그 밖의 경상권에, 밤(18~24시)부터 수도권에도 비가 차차 확대되어 내리는 곳이 있겠습니다.<br /><br />- 한편, 오늘 오전(10~12시)까지 경북권과 울산.경남내륙에, 오후(12~18시)까지 중부지방(강원동해안.산지 제외)을 중심으로 0.1mm 미만의 빗방울이 떨어지는 곳이 있겠습니다.<br /><br />○ (강수 집중시간 및 구역, 시간당 최대 강수강도) 오늘(6일) 아래와 같은 시간과 강도로 돌풍과 함께 천둥.번개를 동반한 강한 비가 내리는 곳이 있겠으니, 시설물 관리와 안전사고에 유의하기 바라며 앞으로 발표하는 기상정보를 참고하기 바랍니다.<br /><br />* 구역별 강수 집중시간 및 시간당 최대 강수강도(6일)<br />- (전라권) 전북: 6일 늦은 오후(15~18시)/ 10~20mm<br />        전남광주: 6일 오후(12~18시)/ 10~20mm<br />- (경상권) 부산.울산.경남: 6일 늦은 오후(15~18시)~저녁(18~21시)/ 10~20mm<br />- (제주도) 제주도: 6일 오후(12~18시)/ 10~20mm<br /><br />○ (유의 사항) 비가 내리는 지역에는 가시거리가 짧아지고 도로가 미끄러운 곳이 있겠으니, 차량 운행 시 안전거리를 충분히 확보하고 감속 운행하는 등 교통안전에 각별히 유의하기 바라며, 다음과 같은 사항에 각별히 유의하기 바랍니다.<br /><br />o 낙엽으로 인해 배수가 원활하지 못해 저지대 침수 발생 가능성이 있으니 안전사고에 각별히 유의<br />o 하수도와 우수관, 배수구 등에서 물이 역류할 가능성에 대비<br />o 하천변 산책로 또는 지하차도 등 이용 시 고립될 수 있으니 출입 금지, 저지대 침수와 하천 범람, 급류에 각별히 유의<br />o 농경지 침수와 농수로 범람, 급류에 유의<br />o 강하고 많은 비로 인해 토사 유출, 산사태 및 낙석, 축대 붕괴 등에 유의<br />o 남부지방과 제주도를 중심으로 천둥.번개가 치고 돌풍이 부는 곳이 있겠으니, 시설물 관리와 보행자 안전사고, 낙뢰사고에 유의<br />o 가시거리가 급격히 짧아지고, 도로가 미끄럽거나 침수되는 곳이 있겠으니, 교통안전에 각별히 유의<br /><br /><strong>&lt; 강풍 및 해상, 너울 &gt;</strong><br />○ (강풍) 전국 대부분 지역에 바람이 순간풍속 55km/h(15m/s)(산지 70km/h(20m/s)) 안팎으로 강하게 부는 곳이 있겠으니, 시설물 관리와 안전사고에 유의하기 바랍니다.<br /><br />○ (해상) 풍랑특보가 발표된 동해상과 남해동부먼바다, 남해서부동쪽먼바다, 제주도남쪽먼바다, 부산.거제시동부앞바다, 제주도남부.동부앞바다에는 바람이 30~60km/h(8~16m/s)로 매우 강하게 불고, 물결이 1.5~4.0m로 매우 높게 일겠으니, 항해나 조업하는 선박은 각별히 유의하기 바랍니다.<br /><br />- 한편, 서해남부해상과 남해상, 제주도해상, 동해남부해상을 중심으로 돌풍과 함께 천둥.번개가 치는 곳이 있겠으니, 해상 안전사고에 유의하기 바랍니다.<br /><br />○ (너울) 동해안에는 너울에 의한 높은 물결이 백사장으로 강하게 밀려오거나 갯바위나 방파제를 넘는 곳이 있겠으니, 해안가 접근을 자제하는 등 해안가 안전사고에 각별히 유의하기 바랍니다.<br /><br /><strong>&lt; 기온 및 하늘상태 &gt;</strong><br />○ (기온) 오늘(6일) 낮 기온은 11~20℃로 어제(5일, 7.1~22.1℃)보다 높겠으나, 동해안과 전라서해안은 어제와 비슷하거나 조금 낮겠습니다.<br /><br />○ (하늘상태) 전국이 대체로 흐리겠습니다.<br /><br /><strong>&lt; 유의 사항 &gt;</strong><br />○ (안개) 오늘(6일) 오전(12시)까지 충남권과 전북, 경북내륙, 경남을 중심으로 가시거리 1km 미만의 안개가 끼는 곳이 있겠습니다.<br /><br />- 특히, 해안에 위치한 교량과 내륙의 강이나 호수, 골짜기에 인접한 도로에서는 주변보다 안개가 더욱 짙게 끼는 곳이 있겠으니, 차량 운행 시 감속 운행하여 추돌사고 등의 피해가 발생하지 않도록 교통안전에 각별히 유의하기 바랍니다.<br /><br />- 한편, 오늘 서해상과 남해서부해상에는 바다 안개가 끼는 곳이 있겠고, 일부 섬 지역에는 가시거리 200m 미만의 짙은 안개가 끼는 곳이 있겠으니, 해상 안전사고에 각별히 유의하기 바라며, 해상교통 이용객은 사전에 운항정보를 확인하기 바랍니다.</p>
+										</div>
+									</div>
+								</div>
+								<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+							</div>
+							<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">발표 내용</span> <span>더보기</span></a>
+						</div>
+					</div>
+				</div>
+			
+			
+				<div class="tab-cont03"> 
+					<div class="tab-fild">
+						
+							<div class="left-flid">
+								<div class="img-area">
+								<div class="img-area-middle">
+								
+									<div class="img-area-cont">
+									<img
+										src="/w/repositary/image/wrn_img/fax_wcmt_202612061640_108_28_1.png;jsessionid=RwnVdttPtJ84Oyxyhuui4jGEeoS0TDx-8qgQTc2N.standalone"
+										alt="오늘~모레 예상 강수지역 분포도" />
+									<span>&lt; 오늘~모레 예상 강수지역 분포도 &gt;</span>
+									</div>
+								
+								</div>
+							</div>
+							</div>
+						
+	
+						<div class="right-flid ">
+							<p class="txt">
+								<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 16:40
+									
+										<br /><strong class="txt-subtitle">"(단기) 내일 남부지방/제주도 중심 돌풍.천둥.번개 동반한 비, 강풍/풍랑 유의"</strong>
+									
+								</span>
+							</p>
+							<div class="cmp-weather-cmt-txt-box">
+								<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+									<div class="inner-content">
+										<div class="paragraph"><p>※ 12월 06일부터 12월 10일까지의 전망입니다.</p></div>
+										<div class="paragraph">
+											<p class="tit"><strong>&lt; 중점 사항 &gt;</strong><br />○ 당분간 전국에 비가 내리겠으나, 소강상태를 보이는 곳이 있겠고, 내일 남부지방과 제주도를 중심으로 돌풍과 함께 천둥.번개가 치는 곳이 있겠습니다.  <br />○ 내일까지 전국 대부분 지역에 바람이 강하게 불겠고, 당분간 대부분 해상에서 물결이 매우 높게 일겠습니다.<br /><br /><strong>&lt; 강수 및 유의 사항 &gt;</strong><br />○ (오늘 강수) 오늘(6일)은 강원동해안.산지와 충북남부, 경상권에 비가 내리겠고, 저녁(18~21시)부터 전라서해안과 제주도, 늦은 밤(21~24시)부터 충남권남부와 그 밖의 전라권에 비가 내리는 곳이 있겠습니다.<br /><br />- 한편, 그 밖의 지역에서는 0.1mm 미만의 빗방울이 떨어지는 곳이 있겠습니다.<br /><br />* 예상 강수량(6일)<br />- (강원도) 강원동해안.산지 5~30mm<br />- (충청권) 대전.세종.충남남부, 충북남부: 5mm 미만<br />- (전라권) 전남광주: 5~10mm/ 전북: 5mm 미만<br />- (경상권) 부산.울산.경남: 5~10mm/ 대구.경북, 울릉도.독도: 5mm 안팎<br />- (제주도) 제주도: 5~10mm<br /><br />○ (내일~모레 강수) 내일(7일)은 전국에 비(강원북부 높은 산지 비 또는 눈)가 내리다가, 강원도와 충북, 전북동부, 경상권은 모레까지 비(강원 높은 산지 비 또는 눈)가 이어지겠고, 그 밖의 전라권은 모레 오전(06~12시)에, 수도권과 충남권은 오후(12~18시)에 대부분 그치겠습니다. <br /><br />* 예상 강수량(7~8일)<br />- (수도권) 서울.인천.경기: 5~20mm/ 서해5도: 5~10mm<br />- (강원도) 강원동해안.산지: 30~80mm(많은 곳 100mm 이상)/ 강원내륙: 5~30mm<br />- (충청권) 대전.세종.충남, 충북: 5~20mm<br />- (전라권) 전남광주: 10~60mm/ 전북: 5~40mm<br />- (경상권) 경북동해안.북동산지: 30~80mm/ 부산.울산.경남: 10~60mm/ 대구.경북내륙: 5~40mm/ 울릉도.독도: 5~20mm<br />- (제주도, 7일) 제주도: 10~60mm<br /><br />* 예상 적설(8일 밤)<br />- (강원도) 강원 높은 산지(해발고도 1,000m 이상): 1~5cm<br /><br />○ (강수 유의 사항) 오늘(6일)부터 모레(8일) 사이 비 또는 눈이 내리는 지역에는 가시거리가 짧아지고 도로가 미끄러운 곳이 있겠으니, 차량 운행 시 안전거리를 충분히 확보하고 감속 운행하는 등 교통안전에 각별히 유의하기 바라며, 다음과 같은 사항에 각별히 유의하기 바랍니다.<br /><br />o 낙엽으로 인해 배수가 원활하지 못해 저지대 침수 발생 가능성이 있으니 안전사고에 각별히 유의<br />o 하수도와 우수관, 배수구 등에서 물이 역류할 가능성에 대비<br />o 하천변 산책로 또는 지하차도 등 이용 시 고립될 수 있으니 출입 금지, 저지대 침수와 하천 범람, 급류에 각별히 유의<br />o 농경지 침수와 농수로 범람, 급류에 유의<br />o 강하고 많은 비로 인해 토사 유출, 산사태 및 낙석, 축대 붕괴 등에 유의<br />o 남부지방과 제주도를 중심으로 천둥.번개가 치고 돌풍이 부는 곳이 있겠으니, 시설물 관리와 보행자 안전사고, 낙뢰사고에 유의<br />o 가시거리가 급격히 짧아지고, 도로가 미끄럽거나 침수되는 곳이 있겠으니, 교통안전에 각별히 유의<br />o 침수지역 감전사고와 자동차 시동 꺼짐에 유의<br /><br />- 특히, 내일(7일) 오후에 전라권과 경상권, 제주도에는 돌풍과 천둥.번개를 동반한 시간당 10~20mm의 강한 비가 내리는 곳이 있겠고, 제주도에는 우박이 떨어지는 곳도 있겠으니, 시설물 관리와 안전사고에 각별히 유의하기 바랍니다.<br /><br /><strong>&lt; 강풍 및 해상, 너울 &gt;</strong><br />○ (강풍) 내일(7일)까지 전국 대부분 지역에 바람이 순간풍속 55km/h(15m/s)(산지 70km/h(20m/s)) 안팎으로 강하게 부는 곳이 있겠으니, 시설물 관리와 안전사고에 유의하기 바랍니다.<br /><br />○ (해상) 풍랑특보가 발표된 남해동부안쪽.중간먼바다와 부산.거제시동부앞바다는 내일(7일)까지, 제주도남동쪽먼바다와 남해동부바깥먼바다는 모레(8일)까지, 동해상은 당분간 바람이 30~60km/h(8~16m/s)로 매우 강하게 불고, 물결이 1.5~4.0m로 매우 높게 일겠으니, 항해나 조업하는 선박은 각별히 유의하기 바랍니다.<br /><br />- 또한, 내일부터 서해중부바깥먼바다와 서해남부바깥먼바다, 제주도남서쪽먼바다에도 차차 바람이 매우 강하게 불고, 물결이 매우 높게 일면서 풍랑특보가 발표될 가능성이 있겠으니, 앞으로 발표하는 기상정보를 참고하기 바랍니다.<br /><br />- 한편, 오늘(6일)과 내일은 서해남부해상과 남해상, 제주도해상, 동해남부해상을 중심으로 돌풍과 함께 천둥.번개가 치는 곳이 있겠으니, 해상 안전사고에 유의하기 바랍니다.<br /><br />○ (너울) 당분간 동해안에는 너울에 의한 높은 물결이 백사장으로 강하게 밀려오거나 갯바위나 방파제를 넘는 곳이 있겠으니, 해안가 접근을 자제하는 등 해안가 안전사고에 각별히 유의하기 바랍니다.<br /><br /><strong>&lt; 기온 및 하늘상태 &gt;</strong><br />○ (기온) 당분간 기온은 평년(최저 -7~3℃, 최고 4~11℃)보다 높겠습니다.<br /><br />- 내일(7일) 아침최저기온은 7~15℃, 낮최고기온은 9~19℃가 되겠습니다.<br />- 모레(8일) 아침최저기온은 5~15℃, 낮최고기온은 7~18℃가 되겠습니다. <br /><br />○ (하늘상태) 오늘(6일)부터 모레(8일) 사이 전국이 대체로 흐리겠습니다.<br /><br /><strong>&lt; 글피~그글피 전망 &gt;</strong><br />○ (하늘상태) 글피(9일)와 그글피(10일)는 전국이 대체로 흐리겠습니다.<br /><br />○ (강수) 글피(9일)와 그글피(10일)는 전국에 비(경기북동부와 강원내륙.산지, 충북북부, 남부지방 산지 비 또는 눈)가 내리겠으나, 그글피 오전(06~12시)부터 오후(12~18시) 사이 소강상태를 보이는 곳이 있겠습니다.<br /><br />○ (기온) 글피(9일) 아침최저기온은 3~12℃, 낮최고기온은 5~13℃가 되겠습니다. 그글피(10일) 아침최저기온은 1~8℃, 낮최고기온은 5~13℃가 되겠습니다.<br /><br /><strong>&lt; 유의 사항 &gt;</strong><br />○ (안개) 오늘(6일) 밤(18~24시)에 전북과 경북내륙에는 가시거리 1km 미만의 안개가 끼는 곳이 있겠습니다.<br /><br />- 특히, 해안에 위치한 교량과 내륙의 강이나 호수, 골짜기에 인접한 도로에서는 주변보다 안개가 더욱 짙게 끼는 곳이 있겠으니, 차량 운행 시 감속 운행하여 추돌사고 등의 피해가 발생하지 않도록 교통안전에 각별히 유의하기 바랍니다.<br /><br />○ (바다 안개) 오늘(6일) 서해상에는 바다 안개가 끼는 곳이 있겠고, 일부 섬 지역에는 가시거리 200m 미만의 짙은 안개가 끼는 곳이 있겠으니, 해상 안전사고에 각별히 유의하기 바라며, 해상교통 이용객은 사전에 운항정보를 확인하기 바랍니다.<br /><br /><strong>&lt; 기압계 현황 및 전망 &gt;</strong><br />○ 오늘(6일)은 남해상에 위치한 기압골의 영향을 받겠습니다.<br />○ 내일(7일)과 모레(8일)는 중국 상하이 부근에서 남해상을 지나는 저기압의 영향을 받다가, 모레 오전부터 차차 벗어나겠습니다.<br />○ 글피(9일)는 서해상에 위치한 기압골의 영향을 받겠습니다.<br />○ 그글피(10일)는 서해상에서 동쪽으로 이동하는 기압골의 영향을 받겠습니다.</p>
+										</div>
+									</div>
+								</div>
+								<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+							</div>
+							<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">발표 내용</span> <span>더보기</span></a>
+						</div>
+					</div>
+				</div>
+			
+			
+				<div class="tab-cont04"> 
+					<div class="tab-fild">
+						
+	
+						<div class="right-flid no-img">
+							<p class="txt">
+								<span><strong>발표시각 </strong>: 2026년 12월 6일(일) 18:10
+									
+										<br /><strong class="txt-subtitle">"(중기 전망) 11일 오전, 14일 강원영동 비 또는 눈 가능성"</strong>
+									
+								</span>
+							</p>
+							<div class="cmp-weather-cmt-txt-box">
+								<div class="cmp-weather-cmt-txt-box-inner" tabindex="0">
+									<div class="inner-content">
+										<div class="paragraph"><p>※ 12월 11일부터 12월 16일까지의 전망입니다.</p></div>
+										<div class="paragraph">
+											<p class="tit"><strong>&lt; 중점 사항 &gt;</strong> <br />○ 11일(금) 오전과 14일(월) 강원영동에 비 또는 눈이 내릴 가능성이 있겠습니다.<br />○ 14일(월)부터 기온이 낮아져 전국 대부분 지역에서 아침 기온이 영하권으로 내려가겠습니다.<br /><br /><strong>&lt; 예상 기압계 및 날씨 흐름 &gt;</strong><br />○ 11일(금)~13일(일)<br />- 중국 북동지방에 위치한 고기압의 가장자리에서 동풍이 불면서 강원영동에는 11일(금) 오전에 비 또는 눈이 내릴 가능성이 있겠고, 그 밖의 전국 대부분 지역은 대체로 흐리겠습니다.<br /><br />○ 14일(월)~15일(화)<br />- 대륙고기압이 확장하면서 북서쪽에서 건조한 공기가 남하하여 전국 대부분 지역이 대체로 맑겠고, 찬 공기의 영향으로 전국 대부분 지역에서 아침 기온이 영하권으로 내려가겠습니다.<br /><br />- 한편, 14일(월) 강원영동은 대륙고기압의 가장자리에서 불어오는 동풍의 영향으로 한때 비 또는 눈이 내릴 가능성이 있겠습니다.<br /><br />○ 16일(수)<br />- 중국 산둥반도에서 동쪽으로 이동하는 기압골의 영향으로 전국이 대체로 흐리겠습니다.<br /><br />- 전국 대부분 지역에서 아침 기온이 영하권으로 내려가겠습니다.<br /><br /><strong>&lt; 관심현상 추적 &gt;</strong><br />○ 11일(금) 동풍 강수<br />- (현재 판단) 중국 북동지방에 위치한 고기압의 가장자리에서 불어오는 동풍의 영향으로 강원영동은 11일(금) 오전에 비 또는 눈이 내릴 가능성이 있습니다.<br /><br />- (달라질 수 있는 점) 중국 북동지방의 고기압이 느리게 이동하여 예상보다 오래 머물면 강원영동의 강수 지속시간이 더 길어지고, 강수 지역이 경북동해안으로 확대될 가능성이 있습니다.<br /><br />- (직전 발표와 달라진 점) 동풍의 지속시간이 짧아져, 12일(토) 강원영동의 강수 가능성이 직전 발표의 ‘보통’에서 ‘조금’으로 낮아졌습니다.<br /><br />- (앞으로 확인할 사항) 강원영동의 강수형태 변동 가능성과 강수 지속시간을 판단하기 위해 대기 하층 찬 공기 유입 강도와 중국 북동지방 고기압의 가장자리에서 유입되는 동풍의 강도 및 지속 여부를 중점적으로 확인하고 있습니다.</p>
+										</div>
+									</div>
+								</div>
+								<a href="#" class="cmp-weather-cmt-txt-box-close anim">작게보기</a>
+							</div>
+							<a href="#" class="cmp-weather-cmt-more" data-event="on-more-click" style=""><span class="sr-only">발표 내용</span> <span>더보기</span></a>
+						</div>
+					</div>
+				</div>
+			
+		</div>
+	
+	
+	
+</div>
+
