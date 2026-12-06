@@ -44,7 +44,14 @@ function dataUpdApply(u) {
   let n = 0;
   Object.entries(u.patches || {}).forEach(([t, list]) => {
     const tab = T[t]; if (!tab || !Array.isArray(list)) return;
-    list.forEach(p => tab.forEach(row => { if (_dmatch(row, p.match)) { Object.assign(row, p.set || {}); n++; } }));
+    list.forEach(p => tab.forEach(row => {
+      if (!_dmatch(row, p.match)) return;
+      const set = p.set || {};
+      // 모양은 둘 중 하나 — 다각형을 받으면 원을, 원을 받으면 다각형을 걷는다(공역이 원 ↔ 다각형으로 바뀐 판)
+      if (set.poly && row.circle) delete row.circle;
+      if (set.circle && row.poly) delete row.poly;
+      Object.assign(row, set); n++;
+    }));
   });
   Object.entries(u.add || {}).forEach(([t, list]) => {
     const tab = T[t]; if (!tab || !Array.isArray(list)) return;

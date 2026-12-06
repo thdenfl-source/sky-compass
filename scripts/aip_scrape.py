@@ -216,9 +216,17 @@ def _grid(rows):
     return out
 
 
+# 개정 표시 — 지운 글(class 에 AmdtDeleted)은 옛 값이다. 읽지 않는다(새 값과 겹쳐 좌표 · 높이가 둘씩 된다).
+DEL_RE = re.compile(r"<(p|td|tr|span|div|li)\b[^>]*\bclass=\"[^\"]*AmdtDeleted[^\"]*\"[^>]*>.*?</\1>", re.S | re.I)
+
+
+def strip_deleted(html):
+    return DEL_RE.sub(" ", html or "")
+
+
 def blocks(html):
     p = _Blocks()
-    p.feed(html)
+    p.feed(strip_deleted(html))
     p.close()
     return p.blocks
 
@@ -561,7 +569,7 @@ def parse_ad(html, icao):
         for p in vrp:
             p.setdefault("unit", unit)
             p.setdefault("freq", f)
-    return {"icao": icao, "ad22": ad22, "rwys": rwys, "freq": freq, "vrp": vrp}
+    return {"icao": icao, "ad22": ad22, "rwys": rwys, "freq": freq, "vrp": vrp, "ctr": parse_ad217(sec.get(17, []))}
 
 
 # ── ENR 1.2 — P73 VFR 항로 · 한강 회랑 · 수색 ────────────────────────
@@ -665,9 +673,172 @@ def parse_enr55(html):
 
 
 # ── 묶기 ──────────────────────────────────────────────────────────────
-def build(eff, nxt, ads, enr12, enr55, now):
-    patches = {"AIRFIELD_INFO": [], "RUNWAYS": [], "VFR_POINTS": []}
-    add = {"VFR_POINTS": []}
+# ── ENR 5.1 — 금지(P) · 제한(R) · 위험(D) 구역 ────────────────────────────
+# 'RK R75 CAPITAL' 머리 줄 → 좌표 줄들('… - to the beginning' 또는 'A circle radius 5NM centered on …') →
+# 높이 줄('10 000 AMSL / SFC'). 호(arc) · 국경선을 따르는 곳은 모양을 풀지 않고 높이만 넘긴다(앱 내장 모양을 지킨다).
+ENR51_HEAD = re.compile(r"^RK\s*([PRD])\s*(\d+[A-Z]?)\b\s*(.*)$")
+ALT_LINE_RE = re.compile(r"^(FL\s*\d+|UNL|\d[\d ,]*\s*(?:ft)?\s*(?:AMSL|AGL|MSL)?)\s*/\s*"
+                         r"(GND|SFC|MSL|FL\s*\d+|\d[\d ,]*\s*(?:ft)?\s*(?:AMSL|AGL|MSL)?)\s*$", re.I)
+ENR51_GRP = {"P": ("PA_P", "금지구역(P)"), "R": ("RA_R", "제한구역(R)"), "D": ("DA_D", "위험구역(D)")}
+
+
+def _text_lines(html):
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", strip_deleted(html), flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", "\n", t)
+    for a, b in (("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&#160;", " ")):
+        t = t.replace(a, b)
+    out = []
+    for ln in (re.sub(r"\s+", " ", x).strip() for x in t.split("\n")):
+        if not ln:
+            continue
+        if out and out[-1] == "FL" and re.match(r"^\d", ln):        # 'FL' · '400/GND' 이 갈라져 온다
+            out[-1] = "FL " + ln
+        else:
+            out.append(ln)
+    return out
+
+
+def _alt_norm(t):
+    """'10 000 AMSL / SFC' → '10 000 ft AMSL/SFC' (앱 aspcAltRange 가 읽는 꼴)"""
+    def one(x):
+        x = re.sub(r"\s+", " ", x.strip())
+        x = re.sub(r"^FL\s*(\d+)$", r"FL \1", x, flags=re.I)
+        x = re.sub(r"^(\d[\d ,]*?)\s*(AMSL|AGL|MSL)$", r"\1 ft \2", x, flags=re.I)
+        x = re.sub(r"^(\d[\d ,]*?)$", r"\1 ft", x)
+        return x
+    hi, lo = t.split("/", 1)
+    return one(hi) + "/" + one(lo)
+
+
+def parse_enr51(html):
+    """→ [{id, grp, name, alt, poly | circle | (모양 없음)}]"""
+    L = _text_lines(html)
+    heads = [i for i, ln in enumerate(L) if ENR51_HEAD.match(ln)]
+    out, seen = [], set()
+    for k, i in enumerate(heads):
+        typ, num, name = ENR51_HEAD.match(L[i]).groups()
+        end = heads[k + 1] if k + 1 < len(heads) else min(len(L), i + 40)
+        if not name.strip():
+            continue                                   # 'RK R75' 만 있는 머리 — 바로 뒤에 이름 붙은 줄이 온다
+        pre, grp = ENR51_GRP[typ]
+        aid = pre + num
+        if aid in seen:
+            continue
+        geo, alt = [], None
+        for ln in L[i + 1:end]:
+            if ALT_LINE_RE.match(ln):
+                alt = _alt_norm(ln)
+                break
+            geo.append(ln)
+        if alt is None:
+            continue
+        g = " ".join(geo)
+        nm = " ".join(w if (w.isupper() and len(w) <= 3) else w.title() for w in name.split())    # KCG · ROK 는 그대로
+        a = {"id": aid, "grp": grp, "name": f"{typ}{num} {nm}", "alt": alt}
+        cs = coords(g)
+        if re.search(r"circle", g, re.I) and cs:
+            r = re.search(r"radius\s*(?:of\s*)?(\d+(?:\.\d+)?)\s*NM|(\d+(?:\.\d+)?)\s*NM\s*radius", g, re.I)
+            if r and len(cs) == 1:
+                a["circle"] = {"c": cs[0], "r": float(r.group(1) or r.group(2))}
+        elif not re.search(r"\barc\b|along|border|line|coast|excluding|except", g, re.I) and len(cs) >= 3:
+            if cs[0] == cs[-1]:
+                cs = cs[:-1]
+            a["poly"] = cs
+        seen.add(aid)
+        out.append(a)
+    return out
+
+
+def enr51_deleted(html):
+    """이번 판에서 지운 구역 id — 지운 글(AmdtDeleted) 안의 머리 줄에만 있고 남은 글에는 없는 것"""
+    gone = set()
+    for m in DEL_RE.finditer(html or ""):
+        for ln in _text_lines(re.sub(r"\bAmdtDeleted\w*", "", m.group(0))):
+            h = ENR51_HEAD.match(ln)
+            if h and h.group(3).strip():
+                gone.add(ENR51_GRP[h.group(1)][0] + h.group(2))
+    return gone - {a["id"] for a in parse_enr51(html)}
+
+
+def airspace_upd(enr51, gone, ctr_ad, ctr_mil):
+    """→ (patches, add, remove) — AIRSPACE_DB 용. 모양(poly · circle)을 넣으면 앱이 다른 쪽 모양을 걷는다(13-dataupd)."""
+    patches, add = [], []
+    for a in enr51:
+        set_ = {"alt": a["alt"]}
+        for g in ("poly", "circle"):
+            if g in a:
+                set_[g] = a[g]
+        patches.append({"match": {"id": a["id"]}, "set": set_})
+        if "poly" in a or "circle" in a:
+            add.append({k: v for k, v in a.items()})
+    for icao, alt in ctr_ad.items():
+        if icao in CTR_IDS and alt:
+            patches.append({"match": {"id": CTR_IDS[icao]}, "set": {"alt": alt}})
+    for a in ctr_mil:
+        patches.append({"match": {"id": a["id"]}, "set": {"alt": a["alt"], "circle": a["circle"]}})
+        add.append(dict(a))
+    return patches, add, [{"id": i} for i in sorted(gone)]
+
+
+# ── 관제권(CTR) — AD 2.17(민간 비행장) · ENR 2.1 1.5.1(군 비행장) ─────────────
+# 앱의 관제권 id. 비행장마다 반경 5NM 원(+ 확장 구역) — 높이 · 등급만 고쳐 넣는다(확장 구역 모양은 앱 내장).
+CTR_IDS = {"RKSI": "CZ_인천_5", "RKSS": "CZ_김포_5", "RKSM": "CZ_서울_5", "RKJK": "CZ_군산_5", "RKNW": "CZ_원주_5",
+           "RKJY": "CZ_여수_5", "RKJB": "CZ_무안_5", "RKJJ": "CZ_광주_5", "RKPU": "CZ_울산_5", "RKNY": "CZ_양양_5",
+           "RKPC": "CZ_제주_5", "RKPD": "CZ_정석_5", "RKPK": "CZ_김해_5", "RKPS": "CZ_사천_5", "RKTU": "CZ_청주_5",
+           "RKTH": "CZ_포항_5", "RKTN": "CZ_대구_5", "RKTL": "CZ_울진_5"}
+MIL_CTR = {"OSAN": ("CZ_오산_5", "오산 (RKSO)"), "SUWON": ("CZ_수원_5", "수원 (RKSW)"), "ICHEON": ("CZ_이천_5", "이천"),
+           "PYEONGTAEK": ("CZ_평택_5", "평택"), "MOKPO": ("CZ_목포_5", "목포"), "JINHAE": ("CZ_진해_5", "진해"),
+           "NONSAN": ("CZ_논산_5", "논산"), "GANGNEUNG": ("CZ_강릉_5", "강릉 (RKNN)"), "HAEMI": ("CZ_해미_5", "해미(서산) (RKTP)"),
+           "JUNGWON": ("CZ_중원_5", "중원 (RKTI)"), "SEONGMU": ("CZ_성무_5", "성무"), "YECHEON": ("CZ_예천_5", "예천 (RKTY)")}
+VERT_RE = re.compile(r"(SFC|GND)\s*(?:to|-)\s*(\d[\d ,]*)\s*ft\s*(AGL|AMSL)", re.I)
+
+
+def _ctr_alt(vert, cls):
+    m = VERT_RE.search(vert or "")
+    if not m:
+        return None
+    v = int(re.sub(r"[ ,]", "", m.group(2)))
+    return f"SFC~{v:,}ft {m.group(3).upper()}" + (f" · {cls}" if cls else "")
+
+
+def parse_ad217(sec):
+    """AD 2.17 표 → {'alt': 'SFC~3,000ft AGL · B'} (풀지 못하면 빈 것)"""
+    txt = " ".join(" ".join(r) for r in _rows(sec)) + " " + " ".join(b[1] for b in sec if b[0] == "p")
+    txt = re.sub(r"(\d)\s+(?=\d{3}\b)", r"\1", txt)                 # '3 000' → '3000'
+    m = re.search(r"Vertical limits?\s*\*?\s*(.*?)(?:\d\s+)?Airspace classification\s*(?:Class\s*)?([A-G])\b", txt, re.I | re.S)
+    if not m:
+        return {}
+    a = _ctr_alt(m.group(1), m.group(2).upper())
+    return {"alt": a} if a else {}
+
+
+def parse_enr21_ctr(html):
+    """ENR 2.1 1.5.1 군 비행장 관제권 → [{id, grp, name, alt, circle}]"""
+    t = " ".join(_text_lines(html))
+    i = t.find("CONTROL ZONE(CTR) OF MILITARY BASE")
+    if i < 0:
+        return []
+    blk = t[i:i + 8000]
+    out = []
+    for m in re.finditer(r"\b([A-Z]+) CONTROL ZONE A circle (\d+(?:\.\d+)?) NM radius centered at (\S+N \S+E)(.*?)"
+                         r"(SFC|GND) - (\d[\d ]*) ft (AGL|AMSL) Class ([A-G])", blk):
+        key = m.group(1)
+        if key not in MIL_CTR:
+            continue
+        c = coords(m.group(3))
+        if not c:
+            continue
+        aid, nm = MIL_CTR[key]
+        v = int(m.group(6).replace(" ", ""))
+        out.append({"id": aid, "grp": "관제권", "name": f"{nm} {int(float(m.group(2)))}NM",
+                    "alt": f"SFC~{v:,}ft {m.group(7)} · {m.group(8)}", "circle": {"c": c[0], "r": float(m.group(2))}})
+    return out
+
+
+def build(eff, nxt, ads, enr12, enr55, now, aspc=None):
+    patches = {"AIRFIELD_INFO": [], "RUNWAYS": [], "VFR_POINTS": [], "AIRSPACE_DB": []}
+    add = {"VFR_POINTS": [], "AIRSPACE_DB": []}
+    remove = {}
     vrps = []
     for a in ads:
         icao = a["icao"]
@@ -690,12 +861,20 @@ def build(eff, nxt, ads, enr12, enr55, now):
                                       "set": {k: v for k, v in p.items()
                                               if k != "id" and not (k == "name" and v == p.get("ident"))}})
         add["VFR_POINTS"].append(p)
+    # 공역 — ENR 5.1 금지 · 제한 · 위험 구역, 관제권(AD 2.17 · ENR 2.1)
+    if aspc:
+        ctr_ad = {a["icao"]: (a.get("ctr") or {}).get("alt") for a in ads}
+        pa, ad, rm = airspace_upd(aspc.get("enr51") or [], aspc.get("gone") or set(), ctr_ad, aspc.get("mil") or [])
+        patches["AIRSPACE_DB"] = pa
+        add["AIRSPACE_DB"] = ad
+        if rm:
+            remove["AIRSPACE_DB"] = rm
     out = {
         "format": 1, "published": eff, "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "aim.koca.go.kr eAIP", "airac": {"eff": eff, "next": nxt},
         "note": "eAIP 자동 수집(scripts/aip_scrape.py) — 비행 전 AIP 최신판으로 확인하십시오.",
         "asOf": {}, "patches": {k: v for k, v in patches.items() if v},
-        "add": {k: v for k, v in add.items() if v}, "remove": {}, "replace": {},
+        "add": {k: v for k, v in add.items() if v}, "remove": remove, "replace": {},
     }
     if patches["AIRFIELD_INFO"]:
         out["asOf"]["airfield-info"] = eff
@@ -703,6 +882,8 @@ def build(eff, nxt, ads, enr12, enr55, now):
         out["asOf"]["runways"] = eff
     if vrps:
         out["asOf"]["vfr-points"] = eff
+    if aspc and aspc.get("enr51"):
+        out["asOf"]["airspace"] = eff
     if enr55:
         out["replace"]["UA_AREAS"] = enr55
         out["asOf"]["ua-areas"] = eff
@@ -740,7 +921,23 @@ def scrape(cli, today, prev=None):
         status["enr55"] = f"ok {len(enr55)}"
     except Exception as e:  # noqa: BLE001
         enr55, status["enr55"] = [], f"fail {type(e).__name__}"
-    out = build(eff, nxt, ads, enr12, enr55, dt.datetime.now(dt.timezone.utc))
+    aspc = {}
+    try:
+        h51 = cli.get(f"{base}/KR-ENR-5.1-en-GB.html")
+        aspc["enr51"], aspc["gone"] = parse_enr51(h51), enr51_deleted(h51)
+        status["enr51"] = f"ok {len(aspc['enr51'])}" + (f" (지움 {len(aspc['gone'])})" if aspc["gone"] else "")
+        if len(aspc["enr51"]) < 30:                     # 표를 못 읽은 판 — 지우기 · 고치기를 하지 않는다
+            aspc, status["enr51"] = {}, status["enr51"] + " — 적어서 쓰지 않음"
+    except Exception as e:  # noqa: BLE001
+        status["enr51"] = f"fail {type(e).__name__}"
+    try:
+        mil = parse_enr21_ctr(cli.get(f"{base}/KR-ENR-2.1-en-GB.html"))
+        if aspc:
+            aspc["mil"] = mil
+        status["enr21"] = f"ok {len(mil)}"
+    except Exception as e:  # noqa: BLE001
+        status["enr21"] = f"fail {type(e).__name__}"
+    out = build(eff, nxt, ads, enr12, enr55, dt.datetime.now(dt.timezone.utc), aspc)
     status["requests"] = cli.n
     out["status"] = status
     return out, eff

@@ -264,5 +264,25 @@ export async function run(page, t) {
     return ok;
   });
   t.ok(boot, '받아 둔 것이 쓸 만한지 따진다(판 날짜 · 비행장 갱신이 있어야)');
+
+  // 공역 갱신(ENR 5.1) — 원 ↔ 다각형이 바뀌면 옛 모양을 걷고, 지운 구역은 빼고, 새 구역은 더한다
+  const asp = await page.evaluate(() => {
+    const keep = JSON.parse(JSON.stringify(AIRSPACE_DB));
+    AIRSPACE_DB.push({ id: 'RA_T1', grp: '제한구역(R)', name: 'T1', alt: '1 000 ft/GND', circle: { c: [36, 127], r: 1 } },
+                     { id: 'RA_T2', grp: '제한구역(R)', name: 'T2', alt: '1 000 ft/GND', poly: [[36, 127], [36, 127.1], [36.1, 127.1]] });
+    const n = dataUpdApply({ format: 1, patches: { AIRSPACE_DB: [
+        { match: { id: 'RA_T1' }, set: { alt: 'FL 150/GND', poly: [[36, 127], [36, 127.2], [36.2, 127.2]] } },
+        { match: { id: 'RA_T2' }, set: { circle: { c: [36, 127], r: 2 } } }] },
+      add: { AIRSPACE_DB: [{ id: 'DA_T3', grp: '위험구역(D)', name: 'T3', alt: 'UNL/SFC', circle: { c: [36, 128], r: 1 } }] },
+      remove: { AIRSPACE_DB: [{ id: 'RA_T2' }] } });
+    const t1 = AIRSPACE_DB.find(a => a.id === 'RA_T1'), t2 = AIRSPACE_DB.find(a => a.id === 'RA_T2'), t3 = AIRSPACE_DB.find(a => a.id === 'DA_T3');
+    const out = { n, t1: [!!t1.poly, !!t1.circle, t1.alt], t2: !!t2, t3: !!t3,
+                  r80: AIRSPACE_DB.some(a => a.id === 'RA_R80'), d72: AIRSPACE_DB.some(a => a.id === 'DA_D72'), gk: AIRSPACE_DB.some(a => a.id === 'CZ_강릉_5') };
+    AIRSPACE_DB.splice(0, AIRSPACE_DB.length, ...keep);
+    return out;
+  });
+  t.ok(asp.t1[0] && !asp.t1[1] && asp.t1[2] === 'FL 150/GND', '공역 갱신 — 원이 다각형으로 바뀌면 원을 걷는다');
+  t.ok(!asp.t2 && asp.t3, '공역 갱신 — 지운 구역은 빼고 새 구역은 더한다');
+  t.ok(!asp.r80 && asp.d72 && asp.gk, '내장 공역 — AIRAC 2026-11-25 대조(R80 지움 · D72 · 강릉 관제권)');
   t.eq(page.errors.length, 0, `페이지 오류 없음 ${page.errors.join(' / ')}`);
 }

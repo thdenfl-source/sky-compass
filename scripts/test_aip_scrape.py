@@ -170,6 +170,45 @@ class Enroute(unittest.TestCase):
         self.assertIn("Paragliding", ua["UA-44"]["note"])
         self.assertAlmostEqual(ua["UA-42"]["circle"]["r"], 50 / 1852, places=4)    # 50 m
 
+    # ── 공역 — ENR 5.1 · 관제권 ─────────────────────────────────────
+    def test_enr51(self):
+        h = page("KR-ENR-5.1-en-GB.html")
+        ar = {a["id"]: a for a in A.parse_enr51(h)}
+        self.assertGreater(len(ar), 100)
+        self.assertEqual(ar["RA_R1"]["alt"], "6 000 ft/GND")
+        self.assertEqual(ar["RA_R1"]["poly"][0], [37.520556, 127.470361])
+        self.assertEqual(ar["RA_R75"]["alt"], "10 000 ft AMSL/SFC")
+        self.assertEqual(ar["DA_D1"]["circle"], {"c": [35.324722, 129.301944], "r": 2.0})
+        self.assertEqual(ar["RA_R105"]["alt"], "FL 400/GND")                 # 'FL' · '400/GND' 이 갈라져 와도
+        self.assertEqual(len(ar["RA_R97B"]["poly"]), 8)                        # 지운 옛 좌표(AmdtDeleted)는 읽지 않는다
+        self.assertEqual(ar["RA_R97B"]["alt"], "UNL/SFC")
+        self.assertNotIn("poly", ar["PA_P518W"])                               # 휴전선을 따르는 곳은 모양을 풀지 않는다
+        self.assertEqual(ar["DA_D142B"]["name"], "D142B Pohang KCG B")
+        gone = A.enr51_deleted(h)
+        self.assertIn("RA_R80", gone)                                          # 이번 판에서 지운 구역
+        self.assertIn("RA_R72", gone)                                          # R72 → D72 로 바뀜
+        self.assertIn("DA_D72", ar)
+        self.assertNotIn("RA_R1", gone)
+
+    def test_ctr(self):
+        mil = {a["id"]: a for a in A.parse_enr21_ctr(page("KR-ENR-2.1-en-GB.html"))}
+        self.assertEqual(len(mil), 12)
+        self.assertEqual(mil["CZ_오산_5"]["alt"], "SFC~2,200ft AGL · D")
+        self.assertEqual(mil["CZ_강릉_5"]["circle"], {"c": [37.753889, 128.945], "r": 5.0})
+        for icao, alt in (("RKSS", "SFC~3,000ft AGL · B"), ("RKTU", "SFC~5,000ft AGL · C"), ("RKPC", "SFC~3,000ft AGL · B")):
+            sec = A.ad_sections(A.blocks(page(f"KR-AD-2.{icao}-en-GB.html")), icao)
+            self.assertEqual(A.parse_ad217(sec.get(17, [])), {"alt": alt}, icao)
+
+    def test_airspace_upd(self):
+        enr = [{"id": "RA_R1", "grp": "제한구역(R)", "name": "R1 Yongmun", "alt": "6 000 ft/GND", "poly": [[1, 2], [3, 4], [5, 6]]},
+               {"id": "PA_P518", "grp": "금지구역(P)", "name": "P518", "alt": "UNL/GND"}]
+        pa, ad, rm = A.airspace_upd(enr, {"RA_R80"}, {"RKSS": "SFC~3,000ft AGL · B", "RKXX": None}, [])
+        self.assertEqual(pa[0], {"match": {"id": "RA_R1"}, "set": {"alt": "6 000 ft/GND", "poly": [[1, 2], [3, 4], [5, 6]]}})
+        self.assertEqual(pa[1]["set"], {"alt": "UNL/GND"})                    # 모양을 못 푼 곳은 높이만
+        self.assertEqual(pa[2], {"match": {"id": "CZ_김포_5"}, "set": {"alt": "SFC~3,000ft AGL · B"}})
+        self.assertEqual([a["id"] for a in ad], ["RA_R1"])                     # 모양 없는 것은 더하지 않는다
+        self.assertEqual(rm, [{"id": "RA_R80"}])
+
 
 class Whole(unittest.TestCase):
     def test_scrape(self):
@@ -180,7 +219,7 @@ class Whole(unittest.TestCase):
         self.assertEqual(out["published"], "2026-11-25")
         self.assertEqual(out["airac"], {"eff": "2026-11-25", "next": "2026-12-23"})
         self.assertEqual(out["status"]["ad"], "ok 4/4")
-        self.assertEqual(len(log), 8)                          # 목록 · 목차 · AD 4 · ENR 2
+        self.assertEqual(len(log), 10)                         # 목록 · 목차 · AD 4 · ENR 1.2 · 5.5 · 5.1 · 2.1
         self.assertTrue(all("/2026-11-25-AIRAC/" in u for u in log[1:]))
         codes = [p["match"]["code"] for p in out["patches"]["AIRFIELD_INFO"]]
         self.assertEqual(codes, ["NY", "PC", "SS", "TU"])
@@ -190,6 +229,12 @@ class Whole(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertIn("CP-1", ids)
         self.assertIn("RKNY-E", ids)
+        self.assertEqual(out["asOf"]["airspace"], "2026-11-25")
+        self.assertIn({"id": "RA_R80"}, out["remove"]["AIRSPACE_DB"])
+        sets = {p["match"]["id"]: p["set"] for p in out["patches"]["AIRSPACE_DB"]}
+        self.assertEqual(sets["CZ_김포_5"], {"alt": "SFC~3,000ft AGL · B"})
+        self.assertEqual(sets["CZ_오산_5"]["alt"], "SFC~2,200ft AGL · D")
+        self.assertTrue(out["status"]["enr51"].startswith("ok ") and "지움" in out["status"]["enr51"])
         json.dumps(out, ensure_ascii=False)                    # JSON 으로 나간다
 
     def test_skip_same_airac(self):

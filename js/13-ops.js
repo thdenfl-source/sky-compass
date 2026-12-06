@@ -722,7 +722,7 @@ const DATA_SETS = [
   { name: '활주로 좌표', file: 'runways', asOf: '2025-09', src: 'OurAirports · 태안 비행절차(2025-09-01)', ym: '2025-09' },
   { name: 'VFR 보고지점 · 회랑', file: 'vfr-points', asOf: '2026-11', src: 'AIP AD 2 · ENR 1.2 (AIRAC 2026-11-25)' },
   { name: '초경량비행장치 비행구역(UA)', file: 'ua-areas', asOf: '2026-11', src: 'AIP ENR 5.5 (AIRAC 2026-11-25)' },
-  { name: '공역(TMA·관제권·제한구역 등)', file: 'airspace', asOf: '기준일 미상', src: 'AIP ENR 2.1/2.2' },
+  { name: '공역(TMA·관제권·제한구역 등)', file: 'airspace', asOf: '2026-11-25 (금지·제한·위험 · 관제권) · TMA·CTA 는 대조 전', src: 'AIP ENR 5.1 · AD 2.17 · ENR 2.1', ym: '2026-11' },
   { name: '항로 · VOR · 픽스', file: 'enr-routes', asOf: '기준일 미상', src: 'AIP ENR 3 · 4' },
   { name: 'NDB', file: 'ndbs', asOf: '기준일 미상', src: 'AIP ENR 4.1' },
   { name: '장애물 · 헬기장', file: 'osm', asOf: '받은 날 기준(30일마다 새로)', src: 'OpenStreetMap', live: true },
