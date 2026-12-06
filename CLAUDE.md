@@ -10,7 +10,7 @@
 - Map 쪽 규칙(브랜치 `claude/keen-darwin-9c4ek`, 캐시 `navaid-app-`, 중계 순서, 설치 ID `/Map/` 등)은 Map 저장소의 `CLAUDE.md`를 따른다.
 - 사용자에게 알릴 때는 두 PR 링크를 함께 준다.
 
-### 작업 단위 완료 시 Push + PR 생성
+### 작업 단위 완료 시 Push + PR 생성 + 머지
 **하나의 작업 단위(기능/수정 요청)가 끝났을 때** 아래 순서를 실행한다.
 
 1. 변경 파일을 `git add` → `git commit`(의미 있는 단위로 커밋)
@@ -20,9 +20,12 @@
    - **APK는 사용자가 달라고 할 때만 건넨다.** 따로 말하지 않으면 PR을 만들어도 APK 파일이나 링크를 챙기지 않는다.
      - 요청하면 받아(`gh api …/actions/artifacts/{id}/zip`) 풀어서 `SkyCompass.apk`를 파일로 건넨다. 받을 수 없으면(내려받는 주소가 막힘) 그 Artifacts 링크를 준다.
    - APK를 Release · 공개 주소 · 앱 안 받기 단추로 **배포하지 않는다**(사용자가 원하지 않는다).
-4. **PR 머지는 사용자가 직접 GitHub에서 한다. Claude는 절대 머지하지 않는다.**
-   - 사용자가 GitHub에서 머지하면 Actions가 정상 트리거되고 GitHub Pages에 배포된다.
-   - Claude가 API로 머지하면 Actions가 트리거되지 않아 사이트에 반영되지 않는다.
+4. **PR 머지는 Claude가 묻지 않고 한다**(2026-12-06 사용자가 맡겼다).
+   - 머지 조건: 로컬 시험 통과 + 그 PR의 '테스트' 검사(Actions) 성공. 실패하면 머지하지 않고 고친다.
+   - 짝 PR(sky-compass · Map)은 둘 다 검사가 통과한 뒤 함께 머지한다.
+   - 머지: `gh api -X PUT repos/thdenfl-source/sky-compass/pulls/{번호}/merge -f merge_method=merge`
+   - 머지한 뒤 main 에 'pages build and deployment' · '테스트'(push) 실행이 생겼는지 확인한다
+     (`gh api "repos/thdenfl-source/sky-compass/actions/runs?branch=main&per_page=5"`). 생기지 않으면 사용자에게 알린다.
 
 #### PR 분할 기준(남발 방지)
 - **한 작업 요청 = 1 PR**을 원칙으로 한다.
