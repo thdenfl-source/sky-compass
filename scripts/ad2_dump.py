@@ -7,7 +7,19 @@ import aip_scrape as A
 out = sys.argv[1]
 os.makedirs(out, exist_ok=True)
 cli = A.Client(pause=1.5)
-eff, nxt = A.pick_airac(cli.get(f"{A.ROOT}/history-en-GB.html"), dt.date.today())
+import time
+_get0 = cli.get
+def _get(path, tries=6):
+    for k in range(tries):
+        try:
+            return _get0(path)
+        except Exception as e:  # noqa: BLE001
+            print(f"retry {k} {path} {e!r}", flush=True)
+            cli.base = None
+            time.sleep(30)
+    raise RuntimeError("give up " + path)
+cli.get = _get
+eff, nxt = A.pick_airac(cli.get(f"{A.ROOT}/history-en-GB.html", tries=20), dt.date.today())
 base = f"{A.ROOT}/{eff}-AIRAC/html/eAIP"
 ads = A.menu_aerodromes(cli.get(f"{base}/KR-menu-en-GB.html"))
 log = [f"eff {eff} next {nxt} ads {' '.join(ads)}"]
