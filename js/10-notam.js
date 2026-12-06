@@ -55,7 +55,8 @@ function _notamTick(now) {
   now = now || Date.now();
   if (!_notamActive || _notamSrc !== 'relay' || !_notamData) { _notamTimer(false); return; }
   if (document.getElementById('notam-btn')?.classList.contains('loading')) return;
-  if (now - _notamFetchedAt >= NOTAM_REFETCH_MS && navigator.onLine !== false) { loadNotamRelay({ quiet: true }); return; }
+  // 조용히 받는 동안은 단추에 '받는 중'이 없어 — 시작 시각을 먼저 적어 두 번 받지 않게(끝나면 다시 적는다)
+  if (now - _notamFetchedAt >= NOTAM_REFETCH_MS && navigator.onLine !== false) { _notamFetchedAt = now; loadNotamRelay({ quiet: true }); return; }
   if (now - _notamDrawnAt >= NOTAM_REDRAW_MS) _notamRefresh(now);
 }
 // 지금 시각으로 다시 센다 — 상태(발효/예정/끝남)가 바뀐 것이 있으면 다시 그리고, 아니면 팝업 글과 창만 고친다

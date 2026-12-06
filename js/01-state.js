@@ -15,9 +15,20 @@
 //                _swallowSummary()     메시지별 발생 횟수(반복되는 것이 진짜 문제)
 const _SWALLOW_LOG = [];
 let _DEBUG = false;
+// 묶음(js/app.bundle.js)의 줄 → 원본 '파일:줄' — scripts/bundle.mjs 가 묶음 맨 위에 둔 APP_BUNDLE_MAP 으로.
+// 묶지 않고 띄웠으면(파일마다 <script>) 그대로 둔다.
+function appSrcAt(s) {
+  s = String(s || '');
+  if (typeof APP_BUNDLE_MAP === 'undefined' || !Array.isArray(APP_BUNDLE_MAP) || !/app\.bundle\.js:\d/.test(s)) return s;
+  return s.replace(/(?:[^\s()'"]*\/)?app\.bundle\.js:(\d+)/g, (m, n) => {
+    n = +n; let hit = null;
+    for (const r of APP_BUNDLE_MAP) { if (r[0] <= n) hit = r; else break; }
+    return hit ? `${hit[1]}:${n - hit[0] + 1}` : m;
+  });
+}
 function _swallow(e) {
   try {
-    const at = (((e && e.stack) || '').split('\n')[1] || '').trim();
+    const at = appSrcAt((((e && e.stack) || '').split('\n')[1] || '').trim());
     _SWALLOW_LOG.push({ t: Date.now(), msg: (e && e.message) || String(e), at });
     if (_SWALLOW_LOG.length > 200) _SWALLOW_LOG.shift();
     if (_DEBUG) console.debug('[무시된 예외]', (e && e.message) || e, at);
@@ -33,13 +44,13 @@ function appHidden() { try { return document.visibilityState === 'hidden'; } cat
 try {
   window.addEventListener('error', (ev) => {
     if (!ev || !ev.message) return;       // 그림·스크립트 못 받음(자원 오류)은 뺀다
-    const where = ev.filename ? `${String(ev.filename).split('/').pop()}:${ev.lineno || 0}` : '';
+    const where = ev.filename ? appSrcAt(`${String(ev.filename).split('/').pop()}:${ev.lineno || 0}`) : '';
     _SWALLOW_LOG.push({ t: Date.now(), msg: String(ev.message).replace(/^Uncaught\s+/, '').replace(/^Error:\s*/, ''), at: where, kind: 'uncaught' });
     if (_SWALLOW_LOG.length > 200) _SWALLOW_LOG.shift();
   });
   window.addEventListener('unhandledrejection', (ev) => {
     const r = ev && ev.reason;
-    const at = (((r && r.stack) || '').split('\n')[1] || '').trim();
+    const at = appSrcAt((((r && r.stack) || '').split('\n')[1] || '').trim());
     _SWALLOW_LOG.push({ t: Date.now(), msg: (r && r.message) || String(r), at, kind: 'promise' });
     if (_SWALLOW_LOG.length > 200) _SWALLOW_LOG.shift();
   });
@@ -65,7 +76,7 @@ function appErr(area, e) {
     if (_appErrBusy || (e && typeof e === 'object' && e._appErr)) return;
     _appErrBusy = true;
     try { if (e && typeof e === 'object') e._appErr = 1; } catch (_) { /* 얼린 객체 */ }
-    const msg = String((e && e.message) || e || '?').slice(0, 300), at = (((e && e.stack) || '').split('\n')[1] || '').trim().slice(0, 200);
+    const msg = String((e && e.message) || e || '?').slice(0, 300), at = appSrcAt((((e && e.stack) || '').split('\n')[1] || '').trim()).slice(0, 200);
     const net = _appErrNet(e), now = Date.now();
     area = String(area || '?');
     _SWALLOW_LOG.push({ t: now, msg, at, kind: net ? 'net' : 'data', area });

@@ -146,7 +146,7 @@ function _errDayOk() {
 }
 function errReport(kind, msg, at) {
   if (!errRepOn) return false;
-  const s = errScrub(msg, at), key = s.msg + '|' + s.at;
+  const s = errScrub(msg, appSrcAt(at)), key = s.msg + '|' + s.at;   // 묶음 줄 → 원본 파일:줄(01-state)
   if (_errSent.has(key)) return false;
   _errSent.add(key);
   _errQ.push(Object.assign({ kind }, s));
