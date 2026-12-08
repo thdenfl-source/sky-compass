@@ -154,12 +154,33 @@ async function _trkStop(opts) {
     _trkDownload(fname + '.gpx', _trkToGpx(_trkPts), 'application/gpx+xml');
   }
 }
+// ── GPX · KML 쓰기 한 벌 — 항적(여기) · 포인트 · 트랙(13-trackpoint) · 비행계획(13-logbook) · 폴더 공유(21-share) ──
+//   좌표는 소수 6자리(약 10cm) · 이름은 escHtml 로 막는다 · 고도(altM)가 있으면 <ele>
+function gpxDoc(body, meta) {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="GPS Navaid" xmlns="http://www.topografix.com/GPX/1/1">\n` +
+    (meta ? meta + '\n' : '') + body + `\n</gpx>`;
+}
+function gpxPt(tag, p, inner) {
+  const ele = p.altM != null && isFinite(p.altM) ? `<ele>${(+p.altM).toFixed(1)}</ele>` : '';
+  return `<${tag} lat="${(+p.lat).toFixed(6)}" lon="${(+p.lon).toFixed(6)}">${ele}${inner || ''}</${tag}>`;
+}
+// 경로 하나(rte) — 지점 이름은 ident
+function gpxRte(name, pts) {
+  return `<rte><name>${escHtml(name)}</name>\n` + pts.map(p => gpxPt('rtept', p, `<name>${escHtml(p.ident || '')}</name>`)).join('\n') + `\n</rte>`;
+}
+// 지점 하나(wpt) — ic 는 앱 기호(가민 기호가 있으면 <sym>) · desc 는 덧붙일 설명
+function gpxWpt(p, ic, desc) {
+  const gx = ic && typeof ptSymGarmin === 'function' ? ptSymGarmin(ic) : null;
+  return gpxPt('wpt', p, `<name>${escHtml(p.name)}</name>${desc || ''}${gx ? `<sym>${escHtml(gx)}</sym>` : ''}`);
+}
+function kmlDoc(name, body) {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document><name>${escHtml(name)}</name>\n${body}\n</Document></kml>`;
+}
 function _trkToGpx(trkPts = _trkPts) {
   // 끊긴 곳(앱이 화면 밖에 있던 동안)은 구간을 나눈다 — 다른 앱에서 직선으로 잇지 않게
-  const segs = _trkSegments(trkPts).map(seg => '<trkseg>\n' + seg.map(p =>
-    `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><ele>${p.altM.toFixed(1)}</ele><time>${new Date(p.t).toISOString()}</time></trkpt>`
-  ).join('\n') + '\n</trkseg>').join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightSimulator" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>Flight Track</name>\n${segs}\n</trk>\n</gpx>`;
+  const segs = _trkSegments(trkPts).map(seg => '<trkseg>\n' +
+    seg.map(p => gpxPt('trkpt', p, `<time>${new Date(p.t).toISOString()}</time>`)).join('\n') + '\n</trkseg>').join('\n');
+  return gpxDoc(`<trk><name>Flight Track</name>\n${segs}\n</trk>`);
 }
 
 // 시작 시 녹화 백업이 있으면 —
@@ -210,6 +231,35 @@ function _trkDownload(name, text, mime) {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+// 파일 보내기 — 기기가 받아 주면 공유 창, 아니면 내려받기(글 · Blob 모두). 'shared' · 'cancel' · 'download'
+//   GPX · 동기화 파일 · QR 그림 · 비행 기록부 PDF · 비행 요약 그림 · 팀 사진이 함께 쓴다. saved: 내려받았을 때 알릴 말
+async function shareFile(name, data, mime, title, saved) {
+  mime = mime || 'application/gpx+xml';
+  try {
+    const f = new File([data], name, { type: mime });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      await navigator.share({ files: [f], title: title || name });
+      return 'shared';
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); }
+  _trkDownload(name, data, mime);
+  if (saved) uiToast(saved); else uiToast(`${name}을(를) 내려받았습니다 — 카톡 · 메일에 첨부해 보내세요`, '', 5000);
+  return 'download';
+}
+// 글 파일 하나 고르기(GPX · KML · JSON) — cb(글, 파일 이름)
+// iOS 파일앱은 accept 의 UTI 가 안 맞으면 GPX/KML 을 고를 수 없게 막는다 — 제한 없이 받고 읽는 쪽이 가린다
+function pickTextFile(cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.style.display = 'none';
+  document.body.appendChild(inp);
+  inp.onchange = () => {
+    const f = inp.files[0];
+    if (f) { const r = new FileReader(); r.onload = e => cb(String(e.target.result), f.name); r.readAsText(f); }
+    inp.remove();
+  };
+  inp.click();
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -526,29 +576,15 @@ function mapTuneNav(navId, freq, id) {
   try { if (typeof navAutoManual === 'function') navAutoManual(); if (typeof cduNavSync === 'function') cduNavSync(); } catch(e) { _swallow(e); }
   try { leafMap.closePopup(); } catch(e) { _swallow(e); }
 }
-// 클립보드 복사(비보안·구형 환경 폴백 포함) + 버튼 피드백
+// 좌표 복사(00-ui copyText) + 버튼 피드백
 function fixCopyCoord(el, name, lat, lon) {
   const txt = `${name} ${coordFmtCopy(lat, lon)}`;   // 고른 좌표 체계 · 다른 꼴 · 십진(02-math)
-  const done = ok => {
+  copyText(txt).then(ok => {
     if (!el) return;
     const orig = el.textContent;
     el.textContent = ok ? '✓ 복사됨' : '복사 실패';
     setTimeout(() => { try { el.textContent = orig; } catch(e) { _swallow(e); } }, 1200);
-  };
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(txt).then(() => done(true), () => done(false));
-      return;
-    }
-  } catch(e) { _swallow(e); }
-  try {   // 폴백: 임시 textarea + execCommand
-    const ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    done(ok);
-  } catch(e) { done(false); }
+  });
 }
 // 픽스를 비행계획 웨이포인트로 추가
 function fixAddToPlan(name, lat, lon) {

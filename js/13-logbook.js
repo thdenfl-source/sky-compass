@@ -11,18 +11,6 @@ function _lbHms(ms) {
   const s = Math.max(0, Math.round(ms / 1000));
   return `${_lbP2(Math.floor(s / 3600))}:${_lbP2(Math.floor(s % 3600 / 60))}:${_lbP2(s % 60)}`;
 }
-function _lbPickFile(cb) {
-  const inp = document.createElement('input');
-  inp.type = 'file';
-  inp.style.display = 'none';
-  document.body.appendChild(inp);
-  inp.onchange = () => {
-    const f = inp.files[0];
-    if (f) { const r = new FileReader(); r.onload = e => cb(String(e.target.result), f.name); r.readAsText(f); }
-    inp.remove();
-  };
-  inp.click();
-}
 
 // ──────────────────────────────────────────────────────────────────
 //  📂 비행계획 보관함 (PLAN → 📂 Plans)
@@ -200,12 +188,7 @@ function fplLibJson(plans) {
   return JSON.stringify({ type: 'navaid-fpl', v: 1, exported: new Date().toISOString(),
     plans: plans.map(p => ({ name: p.name, saved: p.saved, wps: p.wps })) }, null, 1);
 }
-function fplLibGpx(p) {
-  const x = s => escHtml(s);
-  const pts = p.wps.map(w => `  <rtept lat="${(+w.lat).toFixed(6)}" lon="${(+w.lon).toFixed(6)}"><name>${x(w.ident || '')}</name></rtept>`).join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="GPS Navaid" xmlns="http://www.topografix.com/GPX/1/1">\n` +
-    `<rte><name>${x(p.name)}</name>\n${pts}\n</rte>\n</gpx>`;
-}
+function fplLibGpx(p) { return gpxDoc(gpxRte(p.name, p.wps)); }
 function fplLibExport(id, fmt) {
   const lib = fplLib();
   const list = id == null ? lib : lib.filter(p => p.id === id);
@@ -252,7 +235,7 @@ function fplParseImport(text, fname) {
   return out;
 }
 function fplLibImport() {
-  _lbPickFile((text, fname) => {
+  pickTextFile((text, fname) => {
     const got = fplParseImport(text, fname);
     if (!got.length) { uiAlert('비행계획을 찾지 못했습니다.\nJSON(이 앱에서 내보낸 것) 또는 GPX(경로·지점)를 골라 주세요.'); return; }
     const lib = fplLib();
@@ -478,7 +461,7 @@ function flogParseGpx(text) {
   return pts;
 }
 function flogImport() {
-  _lbPickFile(async (text, fname) => {
+  pickTextFile(async (text, fname) => {
     const pts = flogParseGpx(text);
     if (pts.length < 2) { uiAlert('시각이 담긴 항적(GPX trkpt + time)을 찾지 못했습니다.'); return; }
     const f = flogMake(pts, String(fname || '').replace(/\.[^.]+$/, '') || undefined);

@@ -100,14 +100,7 @@ async function logbookPdfOpen() {
   const r = await logbookPdf(ym);
   if (!r) return;
   const name = `logbook_${ym || 'all'}.pdf`;
-  const blob = new Blob([r.pdf], { type: 'application/pdf' });
-  try {
-    const f = new File([blob], name, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return r; }
-  } catch (e) { if (e && e.name === 'AbortError') return r; _swallow(e); }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  uiToast(`${name} — ${r.rows}회 · ${r.pages}쪽`);
+  await shareFile(name, new Blob([r.pdf], { type: 'application/pdf' }), 'application/pdf', name, `${name} — ${r.rows}회 · ${r.pages}쪽`);
   return r;
 }
 
@@ -168,12 +161,9 @@ async function flightSummaryImage(s) {
 }
 async function flightSummaryShare(kind) {
   const s = _fsLast; if (!s) return;
-  if (kind === 'text') { try { if (navigator.share) { await navigator.share({ title: '비행 요약', text: flightSummaryText(s) }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(flightSummaryText(s)); uiToast('요약을 복사했습니다'); } catch (e) { uiAlert(flightSummaryText(s)); } return; }
+  if (kind === 'text') { await shareText(flightSummaryText(s), '비행 요약', '요약을 복사했습니다'); return; }
   const blob = await flightSummaryImage(s), name = `flight_${_lpYmd(s.off)}_${String(s.from).replace(/[^\w가-힣]/g, '')}.png`;
-  try { const f = new File([blob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: '비행 요약' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; _swallow(e); }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  uiToast('요약 그림을 저장했습니다');
+  await shareFile(name, blob, 'image/png', '비행 요약', '요약 그림을 저장했습니다');
 }
 // 비행 기록 하나로(목록의 '요약')
 async function flightSummaryFor(id) {

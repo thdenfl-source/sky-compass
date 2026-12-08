@@ -89,7 +89,7 @@ function perfOpen() {
     `<div class="ui-btns">${b(1)}${b(3)}${b(10)}</div>`);
 }
 function perfGo(m) { perfStart(m); uiSheetOpen('perf', '기기 성능 진단', `<div id="perf-prog" class="pf-prog"></div><div class="rm-note">재는 동안 다른 화면으로 가도 됩니다 — 끝나면 결과가 뜹니다.</div>`); _perfProgress(); }
-async function perfCopy() { const t = perfText(PERF.res); if (await _diagCopyText(t)) uiToast('진단 결과를 복사했습니다'); else uiAlert(t); }
+async function perfCopy() { const t = perfText(PERF.res); if (await copyText(t)) uiToast('진단 결과를 복사했습니다'); else uiAlert(t); }
 
 // ══════════════════════════════════════════════════════════════════
 //  29. 글자 · 대비 묶음

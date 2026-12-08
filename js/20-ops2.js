@@ -169,7 +169,7 @@ function posReportOpen() {
 function posReportShare() { const t = posReportText(); try { navigator.share({ title: '위치 보고', text: t }).catch(() => {}); } catch (e) { _swallow(e); } }
 async function posReportCopy() {
   const t = posReportText();
-  try { await navigator.clipboard.writeText(t); uiToast('위치 보고를 복사했습니다'); } catch (e) { uiAlert(t); }
+  if (await copyText(t)) uiToast('위치 보고를 복사했습니다'); else uiAlert(t);
 }
 
 // ══════════════════════════════════════════════════════════════════

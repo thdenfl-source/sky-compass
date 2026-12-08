@@ -668,15 +668,8 @@ async function teamImgSave(id) {
   if (!it || !rec || !rec.data) { uiToast(TEAM_IMG_ST.gone, 'warn'); return 'none'; }
   const d = new Date(it.t), p2 = v => String(v).padStart(2, '0');
   const name = `skycompass_${_teamClean(it.mine ? teamCallsign() : it.n, 16).replace(/[^\w가-힣-]+/g, '_') || 'photo'}_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.jpg`;
-  const blob = new Blob([rec.data], { type: 'image/jpeg' });
-  try {
-    const f = new File([blob], name, { type: 'image/jpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return 'shared'; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    uiToast(`사진을 저장했습니다 — ${name}`);
-    return 'download';
-  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); uiToast('사진을 저장하지 못했습니다', 'warn'); return 'fail'; }
+  try { return await shareFile(name, new Blob([rec.data], { type: 'image/jpeg' }), 'image/jpeg', name, `사진을 저장했습니다 — ${name}`); }
+  catch (e) { _swallow(e); uiToast('사진을 저장하지 못했습니다', 'warn'); return 'fail'; }
 }
 // 앱을 다시 열면 — 받다 만 사진을 이어 받고, 대화에서 밀려난 사진은 지운다
 setTimeout(() => {
@@ -789,7 +782,7 @@ async function teamPushCenter() {
   return _tmPushed(await teamPushPoints([{ name: name || 'PT1', lat: c.lat, lon: c.lng }], _tmPush.to), '포인트');
 }
 function teamPushFile(kind) {
-  _tpPickFile(async (text, fname) => {
+  pickTextFile(async (text, fname) => {
     const base = String(fname || '').replace(/\.[^.]+$/, '');
     if (kind === 'pt') {
       let pts = []; try { pts = _parsePointsFile(text); } catch (e) { _swallow(e); }

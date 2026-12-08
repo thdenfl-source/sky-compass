@@ -716,8 +716,7 @@ function briefOpen() {
 function briefRefresh() { fpWxRefresh(true).then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); }
 async function briefCopy() {
   const t = briefText(briefData());
-  try { await navigator.clipboard.writeText(t); uiToast('브리핑을 복사했습니다'); }
-  catch (e) { uiAlert(t); }
+  if (await copyText(t)) uiToast('브리핑을 복사했습니다'); else uiAlert(t);
 }
 function briefShare() { try { navigator.share({ title: '출발 전 브리핑', text: briefText(briefData()) }).catch(() => {}); } catch (e) { _swallow(e); } }
 

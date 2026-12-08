@@ -127,7 +127,7 @@ async function qrShareOpen(obj, title) {
     else if (k === 'next') { QR.paused = true; _qrShow(QR.i + 1); }
     else if (k === 'pp') { QR.paused = !QR.paused; _qrShow(QR.i); }
     else if (k === 'img') qrImageShare();
-    else if (k === 'link') { (async () => { let ok = false; try { await navigator.clipboard.writeText(QR.url); ok = true; } catch (er) { _swallow(er); } b.textContent = ok ? '✓ 복사됨' : '복사 실패'; })(); }
+    else if (k === 'link') copyText(QR.url).then(ok => { b.textContent = ok ? '✓ 복사됨' : '복사 실패'; });
   });
   document.body.appendChild(back);
   _qrShow(0);
@@ -156,15 +156,11 @@ async function qrImageBlob(text, px) {
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 async function qrImageShare() {
-  try {
-    const blob = await qrImageBlob(QR.frames[0]);
-    const f = new File([blob], `qr_${String(QR.title || 'share').replace(/[^\w가-힣]+/g, '_').slice(0, 30)}.png`, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: QR.title }); return 'shared'; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    uiToast('QR 그림을 저장했습니다 — 받는 쪽은 "사진에서 읽기"로');
-    return 'download';
-  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); uiToast('QR 그림을 만들지 못했습니다', 'warn'); return 'fail'; }
+  let blob = null;
+  try { blob = await qrImageBlob(QR.frames[0]); } catch (e) { _swallow(e); }
+  if (!blob) { uiToast('QR 그림을 만들지 못했습니다', 'warn'); return 'fail'; }
+  return shareFile(`qr_${String(QR.title || 'share').replace(/[^\w가-힣]+/g, '_').slice(0, 30)}.png`, blob, 'image/png', QR.title,
+    'QR 그림을 저장했습니다 — 받는 쪽은 "사진에서 읽기"로');
 }
 
 // ══════════════════════════════════════════════════════════════════

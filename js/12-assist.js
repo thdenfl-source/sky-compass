@@ -172,22 +172,9 @@ function renderDiagScreen(container, footer, title) {
 }
 CDU_SCREENS.DIAG = renderDiagScreen;
 
-function _diagCopyText(txt) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(() => true, () => false);
-  } catch (e) { _swallow(e); }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return Promise.resolve(ok);
-  } catch (e) { return Promise.resolve(false); }
-}
 async function diagCopy(el) {
   const d = _diagLast || await diagCollect();
-  const ok = await _diagCopyText(diagText(d));
+  const ok = await copyText(diagText(d));
   uiToast(ok ? '진단 기록을 복사했습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   if (el) { const o = el.textContent; el.textContent = ok ? '✓ 복사됨' : '복사 실패'; setTimeout(() => { el.textContent = o; }, 1200); }
 }

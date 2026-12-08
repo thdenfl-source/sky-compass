@@ -125,7 +125,7 @@ export async function run(page, t) {
     const file = await phone.evaluate(async () => { let txt = null; shareFile = async (n, text) => { txt = { n, text }; }; await syncSendFile(); return txt; });
     const ff = await pc.evaluate(async f => {
       const al = []; uiAlert = async m => { al.push(m); };
-      _tpPickFile = cb => cb(f.text, f.n);
+      pickTextFile = cb => cb(f.text, f.n);
       syncRequestStart();                              // 새 요청 — 앞 요청으로 보낸 파일은 거절
       syncFileImport();
       await new Promise(r => setTimeout(r, 30));

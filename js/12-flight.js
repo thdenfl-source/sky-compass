@@ -236,7 +236,7 @@ CDU_SCREENS.EMERG = renderEmergScreen;
 async function emergencyCopy(el) {
   const txt = emergencyText(emergencyInfo());
   let ok = false;
-  try { ok = await _diagCopyText(txt); } catch (e) { _swallow(e); }
+  try { ok = await copyText(txt); } catch (e) { _swallow(e); }
   uiToast(ok ? '위치를 복사했습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   if (el) { const o = el.textContent; el.textContent = ok ? '✓ 복사됨' : '복사 실패'; setTimeout(() => { el.textContent = o; }, 1200); }
 }

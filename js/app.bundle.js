@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4940,"js/00-consent.js"],[5050,"js/00-icons.js"],[5283,"js/01-state.js"],[5965,"js/01-events.js"],[6106,"js/02-math.js"],[6765,"js/03-pfd.js"],[7692,"js/04-map.js"],[8143,"js/05-gps.js"],[8932,"js/05-gps-map.js"],[9820,"js/06-nav.js"],[10634,"js/06-nav-wpt.js"],[11476,"js/07-sim.js"],[11990,"js/08-ifrdb.js"],[12629,"js/09-session.js"],[13840,"js/09-cdu.js"],[15047,"js/10-tools.js"],[15607,"js/10-mapinfo.js"],[16220,"js/10-notam.js"],[16962,"js/10-geo.js"],[17364,"js/10-mappanel.js"],[17543,"js/11-charts.js"],[18193,"js/11-chartcal.js"],[19082,"js/11-chartgeo.js"],[19511,"js/11-chartview.js"],[20297,"js/11c-charts-relay.js"],[20724,"js/12-assist.js"],[21065,"js/12-layers.js"],[21285,"js/12-design.js"],[21627,"js/12-flight.js"],[22026,"js/13-logbook.js"],[22782,"js/13-trackpoint.js"],[23805,"js/13-route.js"],[24092,"js/13-data.js"],[24441,"js/13-turn.js"],[24772,"js/13-hazard.js"],[25479,"js/13-ops.js"],[26302,"js/13-vsd.js"],[26490,"js/13-wind.js"],[26579,"js/13-gpsalt.js"],[26684,"js/13-search.js"],[26777,"js/13-dataupd.js"],[27026,"js/13-vfr.js"],[27465,"js/13-tips.js"],[27536,"js/13-polish.js"],[27744,"js/14-navaid.js"],[28092,"js/15-mapui.js"],[28798,"js/16-iconui.js"],[28947,"js/16-navauto.js"],[29060,"js/16-radio.js"],[29187,"js/17-ux.js"],[29465,"js/18-design.js"],[29878,"js/19-ptsym.js"],[30332,"js/20-wx.js"],[30803,"js/20-traffic.js"],[31316,"js/20-ops2.js"],[31690,"js/20-offline.js"],[32059,"js/21-power.js"],[32148,"js/21-share.js"],[32542,"js/22-qr.js"],[32869,"js/23-terrain.js"],[33231,"js/23-logpdf.js"],[33455,"js/23-help.js"],[33664,"js/24-route.js"],[34069,"js/24-sync.js"],[34356,"js/25-polish.js"],[34369,"js/26-rx.js"],[34815,"js/26-dark.js"],[34935,"js/26-credit.js"],[35007,"js/27-tiles.js"],[35217,"js/28-check.js"],[35436,"js/29-fcst.js"],[35603,"js/29-team.js"],[36329,"js/29-team-ui.js"],[37220,"js/29-native.js"],[37328,"js/30-mapkind.js"],[37481,"js/31-view3d.js"],[38094,"js/32-mission.js"],[38423,"js/32-sea.js"],[38597,"js/32-maritime.js"],[38871,"js/32-drift.js"],[39149,"js/32-smooth.js"],[39246,"js/33-vflight.js"],[39452,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4955,"js/00-consent.js"],[5065,"js/00-icons.js"],[5298,"js/01-state.js"],[5980,"js/01-events.js"],[6121,"js/02-math.js"],[6780,"js/03-pfd.js"],[7707,"js/04-map.js"],[8158,"js/05-gps.js"],[8947,"js/05-gps-map.js"],[9835,"js/06-nav.js"],[10649,"js/06-nav-wpt.js"],[11491,"js/07-sim.js"],[12005,"js/08-ifrdb.js"],[12644,"js/09-session.js"],[13855,"js/09-cdu.js"],[15062,"js/10-tools.js"],[15658,"js/10-mapinfo.js"],[16271,"js/10-notam.js"],[17013,"js/10-geo.js"],[17415,"js/10-mappanel.js"],[17594,"js/11-charts.js"],[18244,"js/11-chartcal.js"],[19133,"js/11-chartgeo.js"],[19562,"js/11-chartview.js"],[20348,"js/11c-charts-relay.js"],[20775,"js/12-assist.js"],[21103,"js/12-layers.js"],[21323,"js/12-design.js"],[21665,"js/12-flight.js"],[22064,"js/13-logbook.js"],[22803,"js/13-trackpoint.js"],[23804,"js/13-route.js"],[24091,"js/13-data.js"],[24440,"js/13-turn.js"],[24771,"js/13-hazard.js"],[25478,"js/13-ops.js"],[26300,"js/13-vsd.js"],[26488,"js/13-wind.js"],[26577,"js/13-gpsalt.js"],[26682,"js/13-search.js"],[26775,"js/13-dataupd.js"],[27024,"js/13-vfr.js"],[27463,"js/13-tips.js"],[27534,"js/13-polish.js"],[27742,"js/14-navaid.js"],[28090,"js/15-mapui.js"],[28796,"js/16-iconui.js"],[28945,"js/16-navauto.js"],[29058,"js/16-radio.js"],[29185,"js/17-ux.js"],[29463,"js/18-design.js"],[29876,"js/19-ptsym.js"],[30330,"js/20-wx.js"],[30801,"js/20-traffic.js"],[31314,"js/20-ops2.js"],[31688,"js/20-offline.js"],[32057,"js/21-power.js"],[32146,"js/21-share.js"],[32520,"js/22-qr.js"],[32843,"js/23-terrain.js"],[33205,"js/23-logpdf.js"],[33419,"js/23-help.js"],[33628,"js/24-route.js"],[34033,"js/24-sync.js"],[34320,"js/25-polish.js"],[34333,"js/26-rx.js"],[34779,"js/26-dark.js"],[34899,"js/26-credit.js"],[34971,"js/27-tiles.js"],[35181,"js/28-check.js"],[35400,"js/29-fcst.js"],[35567,"js/29-team.js"],[36293,"js/29-team-ui.js"],[37177,"js/29-native.js"],[37285,"js/30-mapkind.js"],[37438,"js/31-view3d.js"],[38051,"js/32-mission.js"],[38380,"js/32-sea.js"],[38554,"js/32-maritime.js"],[38828,"js/32-drift.js"],[39106,"js/32-smooth.js"],[39203,"js/33-vflight.js"],[39409,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -4652,7 +4652,7 @@ var BACKUP_SKIP = _storeKeyRe(STORE_DEVICE);
 var SYNC_SKIP = _storeKeyRe(STORE_DEVICE.concat(STORE_NO_SYNC));
 } catch (e) { __bundleErr(e); }
 // ── js/00-ui.js
-try { __g({ escHtml: escHtml$$b, escArg: escArg$$b, _uiDialog: _uiDialog$$b, uiAlert: uiAlert$$b, uiConfirm: uiConfirm$$b, uiPrompt: uiPrompt$$b, uiOpenExternal: uiOpenExternal$$b, uiIsMobile: uiIsMobile$$b, uiIsIOS: uiIsIOS$$b, _uiToastBelow: _uiToastBelow$$b, _uiToastPlace: _uiToastPlace$$b, uiToast: uiToast$$b, uiUndoToast: uiUndoToast$$b });
+try { __g({ escHtml: escHtml$$b, copyText: copyText$$b, escArg: escArg$$b, _uiDialog: _uiDialog$$b, uiAlert: uiAlert$$b, uiConfirm: uiConfirm$$b, uiPrompt: uiPrompt$$b, uiOpenExternal: uiOpenExternal$$b, uiIsMobile: uiIsMobile$$b, uiIsIOS: uiIsIOS$$b, _uiToastBelow: _uiToastBelow$$b, _uiToastPlace: _uiToastPlace$$b, uiToast: uiToast$$b, uiUndoToast: uiUndoToast$$b });
 
 
 
@@ -4678,6 +4678,21 @@ try { __g({ escHtml: escHtml$$b, escArg: escArg$$b, _uiDialog: _uiDialog$$b, uiA
 
 function escHtml$$b(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+
+function copyText$$b(txt) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(() => true, () => false);
+  } catch (e) { _swallow(e); }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return Promise.resolve(ok);
+  } catch (e) { return Promise.resolve(false); }
 }
 
 
@@ -15043,7 +15058,7 @@ switchMode('HOME');
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/10-tools.js
-try { __g({ _trkSaveBackup: _trkSaveBackup$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
+try { __g({ _trkSaveBackup: _trkSaveBackup$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, gpxDoc: gpxDoc$$b, gpxPt: gpxPt$$b, gpxRte: gpxRte$$b, gpxWpt: gpxWpt$$b, kmlDoc: kmlDoc$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, shareFile: shareFile$$b, pickTextFile: pickTextFile$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
 
 
 
@@ -15200,12 +15215,33 @@ async function _trkStop$$b(opts) {
     _trkDownload(fname + '.gpx', _trkToGpx(_trkPts), 'application/gpx+xml');
   }
 }
+
+
+function gpxDoc$$b(body, meta) {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="GPS Navaid" xmlns="http://www.topografix.com/GPX/1/1">\n` +
+    (meta ? meta + '\n' : '') + body + `\n</gpx>`;
+}
+function gpxPt$$b(tag, p, inner) {
+  const ele = p.altM != null && isFinite(p.altM) ? `<ele>${(+p.altM).toFixed(1)}</ele>` : '';
+  return `<${tag} lat="${(+p.lat).toFixed(6)}" lon="${(+p.lon).toFixed(6)}">${ele}${inner || ''}</${tag}>`;
+}
+
+function gpxRte$$b(name, pts) {
+  return `<rte><name>${escHtml(name)}</name>\n` + pts.map(p => gpxPt('rtept', p, `<name>${escHtml(p.ident || '')}</name>`)).join('\n') + `\n</rte>`;
+}
+
+function gpxWpt$$b(p, ic, desc) {
+  const gx = ic && typeof ptSymGarmin === 'function' ? ptSymGarmin(ic) : null;
+  return gpxPt('wpt', p, `<name>${escHtml(p.name)}</name>${desc || ''}${gx ? `<sym>${escHtml(gx)}</sym>` : ''}`);
+}
+function kmlDoc$$b(name, body) {
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document><name>${escHtml(name)}</name>\n${body}\n</Document></kml>`;
+}
 function _trkToGpx$$b(trkPts = _trkPts) {
 
-  const segs = _trkSegments(trkPts).map(seg => '<trkseg>\n' + seg.map(p =>
-    `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><ele>${p.altM.toFixed(1)}</ele><time>${new Date(p.t).toISOString()}</time></trkpt>`
-  ).join('\n') + '\n</trkseg>').join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightSimulator" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>Flight Track</name>\n${segs}\n</trk>\n</gpx>`;
+  const segs = _trkSegments(trkPts).map(seg => '<trkseg>\n' +
+    seg.map(p => gpxPt('trkpt', p, `<time>${new Date(p.t).toISOString()}</time>`)).join('\n') + '\n</trkseg>').join('\n');
+  return gpxDoc(`<trk><name>Flight Track</name>\n${segs}\n</trk>`);
 }
 
 
@@ -15256,6 +15292,35 @@ function _trkDownload$$b(name, text, mime) {
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
+
+async function shareFile$$b(name, data, mime, title, saved) {
+  mime = mime || 'application/gpx+xml';
+  try {
+    const f = new File([data], name, { type: mime });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      await navigator.share({ files: [f], title: title || name });
+      return 'shared';
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); }
+  _trkDownload(name, data, mime);
+  if (saved) uiToast(saved); else uiToast(`${name}을(를) 내려받았습니다 — 카톡 · 메일에 첨부해 보내세요`, '', 5000);
+  return 'download';
+}
+
+
+function pickTextFile$$b(cb) {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.style.display = 'none';
+  document.body.appendChild(inp);
+  inp.onchange = () => {
+    const f = inp.files[0];
+    if (f) { const r = new FileReader(); r.onload = e => cb(String(e.target.result), f.name); r.readAsText(f); }
+    inp.remove();
+  };
+  inp.click();
 }
 
 
@@ -15575,26 +15640,12 @@ function mapTuneNav$$b(navId, freq, id) {
 
 function fixCopyCoord$$b(el, name, lat, lon) {
   const txt = `${name} ${coordFmtCopy(lat, lon)}`;
-  const done = ok => {
+  copyText(txt).then(ok => {
     if (!el) return;
     const orig = el.textContent;
     el.textContent = ok ? '✓ 복사됨' : '복사 실패';
     setTimeout(() => { try { el.textContent = orig; } catch(e) { _swallow(e); } }, 1200);
-  };
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(txt).then(() => done(true), () => done(false));
-      return;
-    }
-  } catch(e) { _swallow(e); }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(ta);
-    done(ok);
-  } catch(e) { done(false); }
+  });
 }
 
 function fixAddToPlan$$b(name, lat, lon) {
@@ -20720,7 +20771,7 @@ function _chartObstDialog$$b(opt) {
 appRegister({ chartRelayUpdate, chartObstPick });
 } catch (e) { __bundleErr(e); }
 // ── js/12-assist.js
-try { __g({ _diagFmtBytes: _diagFmtBytes$$b, _diagTime: _diagTime$$b, _diagAge: _diagAge$$b, _diagLocalStorage: _diagLocalStorage$$b, appStandalone: appStandalone$$b, devScreenText: devScreenText$$b, diagCollect: diagCollect$$b, diagText: diagText$$b, _diagHtml: _diagHtml$$b, renderDiagScreen: renderDiagScreen$$b, _diagCopyText: _diagCopyText$$b, diagCopy: diagCopy$$b, diagClear: diagClear$$b, voiceEnabled: voiceEnabled$$b, _voiceSynth: _voiceSynth$$b, _voicePick: _voicePick$$b, voiceSay: voiceSay$$b, voiceToggle: voiceToggle$$b, voiceIdent: voiceIdent$$b, voiceDist: voiceDist$$b, voiceBearing: voiceBearing$$b, voiceAlert: voiceAlert$$b, _voiceWpTick: _voiceWpTick$$b });
+try { __g({ _diagFmtBytes: _diagFmtBytes$$b, _diagTime: _diagTime$$b, _diagAge: _diagAge$$b, _diagLocalStorage: _diagLocalStorage$$b, appStandalone: appStandalone$$b, devScreenText: devScreenText$$b, diagCollect: diagCollect$$b, diagText: diagText$$b, _diagHtml: _diagHtml$$b, renderDiagScreen: renderDiagScreen$$b, diagCopy: diagCopy$$b, diagClear: diagClear$$b, voiceEnabled: voiceEnabled$$b, _voiceSynth: _voiceSynth$$b, _voicePick: _voicePick$$b, voiceSay: voiceSay$$b, voiceToggle: voiceToggle$$b, voiceIdent: voiceIdent$$b, voiceDist: voiceDist$$b, voiceBearing: voiceBearing$$b, voiceAlert: voiceAlert$$b, _voiceWpTick: _voiceWpTick$$b });
 
 
 
@@ -20895,22 +20946,9 @@ function renderDiagScreen$$b(container, footer, title) {
 }
 CDU_SCREENS.DIAG = renderDiagScreen;
 
-function _diagCopyText$$b(txt) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(() => true, () => false);
-  } catch (e) { _swallow(e); }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return Promise.resolve(ok);
-  } catch (e) { return Promise.resolve(false); }
-}
 async function diagCopy$$b(el) {
   const d = _diagLast || await diagCollect();
-  const ok = await _diagCopyText(diagText(d));
+  const ok = await copyText(diagText(d));
   uiToast(ok ? '진단 기록을 복사했습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   if (el) { const o = el.textContent; el.textContent = ok ? '✓ 복사됨' : '복사 실패'; setTimeout(() => { el.textContent = o; }, 1200); }
 }
@@ -21862,7 +21900,7 @@ CDU_SCREENS.EMERG = renderEmergScreen;
 async function emergencyCopy$$b(el) {
   const txt = emergencyText(emergencyInfo());
   let ok = false;
-  try { ok = await _diagCopyText(txt); } catch (e) { _swallow(e); }
+  try { ok = await copyText(txt); } catch (e) { _swallow(e); }
   uiToast(ok ? '위치를 복사했습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   if (el) { const o = el.textContent; el.textContent = ok ? '✓ 복사됨' : '복사 실패'; setTimeout(() => { el.textContent = o; }, 1200); }
 }
@@ -22022,7 +22060,7 @@ appEvery('autoRec', 1000, () => autoRecTick(), { flying: true });
 appRegister({ nrstDirect, nrstOpen, emergencyCopy, autoRecToggle, emergRefSet, emergRefPick, emergRefClear });
 } catch (e) { __bundleErr(e); }
 // ── js/13-logbook.js
-try { __g({ _lbDate: _lbDate$$b, _lbDateTime: _lbDateTime$$b, _lbFileStamp: _lbFileStamp$$b, _lbSafeName: _lbSafeName$$b, _lbHms: _lbHms$$b, _lbPickFile: _lbPickFile$$b, fplLib: fplLib$$b, _fplLibSave: _fplLibSave$$b, _fplClone: _fplClone$$b, fplTotalNM: fplTotalNM$$b, _fplDefaultName: _fplDefaultName$$b, _fplValidWps: _fplValidWps$$b, extIdent: extIdent$$b, extName: extName$$b, extLatLon: extLatLon$$b, extWp: extWp$$b, extWps: extWps$$b, fplLibSaveCurrent: fplLibSaveCurrent$$b, _fplLibFind: _fplLibFind$$b, fplLibLoad: fplLibLoad$$b, fplLibRename: fplLibRename$$b, fplLibDelete: fplLibDelete$$b, fpClearInFlight: fpClearInFlight$$b, fpClearUndo: fpClearUndo$$b, fplLibJson: fplLibJson$$b, fplLibGpx: fplLibGpx$$b, fplLibExport: fplLibExport$$b, fplParseImport: fplParseImport$$b, fplLibImport: fplLibImport$$b, fpRenderLib: fpRenderLib$$b, _flogOpen: _flogOpen$$b, _flogTx: _flogTx$$b, _flogLsAll: _flogLsAll$$b, _flogLsPut: _flogLsPut$$b, flogAll: flogAll$$b, flogGet: flogGet$$b, flogPut: flogPut$$b, flogDelete: flogDelete$$b, flogMake: flogMake$$b, flightLogSave: flightLogSave$$b, renderFlightLogScreen: renderFlightLogScreen$$b, flogExport: flogExport$$b, flogRename: flogRename$$b, flogDeleteAsk: flogDeleteAsk$$b, flogParseGpx: flogParseGpx$$b, flogImport: flogImport$$b, replayStateAt: replayStateAt$$b, _replayIcon: _replayIcon$$b, _replayBar: _replayBar$$b, _replayRender: _replayRender$$b, replayProfile: replayProfile$$b, _replayGraphBase: _replayGraphBase$$b, _replayGraphDraw: _replayGraphDraw$$b, replay3d: replay3d$$b, _replay3dSync: _replay3dSync$$b, _replay3dDrop: _replay3dDrop$$b, _replayTick: _replayTick$$b, replayPlay: replayPlay$$b, replayPause: replayPause$$b, replayPlayPause: replayPlayPause$$b, replaySpeedNext: replaySpeedNext$$b, replayFollowToggle: replayFollowToggle$$b, replayOpen: replayOpen$$b, replayClose: replayClose$$b });
+try { __g({ _lbDate: _lbDate$$b, _lbDateTime: _lbDateTime$$b, _lbFileStamp: _lbFileStamp$$b, _lbSafeName: _lbSafeName$$b, _lbHms: _lbHms$$b, fplLib: fplLib$$b, _fplLibSave: _fplLibSave$$b, _fplClone: _fplClone$$b, fplTotalNM: fplTotalNM$$b, _fplDefaultName: _fplDefaultName$$b, _fplValidWps: _fplValidWps$$b, extIdent: extIdent$$b, extName: extName$$b, extLatLon: extLatLon$$b, extWp: extWp$$b, extWps: extWps$$b, fplLibSaveCurrent: fplLibSaveCurrent$$b, _fplLibFind: _fplLibFind$$b, fplLibLoad: fplLibLoad$$b, fplLibRename: fplLibRename$$b, fplLibDelete: fplLibDelete$$b, fpClearInFlight: fpClearInFlight$$b, fpClearUndo: fpClearUndo$$b, fplLibJson: fplLibJson$$b, fplLibGpx: fplLibGpx$$b, fplLibExport: fplLibExport$$b, fplParseImport: fplParseImport$$b, fplLibImport: fplLibImport$$b, fpRenderLib: fpRenderLib$$b, _flogOpen: _flogOpen$$b, _flogTx: _flogTx$$b, _flogLsAll: _flogLsAll$$b, _flogLsPut: _flogLsPut$$b, flogAll: flogAll$$b, flogGet: flogGet$$b, flogPut: flogPut$$b, flogDelete: flogDelete$$b, flogMake: flogMake$$b, flightLogSave: flightLogSave$$b, renderFlightLogScreen: renderFlightLogScreen$$b, flogExport: flogExport$$b, flogRename: flogRename$$b, flogDeleteAsk: flogDeleteAsk$$b, flogParseGpx: flogParseGpx$$b, flogImport: flogImport$$b, replayStateAt: replayStateAt$$b, _replayIcon: _replayIcon$$b, _replayBar: _replayBar$$b, _replayRender: _replayRender$$b, replayProfile: replayProfile$$b, _replayGraphBase: _replayGraphBase$$b, _replayGraphDraw: _replayGraphDraw$$b, replay3d: replay3d$$b, _replay3dSync: _replay3dSync$$b, _replay3dDrop: _replay3dDrop$$b, _replayTick: _replayTick$$b, replayPlay: replayPlay$$b, replayPause: replayPause$$b, replayPlayPause: replayPlayPause$$b, replaySpeedNext: replaySpeedNext$$b, replayFollowToggle: replayFollowToggle$$b, replayOpen: replayOpen$$b, replayClose: replayClose$$b });
 
 
 
@@ -22035,18 +22073,6 @@ function _lbSafeName$$b(s) { return String(s || 'plan').replace(/[\\/:*?"<>|\s]+
 function _lbHms$$b(ms) {
   const s = Math.max(0, Math.round(ms / 1000));
   return `${_lbP2(Math.floor(s / 3600))}:${_lbP2(Math.floor(s % 3600 / 60))}:${_lbP2(s % 60)}`;
-}
-function _lbPickFile$$b(cb) {
-  const inp = document.createElement('input');
-  inp.type = 'file';
-  inp.style.display = 'none';
-  document.body.appendChild(inp);
-  inp.onchange = () => {
-    const f = inp.files[0];
-    if (f) { const r = new FileReader(); r.onload = e => cb(String(e.target.result), f.name); r.readAsText(f); }
-    inp.remove();
-  };
-  inp.click();
 }
 
 
@@ -22225,12 +22251,7 @@ function fplLibJson$$b(plans) {
   return JSON.stringify({ type: 'navaid-fpl', v: 1, exported: new Date().toISOString(),
     plans: plans.map(p => ({ name: p.name, saved: p.saved, wps: p.wps })) }, null, 1);
 }
-function fplLibGpx$$b(p) {
-  const x = s => escHtml(s);
-  const pts = p.wps.map(w => `  <rtept lat="${(+w.lat).toFixed(6)}" lon="${(+w.lon).toFixed(6)}"><name>${x(w.ident || '')}</name></rtept>`).join('\n');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="GPS Navaid" xmlns="http://www.topografix.com/GPX/1/1">\n` +
-    `<rte><name>${x(p.name)}</name>\n${pts}\n</rte>\n</gpx>`;
-}
+function fplLibGpx$$b(p) { return gpxDoc(gpxRte(p.name, p.wps)); }
 function fplLibExport$$b(id, fmt) {
   const lib = fplLib();
   const list = id == null ? lib : lib.filter(p => p.id === id);
@@ -22277,7 +22298,7 @@ function fplParseImport$$b(text, fname) {
   return out;
 }
 function fplLibImport$$b() {
-  _lbPickFile((text, fname) => {
+  pickTextFile((text, fname) => {
     const got = fplParseImport(text, fname);
     if (!got.length) { uiAlert('비행계획을 찾지 못했습니다.\nJSON(이 앱에서 내보낸 것) 또는 GPX(경로·지점)를 골라 주세요.'); return; }
     const lib = fplLib();
@@ -22503,7 +22524,7 @@ function flogParseGpx$$b(text) {
   return pts;
 }
 function flogImport$$b() {
-  _lbPickFile(async (text, fname) => {
+  pickTextFile(async (text, fname) => {
     const pts = flogParseGpx(text);
     if (pts.length < 2) { uiAlert('시각이 담긴 항적(GPX trkpt + time)을 찾지 못했습니다.'); return; }
     const f = flogMake(pts, String(fname || '').replace(/\.[^.]+$/, '') || undefined);
@@ -22778,7 +22799,7 @@ appRegister({
 });
 } catch (e) { __bundleErr(e); }
 // ── js/13-trackpoint.js
-try { __g({ _tpLoad: _tpLoad$$b, _tpSave: _tpSave$$b, _tpUndoable: _tpUndoable$$b, _tpRefresh: _tpRefresh$$b, _tpEdge: _tpEdge$$b, tpFolders: tpFolders$$b, _tpNextFree: _tpNextFree$$b, _tpDefaultMk: _tpDefaultMk$$b, tpSafeColor: tpSafeColor$$b, tpSafeIcon: tpSafeIcon$$b, tpSafeMk: tpSafeMk$$b, tpSafeTrkSt: tpSafeTrkSt$$b, tpFolderMk: tpFolderMk$$b, _tpShapeSvg: _tpShapeSvg$$b, tpMarkerHtml: tpMarkerHtml$$b, _tpLabelOn: _tpLabelOn$$b, _tpPointIcon: _tpPointIcon$$b, _tpRenderMapPoints: _tpRenderMapPoints$$b, _tpMapPt: _tpMapPt$$b, tpMapHide: tpMapHide$$b, _tpFplIdent: _tpFplIdent$$b, tpMapAddFpl: tpMapAddFpl$$b, tpMapDirect: tpMapDirect$$b, tpFolderAdd: tpFolderAdd$$b, tpSavePointTo: tpSavePointTo$$b, tpFolderCreate: tpFolderCreate$$b, tpFolderOpen: tpFolderOpen$$b, tpFolderBack: tpFolderBack$$b, tpFolderRename: tpFolderRename$$b, tpFolderDel: tpFolderDel$$b, _curFolder: _curFolder$$b, tpAddPoint: tpAddPoint$$b, tpDelPoint: tpDelPoint$$b, tpNavPoint: tpNavPoint$$b, _tpSetShow: _tpSetShow$$b, tpSelToggle: tpSelToggle$$b, tpSelAll: tpSelAll$$b, tpSelNone: tpSelNone$$b, _tpSelCount: _tpSelCount$$b, tpPickIcon: tpPickIcon$$b, tpApplyIcon: tpApplyIcon$$b, tpIconCancel: tpIconCancel$$b, tpTrkFolders: tpTrkFolders$$b, tpTrkStyle: tpTrkStyle$$b, trkDashArray: trkDashArray$$b, _tpCurTrkFolder: _tpCurTrkFolder$$b, _tpTrkLen: _tpTrkLen$$b, _tpTrkPopup: _tpTrkPopup$$b, tpRenderTracks: tpRenderTracks$$b, _tpArrowIcon: _tpArrowIcon$$b, trkArrowSpots: trkArrowSpots$$b, _tpRenderArrows: _tpRenderArrows$$b, tpTrkFolderAdd: tpTrkFolderAdd$$b, tpTrkFolderOpen: tpTrkFolderOpen$$b, tpTrkFolderBack: tpTrkFolderBack$$b, tpTrkFolderRename: tpTrkFolderRename$$b, tpTrkFolderDel: tpTrkFolderDel$$b, tpSaveTrackFromFP: tpSaveTrackFromFP$$b, tpImportTrack: tpImportTrack$$b, _tpTrk: _tpTrk$$b, tpTrkToggle: tpTrkToggle$$b, _tpTrkShowAll: _tpTrkShowAll$$b, tpTrkShowAll: tpTrkShowAll$$b, tpTrkHideAll: tpTrkHideAll$$b, tpShowTrack: tpShowTrack$$b, tpDelTrack: tpDelTrack$$b, tpLoadTrack: tpLoadTrack$$b, tpMoveTrack: tpMoveTrack$$b, tpStyleOpen: tpStyleOpen$$b, tpStyleClose: tpStyleClose$$b, tpStyleSet: tpStyleSet$$b, tpStyleResetPoints: tpStyleResetPoints$$b, tpTrkPreviewSvg: tpTrkPreviewSvg$$b, _tpChip: _tpChip$$b, _tpColorRow: _tpColorRow$$b, _tpRenderStyleEditor: _tpRenderStyleEditor$$b, _xmlEsc: _xmlEsc$$b, _gpxPts: _gpxPts$$b, _kmlPts: _kmlPts$$b, _gpxTrack: _gpxTrack$$b, _kmlTrack: _kmlTrack$$b, tpExportPoints: tpExportPoints$$b, tpExportTrack: tpExportTrack$$b, _parsePointsFile: _parsePointsFile$$b, _parseTrackFile: _parseTrackFile$$b, _tpPickFile: _tpPickFile$$b, tpImportPoints: tpImportPoints$$b, tpRepoOpen: tpRepoOpen$$b, tpRepoBack: tpRepoBack$$b, tpRepoImport: tpRepoImport$$b, tpSetTab: tpSetTab$$b, renderTrackPointScreen: renderTrackPointScreen$$b });
+try { __g({ _tpLoad: _tpLoad$$b, _tpSave: _tpSave$$b, _tpUndoable: _tpUndoable$$b, _tpRefresh: _tpRefresh$$b, _tpEdge: _tpEdge$$b, tpFolders: tpFolders$$b, _tpNextFree: _tpNextFree$$b, _tpDefaultMk: _tpDefaultMk$$b, tpSafeColor: tpSafeColor$$b, tpSafeIcon: tpSafeIcon$$b, tpSafeMk: tpSafeMk$$b, tpSafeTrkSt: tpSafeTrkSt$$b, tpFolderMk: tpFolderMk$$b, _tpShapeSvg: _tpShapeSvg$$b, tpMarkerHtml: tpMarkerHtml$$b, _tpLabelOn: _tpLabelOn$$b, _tpPointIcon: _tpPointIcon$$b, _tpRenderMapPoints: _tpRenderMapPoints$$b, _tpMapPt: _tpMapPt$$b, tpMapHide: tpMapHide$$b, _tpFplIdent: _tpFplIdent$$b, tpMapAddFpl: tpMapAddFpl$$b, tpMapDirect: tpMapDirect$$b, tpFolderAdd: tpFolderAdd$$b, tpSavePointTo: tpSavePointTo$$b, tpFolderCreate: tpFolderCreate$$b, tpFolderOpen: tpFolderOpen$$b, tpFolderBack: tpFolderBack$$b, tpFolderRename: tpFolderRename$$b, tpFolderDel: tpFolderDel$$b, _curFolder: _curFolder$$b, tpAddPoint: tpAddPoint$$b, tpDelPoint: tpDelPoint$$b, tpNavPoint: tpNavPoint$$b, _tpSetShow: _tpSetShow$$b, tpSelToggle: tpSelToggle$$b, tpSelAll: tpSelAll$$b, tpSelNone: tpSelNone$$b, _tpSelCount: _tpSelCount$$b, tpPickIcon: tpPickIcon$$b, tpApplyIcon: tpApplyIcon$$b, tpIconCancel: tpIconCancel$$b, tpTrkFolders: tpTrkFolders$$b, tpTrkStyle: tpTrkStyle$$b, trkDashArray: trkDashArray$$b, _tpCurTrkFolder: _tpCurTrkFolder$$b, _tpTrkLen: _tpTrkLen$$b, _tpTrkPopup: _tpTrkPopup$$b, tpRenderTracks: tpRenderTracks$$b, _tpArrowIcon: _tpArrowIcon$$b, trkArrowSpots: trkArrowSpots$$b, _tpRenderArrows: _tpRenderArrows$$b, tpTrkFolderAdd: tpTrkFolderAdd$$b, tpTrkFolderOpen: tpTrkFolderOpen$$b, tpTrkFolderBack: tpTrkFolderBack$$b, tpTrkFolderRename: tpTrkFolderRename$$b, tpTrkFolderDel: tpTrkFolderDel$$b, tpSaveTrackFromFP: tpSaveTrackFromFP$$b, tpImportTrack: tpImportTrack$$b, _tpTrk: _tpTrk$$b, tpTrkToggle: tpTrkToggle$$b, _tpTrkShowAll: _tpTrkShowAll$$b, tpTrkShowAll: tpTrkShowAll$$b, tpTrkHideAll: tpTrkHideAll$$b, tpShowTrack: tpShowTrack$$b, tpDelTrack: tpDelTrack$$b, tpLoadTrack: tpLoadTrack$$b, tpMoveTrack: tpMoveTrack$$b, tpStyleOpen: tpStyleOpen$$b, tpStyleClose: tpStyleClose$$b, tpStyleSet: tpStyleSet$$b, tpStyleResetPoints: tpStyleResetPoints$$b, tpTrkPreviewSvg: tpTrkPreviewSvg$$b, _tpChip: _tpChip$$b, _tpColorRow: _tpColorRow$$b, _tpRenderStyleEditor: _tpRenderStyleEditor$$b, _gpxPts: _gpxPts$$b, _kmlPts: _kmlPts$$b, _gpxTrack: _gpxTrack$$b, _kmlTrack: _kmlTrack$$b, tpExportPoints: tpExportPoints$$b, tpExportTrack: tpExportTrack$$b, _parsePointsFile: _parsePointsFile$$b, _parseTrackFile: _parseTrackFile$$b, tpImportPoints: tpImportPoints$$b, tpRepoOpen: tpRepoOpen$$b, tpRepoBack: tpRepoBack$$b, tpRepoImport: tpRepoImport$$b, tpSetTab: tpSetTab$$b, renderTrackPointScreen: renderTrackPointScreen$$b });
 
 
 
@@ -23271,7 +23292,7 @@ async function tpSaveTrackFromFP$$b() {
 function tpImportTrack$$b() {
   const cf0 = _tpCurTrkFolder(); if (!cf0) return;
   const fi = tpTrkFolderIdx;
-  _tpPickFile(async (text) => {
+  pickTextFile(async (text) => {
     let pts = []; try { pts = _parseTrackFile(text); } catch (e) { _swallow(e); }
     if (pts.length < 2) { uiAlert('파일에서 트랙(경로)을 찾지 못했습니다.\n(GPX rte/trk / KML LineString 지원)'); return; }
     const f = tpTrkFolders(), fd = f[fi]; if (!fd) return;
@@ -23444,28 +23465,19 @@ function _tpRenderStyleEditor$$b() {
 
 
 
-function _xmlEsc$$b(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function _gpxPts$$b(pts) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightSimulator" xmlns="http://www.topografix.com/GPX/1/1">\n` +
-    pts.map(p => { const gx = p.icon && typeof ptSymGarmin === 'function' ? ptSymGarmin(p.icon) : null;
-      return `<wpt lat="${p.lat}" lon="${p.lon}"><name>${_xmlEsc(p.name)}</name>${gx ? `<sym>${_xmlEsc(gx)}</sym>` : ''}</wpt>`; }).join('\n') + `\n</gpx>`;
-}
+
+function _gpxPts$$b(pts) { return gpxDoc(pts.map(p => gpxWpt(p, p.icon)).join('\n')); }
 function _kmlPts$$b(pts, docName) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document><name>${_xmlEsc(docName || 'Points')}</name>\n` +
-    pts.map(p => `<Placemark><name>${_xmlEsc(p.name)}</name><Point><coordinates>${p.lon},${p.lat},0</coordinates></Point></Placemark>`).join('\n') + `\n</Document></kml>`;
+  return kmlDoc(docName || 'Points', pts.map(p => `<Placemark><name>${escHtml(p.name)}</name><Point><coordinates>${p.lon},${p.lat},0</coordinates></Point></Placemark>`).join('\n'));
 }
-function _gpxTrack$$b(t) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightSimulator" xmlns="http://www.topografix.com/GPX/1/1">\n<rte><name>${_xmlEsc(t.name)}</name>\n` +
-    t.pts.map(p => `<rtept lat="${p.lat}" lon="${p.lon}"><name>${_xmlEsc(p.ident || '')}</name></rtept>`).join('\n') + `\n</rte>\n</gpx>`;
-}
+function _gpxTrack$$b(t) { return gpxDoc(gpxRte(t.name, t.pts)); }
 
 function _kmlTrack$$b(t, st) {
   const s = st || TRK_DEFAULT_ST, c = String(s.color || '#00e5ff').replace('#', '');
   const abgr = c.length === 6 ? `ff${c.slice(4, 6)}${c.slice(2, 4)}${c.slice(0, 2)}` : 'ffffe500';
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document><name>${_xmlEsc(t.name)}</name>\n` +
-    `<Style id="s"><LineStyle><color>${abgr}</color><width>${s.weight || 3}</width></LineStyle></Style>\n` +
-    `<Placemark><name>${_xmlEsc(t.name)}</name><styleUrl>#s</styleUrl><LineString><coordinates>\n` +
-    t.pts.map(p => `${p.lon},${p.lat},0`).join(' ') + `\n</coordinates></LineString></Placemark>\n</Document></kml>`;
+  return kmlDoc(t.name, `<Style id="s"><LineStyle><color>${abgr}</color><width>${s.weight || 3}</width></LineStyle></Style>\n` +
+    `<Placemark><name>${escHtml(t.name)}</name><styleUrl>#s</styleUrl><LineString><coordinates>\n` +
+    t.pts.map(p => `${p.lon},${p.lat},0`).join(' ') + `\n</coordinates></LineString></Placemark>`);
 }
 function tpExportPoints$$b(fmt) {
   const cf = _curFolder(); if (!cf) return;
@@ -23555,23 +23567,10 @@ function _parseTrackFile$$b(text) {
   }
   return pts;
 }
-function _tpPickFile$$b(cb) {
-  const inp = document.createElement('input');
-  inp.type = 'file';
-
-  inp.style.display = 'none';
-  document.body.appendChild(inp);
-  inp.onchange = () => {
-    const f = inp.files[0];
-    if (f) { const r = new FileReader(); r.onload = e => cb(e.target.result, f.name); r.readAsText(f); }
-    inp.remove();
-  };
-  inp.click();
-}
 function tpImportPoints$$b() {
   const cf = _curFolder(); if (!cf) return;
   const fi = tpFolderIdx;
-  _tpPickFile((text) => {
+  pickTextFile((text) => {
     let pts = []; try { pts = _parsePointsFile(text); } catch (e) { _swallow(e); }
     if (!pts.length) { uiAlert('파일에서 포인트를 찾지 못했습니다.\n(GPX wpt / KML Placemark Point 지원)'); return; }
     const f = tpFolders(), fd = f[fi]; if (!fd) return;
@@ -24337,7 +24336,7 @@ async function backupApply$$b(b, opts) {
   return { keys: Object.keys(b.ls).length, flights: n };
 }
 function backupImport$$b() {
-  _lbPickFile(async (text) => {
+  pickTextFile(async (text) => {
     let b = null;
     try { b = JSON.parse(text); } catch (e) { uiAlert('백업 파일을 읽지 못했습니다.'); return; }
     if (!b || b.type !== 'navaid-backup') { uiAlert('이 앱의 백업 파일이 아닙니다.'); return; }
@@ -24395,7 +24394,7 @@ function fplShowQr$$b(plan) {
     `<div class="ui-dlg-btns"><button type="button" class="qr-copy">🔗 링크 복사</button><button type="button" class="ui-dlg-ok">닫기</button></div></div>`;
   back.addEventListener('click', e => { if (e.target === back || e.target.classList.contains('ui-dlg-ok')) back.remove(); });
   back.querySelector('.qr-copy').onclick = async (e) => {
-    let ok = false; try { ok = await _diagCopyText(url); } catch (er) { _swallow(er); }
+    let ok = false; try { ok = await copyText(url); } catch (er) { _swallow(er); }
     e.target.textContent = ok ? '✓ 복사됨' : '복사 실패';
   };
   document.body.appendChild(back);
@@ -26194,8 +26193,7 @@ function briefOpen$$b() {
 function briefRefresh$$b() { fpWxRefresh(true).then(() => { if (window.currentMode === 'BRIEF') switchMode('BRIEF'); }).catch(_swallow); }
 async function briefCopy$$b() {
   const t = briefText(briefData());
-  try { await navigator.clipboard.writeText(t); uiToast('브리핑을 복사했습니다'); }
-  catch (e) { uiAlert(t); }
+  if (await copyText(t)) uiToast('브리핑을 복사했습니다'); else uiAlert(t);
 }
 function briefShare$$b() { try { navigator.share({ title: '출발 전 브리핑', text: briefText(briefData()) }).catch(() => {}); } catch (e) { _swallow(e); } }
 
@@ -31484,7 +31482,7 @@ function posReportOpen$$b() {
 function posReportShare$$b() { const t = posReportText(); try { navigator.share({ title: '위치 보고', text: t }).catch(() => {}); } catch (e) { _swallow(e); } }
 async function posReportCopy$$b() {
   const t = posReportText();
-  try { await navigator.clipboard.writeText(t); uiToast('위치 보고를 복사했습니다'); } catch (e) { uiAlert(t); }
+  if (await copyText(t)) uiToast('위치 보고를 복사했습니다'); else uiAlert(t);
 }
 
 
@@ -32144,7 +32142,7 @@ appEvery('gpsIdle', 30000, gpsIdleTick);
 appRegister({ batModeCycle });
 } catch (e) { __bundleErr(e); }
 // ── js/21-share.js
-try { __g({ shareFile: shareFile$$b, shareLink: shareLink$$b, shareText: shareText$$b, _shSheet: _shSheet$$b, fplText: fplText$$b, fplShareOpen: fplShareOpen$$b, fplLibShare: fplLibShare$$b, _shStyleDesc: _shStyleDesc$$b, ptFolderGpx: ptFolderGpx$$b, trkFolderGpx: trkFolderGpx$$b, folderShareData: folderShareData$$b, folderShareUrl: folderShareUrl$$b, folderShareOpen: folderShareOpen$$b, shareDo: shareDo$$b, folderCheckSharedHash: folderCheckSharedHash$$b, folderImportData: folderImportData$$b, _shUniq: _shUniq$$b, gpxFolderParse: gpxFolderParse$$b, folderImportFile: folderImportFile$$b, _tfDist: _tfDist$$b, trackSimplify: trackSimplify$$b, trackToWps: trackToWps$$b, trackFileToPlan: trackFileToPlan$$b, trackApplyToPlan: trackApplyToPlan$$b });
+try { __g({ shareLink: shareLink$$b, shareText: shareText$$b, _shSheet: _shSheet$$b, fplText: fplText$$b, fplShareOpen: fplShareOpen$$b, fplLibShare: fplLibShare$$b, _shStyleDesc: _shStyleDesc$$b, ptFolderGpx: ptFolderGpx$$b, trkFolderGpx: trkFolderGpx$$b, folderShareData: folderShareData$$b, folderShareUrl: folderShareUrl$$b, folderShareOpen: folderShareOpen$$b, shareDo: shareDo$$b, folderCheckSharedHash: folderCheckSharedHash$$b, folderImportData: folderImportData$$b, _shUniq: _shUniq$$b, gpxFolderParse: gpxFolderParse$$b, folderImportFile: folderImportFile$$b, _tfDist: _tfDist$$b, trackSimplify: trackSimplify$$b, trackToWps: trackToWps$$b, trackFileToPlan: trackFileToPlan$$b, trackApplyToPlan: trackApplyToPlan$$b });
 
 
 
@@ -32154,33 +32152,23 @@ try { __g({ shareFile: shareFile$$b, shareLink: shareLink$$b, shareText: shareTe
 
 
 
-var _shX = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 var _shSafe = s => String(s || 'share').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40);
 var SH_LINK_MAX = 6000;
 var SH_STYLE_TAG = 'navaid-style:';
 
 
-async function shareFile$$b(name, text, mime, title) {
-  try {
-    const f = new File([text], name, { type: mime || 'application/gpx+xml' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) {
-      await navigator.share({ files: [f], title: title || name });
-      return 'shared';
-    }
-  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); }
-  _trkDownload(name, text, mime || 'application/gpx+xml');
-  uiToast(`${name}을(를) 내려받았습니다 — 카톡 · 메일에 첨부해 보내세요`, '', 5000);
-  return 'download';
-}
+
 async function shareLink$$b(url, title, text) {
   try { if (navigator.share) { await navigator.share({ title, text, url }); return 'shared'; } }
   catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); }
-  try { await navigator.clipboard.writeText(`${text ? text + '\n' : ''}${url}`); uiToast('링크를 복사했습니다 — 카톡 · 문자에 붙여 넣으세요'); return 'copied'; }
-  catch (e) { uiAlert(url); return 'shown'; }
+  if (await copyText(`${text ? text + '\n' : ''}${url}`)) { uiToast('링크를 복사했습니다 — 카톡 · 문자에 붙여 넣으세요'); return 'copied'; }
+  uiAlert(url); return 'shown';
 }
-async function shareText$$b(text, title) {
+
+async function shareText$$b(text, title, copied) {
   try { if (navigator.share) { await navigator.share({ title, text }); return 'shared'; } } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); }
-  try { await navigator.clipboard.writeText(text); uiToast('글을 복사했습니다'); return 'copied'; } catch (e) { uiAlert(text); return 'shown'; }
+  if (await copyText(text)) { uiToast(copied || '글을 복사했습니다'); return 'copied'; }
+  uiAlert(text); return 'shown';
 }
 var _shCur = null;
 function _shSheet$$b(title, sub, rows) {
@@ -32221,26 +32209,16 @@ function fplLibShare$$b(id) { const p = fplLib().find(x => x.id === id); if (p) 
 
 
 
-function _shStyleDesc$$b(o) { return `<desc>${_shX(SH_STYLE_TAG + JSON.stringify(o))}</desc>`; }
+function _shStyleDesc$$b(o) { return `<desc>${escHtml(SH_STYLE_TAG + JSON.stringify(o))}</desc>`; }
 
 function ptFolderGpx$$b(fd) {
-  const st = { kind: 'pt', icon: fd.icon || null, mk: fd.mk || null };
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="GPS Navaid" xmlns="http://www.topografix.com/GPX/1/1">\n` +
-    `<metadata><name>${_shX(fd.name)}</name>${_shStyleDesc(st)}</metadata>\n` +
-    fd.pts.map(p => {
-      const ic = p.icon || fd.icon, gx = ic && typeof ptSymGarmin === 'function' ? ptSymGarmin(ic) : null;
-      return `<wpt lat="${(+p.lat).toFixed(6)}" lon="${(+p.lon).toFixed(6)}"><name>${_shX(p.name)}</name>${gx ? `<sym>${_shX(gx)}</sym>` : ''}` +
-        `${p.icon ? `<desc>${_shX(SH_STYLE_TAG + JSON.stringify({ icon: p.icon }))}</desc>` : ''}</wpt>`;
-    }).join('\n') + `\n</gpx>`;
+  const meta = `<metadata><name>${escHtml(fd.name)}</name>${_shStyleDesc({ kind: 'pt', icon: fd.icon || null, mk: fd.mk || null })}</metadata>`;
+  return gpxDoc(fd.pts.map(p => gpxWpt(p, p.icon || fd.icon, p.icon ? _shStyleDesc({ icon: p.icon }) : '')).join('\n'), meta);
 }
 
 function trkFolderGpx$$b(fd) {
-  const st = { kind: 'trk', st: fd.st || null };
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="GPS Navaid" xmlns="http://www.topografix.com/GPX/1/1">\n` +
-    `<metadata><name>${_shX(fd.name)}</name>${_shStyleDesc(st)}</metadata>\n` +
-    fd.trks.map(t => `<rte><name>${_shX(t.name)}</name>\n` +
-      t.pts.map(p => `<rtept lat="${(+p.lat).toFixed(6)}" lon="${(+p.lon).toFixed(6)}">${p.altM != null ? `<ele>${(+p.altM).toFixed(1)}</ele>` : ''}<name>${_shX(p.ident || '')}</name></rtept>`).join('\n') +
-      `\n</rte>`).join('\n') + `\n</gpx>`;
+  const meta = `<metadata><name>${escHtml(fd.name)}</name>${_shStyleDesc({ kind: 'trk', st: fd.st || null })}</metadata>`;
+  return gpxDoc(fd.trks.map(t => gpxRte(t.name, t.pts)).join('\n'), meta);
 }
 
 function folderShareData$$b(kind, fd) {
@@ -32375,7 +32353,7 @@ function gpxFolderParse$$b(text, fname) {
   return { name: docName, style, pts, trks };
 }
 function folderImportFile$$b(kind) {
-  _tpPickFile((text, fname) => {
+  pickTextFile((text, fname) => {
     let g = null; try { g = gpxFolderParse(text, fname); } catch (e) { _swallow(e); }
     if (!g) { uiAlert('파일을 읽지 못했습니다.'); return; }
 
@@ -32447,7 +32425,7 @@ function trackToWps$$b(pts, maxN) {
 }
 var _tfLast = null;
 function trackFileToPlan$$b() {
-  _tpPickFile(async (text, fname) => {
+  pickTextFile(async (text, fname) => {
     let g = null; try { g = gpxFolderParse(text, fname); } catch (e) { _swallow(e); }
     if (!g || !g.trks.length) { uiAlert('파일에서 트랙(경로)을 찾지 못했습니다.\n(GPX trk · rte / KML 선)'); return; }
     await trackApplyToPlan(g);
@@ -32668,7 +32646,7 @@ async function qrShareOpen$$b(obj, title) {
     else if (k === 'next') { QR.paused = true; _qrShow(QR.i + 1); }
     else if (k === 'pp') { QR.paused = !QR.paused; _qrShow(QR.i); }
     else if (k === 'img') qrImageShare();
-    else if (k === 'link') { (async () => { let ok = false; try { await navigator.clipboard.writeText(QR.url); ok = true; } catch (er) { _swallow(er); } b.textContent = ok ? '✓ 복사됨' : '복사 실패'; })(); }
+    else if (k === 'link') copyText(QR.url).then(ok => { b.textContent = ok ? '✓ 복사됨' : '복사 실패'; });
   });
   document.body.appendChild(back);
   _qrShow(0);
@@ -32697,15 +32675,11 @@ async function qrImageBlob$$b(text, px) {
   return new Promise(r => c.toBlob(r, 'image/png'));
 }
 async function qrImageShare$$b() {
-  try {
-    const blob = await qrImageBlob(QR.frames[0]);
-    const f = new File([blob], `qr_${String(QR.title || 'share').replace(/[^\w가-힣]+/g, '_').slice(0, 30)}.png`, { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: QR.title }); return 'shared'; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    uiToast('QR 그림을 저장했습니다 — 받는 쪽은 "사진에서 읽기"로');
-    return 'download';
-  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); uiToast('QR 그림을 만들지 못했습니다', 'warn'); return 'fail'; }
+  let blob = null;
+  try { blob = await qrImageBlob(QR.frames[0]); } catch (e) { _swallow(e); }
+  if (!blob) { uiToast('QR 그림을 만들지 못했습니다', 'warn'); return 'fail'; }
+  return shareFile(`qr_${String(QR.title || 'share').replace(/[^\w가-힣]+/g, '_').slice(0, 30)}.png`, blob, 'image/png', QR.title,
+    'QR 그림을 저장했습니다 — 받는 쪽은 "사진에서 읽기"로');
 }
 
 
@@ -33330,14 +33304,7 @@ async function logbookPdfOpen$$b() {
   const r = await logbookPdf(ym);
   if (!r) return;
   const name = `logbook_${ym || 'all'}.pdf`;
-  const blob = new Blob([r.pdf], { type: 'application/pdf' });
-  try {
-    const f = new File([blob], name, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return r; }
-  } catch (e) { if (e && e.name === 'AbortError') return r; _swallow(e); }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  uiToast(`${name} — ${r.rows}회 · ${r.pages}쪽`);
+  await shareFile(name, new Blob([r.pdf], { type: 'application/pdf' }), 'application/pdf', name, `${name} — ${r.rows}회 · ${r.pages}쪽`);
   return r;
 }
 
@@ -33398,12 +33365,9 @@ async function flightSummaryImage$$b(s) {
 }
 async function flightSummaryShare$$b(kind) {
   const s = _fsLast; if (!s) return;
-  if (kind === 'text') { try { if (navigator.share) { await navigator.share({ title: '비행 요약', text: flightSummaryText(s) }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(flightSummaryText(s)); uiToast('요약을 복사했습니다'); } catch (e) { uiAlert(flightSummaryText(s)); } return; }
+  if (kind === 'text') { await shareText(flightSummaryText(s), '비행 요약', '요약을 복사했습니다'); return; }
   const blob = await flightSummaryImage(s), name = `flight_${_lpYmd(s.off)}_${String(s.from).replace(/[^\w가-힣]/g, '')}.png`;
-  try { const f = new File([blob], name, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: '비행 요약' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; _swallow(e); }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  uiToast('요약 그림을 저장했습니다');
+  await shareFile(name, blob, 'image/png', '비행 요약', '요약 그림을 저장했습니다');
 }
 
 async function flightSummaryFor$$b(id) {
@@ -33543,7 +33507,7 @@ function perfOpen$$b() {
     `<div class="ui-btns">${b(1)}${b(3)}${b(10)}</div>`);
 }
 function perfGo$$b(m) { perfStart(m); uiSheetOpen('perf', '기기 성능 진단', `<div id="perf-prog" class="pf-prog"></div><div class="rm-note">재는 동안 다른 화면으로 가도 됩니다 — 끝나면 결과가 뜹니다.</div>`); _perfProgress(); }
-async function perfCopy$$b() { const t = perfText(PERF.res); if (await _diagCopyText(t)) uiToast('진단 결과를 복사했습니다'); else uiAlert(t); }
+async function perfCopy$$b() { const t = perfText(PERF.res); if (await copyText(t)) uiToast('진단 결과를 복사했습니다'); else uiAlert(t); }
 
 
 
@@ -34244,7 +34208,7 @@ async function syncApplyNow$$b() {
   return r;
 }
 function syncFileImport$$b() {
-  _tpPickFile(async text => {
+  pickTextFile(async text => {
     let o = null; try { o = JSON.parse(text); } catch (e) { _swallow(e); }
     if (!o || o.k !== 'sync' || !o.enc) { uiAlert('동기화 파일이 아닙니다.'); return; }
     if (o.id !== SYR.id || !SYR.key) { uiAlert('이 파일은 지금 요청에 맞지 않습니다 — 같은 요청 QR 로 보낸 파일을 고르세요.'); return; }
@@ -35327,7 +35291,7 @@ async function devCheckOpen$$b() {
 }
 async function devCheckCopy$$b() {
   const rows = _ckLast || await devCheck();
-  const ok = await _diagCopyText(devCheckText(rows));
+  const ok = await copyText(devCheckText(rows));
   uiToast(ok ? '점검 보고서를 복사했습니다 — 위치 · 키는 담기지 않습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   return ok;
 }
@@ -36996,15 +36960,8 @@ async function teamImgSave$$b(id) {
   if (!it || !rec || !rec.data) { uiToast(TEAM_IMG_ST.gone, 'warn'); return 'none'; }
   const d = new Date(it.t), p2 = v => String(v).padStart(2, '0');
   const name = `skycompass_${_teamClean(it.mine ? teamCallsign() : it.n, 16).replace(/[^\w가-힣-]+/g, '_') || 'photo'}_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.jpg`;
-  const blob = new Blob([rec.data], { type: 'image/jpeg' });
-  try {
-    const f = new File([blob], name, { type: 'image/jpeg' });
-    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: name }); return 'shared'; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    uiToast(`사진을 저장했습니다 — ${name}`);
-    return 'download';
-  } catch (e) { if (e && e.name === 'AbortError') return 'cancel'; _swallow(e); uiToast('사진을 저장하지 못했습니다', 'warn'); return 'fail'; }
+  try { return await shareFile(name, new Blob([rec.data], { type: 'image/jpeg' }), 'image/jpeg', name, `사진을 저장했습니다 — ${name}`); }
+  catch (e) { _swallow(e); uiToast('사진을 저장하지 못했습니다', 'warn'); return 'fail'; }
 }
 
 setTimeout(() => {
@@ -37117,7 +37074,7 @@ async function teamPushCenter$$b() {
   return _tmPushed(await teamPushPoints([{ name: name || 'PT1', lat: c.lat, lon: c.lng }], _tmPush.to), '포인트');
 }
 function teamPushFile$$b(kind) {
-  _tpPickFile(async (text, fname) => {
+  pickTextFile(async (text, fname) => {
     const base = String(fname || '').replace(/\.[^.]+$/, '');
     if (kind === 'pt') {
       let pts = []; try { pts = _parsePointsFile(text); } catch (e) { _swallow(e); }

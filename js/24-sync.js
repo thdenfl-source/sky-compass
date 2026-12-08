@@ -176,7 +176,7 @@ async function syncApplyNow() {
   return r;
 }
 function syncFileImport() {
-  _tpPickFile(async text => {
+  pickTextFile(async text => {
     let o = null; try { o = JSON.parse(text); } catch (e) { _swallow(e); }
     if (!o || o.k !== 'sync' || !o.enc) { uiAlert('동기화 파일이 아닙니다.'); return; }
     if (o.id !== SYR.id || !SYR.key) { uiAlert('이 파일은 지금 요청에 맞지 않습니다 — 같은 요청 QR 로 보낸 파일을 고르세요.'); return; }

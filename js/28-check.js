@@ -111,7 +111,7 @@ async function devCheckOpen() {
 }
 async function devCheckCopy() {
   const rows = _ckLast || await devCheck();
-  const ok = await _diagCopyText(devCheckText(rows));
+  const ok = await copyText(devCheckText(rows));
   uiToast(ok ? '점검 보고서를 복사했습니다 — 위치 · 키는 담기지 않습니다' : '복사하지 못했습니다', ok ? '' : 'warn');
   return ok;
 }

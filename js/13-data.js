@@ -246,7 +246,7 @@ async function backupApply(b, opts) {
   return { keys: Object.keys(b.ls).length, flights: n };
 }
 function backupImport() {
-  _lbPickFile(async (text) => {
+  pickTextFile(async (text) => {
     let b = null;
     try { b = JSON.parse(text); } catch (e) { uiAlert('백업 파일을 읽지 못했습니다.'); return; }
     if (!b || b.type !== 'navaid-backup') { uiAlert('이 앱의 백업 파일이 아닙니다.'); return; }
@@ -304,7 +304,7 @@ function fplShowQr(plan) {
     `<div class="ui-dlg-btns"><button type="button" class="qr-copy">🔗 링크 복사</button><button type="button" class="ui-dlg-ok">닫기</button></div></div>`;
   back.addEventListener('click', e => { if (e.target === back || e.target.classList.contains('ui-dlg-ok')) back.remove(); });
   back.querySelector('.qr-copy').onclick = async (e) => {
-    let ok = false; try { ok = await _diagCopyText(url); } catch (er) { _swallow(er); }
+    let ok = false; try { ok = await copyText(url); } catch (er) { _swallow(er); }
     e.target.textContent = ok ? '✓ 복사됨' : '복사 실패';
   };
   document.body.appendChild(back);

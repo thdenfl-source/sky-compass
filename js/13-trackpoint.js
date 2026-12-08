@@ -490,7 +490,7 @@ async function tpSaveTrackFromFP() {
 function tpImportTrack() {
   const cf0 = _tpCurTrkFolder(); if (!cf0) return;
   const fi = tpTrkFolderIdx;
-  _tpPickFile(async (text) => {
+  pickTextFile(async (text) => {
     let pts = []; try { pts = _parseTrackFile(text); } catch (e) { _swallow(e); }
     if (pts.length < 2) { uiAlert('파일에서 트랙(경로)을 찾지 못했습니다.\n(GPX rte/trk / KML LineString 지원)'); return; }
     const f = tpTrkFolders(), fd = f[fi]; if (!fd) return;
@@ -663,28 +663,19 @@ function _tpRenderStyleEditor() {
 // ══════════════════════════════════════════════════════════════════
 //  파일(GPX · KML) — 내보내기 · 가져오기
 // ══════════════════════════════════════════════════════════════════
-function _xmlEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function _gpxPts(pts) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightSimulator" xmlns="http://www.topografix.com/GPX/1/1">\n` +
-    pts.map(p => { const gx = p.icon && typeof ptSymGarmin === 'function' ? ptSymGarmin(p.icon) : null;
-      return `<wpt lat="${p.lat}" lon="${p.lon}"><name>${_xmlEsc(p.name)}</name>${gx ? `<sym>${_xmlEsc(gx)}</sym>` : ''}</wpt>`; }).join('\n') + `\n</gpx>`;
-}
+// 글은 10-tools 의 gpxDoc · gpxWpt · gpxRte · kmlDoc 로 쓴다
+function _gpxPts(pts) { return gpxDoc(pts.map(p => gpxWpt(p, p.icon)).join('\n')); }
 function _kmlPts(pts, docName) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document><name>${_xmlEsc(docName || 'Points')}</name>\n` +
-    pts.map(p => `<Placemark><name>${_xmlEsc(p.name)}</name><Point><coordinates>${p.lon},${p.lat},0</coordinates></Point></Placemark>`).join('\n') + `\n</Document></kml>`;
+  return kmlDoc(docName || 'Points', pts.map(p => `<Placemark><name>${escHtml(p.name)}</name><Point><coordinates>${p.lon},${p.lat},0</coordinates></Point></Placemark>`).join('\n'));
 }
-function _gpxTrack(t) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="FlightSimulator" xmlns="http://www.topografix.com/GPX/1/1">\n<rte><name>${_xmlEsc(t.name)}</name>\n` +
-    t.pts.map(p => `<rtept lat="${p.lat}" lon="${p.lon}"><name>${_xmlEsc(p.ident || '')}</name></rtept>`).join('\n') + `\n</rte>\n</gpx>`;
-}
+function _gpxTrack(t) { return gpxDoc(gpxRte(t.name, t.pts)); }
 // KML 은 선 모양(색·굵기)도 담는다 — 구글어스 등에서 같은 색으로 보인다
 function _kmlTrack(t, st) {
   const s = st || TRK_DEFAULT_ST, c = String(s.color || '#00e5ff').replace('#', '');
   const abgr = c.length === 6 ? `ff${c.slice(4, 6)}${c.slice(2, 4)}${c.slice(0, 2)}` : 'ffffe500';
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document><name>${_xmlEsc(t.name)}</name>\n` +
-    `<Style id="s"><LineStyle><color>${abgr}</color><width>${s.weight || 3}</width></LineStyle></Style>\n` +
-    `<Placemark><name>${_xmlEsc(t.name)}</name><styleUrl>#s</styleUrl><LineString><coordinates>\n` +
-    t.pts.map(p => `${p.lon},${p.lat},0`).join(' ') + `\n</coordinates></LineString></Placemark>\n</Document></kml>`;
+  return kmlDoc(t.name, `<Style id="s"><LineStyle><color>${abgr}</color><width>${s.weight || 3}</width></LineStyle></Style>\n` +
+    `<Placemark><name>${escHtml(t.name)}</name><styleUrl>#s</styleUrl><LineString><coordinates>\n` +
+    t.pts.map(p => `${p.lon},${p.lat},0`).join(' ') + `\n</coordinates></LineString></Placemark>`);
 }
 function tpExportPoints(fmt) {
   const cf = _curFolder(); if (!cf) return;
@@ -774,23 +765,10 @@ function _parseTrackFile(text) {
   }
   return pts;
 }
-function _tpPickFile(cb) {
-  const inp = document.createElement('input');
-  inp.type = 'file';
-  // iOS 파일앱은 accept 의 UTI 가 안 맞으면 GPX/KML 을 고를 수 없게 막는다 — 제한 없이 받고 파서가 가린다
-  inp.style.display = 'none';
-  document.body.appendChild(inp);
-  inp.onchange = () => {
-    const f = inp.files[0];
-    if (f) { const r = new FileReader(); r.onload = e => cb(e.target.result, f.name); r.readAsText(f); }
-    inp.remove();
-  };
-  inp.click();
-}
 function tpImportPoints() {
   const cf = _curFolder(); if (!cf) return;
   const fi = tpFolderIdx;
-  _tpPickFile((text) => {
+  pickTextFile((text) => {
     let pts = []; try { pts = _parsePointsFile(text); } catch (e) { _swallow(e); }
     if (!pts.length) { uiAlert('파일에서 포인트를 찾지 못했습니다.\n(GPX wpt / KML Placemark Point 지원)'); return; }
     const f = tpFolders(), fd = f[fi]; if (!fd) return;
