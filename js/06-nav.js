@@ -282,7 +282,7 @@ function _refNumHtml(key) {
 
 function fpRenderRadial(area, title, footer) {
   const rb = fpRefMode === 'RB';
-  title.textContent = rb ? 'WPT — 방위/거리' : 'WPT — 방위/방위 교점';
+  title.textContent = rb ? '지점 — 방위/거리' : '지점 — 방위/방위 교점';
   const s = fpRefSolve();
   const okHtml = s.err
     ? `<div style="color:#e8a;font-size:11px;padding:6px 2px;">⚠ ${s.err}</div>`
@@ -314,7 +314,7 @@ function fpRenderRadial(area, title, footer) {
 }
 
 function fpRenderRefPick(area, title, footer) {
-  title.textContent = `REF POINT ${fpRefMode === 'RR' ? '#' + fpRefSlot : ''}`;
+  title.textContent = fpRefMode === 'RR' ? '기준점 #' + fpRefSlot : '기준점';
   const q = fpRefQ.toUpperCase();
   let list = fpRefCandidates()
     .filter(c => (fpRefCat === 'ALL' || c.cat === fpRefCat) && (!q || c.ident.indexOf(q) === 0));
@@ -438,7 +438,7 @@ function fpRenderHold(area, title, footer) {
   const wp = S.wps[fpHoldIdx];
   if (!wp || !fpHoldDraft) { fpGo('LIST'); return; }
   const d = fpHoldDraft;
-  title.textContent = 'HOLDING — ' + (wp.ident || 'WPT');
+  title.textContent = '홀딩 — ' + (wp.ident || 'WPT');
   const legTxt = d.legType === 'DIST' ? d.legVal + ' NM'
                                       : (d.legVal >= 60 ? (d.legVal / 60) + ':' + String(d.legVal % 60).padStart(2,'0')
                                                         : d.legVal + 's');
@@ -736,11 +736,10 @@ function fpLegTimes() {
 }
 // 단계 배지(SID·STAR …)의 클래스 이름 — 공유 링크·파일에서 온 값이라 글자를 거른다
 const _phaseCls = p => String(p || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
-const _fpHM = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const _fpMin = m => m >= 60 ? `${Math.floor(m / 60)}시간 ${String(Math.round(m % 60)).padStart(2, '0')}분` : `${Math.max(0, Math.round(m))}분`;
 
 function fpRenderList(area, title, footer) {
-  title.textContent = 'ACTIVE FLIGHT PLAN';
+  title.textContent = '비행계획';
   if (S.wps.length === 0) {
     // 빈 화면 — 무엇을 하면 되는지 말로 알려 주고, 할 수 있는 길을 큰 단추로
     area.innerHTML = `<div class="fp-empty-state ui-empty">
@@ -763,7 +762,7 @@ function fpRenderList(area, title, footer) {
       const low = LT.fuel && r.fuelAt != null && r.fuelAt < LT.reserve;
       const sub = (i > 0 ? `<span class="fp-leg">구간 ${fmtA(r.legCrs)}°${r.legHdg != null ? ` <b class="fp-hdg">HDG ${fmtA(r.legHdg)}°</b>` : ''} ${r.legNm.toFixed(1)}NM · ${_fpMin(r.legMin)}</span>` : `<span class="fp-leg">출발</span>`) +
         (r.fuelAt != null && !r.passed ? `<span class="fp-fuel${low ? ' low' : ''}">⛽${Math.round(r.fuelAt)}</span>` : '') +
-        (r.passed ? `<span class="fp-eta dim">통과</span>` : r.etaMs ? `<span class="fp-eta">ETA ${_fpHM(r.etaMs)}</span>` : '');
+        (r.passed ? `<span class="fp-eta dim">통과</span>` : r.etaMs ? `<span class="fp-eta">ETA ${hhmm(r.etaMs)}</span>` : '');
       const d=distance(S.lat,S.lon,wp.lat,wp.lon), b=bearing(S.lat,S.lon,wp.lat,wp.lon);
       const badge=wp.phase?`<span class="fp-phase-badge badge-${_phaseCls(wp.phase)}">${escHtml(wp.phase)}</span>`:'';
       html+=`<div class="${cls}" data-act="fpWptOpen" data-arg='[${i}]' data-i="${i}">
@@ -783,7 +782,7 @@ function fpRenderList(area, title, footer) {
       `<div class="fp-sum-c"><b>${LT.totalNm.toFixed(1)}</b><span>총 NM</span></div>` +
       `<div class="fp-sum-c"><b>${_fpMin(LT.totalMin)}</b><span>총 시간</span></div>` +
       `<div class="fp-sum-c"><b>${LT.toEndNm != null ? LT.toEndNm.toFixed(1) : '-'}</b><span>남은 NM</span></div>` +
-      `<div class="fp-sum-c"><b>${LT.etaEnd ? _fpHM(LT.etaEnd) : '--:--'}</b><span>도착 예정</span></div>` +
+      `<div class="fp-sum-c"><b>${LT.etaEnd ? hhmm(LT.etaEnd) : '--:--'}</b><span>도착 예정</span></div>` +
       `<div class="fp-sum-c fp-sum-kt" data-act="fpSetPlanKt"><b>${Math.round(LT.kt)}kt</b><span>${LT.live ? '지상속도' : '계획 TAS ✎'}</span></div>` +
     `</div>` +
     // 둘째 줄 — 바람 · 연료(누르면 넣기)

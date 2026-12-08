@@ -568,7 +568,7 @@ appOn('cdu:screen', (mode, container) => {
       return `<div class="nrst-row heli">` +
         `<div class="nrst-main"><div class="nrst-id">Ⓗ <span>${escHtml(h.name || (h.kind === 'heliport' ? '헬리포트' : '헬리패드'))}</span></div>` +
         `<div class="nrst-sub">${h.kind === 'heliport' ? '헬리포트' : '헬리패드'}${h.hosp ? ' · 병원' : ''}${h.elevFt != null ? ` · 표고 ${uAltC(h.elevFt)}` : ''} · OSM</div></div>` +
-        `<div class="nrst-nav"><b>${_fl3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>` +
+        `<div class="nrst-nav"><b>${brg3(h.brg)}°</b><span>${uDistC(h.d)}</span></div>` +
         `<div class="nrst-acts"><div ${act('divertTo', ident, h.lat, h.lon)} class="ui-btn danger sm" title="회항">↪</div>` +
         `<div ${act('mapDirectToPoint', ident, h.lat, h.lon)} class="ui-btn primary sm">D→</div></div></div>`;
     }).join('');

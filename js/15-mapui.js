@@ -28,7 +28,6 @@ function fmtEteMin(nm, kt) {
   if (s >= 3600) return `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}h`;
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
-function _hhmm(d, utc) { return utc ? `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}` : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
 
 // ══════════════════════════════════════════════════════════════════
 //  비행 단계
@@ -91,13 +90,13 @@ const DB_FIELDS = {
   BRG: { l: 'BRG', d: '다음 지점 방위(자북)', v: () => _muAwp() ? fmtA(toMag(S.brg || 0)) + '°' : '---' },
   DIS: { l: 'DIS', d: '다음 지점까지 거리', v: () => _muAwp() ? uDist(S.dtw) : '---' },
   ETE: { l: 'ETE', d: '다음 지점까지 시간', v: () => _muAwp() ? fmtEteMin(S.dtw, S.spd) : '--:--' },
-  ETA: { l: 'ETA', d: '다음 지점 도착 시각', v: () => _muAwp() && S.spd > 3 ? _hhmm(new Date(Date.now() + S.dtw / S.spd * 3600e3)) : '--:--' },
+  ETA: { l: 'ETA', d: '다음 지점 도착 시각', v: () => _muAwp() && S.spd > 3 ? hhmm(new Date(Date.now() + S.dtw / S.spd * 3600e3)) : '--:--' },
   DST: { l: 'DEST', d: '목적지까지 남은 길', v: () => { const r = routeRemainNM(); return r == null ? '---' : uDist(r); } },
   DTE: { l: 'D·ETE', d: '목적지까지 시간', v: () => { const r = routeRemainNM(); return r == null ? '--:--' : fmtEteMin(r, S.spd); } },
   XTK: { l: 'XTK', d: '항로에서 벗어난 거리', v: () => _muAwp() ? uDist(Math.abs(S.xtk || 0), 2) : '---' },
   VS:  { l: 'VS', d: '승강률', v: () => `${Math.round((S.vs || 0) / 10) * 10} fpm` },
-  LCL: { l: 'LCL', d: '지금 시각', v: () => _hhmm(new Date()) },
-  UTC: { l: 'UTC', d: '세계시', v: () => _hhmm(new Date(), true) + 'Z' },
+  LCL: { l: 'LCL', d: '지금 시각', v: () => hhmm(new Date()) },
+  UTC: { l: 'UTC', d: '세계시', v: () => hhmm(new Date(), true) + 'Z' },
 };
 const DB_DEFAULT = {
   gnd: ['GS', 'ALT', 'DIS', 'DST', 'LCL', 'UTC'],
@@ -434,8 +433,7 @@ const ROT_TRIGGER_DEG = 28;
 // ══════════════════════════════════════════════════════════════════
 const DTO_KIND = { apt: '공항', vor: 'VOR', fix: '픽스', tfix: '터미널 픽스', ndb: 'NDB', heli: '헬기장', user: '내 포인트', plan: '비행계획' };
 function _dtoFrom(lat, lon) {
-  const d = distance(S.lat, S.lon, lat, lon), b = Math.round(toMag(bearing(S.lat, S.lon, lat, lon))) % 360;
-  return `${String(b || 360).padStart(3, '0')}° ${uDistC(d)}`;
+  return `${brg3(toMag(bearing(S.lat, S.lon, lat, lon)))}° ${uDistC(distance(S.lat, S.lon, lat, lon))}`;
 }
 function _dtoRow(ident, lat, lon, sub, on) {
   return `<div class="dto-row${on ? ' on' : ''}" ${act('dtoPick', ident, lat, lon)}><b>${escHtml(ident)}</b><span>${escHtml(sub)}</span><i>${_dtoFrom(lat, lon)}</i></div>`;
@@ -529,7 +527,7 @@ function alertLogHtml() {
   if (!alertLog.length) return '<div class="sh-note">아직 기록된 경보가 없습니다</div>';
   return alertLog.slice().reverse().map(a => {
     const d = new Date(a.t);
-    return `<div class="al-row"><span class="al-t">${d.toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' })} ${_hhmm(d)}:${String(d.getSeconds()).padStart(2, '0')}</span>` +
+    return `<div class="al-row"><span class="al-t">${d.toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' })} ${hhmm(d)}:${String(d.getSeconds()).padStart(2, '0')}</span>` +
       `<span class="al-lv lv${a.lv}">${ALOG_LV[a.lv] || ''}</span><span class="al-x">${escHtml(a.txt || a.id)}</span></div>`;
   }).join('');
 }

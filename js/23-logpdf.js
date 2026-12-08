@@ -5,7 +5,6 @@
 // 기기 글꼴 그대로 나오고, 라이브러리가 필요 없다. A4 세로, 한 장에 26줄.
 const _lp2 = n => String(n).padStart(2, '0');
 const _lpYmd = ms => { const d = new Date(ms); return `${d.getFullYear()}-${_lp2(d.getMonth() + 1)}-${_lp2(d.getDate())}`; };
-const _lpHm = ms => { const d = new Date(ms); return `${_lp2(d.getHours())}:${_lp2(d.getMinutes())}`; };
 const _lpDur = min => { const m = Math.max(0, Math.round(min)); return `${Math.floor(m / 60)}:${_lp2(m % 60)}`; };
 
 // ── PDF 만들기(그림 페이지) ──────────────────────────────────────
@@ -43,7 +42,7 @@ async function _lpCanvasJpeg(c) {
 function logbookRows(ym) {
   return ftLog().filter(r => !ym || _lpYmd(r.off).slice(0, 7) === ym).sort((a, b) => a.off - b.off).map(r => {
     const n = ftNight(r);
-    return { date: _lpYmd(r.off), from: r.from, to: r.to, off: _lpHm(r.off), on: _lpHm(r.on), min: r.min || Math.round((r.on - r.off) / 60000), night: n.min, ldg: n.ldg, nldg: n.nightLdg };
+    return { date: _lpYmd(r.off), from: r.from, to: r.to, off: hhmm(r.off), on: hhmm(r.on), min: r.min || Math.round((r.on - r.off) / 60000), night: n.min, ldg: n.ldg, nldg: n.nightLdg };
   });
 }
 const LP_COLS = [['날짜', 120], ['출발', 150], ['도착', 150], ['이륙', 80], ['착륙', 80], ['비행', 90], ['야간', 90], ['착륙 수', 80], ['야간 착륙', 90]];
@@ -134,7 +133,7 @@ function flightSummary(f, ft) {
 }
 function flightSummaryText(s) {
   return [`[비행 요약] ${_lpYmd(s.off)} ${s.from} → ${s.to}`,
-    `이륙 ${_lpHm(s.off)} · 착륙 ${_lpHm(s.on)} · 비행 ${_lpDur(s.min)}`,
+    `이륙 ${hhmm(s.off)} · 착륙 ${hhmm(s.on)} · 비행 ${_lpDur(s.min)}`,
     `거리 ${s.dist.toFixed(1)}NM${s.avgGs ? ` · 평균 ${s.avgGs}kt` : ''}${s.maxGs ? ` · 최고 ${s.maxGs}kt` : ''}${s.maxAlt != null ? ` · 최고 고도 ${s.maxAlt.toLocaleString()}ft` : ''}`,
     `${s.fuel ? `연료 약 ${s.fuel.used}${s.fuel.unit} · ` : ''}착륙 ${s.ldg}회${s.night ? ` · 야간 ${_lpDur(s.night)}` : ''}`].join('\n');
 }
@@ -142,7 +141,7 @@ let _fsLast = null;
 function flightSummaryOpen(s) {
   _fsLast = s;
   const T = (v, k) => `<div class="fs-c"><b>${v}</b><span>${k}</span></div>`;
-  uiSheetOpen('fsum', '비행 요약', `<div class="fs-route"><b>${escHtml(s.from)}</b> → <b>${escHtml(s.to)}</b><small>${_lpYmd(s.off)} · ${_lpHm(s.off)}–${_lpHm(s.on)}</small></div>` +
+  uiSheetOpen('fsum', '비행 요약', `<div class="fs-route"><b>${escHtml(s.from)}</b> → <b>${escHtml(s.to)}</b><small>${_lpYmd(s.off)} · ${hhmm(s.off)}–${hhmm(s.on)}</small></div>` +
     `<div class="fs-g">${T(_lpDur(s.min), '비행 시간')}${T(s.dist.toFixed(1) + '<small>NM</small>', '거리')}${T(s.maxAlt != null ? s.maxAlt.toLocaleString() + '<small>ft</small>' : '—', '최고 고도')}` +
     `${T(s.avgGs ? s.avgGs + '<small>kt</small>' : '—', '평균 속도')}${T(s.fuel ? s.fuel.used + '<small>' + escHtml(s.fuel.unit) + '</small>' : '—', '연료(어림)')}${T(String(s.ldg) + (s.nldg ? `<small> 야간 ${s.nldg}</small>` : ''), '착륙')}</div>` +
     (s.night ? `<div class="fs-n">야간 비행 ${_lpDur(s.night)}</div>` : '') +
@@ -154,7 +153,7 @@ async function flightSummaryImage(s) {
   const g = c.getContext('2d'), F = '-apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
   const grd = g.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#071a24'); grd.addColorStop(1, '#02080c'); g.fillStyle = grd; g.fillRect(0, 0, W, H);
   g.fillStyle = '#00e5ff'; g.font = `bold 44px ${F}`; g.fillText('비행 요약', 70, 110);
-  g.fillStyle = '#8aa3b8'; g.font = `32px ${F}`; g.fillText(`${_lpYmd(s.off)}  ${_lpHm(s.off)} – ${_lpHm(s.on)}`, 70, 165);
+  g.fillStyle = '#8aa3b8'; g.font = `32px ${F}`; g.fillText(`${_lpYmd(s.off)}  ${hhmm(s.off)} – ${hhmm(s.on)}`, 70, 165);
   g.fillStyle = '#fff'; g.font = `bold 76px ${F}`; g.fillText(`${s.from}  →  ${s.to}`, 70, 290);
   const cells = [['비행 시간', _lpDur(s.min)], ['거리', `${s.dist.toFixed(1)} NM`], ['최고 고도', s.maxAlt != null ? `${s.maxAlt.toLocaleString()} ft` : '—'],
     ['평균 속도', s.avgGs ? `${s.avgGs} kt` : '—'], ['연료(어림)', s.fuel ? `${s.fuel.used} ${s.fuel.unit}` : '—'], ['착륙', `${s.ldg}${s.nldg ? ` (야간 ${s.nldg})` : ''}`]];

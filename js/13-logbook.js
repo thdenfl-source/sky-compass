@@ -264,7 +264,7 @@ function fplLibImport() {
 }
 
 function fpRenderLib(area, title, footer) {
-  title.textContent = 'FLIGHT PLAN LIBRARY';
+  title.textContent = '비행계획 보관함';
   const lib = fplLib();
   const KIND = { '#00e5ff': 'primary', '#ff8a80': 'danger', '#8bc34a': 'ok' };
   const B = (attrs, label, col) => `<button class="ui-btn block sm ${KIND[col] || ''}${col === '#556' ? ' off' : ''}" ${attrs}>${label}</button>`;
@@ -298,7 +298,7 @@ function fpRenderLib(area, title, footer) {
   area.innerHTML = h + `</div>`;
   footer.innerHTML = `
     <div class="fp-nav-btn" data-act="fpGo" data-arg='["LIST"]'><span>📋</span>FP List</div>
-    <div class="fp-nav-btn" data-act="fpGo" data-arg='["LIST"]'><span>↩</span>Back</div>`;
+    <div class="fp-nav-btn" data-act="fpGo" data-arg='["LIST"]'><span>↩</span>뒤로</div>`;
 }
 
 // ──────────────────────────────────────────────────────────────────
@@ -592,7 +592,7 @@ function _replayRender(fromSlider) {
     `<span>+${_lbHms(st.t - a)}</span>` +
     `<span>${uAlt(st.altFt)}</span>` +
     `<span>GS ${st.gs != null && !st.gap ? uSpd(st.gs) : '---'}</span>` +
-    `<span>TRK ${RP.lastTrk != null && !st.gap ? String(Math.round(toMag(RP.lastTrk)) % 360 || 360).padStart(3, '0') + '°M' : '---'}</span>` +
+    `<span>TRK ${RP.lastTrk != null && !st.gap ? brg3(toMag(RP.lastTrk)) + '°M' : '---'}</span>` +
     (st.gap ? `<span style="color:#ffab40;">끊긴 구간</span>` : '');
   RP.last = st;
   _replayGraphDraw();

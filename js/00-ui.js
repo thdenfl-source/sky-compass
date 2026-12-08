@@ -200,9 +200,12 @@ function uiOpenExternal(url) {
 // 손가락으로 쓰는 기기인가. 데스크톱 크롬의 기기 시뮬레이션까지 맞힐 필요는 없고,
 // "모바일 안내를 보여 줄 만한가"만 가리면 된다.
 function uiIsMobile() {
-  const ua = navigator.userAgent || '';
-  return /Android|iP(ad|hone|od)|Mobile/.test(ua) ||
-         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS 13+
+  return /Android|Mobile/.test(navigator.userAgent || '') || uiIsIOS();
+}
+// 아이폰 · 아이패드 — iPadOS 13+ 는 Mac 으로 자신을 밝혀 터치 점 수로 가린다(앱 곳곳에서 같은 잣대)
+function uiIsIOS() {
+  return /iP(ad|hone|od)/.test(navigator.userAgent || '') ||
+         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
 // 알림은 화면 위쪽에 띄운다 — 아래쪽에 두면 PLAN·CDU 의 버튼 줄과 지도 설명창을 가렸다.

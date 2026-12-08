@@ -159,7 +159,7 @@ async function errFlush() {
   if (!q.length || navigator.onLine === false) return 0;
   let ver = '';
   try { ver = await appVersionLabel(); } catch (e) { _swallow(e); }
-  const plat = /Android/i.test(navigator.userAgent) ? 'Android' : /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iOS' : /Windows/i.test(navigator.userAgent) ? 'Windows' : /Mac/i.test(navigator.userAgent) ? 'Mac' : 'etc';
+  const plat = /Android/i.test(navigator.userAgent) ? 'Android' : uiIsIOS() ? 'iOS' : /Windows/i.test(navigator.userAgent) ? 'Windows' : /Mac/i.test(navigator.userAgent) ? 'Mac' : 'etc';
   let n = 0;
   for (const e of q) {
     if (!_errDayOk()) break;

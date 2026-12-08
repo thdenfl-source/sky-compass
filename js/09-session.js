@@ -816,7 +816,6 @@ async function tafGet(icao) {
   return Object.assign({ icao }, e, { tf: tafParse(e.raw, { issued: e.issued, from: e.from, to: e.to }) });
 }
 const _tafZ = ms => { const d = new Date(ms), p = v => String(v).padStart(2, '0'); return p(d.getUTCDate()) + p(d.getUTCHours()) + p(d.getUTCMinutes()) + 'Z'; };
-const _tafHm = ms => { const d = new Date(ms), p = v => String(v).padStart(2, '0'); return `${p(d.getHours())}:${p(d.getMinutes())}`; };
 // '발표 3시간 전'
 function tafAgeTxt(issued, now) { return issued > 0 ? '발표 ' + metarAgeTxt(issued, now).replace(/ 관측$/, '') : '발표 시각 모름'; }
 // 화면용 요약 — { tf(풀이), expired(유효 끝남), old(오래된 발표), out(그 시각이 유효 시간 밖), on: [걸리는 묶음 번호], at, valid }
@@ -836,7 +835,7 @@ function tafBlockHtml(t, opt) {
   opt = opt || {};
   const fs = opt.fs || 11, S2 = tafSummary(t, opt.eta);
   const col = S2.expired ? '#ff8a65' : S2.old ? '#ffab40' : '#8fb8e0';
-  const when = opt.eta > 0 ? `${opt.etaLabel || 'ETA'} ${_tafHm(opt.eta)}(${_tafZ(opt.eta)})` : `지금(${_tafZ(Date.now())})`;
+  const when = opt.eta > 0 ? `${opt.etaLabel || 'ETA'} ${hhmm(opt.eta)}(${_tafZ(opt.eta)})` : `지금(${_tafZ(Date.now())})`;
   const now = S2.on.map(i => S2.tf.groups[i].text).join(' · ');
   const sumTxt = S2.expired ? 'TAF 유효 시간이 끝났습니다'
     : S2.out ? `${when} — TAF 유효 시간(${S2.valid}) 밖`
@@ -859,7 +858,7 @@ function tafLineText(t, opt) {
   opt = opt || {};
   const S2 = tafSummary(t, opt.eta);
   const head = `${t.icao || S2.tf.icao} TAF (${tafAgeTxt(t.issued)}${S2.old && !S2.expired ? ', 오래됨' : ''})`;
-  const at = opt.eta > 0 ? `${opt.etaLabel || 'ETA'} ${_tafHm(opt.eta)}` : '지금';
+  const at = opt.eta > 0 ? `${opt.etaLabel || 'ETA'} ${hhmm(opt.eta)}` : '지금';
   const now = S2.expired ? '유효 시간 끝남' : S2.out ? `${at} — 유효 시간(${S2.valid}) 밖` : `${at} 무렵: ${S2.on.map(i => S2.tf.groups[i].text).join(' · ')}`;
   return `${head} ${now} | ${t.raw}`;
 }

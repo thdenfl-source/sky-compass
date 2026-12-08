@@ -243,7 +243,7 @@ function act(name, ...args) {
       { key: 'tool',  color: '#8ac6ff', items: [['util', '도구']] },
     ];
     function renderHomeScreen(container, footer, title) {
-        title.innerText = "Home";
+        title.innerText = "홈";
         const links = {
             'weather': "https://www.windy.com",
             'notam': "https://aim.koca.go.kr/xNotam/index.do?type=search2&language=ko_KR",
@@ -284,8 +284,7 @@ function act(name, ...args) {
     // (PC 는 곧장 새 탭으로 연다 — 안내가 필요 없다)
     function openUbikais() {
         if (!uiIsMobile()) { uiOpenExternal(UBIKAIS_URL); return; }
-        const ios = /iP(ad|hone|od)/.test(navigator.userAgent || '') ||
-                    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const ios = uiIsIOS();
         const how = ios
             ? '사파리 주소창 왼쪽 [ㅏA] → "데스크탑 웹사이트 요청"'
             : '크롬 우측 상단 [⋮] → "데스크톱 사이트" 체크';
@@ -325,7 +324,7 @@ function act(name, ...args) {
                 ${[1,2,3,4,5,6,7,8,9].map(n => `<div class="num-circle" data-act="addInput" data-arg='["${n}"]'>${n}</div>`).join('')}
                 <div></div><div class="num-circle" data-act="addInput" data-arg='["0"]'>0</div><div></div>
             </div></div>`;
-        footer.innerHTML = cduFooter("switchMode('NAVRADIO')", `<div class="nav-btn enter-btn-blue" data-act="confirmInput"><span>↩</span>Enter</div>`);
+        footer.innerHTML = cduFooter("switchMode('NAVRADIO')", `<div class="nav-btn enter-btn-blue" data-act="confirmInput"><span>↩</span>확인</div>`);
     }
 
 
@@ -643,19 +642,19 @@ function act(name, ...args) {
     function _utilDDtoAll(dd) {
       _UV.dd = +dd.toFixed(6);
       const abs = Math.abs(dd), sgn = dd < 0 ? -1 : 1;
-      const dInt = Math.floor(abs);
-      const mTot = (abs - dInt) * 60;
-      const mInt = Math.floor(mTot);
-      const sec  = (mTot - mInt) * 60;
-      _UV.dmd  = sgn * dInt;  _UV.dmm  = +mTot.toFixed(4);
-      _UV.dmsd = sgn * dInt;  _UV.dmsm = mInt;  _UV.dmss = +sec.toFixed(2);
+      // 보이는 자리(DM 분 1/10000 · DMS 초 1/100)로 먼저 반올림한 정수에서 나눈다 —
+      // 그래야 60 이 윗자리로 올라간다(126.8 → 126° 48′ 00″. 전에는 126° 47′ 60.00″)
+      const tm = Math.round(abs * 600000);              // 1/10000 분
+      _UV.dmd  = sgn * Math.floor(tm / 600000);  _UV.dmm  = (tm % 600000) / 10000;
+      const cs = Math.round(abs * 360000);              // 1/100 초
+      _UV.dmsd = sgn * Math.floor(cs / 360000);  _UV.dmsm = Math.floor(cs % 360000 / 6000);  _UV.dmss = (cs % 6000) / 100;
     }
 
     function renderUtilScreen(container, footer, title) {
 
       // ── 메뉴 목록 ──
       if (utilTab === 'MENU') {
-        title.innerText = 'Utilities — Menu';
+        title.innerText = '도구';
         container.innerHTML =
           `<div style="color:#556;font-size:10px;letter-spacing:1px;margin:2px 0 6px;">기능을 선택하세요</div>` +
           _UMENU.map(it =>
@@ -670,7 +669,7 @@ function act(name, ...args) {
       }
 
       const page = _UPAGES[utilTab];
-      title.innerText = 'Utilities — ' + page.title;
+      title.innerText = '도구 — ' + page.title;
 
       // 목록으로 돌아가기 버튼
       const backToMenu = `<div data-act="utilOpen" data-arg='["MENU"]' style="display:inline-flex;align-items:center;gap:4px;` +
@@ -820,7 +819,7 @@ function act(name, ...args) {
     }
 
     function renderSettingsScreen(container, footer, title) {
-      title.innerText = 'Settings';
+      title.innerText = '설정';
       const back = `<div data-act="switchMode" data-arg='["HOME"]' style="display:inline-flex;align-items:center;gap:4px;` +
         `padding:5px 10px;margin-bottom:8px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;color:#00e5ff;` +
         `font-size:10px;font-weight:bold;cursor:pointer;">🏠 홈</div>`;
@@ -1047,7 +1046,7 @@ function act(name, ...args) {
         footer.innerHTML = cduFooter("switchMode('HOME')");
     }
     function renderAirfieldScreen(container, footer, title) {
-        title.innerText = 'Airfield Info';
+        title.innerText = '비행장 정보';
         const list = AIRFIELD_INFO;
         // 원래 인덱스를 유지한 채 이름 가나다순 정렬
         const rows = list

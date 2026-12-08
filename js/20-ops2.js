@@ -2,8 +2,6 @@
 //  20-ops2 — 새 버전 알림 · 주기 점검 알림 · 위치 보고 · 로그북 야간·최근 경험
 //            · 비행 도우미(새 기능 모음 화면)
 // ══════════════════════════════════════════════════════════════════
-const _o2P2 = n => String(n).padStart(2, '0');
-const _o2Hm = ms => { const d = new Date(ms); return `${_o2P2(d.getHours())}:${_o2P2(d.getMinutes())}`; };
 const _o2Flying = () => { try { return (typeof gpsMode !== 'undefined' && gpsMode && _flGsKt() > 30) || (!!ftCurrent()); } catch (e) { return false; } };
 
 // ══════════════════════════════════════════════════════════════════
@@ -62,7 +60,7 @@ function rmNext(it, st, now) {
 }
 function rmFire(it) {
   const pos = it.id === 'pos';
-  uiToast(`${it.name} — ${_o2Hm(Date.now())}`, 'warn', 15000, { action: { label: pos ? '보고 열기' : '확인', fn: () => { if (pos) posReportOpen(); } } });
+  uiToast(`${it.name} — ${hhmm(Date.now())}`, 'warn', 15000, { action: { label: pos ? '보고 열기' : '확인', fn: () => { if (pos) posReportOpen(); } } });
   try { voiceSay(it.name + '.', 'rm-' + it.id, 60000); } catch (e) { _swallow(e); }
   try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) { _swallow(e); }
 }
@@ -109,14 +107,14 @@ function renderRemindScreen(container, footer, title) {
   const st = rmState(), now = Date.now();
   const mm = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`; };
   container.innerHTML =
-    `<div class="rm-top ${st ? 'on' : ''}"><b>${st ? `돌고 있음 · ${_o2Hm(st.start)} 부터` : '멈춰 있음'}</b>` +
+    `<div class="rm-top ${st ? 'on' : ''}"><b>${st ? `돌고 있음 · ${hhmm(st.start)} 부터` : '멈춰 있음'}</b>` +
       `<div ${act('rmToggleRun')} class="ui-btn sm ${st ? '' : 'primary'}">${st ? '멈추기' : '지금 시작'}</div></div>` +
     `<div class="rm-auto" ${act('rmAutoToggle')}><span class="rm-chk${rmAuto ? ' on' : ''}"></span>비행이 시작되면 저절로 시작 · 끝나면 멈춤</div>` +
     rmList().map(it => {
       const nx = rmNext(it, st, now);
       return `<div class="rm-row${it.on ? '' : ' off'}" data-rm="${escHtml(it.id)}">` +
         `<span class="rm-chk${it.on ? ' on' : ''}" ${act('rmSet', it.id, 'on')} role="switch" aria-checked="${it.on}"></span>` +
-        `<span class="rm-n"><b>${escHtml(it.name)}</b><small>${nx ? `다음 ${_o2Hm(nx)} (${mm(nx - now)} 뒤)` : it.on ? '시작하면 돕니다' : '꺼짐'}</small></span>` +
+        `<span class="rm-n"><b>${escHtml(it.name)}</b><small>${nx ? `다음 ${hhmm(nx)} (${mm(nx - now)} 뒤)` : it.on ? '시작하면 돕니다' : '꺼짐'}</small></span>` +
         `<span class="rm-step"><span class="ui-btn sm" ${act('rmSet', it.id, 'min', -1)} aria-label="줄이기">−</span><b>${it.min}분</b><span class="ui-btn sm" ${act('rmSet', it.id, 'min', 1)} aria-label="늘리기">＋</span></span>` +
         (it.user ? `<span class="ui-btn sm" ${act('rmDelete', it.id)} aria-label="지우기">${icon('x', 's')}</span>` : '') + `</div>`;
     }).join('') +
@@ -150,13 +148,13 @@ function posReportInfo() {
   return o;
 }
 function posReportText(o) {
-  const x = o || posReportInfo(), e = x.e, f3 = v => String(Math.round(normA(v)) || 360).padStart(3, '0');
-  const L = [`[위치 보고] ${_o2Hm(e.at)}${x.ac ? ' · ' + x.ac : ''}`];
+  const x = o || posReportInfo(), e = x.e, f3 = brg3;
+  const L = [`[위치 보고] ${hhmm(e.at)}${x.ac ? ' · ' + x.ac : ''}`];
   if (x.ref) L.push(`${x.ref.icao}(${x.ref.name}) 기준 ${f3(x.ref.radial)}° ${x.ref.d.toFixed(1)}NM — ${x.ref.dir}쪽`);
   L.push(`좌표 ${coordFmtCopy(e.lat, e.lon)}`);
   L.push(`고도 ${e.altFt.toLocaleString()}ft · GS ${e.gs}kt${e.trk != null ? ' · 기수 ' + f3(e.trk) + '°' : ''}`);
-  if (x.next) L.push(`다음 ${x.next.ident} ${_o2Hm(x.next.eta)} (${x.next.nm.toFixed(0)}NM)`);
-  if (x.dest && (!x.next || x.dest.ident !== x.next.ident)) L.push(`목적지 ${x.dest.ident} 도착 예정 ${_o2Hm(x.dest.eta)}`);
+  if (x.next) L.push(`다음 ${x.next.ident} ${hhmm(x.next.eta)} (${x.next.nm.toFixed(0)}NM)`);
+  if (x.dest && (!x.next || x.dest.ident !== x.next.ident)) L.push(`목적지 ${x.dest.ident} 도착 예정 ${hhmm(x.dest.eta)}`);
   if (x.fuel) L.push(`도착 시 연료 ${x.fuel.end}${x.fuel.unit}`);
   return L.join('\n');
 }
@@ -295,7 +293,7 @@ function renderXtraScreen(container, footer, title) {
   const st = rmState();
   container.innerHTML =
     `<div class="xt-h">비행 중</div>` +
-    row(act('switchMode', 'REMIND'), 'clock', '주기 점검 알림', st ? `돌고 있음 · ${_o2Hm(st.start)} 부터` : '연료 · 엔진 점검, 탱크 전환, 위치 보고 …') +
+    row(act('switchMode', 'REMIND'), 'clock', '주기 점검 알림', st ? `돌고 있음 · ${hhmm(st.start)} 부터` : '연료 · 엔진 점검, 탱크 전환, 위치 보고 …') +
     row(act('posReportOpen'), 'phone', '위치 보고 보내기', '기준 공항 방위 · 거리 · 고도 · 예정 시각을 카톡 · 문자로') +
     row(act('switchMode', 'EMERG'), 'shield', '비상 — 가까운 착륙 후보', '공항 · 헬기장 · 공터, D→ 한 번에') +
     `<div class="xt-h">지도에 겹쳐 보기</div>` +

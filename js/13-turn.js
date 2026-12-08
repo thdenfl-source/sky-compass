@@ -191,7 +191,7 @@ function turnAlertTick() {
   const a = flying ? turnAdvice() : null;
   if (a && a.toTurnS <= TURN_WARN_S && a.toTurnS > -20) {
     const dir = a.t.right ? '우' : '좌';
-    const crs = String(Math.round(a.crsM) % 360 || 360).padStart(3, '0');
+    const crs = brg3(a.crsM);
     cls = 'on';
     const over = a.over ? `${a.ident} 통과 후 ` : '';
     txt = a.toTurnS > 1 ? `${a.t.right ? '↱' : '↰'} ${Math.round(a.toTurnS)}초 후 ${over}${dir}선회 → ${crs}° (${a.next})`

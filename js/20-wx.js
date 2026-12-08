@@ -12,7 +12,6 @@
 
 const WXD_BRANCH = 'wx-data';   // 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
 const _wxOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
-const _wxHm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 // 'https://…' 이면 그 주소를, 아니면 중계 가지(wx-data)의 파일 이름으로 받는다
 async function _wxJson(src, ms) {
   const bad = e => { if (e instanceof SyntaxError) appErr(`기상 중계 ${String(src).split('/').pop()}`, e); throw e; };
@@ -208,7 +207,7 @@ function _wxAgo(ms) {
 }
 function sigmetText(s) {
   const alt = s.base != null || s.top != null ? ` ${s.base != null ? 'FL' + Math.round(s.base / 100) : 'SFC'}–${s.top != null ? 'FL' + Math.round(s.top / 100) : '?'}` : '';
-  return `${SIG_KO[s.haz] || s.haz}${s.qual ? ' ' + s.qual : ''}${alt}${s.to ? ` · ~${_wxHm(s.to)}` : ''}`;
+  return `${SIG_KO[s.haz] || s.haz}${s.qual ? ' ' + s.qual : ''}${alt}${s.to ? ` · ~${hhmm(s.to)}` : ''}`;
 }
 function _sigDraw() {
   if (typeof leafMap === 'undefined') return;
@@ -276,7 +275,7 @@ function _radTag() {
   if (!el) return;
   const f = _rad.frames[_radIdx];
   const parts = [];
-  if (radarOn) parts.push(_rad.err && !f ? `레이더 ${_rad.err}` : f ? `레이더 ${_wxHm(f.time * 1000)} <small>(${Math.max(0, Math.round((Date.now() - f.time * 1000) / 60000))}분 전)</small>` : '레이더 받는 중…');
+  if (radarOn) parts.push(_rad.err && !f ? `레이더 ${_rad.err}` : f ? `레이더 ${hhmm(f.time * 1000)} <small>(${Math.max(0, Math.round((Date.now() - f.time * 1000) / 60000))}분 전)</small>` : '레이더 받는 중…');
   if (lgtOn) parts.push(lightningTagHtml());
   if (sigmetOn) { const st = sigmetStatus(); parts.push(st.ok ? `SIGMET ${sigmetActive().length}건 <small>(${escHtml(st.txt.replace(/^SIGMET /, ''))})</small>` : `<span class="wxr-bad">${escHtml(st.txt)}</span>`); }
   el.innerHTML = parts.join(' · ') + (radarOn && _rad.frames.length > 1 ? ` <button data-act="radarPlay" aria-label="레이더 움직여 보기">${icon(_radPlay ? 'pause' : 'play')}</button>` : '') +
@@ -349,7 +348,7 @@ function _lgtDraw() {
   _lgt.list.forEach(s => {
     const age = (now - s.t) / 60000, col = age < 10 ? '#ff1744' : age < 30 ? '#ff9100' : '#ffea00';
     L.circleMarker([s.lat, s.lon], { radius: age < 10 ? 5 : 4, color: '#000', weight: 1, fillColor: col, fillOpacity: 0.9, pane: _wxPane() })
-      .bindTooltip(`낙뢰 ${_wxHm(s.t)} (${Math.round(age)}분 전)${s.ka != null ? ` · ${s.ka}kA` : ''}`).addTo(_lgtLayer);
+      .bindTooltip(`낙뢰 ${hhmm(s.t)} (${Math.round(age)}분 전)${s.ka != null ? ` · ${s.ka}kA` : ''}`).addTo(_lgtLayer);
   });
   _lgtLayer.addTo(leafMap);
 }

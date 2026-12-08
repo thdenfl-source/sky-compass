@@ -145,7 +145,7 @@ function _diagHtml(d) {
 
 let _diagLast = null;
 function renderDiagScreen(container, footer, title) {
-  title.innerText = 'Diagnostics';
+  title.innerText = '진단 기록';
   const KIND = { '#00e5ff': 'primary', '#ff9e80': 'danger' };
   const btn = (attrs, label, color) => `<div ${attrs} class="ui-btn block ${KIND[color] || ''}">${label}</div>`;
   container.innerHTML =
@@ -281,8 +281,7 @@ function voiceDist(nm) {
   return (nm < 10 ? nm.toFixed(1) : Math.round(nm)) + ' 마일';
 }
 function voiceBearing(deg) {
-  const d = String(Math.round(((deg % 360) + 360) % 360) || 360).padStart(3, '0');
-  return d.split('').join(' ');
+  return brg3(deg).split('').join(' ');
 }
 
 // 경보 쪽에서 부르는 자리 — 각 경보가 상태가 바뀌는 순간 한 번 부른다

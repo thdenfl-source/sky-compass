@@ -165,7 +165,7 @@ function mtCrossed(from, to, lat, lon) {
 function _mtLogLine(e, utc) {
   const d = new Date(e.t);
   const md = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
-  return `${md} ${_hhmm(d)}(${_hhmm(d, true)}Z) ${MT_NAME[e.from]} → ${MT_NAME[e.to]} · ${coordFmt(e.lat, e.lon)}` +
+  return `${md} ${hhmm(d)}(${hhmm(d, true)}Z) ${MT_NAME[e.from]} → ${MT_NAME[e.to]} · ${coordFmt(e.lat, e.lon)}` +
     (utc ? ` · ${coordFmtOther(e.lat, e.lon)}` : '');
 }
 function mtLogCopy() {

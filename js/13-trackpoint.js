@@ -834,7 +834,7 @@ async function tpRepoImport(i) {
 function tpSetTab(t) { tpTab = t; tpFolderIdx = null; tpTrkFolderIdx = null; _tpIconPick = null; _tpStyleEdit = null; _tpRepoView = false; _tpRefresh(); }
 
 function renderTrackPointScreen(container, footer, title) {
-  title.innerText = 'Track & Point';
+  title.innerText = '포인트 · 트랙';
   const tabBtn = (id, label) => {
     const on = tpTab === id;
     return `<button data-act="tpSetTab" data-arg='["${id}"]' style="flex:1;padding:6px 2px;font-size:11px;font-weight:bold;cursor:pointer;` +

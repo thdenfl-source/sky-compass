@@ -103,12 +103,11 @@ async function routeFcstFetch(depMs) {
   } finally { FC.busy = false; }
 }
 
-const _fcHm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const _fcDay = ms => { const d = new Date(ms), n = new Date(); return d.toDateString() === n.toDateString() ? '오늘' : d.toDateString() === new Date(n.getTime() + 864e5).toDateString() ? '내일' : `${d.getMonth() + 1}/${d.getDate()}`; };
 function _fcDepOptions(sel) {
   const now = Date.now(), base = Math.ceil(now / 1800000) * 1800000, opts = [];
   for (let m = 0; m <= FC_HOURS * 60; m += m < 360 ? 30 : 60) opts.push(base + m * 60000);
-  return `<option value="${now}">지금</option>` + opts.map(t => `<option value="${t}" ${Math.abs(t - sel) < 60000 ? 'selected' : ''}>${_fcDay(t)} ${_fcHm(t)}</option>`).join('');
+  return `<option value="${now}">지금</option>` + opts.map(t => `<option value="${t}" ${Math.abs(t - sel) < 60000 ? 'selected' : ''}>${_fcDay(t)} ${hhmm(t)}</option>`).join('');
 }
 function routeFcstHtml(R) {
   if (!R) return `<div class="fc-err">${escHtml(FC.err || '아직 받지 않았습니다')}</div>`;
@@ -118,10 +117,10 @@ function routeFcstHtml(R) {
     `<td>${fc.low != null ? fc.low + '%' : '—'}</td><td>${fc.vis != null ? (fc.vis >= 10000 ? '10+' : (fc.vis / 1000).toFixed(1)) : '—'}</td>` +
     `<td>${escHtml(FC_WX[fc.code] || '')}${fc.pp != null && fc.pp >= 30 ? ` ${fc.pp}%` : ''}</td>`;
   const w = R.worst;
-  return `<div class="fc-sum ${['', 'warn', 'bad'][w.lv.n]}">${w.lv.n ? `<b>${w.lv.n === 2 ? '나쁨' : '주의'}</b> — ${escHtml(w.p.name)} (${_fcHm(w.eta)}) ${escHtml(w.lv.why.join(' · '))}` : '<b>경로 전체 특이 사항 없음</b>'}` +
-    `<span>출발 ${_fcDay(R.dep)} ${_fcHm(R.dep)} → 도착 약 ${_fcHm(R.dep + R.eteMin * 60000)} · ${Math.floor(R.eteMin / 60)}시간 ${R.eteMin % 60}분(바람 반영 · TAS ${fpPlanKt()}kt)</span></div>` +
+  return `<div class="fc-sum ${['', 'warn', 'bad'][w.lv.n]}">${w.lv.n ? `<b>${w.lv.n === 2 ? '나쁨' : '주의'}</b> — ${escHtml(w.p.name)} (${hhmm(w.eta)}) ${escHtml(w.lv.why.join(' · '))}` : '<b>경로 전체 특이 사항 없음</b>'}` +
+    `<span>출발 ${_fcDay(R.dep)} ${hhmm(R.dep)} → 도착 약 ${hhmm(R.dep + R.eteMin * 60000)} · ${Math.floor(R.eteMin / 60)}시간 ${R.eteMin % 60}분(바람 반영 · TAS ${fpPlanKt()}kt)</span></div>` +
     `<div class="fc-tw"><table class="fc-t"><tr><th>지점</th><th>지날 때</th><th>바람 2.5k</th><th>지상</th><th>낮은 구름</th><th>시정 km</th><th>날씨</th></tr>` +
-    R.rows.map(r => `<tr class="${['', 'warn', 'bad'][r.lv.n]}"><td>${escHtml(r.p.name)}</td><td>${_fcHm(r.eta)}${r.gsNext ? `<i>GS ${r.gsNext}</i>` : ''}</td>${cell(r.fc)}</tr>`).join('') +
+    R.rows.map(r => `<tr class="${['', 'warn', 'bad'][r.lv.n]}"><td>${escHtml(r.p.name)}</td><td>${hhmm(r.eta)}${r.gsNext ? `<i>GS ${r.gsNext}</i>` : ''}</td>${cell(r.fc)}</tr>`).join('') +
     `</table></div><div class="fc-note">바람 방향 °M · kt. 예보 자료 © ${'<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>'} (CC BY 4.0) — 참고용, VFR 판단은 공식 예보(TAF · GAMET)로.</div>`;
 }
 async function routeFcstOpen(depMs) {
@@ -142,7 +141,7 @@ appOn('plan:list', area => {
   const el = document.createElement('div');
   el.className = 'fc-entry';
   el.innerHTML = `<span class="ui-btn sm" ${act('routeFcstOpen')}>${icon('cloud', 's')} 출발 시각 경로 예보</span>` +
-    (FC.res && FC.dep ? `<span class="fc-last ${['', 'warn', 'bad'][FC.res.worst.lv.n]}">${_fcDay(FC.dep)} ${_fcHm(FC.dep)} 출발 — ${FC.res.worst.lv.n ? escHtml(FC.res.worst.lv.why[0]) : '특이 사항 없음'}</span>` : '');
+    (FC.res && FC.dep ? `<span class="fc-last ${['', 'warn', 'bad'][FC.res.worst.lv.n]}">${_fcDay(FC.dep)} ${hhmm(FC.dep)} 출발 — ${FC.res.worst.lv.n ? escHtml(FC.res.worst.lv.why[0]) : '특이 사항 없음'}</span>` : '');
   const anchor = area.querySelector('.rh-box') || area.querySelector('#fp-wx');
   if (anchor) anchor.after(el); else area.appendChild(el);
 });

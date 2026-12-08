@@ -46,8 +46,7 @@ function mapLongPressAt(lat, lon) {
   try {
     if (Number.isFinite(S.lat) && Number.isFinite(S.lon)) {
       const d = distance(S.lat, S.lon, lat, lon);
-      const b = Math.round(toMag(bearing(S.lat, S.lon, lat, lon))) % 360 || 360;
-      fromAc = `현재 위치에서 ${String(b).padStart(3, '0')}°M · ${d < 10 ? d.toFixed(1) : Math.round(d)}NM`;
+      fromAc = `현재 위치에서 ${brg3(toMag(bearing(S.lat, S.lon, lat, lon)))}°M · ${d < 10 ? d.toFixed(1) : Math.round(d)}NM`;
     }
   } catch (e) { _swallow(e); }
   // 큰 줄은 고른 좌표 체계(02-math coordFmt) · 밑에 십진 · 다른 꼴(위경도를 골랐으면 MGRS, MGRS 면 도분)

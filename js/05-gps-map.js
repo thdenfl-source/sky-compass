@@ -295,8 +295,8 @@ function updateCenterCoord() {
   let h = _gsPart(`${tag} ${coordFmt(lat, lon)}`);   // 북위·동경 한 벌은 끊지 않는다
   try {
     if (panned) {
-      const d = distance(S.lat, S.lon, lat, lon), b = Math.round(toMag(bearing(S.lat, S.lon, lat, lon))) % 360;
-      h += ` · ${_gsPart(`${String(b || 360).padStart(3, '0')}° ${uDistC(d)}`)}`;
+      const d = distance(S.lat, S.lon, lat, lon);
+      h += ` · ${_gsPart(`${brg3(toMag(bearing(S.lat, S.lon, lat, lon)))}° ${uDistC(d)}`)}`;
     }
   } catch (e) { _swallow(e); }
   if (el.innerHTML !== h) el.innerHTML = h;

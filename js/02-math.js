@@ -85,6 +85,13 @@ function setUnit(kind, val) {
 function normA(a)  { return ((a % 360) + 360) % 360; }
 function normAS(a) { a = normA(a); return a > 180 ? a - 360 : a; }
 function fmtA(a)   { return normA(Math.round(a)).toString().padStart(3,'0'); }
+// 방위 세 자리(무선 · 관제 관례 — 북은 360): 001 ~ 360. fmtA 는 계기용(북 000)
+function brg3(a)   { return String(Math.round(normA(a)) || 360).padStart(3, '0'); }
+// 시:분(두 자리씩) — 시각(ms)이나 Date. utc 면 UTC 로
+function hhmm(t, utc) {
+  const d = t instanceof Date ? t : new Date(t), p = n => String(n).padStart(2, '0');
+  return utc ? `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}` : `${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 
 function bearing(la1,lo1,la2,lo2) {
   const f1=la1*D2R, f2=la2*D2R, dl=(lo2-lo1)*D2R;

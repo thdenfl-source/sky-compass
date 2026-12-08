@@ -352,12 +352,12 @@ function vfrGuideText(g) {
   if (!g) return '';
   if (g.kind === 'cor') {
     const p = g.point, cn = g.cors.map(c => c.name).join(' · ');
-    return `🧭 P73 금지구역 ${g.inMin}분 앞 — 회랑 진입점 ${p.ident}${p.name && p.name !== p.ident ? ` ${p.name}` : ''} ${_fl3(toMag(p.brg))}° ${uDist(p.dist)}` +
+    return `🧭 P73 금지구역 ${g.inMin}분 앞 — 회랑 진입점 ${p.ident}${p.name && p.name !== p.ident ? ` ${p.name}` : ''} ${brg3(toMag(p.brg))}° ${uDist(p.dist)}` +
       `${cn ? ` · ${cn}` : ''}${p.alt ? ` (${p.alt})` : ''}${g.freq ? ` · 호출 ${g.unit} ${g.freq}` : ''} · 사전 승인 확인`;
   }
   const ctr = String(g.ctr).replace(/\s*\d+\s*NM$/, '').replace(/\s+\(/, '(');
   const pt = g.point
-    ? `다음 보고지점 ${g.point.approx ? '≈' : ''}${g.point.ident}${g.point.name && g.point.name !== g.point.ident ? ` ${g.point.name}` : ''} ${_fl3(toMag(g.point.brg))}° ${uDist(g.point.dist)}${g.point.alt ? ` (${g.point.alt})` : ''}`
+    ? `다음 보고지점 ${g.point.approx ? '≈' : ''}${g.point.ident}${g.point.name && g.point.name !== g.point.ident ? ` ${g.point.name}` : ''} ${brg3(toMag(g.point.brg))}° ${uDist(g.point.dist)}${g.point.alt ? ` (${g.point.alt})` : ''}`
     : '보고지점 자료 없음 — 차트 확인';
   return `🧭 ${ctr} 관제권 ${g.inMin}분 앞 — ${pt}${g.freq ? ` · 호출 ${g.unit} ${g.freq}` : ''}`;
 }
@@ -382,7 +382,7 @@ function vfrGuideTap() {
 }
 function vfrGuideToggle() { vfrGuideOn = !vfrGuideOn; appStore.setFlag('vfrGuideOn', vfrGuideOn); if (!vfrGuideOn) vfrGuide = null; }
 appOn('status:chips', () => vfrGuide && vfrGuide.point
-  ? _stChip('warn', `🧭 ${vfrGuide.point.approx ? '≈' : ''}${escHtml(vfrGuide.point.ident)} ${_fl3(toMag(vfrGuide.point.brg))}° ${uDist(vfrGuide.point.dist)}${vfrGuide.freq ? ` · ${vfrGuide.freq}` : ''}`,
+  ? _stChip('warn', `🧭 ${vfrGuide.point.approx ? '≈' : ''}${escHtml(vfrGuide.point.ident)} ${brg3(toMag(vfrGuide.point.brg))}° ${uDist(vfrGuide.point.dist)}${vfrGuide.freq ? ` · ${vfrGuide.freq}` : ''}`,
       vfrGuide.kind === 'cor' ? 'P73 금지구역 앞 — VFR 회랑 진입점 · 누르면 주파수 메모에' : `${escHtml(vfrGuide.ctr)} 관제권 진입 전 — 누르면 주파수 메모에`, 'vfrGuideTap') : '');
 appEvery('vfrGuide', 3000, vfrGuideTick, { flying: true, pos: true });
 
