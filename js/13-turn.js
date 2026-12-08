@@ -239,7 +239,10 @@ function _trendTurnRate() {
 // ── 앞 내다보기 — 지형·장애물 경보가 쓰는 '실제로 갈 길' ──────────────
 // 선회 중이면 지금 선회율 그대로(최대 180°까지) 휘어 간다고 보고, distNM 까지 N 칸으로 나눈 점들.
 // 직진이면 기수 방향 직선과 같다. 반환 [[lat,lon], …] (첫 점 = 지금 자리)
-const LOOK_MAX_TURN = 180;
+// 같은 바탕(자리 · 진로 · 속도 · 선회율 · 거리 · 칸 수)이면 같은 길이다 — 지형 경보 · 지형 단면 · 장애물 ·
+// 선회 예측이 GPS 위치 사이(3초)에 같은 길을 거듭 셈하던 것을 한 번만(최근 LOOK_MEMO 개를 둔다).
+// 자료를 읽지 않는 셈이라 바탕만 같으면 늘 같다. 돌려받은 길은 함께 쓰니 고치지 않는다.
+const LOOK_MAX_TURN = 180, LOOK_MEMO = 8, _lookMemo = new Map();
 function lookaheadPath(distNM, N, opts) {
   opts = opts || {};
   const lat0 = opts.lat != null ? opts.lat : S.lat, lon0 = opts.lon != null ? opts.lon : S.lon;
@@ -247,6 +250,9 @@ function lookaheadPath(distNM, N, opts) {
   let rate = opts.rate != null ? opts.rate : _trendTurnRate();
   let gs = opts.gs != null ? opts.gs : _flGsKt();
   if (!(gs > 20)) { gs = 60; rate = 0; }                  // 거의 멈춰 있으면 직선으로
+  const key = lat0 + ',' + lon0 + ',' + trk + ',' + rate + ',' + gs + ',' + distNM + ',' + N;
+  const hit = _lookMemo.get(key);
+  if (hit) return hit;
   const pts = [[lat0, lon0]];
   let lat = lat0, lon = lon0, h = trk, turned = 0;
   const step = distNM / N, dtS = step / gs * 3600;
@@ -258,6 +264,8 @@ function lookaheadPath(distNM, N, opts) {
     lat = p[0]; lon = p[1]; h = normA(h + turnNow); turned += turnNow;
     pts.push([lat, lon]);
   }
+  if (_lookMemo.size >= LOOK_MEMO) _lookMemo.delete(_lookMemo.keys().next().value);
+  _lookMemo.set(key, pts);
   return pts;
 }
 

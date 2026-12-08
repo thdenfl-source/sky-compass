@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6649,"js/03-pfd.js"],[7572,"js/04-map.js"],[8023,"js/05-gps.js"],[8807,"js/05-gps-map.js"],[9695,"js/06-nav.js"],[10510,"js/06-nav-wpt.js"],[11352,"js/07-sim.js"],[11866,"js/08-ifrdb.js"],[12505,"js/09-session.js"],[13697,"js/09-cdu.js"],[14939,"js/10-tools.js"],[15520,"js/10-mapinfo.js"],[16134,"js/10-notam.js"],[16876,"js/10-geo.js"],[17278,"js/10-mappanel.js"],[17457,"js/11-charts.js"],[18109,"js/11-chartcal.js"],[18998,"js/11-chartgeo.js"],[19427,"js/11-chartview.js"],[20214,"js/11c-charts-relay.js"],[20641,"js/12-assist.js"],[20976,"js/12-layers.js"],[21196,"js/12-design.js"],[21538,"js/12-flight.js"],[21941,"js/13-logbook.js"],[22697,"js/13-trackpoint.js"],[23720,"js/13-route.js"],[24008,"js/13-data.js"],[24363,"js/13-turn.js"],[24686,"js/13-hazard.js"],[25413,"js/13-ops.js"],[26254,"js/13-vsd.js"],[26428,"js/13-wind.js"],[26517,"js/13-gpsalt.js"],[26622,"js/13-search.js"],[26694,"js/13-dataupd.js"],[26943,"js/13-vfr.js"],[27382,"js/13-tips.js"],[27451,"js/13-polish.js"],[27659,"js/14-navaid.js"],[27998,"js/15-mapui.js"],[28707,"js/16-iconui.js"],[28856,"js/16-navauto.js"],[28969,"js/16-radio.js"],[29096,"js/17-ux.js"],[29377,"js/18-design.js"],[29820,"js/19-ptsym.js"],[30274,"js/20-wx.js"],[30754,"js/20-traffic.js"],[31268,"js/20-ops2.js"],[31644,"js/20-offline.js"],[32013,"js/21-power.js"],[32100,"js/21-share.js"],[32497,"js/22-qr.js"],[32824,"js/23-terrain.js"],[33214,"js/23-logpdf.js"],[33439,"js/23-help.js"],[33648,"js/24-route.js"],[34053,"js/24-sync.js"],[34340,"js/25-polish.js"],[34353,"js/26-rx.js"],[34799,"js/26-dark.js"],[34919,"js/26-credit.js"],[34991,"js/27-tiles.js"],[35201,"js/28-check.js"],[35421,"js/29-fcst.js"],[35589,"js/29-team.js"],[36315,"js/29-team-ui.js"],[37206,"js/29-native.js"],[37314,"js/30-mapkind.js"],[37467,"js/31-view3d.js"],[38088,"js/32-mission.js"],[38417,"js/32-sea.js"],[38591,"js/32-maritime.js"],[38879,"js/32-drift.js"],[39157,"js/32-smooth.js"],[39254,"js/33-vflight.js"],[39461,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6649,"js/03-pfd.js"],[7572,"js/04-map.js"],[8023,"js/05-gps.js"],[8814,"js/05-gps-map.js"],[9702,"js/06-nav.js"],[10517,"js/06-nav-wpt.js"],[11359,"js/07-sim.js"],[11873,"js/08-ifrdb.js"],[12512,"js/09-session.js"],[13704,"js/09-cdu.js"],[14946,"js/10-tools.js"],[15527,"js/10-mapinfo.js"],[16141,"js/10-notam.js"],[16883,"js/10-geo.js"],[17285,"js/10-mappanel.js"],[17464,"js/11-charts.js"],[18116,"js/11-chartcal.js"],[19005,"js/11-chartgeo.js"],[19434,"js/11-chartview.js"],[20221,"js/11c-charts-relay.js"],[20648,"js/12-assist.js"],[20983,"js/12-layers.js"],[21203,"js/12-design.js"],[21545,"js/12-flight.js"],[21948,"js/13-logbook.js"],[22704,"js/13-trackpoint.js"],[23727,"js/13-route.js"],[24015,"js/13-data.js"],[24370,"js/13-turn.js"],[24701,"js/13-hazard.js"],[25435,"js/13-ops.js"],[26276,"js/13-vsd.js"],[26450,"js/13-wind.js"],[26539,"js/13-gpsalt.js"],[26644,"js/13-search.js"],[26716,"js/13-dataupd.js"],[26965,"js/13-vfr.js"],[27404,"js/13-tips.js"],[27473,"js/13-polish.js"],[27681,"js/14-navaid.js"],[28020,"js/15-mapui.js"],[28729,"js/16-iconui.js"],[28878,"js/16-navauto.js"],[28991,"js/16-radio.js"],[29118,"js/17-ux.js"],[29399,"js/18-design.js"],[29842,"js/19-ptsym.js"],[30296,"js/20-wx.js"],[30776,"js/20-traffic.js"],[31290,"js/20-ops2.js"],[31666,"js/20-offline.js"],[32035,"js/21-power.js"],[32122,"js/21-share.js"],[32519,"js/22-qr.js"],[32846,"js/23-terrain.js"],[33236,"js/23-logpdf.js"],[33461,"js/23-help.js"],[33670,"js/24-route.js"],[34075,"js/24-sync.js"],[34362,"js/25-polish.js"],[34375,"js/26-rx.js"],[34821,"js/26-dark.js"],[34941,"js/26-credit.js"],[35013,"js/27-tiles.js"],[35223,"js/28-check.js"],[35443,"js/29-fcst.js"],[35611,"js/29-team.js"],[36337,"js/29-team-ui.js"],[37228,"js/29-native.js"],[37336,"js/30-mapkind.js"],[37489,"js/31-view3d.js"],[38110,"js/32-mission.js"],[38439,"js/32-sea.js"],[38613,"js/32-maritime.js"],[38901,"js/32-drift.js"],[39179,"js/32-smooth.js"],[39276,"js/33-vflight.js"],[39483,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -8767,10 +8767,15 @@ appOn('screen:live', m => {
 
 
 
+
+
+var _tpMemo = new Map();
 function terrainProfile$$b(N, DIST) {
   const elevs = [], gap = []; let maxFt = 0, miss = 0;
 
   const path = typeof lookaheadPath === 'function' ? lookaheadPath(DIST, N) : null;
+  const mk = N + ',' + DIST, m = _tpMemo.get(mk);
+  if (path && m && m.path === path && m.seq === _TC.seq && m.elev === _tcElev) return m.v;
   for (let i = 0; i <= N; i++) {
     const p = path ? path[i] : destPoint(S.lat, S.lon, S.hdg, DIST * i / N);
     const e = _tcElev(p[0], p[1]);
@@ -8779,7 +8784,9 @@ function terrainProfile$$b(N, DIST) {
     const ft = e == null ? 0 : Math.max(0, e) * 3.28084;
     elevs.push(ft); if (ft > maxFt) maxFt = ft;
   }
-  return { elevs, maxFt, miss, gap };
+  const v = { elevs, maxFt, miss, gap };
+  if (path && !miss) _tpMemo.set(mk, { path, seq: _TC.seq, elev: _tcElev, v }); else _tpMemo.delete(mk);
+  return v;
 }
 
 
@@ -24601,7 +24608,10 @@ function _trendTurnRate$$b() {
 
 
 
-var LOOK_MAX_TURN = 180;
+
+
+
+var LOOK_MAX_TURN = 180, LOOK_MEMO = 8, _lookMemo = new Map();
 function lookaheadPath$$b(distNM, N, opts) {
   opts = opts || {};
   const lat0 = opts.lat != null ? opts.lat : S.lat, lon0 = opts.lon != null ? opts.lon : S.lon;
@@ -24609,6 +24619,9 @@ function lookaheadPath$$b(distNM, N, opts) {
   let rate = opts.rate != null ? opts.rate : _trendTurnRate();
   let gs = opts.gs != null ? opts.gs : _flGsKt();
   if (!(gs > 20)) { gs = 60; rate = 0; }
+  const key = lat0 + ',' + lon0 + ',' + trk + ',' + rate + ',' + gs + ',' + distNM + ',' + N;
+  const hit = _lookMemo.get(key);
+  if (hit) return hit;
   const pts = [[lat0, lon0]];
   let lat = lat0, lon = lon0, h = trk, turned = 0;
   const step = distNM / N, dtS = step / gs * 3600;
@@ -24620,6 +24633,8 @@ function lookaheadPath$$b(distNM, N, opts) {
     lat = p[0]; lon = p[1]; h = normA(h + turnNow); turned += turnNow;
     pts.push([lat, lon]);
   }
+  if (_lookMemo.size >= LOOK_MEMO) _lookMemo.delete(_lookMemo.keys().next().value);
+  _lookMemo.set(key, pts);
   return pts;
 }
 
@@ -25163,6 +25178,9 @@ function _segSegDist$$b(a, b, c, d) {
   opts.push({ d: e.d, u: 0 }, { d: f.d, u: 1 });
   return opts.reduce((m, o) => o.d < m.d ? o : m);
 }
+
+
+var _otMemo = null;
 function obstThreats$$b(opts) {
   opts = opts || {};
   const gs = opts.gs != null ? opts.gs : _flGsKt();
@@ -25175,6 +25193,8 @@ function obstThreats$$b(opts) {
   const path = (typeof lookaheadPath === 'function')
     ? lookaheadPath(L, 12, { lat: lat0, lon: lon0, trk, gs, rate: opts.rate })
     : [[lat0, lon0], destPoint(lat0, lon0, trk, L)];
+  const data = hzObstacles();
+  if (_otMemo && _otMemo.path === path && _otMemo.alt === altFt && _otMemo.data === data && _otMemo.seq === _TC.seq && _otMemo.elev === _tcElev) return _otMemo.out;
   const P = path.map(p => _hzXY(lat0, lon0, p[0], p[1]));
   const cum = [0];
   for (let k = 1; k < P.length; k++) cum.push(cum[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]));
@@ -25198,7 +25218,7 @@ function obstThreats$$b(opts) {
     if (clr != null && part && clr >= OBST_WARN_FT) clr = null;
     out.push({ o, nm, topFt: top, clrFt: clr, why: altFt == null ? 'alt' : clr == null ? 'terr' : '' });
   };
-  const { lines, obs } = hzObstacles();
+  const { lines, obs } = data;
   lines.forEach(l => {
     let best = null;
     for (let k = 0; k + 1 < l.pts.length; k++) {
@@ -25226,7 +25246,9 @@ function obstThreats$$b(opts) {
     if (best) consider(o, best.nm, [o.lat, o.lon]);
   });
 
-  return out.sort((a, b) => ((a.clrFt == null ? 1e5 : a.clrFt) - (b.clrFt == null ? 1e5 : b.clrFt)) || a.nm - b.nm);
+  out.sort((a, b) => ((a.clrFt == null ? 1e5 : a.clrFt) - (b.clrFt == null ? 1e5 : b.clrFt)) || a.nm - b.nm);
+  _otMemo = !out.some(t => t.why === 'terr') ? { path, alt: altFt, data, seq: _TC.seq, elev: _tcElev, out } : null;
+  return out;
 }
 var _obstLvl = '';
 function obstAlertTick$$b() {

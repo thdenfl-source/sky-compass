@@ -216,6 +216,43 @@ export async function run(page, t) {
   t.ok(Math.abs(la.stLon - 127.0) < 1e-6 && la.cvLon > 127.0, '직진이면 기수 방향 직선, 우선회 중이면 오른쪽으로 휜 길');
   t.ok(la.straight === 0 && la.turning === 1, `선회 중이면 휜 길 위의 장애물을 찾는다(직진 길로는 못 찾던 것) (${la.straight} → ${la.turning})`);
 
+  // ── 앞보기 함께 쓰기 — 같은 자리 · 같은 자료면 다시 셈하지 않는다 ─────────────
+  const lm = await page.evaluate(() => {
+    const o = { lat: 37.51, lon: 127.01, trk: 30, gs: 100, rate: 2 };
+    const p1 = lookaheadPath(3, 12, o), p2 = lookaheadPath(3, 12, { ...o });
+    const p3 = lookaheadPath(3, 12, { ...o, rate: 2.5 });
+    const keep = { lat: S.lat, lon: S.lon, hdg: S.hdg, spd: S.spd, alt: S.alt, gps: gpsMode, at: lastGpsMs, elev: _tcElev };
+    S.lat = 37.52; S.lon = 127.02; S.hdg = 45; S.spd = 0; S.alt = 3000;
+    let reads = 0;
+    _tcElev = () => { reads++; return 100; };
+    const t1 = terrainProfile(20, 2); const r1 = reads;
+    const t2 = terrainProfile(20, 2); const r2 = reads;
+    _tcElev = () => { reads++; return 200; };                    // 높이 읽기가 바뀌면 다시
+    const t3 = terrainProfile(20, 2);
+    _tcElev = () => { reads++; return 100; }; terrainProfile(20, 2); const r4 = reads;
+    _TC.seq++; terrainProfile(20, 2); const r5 = reads;          // 새 지형 칸이 들어오면 다시
+    _tcElev = () => { reads++; return null; };                   // 모르는 칸이 있으면 두지 않는다
+    terrainProfile(20, 2); const r6 = reads; terrainProfile(20, 2); const r7 = reads;
+    _tcElev = () => 0;
+    const keepObs = hzObstacles, data = { lines: [], obs: [{ id: 'mT', k: 'mast', lat: 37.53, lon: 127.03, h: 50, top: 900 }] };
+    hzObstacles = () => data;
+    const oa = obstThreats({ lat: 37.52, lon: 127.02, trk: 45, gs: 100, rate: 0, alt: 800 });
+    const ob = obstThreats({ lat: 37.52, lon: 127.02, trk: 45, gs: 100, rate: 0, alt: 800 });
+    const oc = obstThreats({ lat: 37.52, lon: 127.02, trk: 45, gs: 100, rate: 0, alt: 1200 });
+    hzObstacles = keepObs;
+    Object.assign(S, { lat: keep.lat, lon: keep.lon, hdg: keep.hdg, spd: keep.spd, alt: keep.alt }); gpsMode = keep.gps; lastGpsMs = keep.at; _tcElev = keep.elev;
+    return {
+      samePath: p1 === p2, otherPath: p1 !== p3 && p3.length === 13, memoMax: _lookMemo.size <= LOOK_MEMO,
+      r1, r2, sameProf: t1 === t2, newElev: t3 !== t1 && t3.maxFt > t1.maxFt, r4, r5, r6, r7,
+      sameObs: oa === ob && oa.length === 1, newAlt: oc !== oa && oc[0].clrFt === 300 && oa[0].clrFt === -100,
+    };
+  });
+  t.ok(lm.samePath && lm.otherPath && lm.memoMax, '앞길 — 바탕이 같으면 같은 길을 함께 쓰고 · 선회율이 다르면 새로 셈한다');
+  t.ok(lm.r1 === 21 && lm.r2 === 21 && lm.sameProf, `지형 단면 — 같은 길 · 같은 자료면 높이를 다시 읽지 않는다 (${lm.r1} → ${lm.r2})`);
+  t.ok(lm.newElev && lm.r4 === 63 && lm.r5 === 84, `높이 읽기가 바뀌거나 새 지형 칸이 들어오면 다시 읽는다 (${lm.r4} · ${lm.r5})`);
+  t.ok(lm.r6 === 105 && lm.r7 === 126, `모르는 칸이 있으면 두지 않고 다시 읽는다 — 받기를 다시 걸게 (${lm.r6} · ${lm.r7})`);
+  t.ok(lm.sameObs && lm.newAlt, '장애물 — 같은 길 · 같은 고도 · 같은 자료면 앞서 셈한 것 · 고도가 바뀌면 다시');
+
   // ── 통과형(fly-over) 지점 ────────────────────────────────────────
   const fo = await page.evaluate(async () => {
     localStorage.setItem('fplPlanKt', '100');

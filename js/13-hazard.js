@@ -478,6 +478,9 @@ function _segSegDist(a, b, c, d) {    // 두 선분 사이 최단거리, 그때 
   opts.push({ d: e.d, u: 0 }, { d: f.d, u: 1 });
   return opts.reduce((m, o) => o.d < m.d ? o : m);
 }
+// 같은 길 · 같은 고도 · 같은 장애물 · 같은 지형 자료면 앞서 셈한 것 — 장애물 경보와 선회 예측(둘 다 2초)이
+// 같은 박자에 같은 셈을 했고, GPS 위치 사이에도 거듭 셈했다. 높이를 모르는 것이 있으면 두지 않는다(다시 읽어 받기를 건다).
+let _otMemo = null;
 function obstThreats(opts) {
   opts = opts || {};
   const gs = opts.gs != null ? opts.gs : _flGsKt();
@@ -490,6 +493,8 @@ function obstThreats(opts) {
   const path = (typeof lookaheadPath === 'function')
     ? lookaheadPath(L, 12, { lat: lat0, lon: lon0, trk, gs, rate: opts.rate })
     : [[lat0, lon0], destPoint(lat0, lon0, trk, L)];
+  const data = hzObstacles();
+  if (_otMemo && _otMemo.path === path && _otMemo.alt === altFt && _otMemo.data === data && _otMemo.seq === _TC.seq && _otMemo.elev === _tcElev) return _otMemo.out;
   const P = path.map(p => _hzXY(lat0, lon0, p[0], p[1]));
   const cum = [0];
   for (let k = 1; k < P.length; k++) cum.push(cum[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]));
@@ -513,7 +518,7 @@ function obstThreats(opts) {
     if (clr != null && part && clr >= OBST_WARN_FT) clr = null;
     out.push({ o, nm, topFt: top, clrFt: clr, why: altFt == null ? 'alt' : clr == null ? 'terr' : '' });
   };
-  const { lines, obs } = hzObstacles();
+  const { lines, obs } = data;
   lines.forEach(l => {
     let best = null;
     for (let k = 0; k + 1 < l.pts.length; k++) {
@@ -541,7 +546,9 @@ function obstThreats(opts) {
     if (best) consider(o, best.nm, [o.lat, o.lon]);
   });
   // 가장 위험한 것이 먼저: 여유가 적은 것 → 가까운 것
-  return out.sort((a, b) => ((a.clrFt == null ? 1e5 : a.clrFt) - (b.clrFt == null ? 1e5 : b.clrFt)) || a.nm - b.nm);
+  out.sort((a, b) => ((a.clrFt == null ? 1e5 : a.clrFt) - (b.clrFt == null ? 1e5 : b.clrFt)) || a.nm - b.nm);
+  _otMemo = !out.some(t => t.why === 'terr') ? { path, alt: altFt, data, seq: _TC.seq, elev: _tcElev, out } : null;
+  return out;
 }
 let _obstLvl = '';
 function obstAlertTick() {

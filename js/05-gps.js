@@ -745,10 +745,15 @@ appOn('screen:live', m => {
 // 전방 지형 단면 — 기수 방향으로 DIST NM 을 N 칸으로 나눠 표고(ft)를 잰다.
 // T-CUT 그림과 HTAWS 경보가 같은 값을 쓴다. 표고를 모르는 칸은 0 으로 그리되 miss · gap[i] 로 알린다
 // (모르는 땅을 해면으로 보고 '여유 있음' 이라 하지 않게 — tawsCheck 가 TERR N/A 를 띄운다).
+// 같은 길 · 같은 지형 자료면 앞서 읽은 높이 — 지형 경보(2초)와 지형 단면이 GPS 위치 사이에 같은 높이를 거듭 읽었다.
+// 자료가 바뀌면(받기가 끝남 _TC.seq · 높이 읽기 _tcElev) 다시 읽는다. 모르는 칸이 있으면 두지 않는다(다시 읽어야 받기를 건다).
+const _tpMemo = new Map();   // 'N,DIST' → { path, seq, elev, v }
 function terrainProfile(N, DIST) {
   const elevs = [], gap = []; let maxFt = 0, miss = 0;
   // 선회 중이면 휘어 갈 길을 따라 본다(13-turn.js lookaheadPath) — 기수 직선은 이미 지나칠 땅이다
   const path = typeof lookaheadPath === 'function' ? lookaheadPath(DIST, N) : null;
+  const mk = N + ',' + DIST, m = _tpMemo.get(mk);
+  if (path && m && m.path === path && m.seq === _TC.seq && m.elev === _tcElev) return m.v;
   for (let i = 0; i <= N; i++) {
     const p = path ? path[i] : destPoint(S.lat, S.lon, S.hdg, DIST * i / N);
     const e = _tcElev(p[0], p[1]);
@@ -757,7 +762,9 @@ function terrainProfile(N, DIST) {
     const ft = e == null ? 0 : Math.max(0, e) * 3.28084;
     elevs.push(ft); if (ft > maxFt) maxFt = ft;
   }
-  return { elevs, maxFt, miss, gap };
+  const v = { elevs, maxFt, miss, gap };
+  if (path && !miss) _tpMemo.set(mk, { path, seq: _TC.seq, elev: _tcElev, v }); else _tpMemo.delete(mk);
+  return v;
 }
 
 // 가까운 비행장 · 헬기장(maxNm 안) — { id, lat, lon, d, elevFt }. 표고를 모르면 그 자리 지형으로, 그것도 모르면 null
