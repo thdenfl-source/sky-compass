@@ -21,13 +21,32 @@
   });
   wrap.appendChild(st);
 })();
-function _drAlertTick() {
+// ── GPS 상태 하나 — 상태 칩 · DR 경보 · 숫자 흐림(17-ux) · PFD 맨 윗줄이 함께 쓴다 ──
+// gpsFixState: 수신기만 본 상태(off · search · stale · ok) — 상태 칩
+// gpsState:    DR 을 얹은 상태(lost · dr 가 먼저) — 경보 · 흐림
+const GPS_FRESH_MS = 8000;
+function gpsFixState() {
+  try {
+    if (typeof gpsMode === 'undefined' || !gpsMode) return 'off';
+    if (!lastGpsMs) return 'search';
+    return Date.now() - lastGpsMs > GPS_FRESH_MS ? 'stale' : 'ok';
+  } catch (e) { return 'ok'; }
+}
+function gpsState(fix) {
+  try {
+    if (typeof drLost !== 'undefined' && drLost) return 'lost';
+    if (typeof drActive !== 'undefined' && drActive) return 'dr';
+  } catch (e) { _swallow(e); }
+  return fix || gpsFixState();
+}
+function _drAlertTick(g) {
   const el = document.getElementById('dr-alert');
   if (!el) return;
+  g = g || gpsState();
   let cls = '', txt = '';
   try {
-    if (typeof drLost !== 'undefined' && drLost) { cls = 'lost'; txt = '위치 상실 — 표시 위치를 믿지 마십시오'; }
-    else if (typeof drActive !== 'undefined' && drActive) {
+    if (g === 'lost') { cls = 'lost'; txt = '위치 상실 — 표시 위치를 믿지 마십시오'; }
+    else if (g === 'dr') {
       const s = Math.round((Date.now() - lastGpsMs) / 1000);
       cls = 'dr'; txt = `GPS 두절 · 추측항법 ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     }
@@ -41,12 +60,13 @@ function _drAlertTick() {
 function _stChip(cls, txt, title, act) {
   return `<span class="st-chip ${cls}"${title ? ` title="${title}"` : ''}${act ? ` data-act="${act}"` : ''}>${txt}</span>`;
 }
-function mapStatusHtml() {
+function mapStatusHtml(fix) {
   const out = [];
   try {
-    if (typeof gpsMode === 'undefined' || !gpsMode) out.push(_stChip('dim', '📡 GPS 꺼짐', 'GPS 를 켜지 않았습니다'));
-    else if (!lastGpsMs) out.push(_stChip('warn', '📡 찾는 중', '첫 위치를 기다리는 중'));
-    else if (Date.now() - lastGpsMs > 8000) out.push(_stChip('warn', '📡 두절', 'GPS 신호가 끊겼습니다'));
+    fix = fix || gpsFixState();
+    if (fix === 'off') out.push(_stChip('dim', '📡 GPS 꺼짐', 'GPS 를 켜지 않았습니다'));
+    else if (fix === 'search') out.push(_stChip('warn', '📡 찾는 중', '첫 위치를 기다리는 중'));
+    else if (fix === 'stale') out.push(_stChip('warn', '📡 두절', 'GPS 신호가 끊겼습니다'));
     else {
       const acc = (typeof _gpsLastAcc !== 'undefined' && _gpsLastAcc != null) ? Math.round(_gpsLastAcc) : null;
       out.push(_stChip(acc == null || acc <= 20 ? 'ok' : acc <= 50 ? '' : 'warn', acc == null ? '📡 GPS' : `📡 ±${acc}m`, 'GPS 위치 정확도'));
@@ -66,26 +86,57 @@ function mapStatusHtml() {
   return out.join('');
 }
 let _mapStatusLast = '';
-function _mapStatusTick() {
+// 지도 폭(칩을 몇 개 보일지) — 크기가 바뀔 때 ResizeObserver 가 알려 준다(매초 재지 않는다)
+let _mapWrapW = 0, _mapStatusRO = null;
+function _mapStatusTick(g) {
   const el = document.getElementById('map-status');
   if (!el) return;
   // 넘치면 중요한 몇 개만 남기고 접는다(13-polish.js mapStatusCompact — 폰 3개 · 넓은 화면 6개)
   const wrap = document.getElementById('map-wrap');
-  let h = mapStatusHtml();
-  if (typeof mapStatusCompact === 'function') h = mapStatusCompact(h, wrap && wrap.clientWidth >= 700 ? 6 : 3);
+  if (!_mapStatusRO) _alertStackWatchSize(wrap, el);
+  const w = _mapWrapW || (wrap ? wrap.clientWidth : 0);
+  let h = mapStatusHtml(g && g.fix);
+  if (typeof mapStatusCompact === 'function') h = mapStatusCompact(h, w >= 700 ? 6 : 3);
   h = iconize(h);   // 이모지 → 한 벌의 선 아이콘(00-icons.js)
   if (h !== _mapStatusLast) { _mapStatusLast = h; el.innerHTML = h; }
-  // 칩이 두 줄이 되면 경보 띠를 그 아래로 내린다
+}
+// 칩이 두 줄이 되면 경보 띠를 그 아래로 내린다 — 칩 줄 · 지도 · 정보 줄의 크기가 바뀔 때만 잰다.
+// (ResizeObserver 는 배치가 끝난 뒤 불려 재도 다시 배치하지 않는다 — 종전에는 매초 강제로 쟀다)
+function alertStackPlace() {
+  const el = document.getElementById('map-status'), al = document.getElementById('alert-stack'), wrap = document.getElementById('map-wrap');
+  if (!el || !al || !wrap) return;
+  // 화면 좌표로 재고, 글자 배율(zoom)만큼 나눠 경보 띠 자신의 좌표로 바꾼다
+  const W = wrap.getBoundingClientRect(), r = el.getBoundingClientRect();
+  if (!W.width) return;                                   // 지도가 안 보인다 — 다시 보이면 크기가 바뀌어 불린다
+  const z = parseFloat(getComputedStyle(al).zoom) || 1;
+  const top = Math.round(Math.max(40, r.bottom - W.top + 6) / z) + 'px';
+  if (al.style.top !== top) al.style.top = top;
+}
+function _alertStackWatchSize(wrap, el) {
   try {
-    const al = document.getElementById('alert-stack');
-    // 화면 좌표로 재고, 글자 배율(zoom)만큼 나눠 경보 띠 자신의 좌표로 바꾼다
-    if (al && wrap) {
-      const W = wrap.getBoundingClientRect(), r = el.getBoundingClientRect();
-      const z = parseFloat(getComputedStyle(al).zoom) || 1;
-      const top = Math.round(Math.max(40, r.bottom - W.top + 6) / z) + 'px';
-      if (al.style.top !== top) al.style.top = top;
-    }
-  } catch (e) { _swallow(e); }
+    _mapStatusRO = new ResizeObserver(es => {
+      es.forEach(e => { if (e.target === wrap) _mapWrapW = Math.round(e.contentRect.width); });
+      try { alertStackPlace(); } catch (er) { _swallow(er); }
+    });
+    [wrap, el, document.getElementById('map-databar')].forEach(x => { if (x) _mapStatusRO.observe(x); });
+  } catch (e) { _mapStatusRO = { none: true }; _swallow(e); }
+}
+
+// ── 지도 화면의 1초 일 하나 ──────────────────────────────────────────
+// DR 경보 · 상태 칩 · 숫자 흐림 · 정보 줄 · 아래 띠 · 버튼 줄이 저마다 1초 일이었고, GPS 상태도
+// 세 곳에서 따로 셈했다. 한 일에서 GPS 상태를 한 번 셈해 차례로 그린다.
+// 뒤 파일은 appOn('map:tick', fn(g)) 로 붙는다 — g = { fix, st }(gpsFixState · gpsState).
+// 지도가 보이지 않으면(PFD · CDU · PLAN 한 창) 그리기는 쉰다 — 다시 보이면 곧장 그린다.
+// DR 경보는 경보 기록(13-polish)에 남아야 하니 늘 고친다.
+function mapShown() {
+  try { return splitActive() ? _splitLeft === 'map' : (_soloCurrent || 'map') === 'map'; } catch (e) { return true; }
+}
+function mapTick() {
+  const fix = gpsFixState(), g = { fix, st: gpsState(fix) };
+  _drAlertTick(g.st);
+  if (!mapShown()) return;
+  _mapStatusTick(g);
+  appEmit('map:tick', g);
 }
 
 // ── 축척 막대 · 북쪽 화살표 ─────────────────────────────────────────
@@ -163,8 +214,8 @@ function _mapNorthRender() {
   appOn('map:view', _mapScaleRender);
   setTimeout(() => { try { _mapScaleRender(); } catch (e) { _swallow(e); } }, 200);
 })();
-appEvery('drAlert', 1000, _drAlertTick, { visual: true });
-appEvery('mapStatus', 1000, _mapStatusTick, { visual: true });
+appEvery('mapStatus', 1000, mapTick, { visual: true });
+appOn('screen:changed', () => { if (mapShown()) mapTick(); });
 appOn('map:rotate', _mapNorthRender);
 window.addEventListener('online', () => { try { _mapStatusTick(); } catch (e) { _swallow(e); } });
 window.addEventListener('offline', () => { try { _mapStatusTick(); } catch (e) { _swallow(e); } });

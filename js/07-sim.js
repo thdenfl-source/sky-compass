@@ -458,6 +458,7 @@ function setSolo(screen) {
     updateSoloBtn();
     _refreshCduFooters();
     try { simWake(); } catch (e) { _swallow(e); }
+    appEmit('screen:changed', screen);
     return;
   }
 
@@ -485,6 +486,7 @@ function setSolo(screen) {
   updateSoloBtn();
   _refreshCduFooters();
   try { if (screen === 'pfd') simWake(); } catch (e) { _swallow(e); }
+  appEmit('screen:changed', screen);
 }
 
 // 창이 바뀌면 CDU·Flight Plan 푸터를 다시 그린다

@@ -677,9 +677,8 @@ function _tileShow() {
   window.addEventListener('online', _tileShow); window.addEventListener('offline', _tileShow);
 })();
 appEvery('phase', 1000, phaseTick);
-appEvery('databar', 1000, () => databarRender(), { visual: true });   // 값은 GPS(3초) · 추측항법(1초)으로 바뀐다
-appEvery('dock', 1000, dockRender, { visual: true });
-appEvery('railIcons', 1000, () => { orientBtnRender(); _moreRender(); }, { visual: true });
+// 지도 화면의 1초 일(12-design mapTick) 하나에 붙는다 — 정보 줄 값은 GPS(3초) · 추측항법(1초)으로 바뀐다
+appOn('map:tick', () => { databarRender(); dockRender(); orientBtnRender(); _moreRender(); });
 appEvery('uiState', 5000, uiStateSave);
 window.addEventListener('resize', () => { try { databarRender(true); if (mapMoreOpen) mapMoreToggle(true); } catch (e) { _swallow(e); } });
 
