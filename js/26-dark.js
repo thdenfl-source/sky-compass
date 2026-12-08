@@ -10,7 +10,7 @@
 //   · 두 번 누르면 켜진다. 경고 · 주의 알림이 뜨면 저절로 켜진다
 // 전원 단추로 화면을 끄면 그 동안은 기록되지 않는다 — 돌아오면 비었던 시간을 알린다.
 let _darkOn = false, _darkTapT = 0, _darkHintTm = 0, _darkHiddenAt = 0, _darkLastTouch = Date.now();
-let darkAuto = (() => { try { return localStorage.getItem('darkAuto') === '1'; } catch (e) { return false; } })();
+let darkAuto = (() => { try { return appStore.flag('darkAuto', false); } catch (e) { return false; } })();
 const DARK_AUTO_MS = 3 * 60e3, DARK_TAP_MS = 2500;
 function appDark() { return _darkOn; }
 

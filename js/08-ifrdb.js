@@ -20,7 +20,7 @@ const APT_NAME    = Object.fromEntries(AIRPORTS_KR.map(a => [a.icao, a.name]));
 //  ELEV / ARP / 활주로 / 주파수(TWR·GND·APP·ATIS 등) → METAR 팝업에 표시
 async function _getAptInfo(icao) {
   try {
-    const cache = JSON.parse(localStorage.getItem('aptInfoDB2') || '{}');
+    const cache = appStore.get('aptInfoDB2', {});
     if (cache[icao]) return cache[icao];
     // 차트 저장소에서 해당 공항 TEXT PDF 탐색
     const keys = await idbGetAllKeys();
@@ -308,7 +308,7 @@ initAirportLayer();
 // SID: AIP 등록 절차 + 사용자 정의 절차
 // ══════════════════════════════════════════════════════
 function customSids() {
-  try { return JSON.parse(localStorage.getItem('customSids') || '{}'); } catch(e) { return {}; }
+  try { return appStore.get('customSids', {}); } catch(e) { return {}; }
 }
 function saveCustomSids(o) {
   appStore.set('customSids', o);

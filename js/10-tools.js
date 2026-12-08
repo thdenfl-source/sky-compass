@@ -38,7 +38,7 @@ function _trkSaveBackup() {
 function _trkClearBackup() { appStore.del(TRK_BAK_KEY); }
 function _trkLoadBackup() {
   let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(TRK_BAK_KEY) || 'null'); } catch(e) { _swallow(e); }
+  try { raw = appStore.get(TRK_BAK_KEY, null); } catch(e) { _swallow(e); }
   // 옛 형식(점 배열만)은 녹화 중이었는지 모른다 — 물어보는 쪽으로 둔다
   const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.pts) ? raw.pts : null);
   if (!arr) return null;
@@ -243,8 +243,8 @@ let _aspcAlertState = {};        // id → 'in' | 'near' | undefined
 // ── 경보 INHIBIT (공역경보 / HTAWS) ──
 let inhibAspc = false, inhibTaws = false;
 try {
-  inhibAspc = localStorage.getItem('inhibAspc') === '1';
-  inhibTaws = localStorage.getItem('inhibTaws') === '1';
+  inhibAspc = appStore.flag('inhibAspc', false);
+  inhibTaws = appStore.flag('inhibTaws', false);
 } catch(e) { _swallow(e); }
 function toggleInhibMenu(force) {
   const m = document.getElementById('inhib-menu');
@@ -431,7 +431,7 @@ const ENR_FIX_RAW =
 
 let _fixMarkers = [];
 let fixLayerOn = false;
-try { fixLayerOn = localStorage.getItem('fixLayerOn') === '1'; } catch(e) { _swallow(e); }
+try { fixLayerOn = appStore.flag('fixLayerOn', false); } catch(e) { _swallow(e); }
 
 function _enrFixList() {
   const dms = (d, degLen) => (+d.slice(0, degLen)) + (+d.slice(degLen, degLen + 2)) / 60 + (+d.slice(degLen + 2)) / 3600;

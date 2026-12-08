@@ -32,7 +32,7 @@ const V3 = {
 const V3_CHASE_DEF = { k: 1, el: 10, az: 0 };
 V3.chase = Object.assign({}, V3_CHASE_DEF);
 try {
-  const ch = JSON.parse(localStorage.getItem('v3Chase') || 'null');
+  const ch = appStore.get('v3Chase', null);
   if (ch && [ch.k, ch.el, ch.az].every(Number.isFinite)) V3.chase = { k: ch.k, el: ch.el, az: ch.az };
 } catch (e) { _swallow(e); }
 try {

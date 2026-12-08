@@ -446,6 +446,21 @@ export async function run(page, t) {
   t.ok(/브리핑/.test(tp.txt) && tp.seen.includes('brief'), `처음 보는 기능 곁에 말풍선 (${tp.txt.split('\n')[0]})`);
   t.ok(tp.closed && !/브리핑/.test(tp.next), `닫으면 다음 것은 그다음에, 본 것은 다시 띄우지 않는다 (${tp.next.split('\n')[0]})`);
   t.ok(tp.reset === null && !tp.auto, 'Setting 에서 다시 보기 · 자동 검사 중에는 띄우지 않는다');
+  // 다 보았으면 말풍선 일을 멈춘다(1.5초마다 깨어 저장소를 읽지 않는다) · 다시 보기를 누르면 다시 건다
+  const tstop = await page.evaluate(() => {
+    tipsForce = true; tipHide();
+    const all = {}; TIPS.forEach(x => { all[x.key] = 1; }); appStore.set('tipSeen', all);
+    const had = _jobs.some(j => j.name === 'tips' && !j.done);
+    tipsTick();
+    const stopped = !_jobs.some(j => j.name === 'tips' && !j.done);
+    tipsReset();
+    const armed = _jobs.filter(j => j.name === 'tips' && !j.done).length;
+    tipsReset();
+    const once = _jobs.filter(j => j.name === 'tips' && !j.done).length;
+    tipsForce = false; document.querySelectorAll('.ui-toast-wrap, .ui-toast').forEach(e => e.remove());
+    return { had, stopped, armed, once };
+  });
+  t.ok(tstop.had && tstop.stopped && tstop.armed === 1 && tstop.once === 1, `다 본 뒤에는 말풍선 일이 멈추고 다시 보기로 한 번만 다시 건다 (${JSON.stringify(tstop)})`);
 
   // ── 색만으로 가르지 않기 ─────────────────────────────────────────
   const nc = await page.evaluate(() => {

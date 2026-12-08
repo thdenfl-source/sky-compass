@@ -7,7 +7,7 @@
 //  · 비상 착륙 후보: 경로 양옆 ELC_NM 안의 공항 · 헬기장(OSM) · 넓은 공터(골프장 · 경기장 ·
 //    운동장, OSM). 받아 둔 칸만 쓰므로 출발 전에 '후보 받기'를 한 번 해 둔다.
 
-const _trOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
+const _trOn = (k, d) => appStore.flag(k, d);
 
 // ══════════════════════════════════════════════════════════════════
 //  8. 주변 항공기(ADS-B)
@@ -320,7 +320,7 @@ const _elcKey = (i, j) => `elc:${i}:${j}`;
 function _elcCellOf(lat, lon) { return [Math.floor(lat / ELC_CELL), Math.floor(lon / ELC_CELL)]; }
 function _elcGet(k) {
   if (_elcMem.has(k)) return _elcMem.get(k);
-  try { const v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ELC_TTL_MS) { _elcMem.set(k, v.p); return v.p; } } catch (e) { _swallow(e); }
+  try { const v = appStore.get(k, null); if (v && Date.now() - v.t < ELC_TTL_MS) { _elcMem.set(k, v.p); return v.p; } } catch (e) { _swallow(e); }
   return null;
 }
 function _elcPut(k, p) { _elcMem.set(k, p); appStore.set(k, { t: Date.now(), p }); }

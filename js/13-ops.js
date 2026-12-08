@@ -24,7 +24,7 @@ const MINS_DEF = { vis: 5000, ceil: 1500, wind: 25, xwind: 15 };
 const MINS_STEP = { vis: 500, ceil: 100, wind: 1, xwind: 1 };
 const MINS_LIM = { vis: [800, 10000], ceil: [300, 5000], wind: [5, 60], xwind: [3, 40] };
 function wxMins() {
-  try { const m = JSON.parse(localStorage.getItem('wxMins') || 'null'); if (m) return Object.assign({}, MINS_DEF, m); } catch (e) { _swallow(e); }
+  try { const m = appStore.get('wxMins', null); if (m) return Object.assign({}, MINS_DEF, m); } catch (e) { _swallow(e); }
   return Object.assign({}, MINS_DEF);
 }
 function wxMinsSet(k, v) {
@@ -174,7 +174,7 @@ function _aptFreqs(icao) {
     }
   } catch (e) { _swallow(e); }
   try {   // 차트 탭에서 AIP TEXT 를 읽어 둔 공항은 ATIS 도
-    const c = JSON.parse(localStorage.getItem('aptInfoDB2') || '{}')[icao];
+    const c = appStore.get('aptInfoDB2', {})[icao];
     if (c && c.freqs && c.freqs.ATIS) out.ATIS = c.freqs.ATIS;
   } catch (e) { _swallow(e); }
   return out;
@@ -433,7 +433,7 @@ const FT_ON_AGL_FT = 100, FT_OFF_AGL_FT = 200, FT_ON_UNK_S = 600, FT_FIELD_NM = 
 let ftAutoOn = true;
 try { ftAutoOn = localStorage.getItem('ftAuto') !== '0'; } catch (e) { _swallow(e); }
 const _ft = { fastSince: 0, slowSince: 0 };
-function ftLog() { try { const a = JSON.parse(localStorage.getItem('ftLog') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function ftLog() { try { const a = appStore.get('ftLog', []); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function _ftSave(a) { appStore.set('ftLog', a.slice(0, FT_KEEP)); }
 function ftCurrent() { return appStore.peek('ftCur', null); }   // 매초 읽는다(비행 시간 · 알림 · 연료 · 절전) — 글이 그대로면 다시 풀지 않는다
 function _ftSetCur(c) { try { if (c) localStorage.setItem('ftCur', JSON.stringify(c)); else localStorage.removeItem('ftCur'); } catch (e) { _swallow(e); } }

@@ -10,7 +10,7 @@
 
 const COM_MEMO_MAX = 12;
 let comMemo = [];
-try { comMemo = JSON.parse(localStorage.getItem('comMemo') || '[]') || []; } catch (e) { _swallow(e); }
+try { comMemo = appStore.get('comMemo', []) || []; } catch (e) { _swallow(e); }
 let squawkMemo = '';
 try { squawkMemo = localStorage.getItem('squawkMemo') || ''; } catch (e) { _swallow(e); }
 

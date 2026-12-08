@@ -77,6 +77,23 @@ export async function run(page, t) {
   const diag = await page.evaluate(() => ({
     body: document.getElementById('diag-body').innerText, title: document.getElementById('modeTitle').innerText }));
   t.eq(diag.title, '진단 기록', '진단 화면이 열린다');
+  // 진단은 한 곳 — 진단 기록 화면에서 성능 진단 · 기기 점검을 연다. Setting 에는 진단 줄 하나 · 도움말 줄 하나
+  const hub = await page.evaluate(() => {
+    const a = document.getElementById('mainContentArea');
+    const r = { perf: !!a.querySelector('[data-act="perfOpen"]'), dev: !!a.querySelector('[data-act="devCheckOpen"]') };
+    switchMode('SETTINGS');
+    const st = document.getElementById('mainContentArea');
+    r.setPerf = st.querySelectorAll('[data-act="perfOpen"]').length; r.setDev = st.querySelectorAll('[data-act="devCheckOpen"]').length;
+    r.diagRows = st.querySelectorAll('[data-act="switchMode"][data-arg*="DIAG"]').length;
+    const help = st.querySelector('[data-act="showHelpOverlay"]');
+    r.helpChips = help ? [...help.querySelectorAll('[data-act]')].map(x => x.dataset.act).join(',') : '';
+    r.helpRows = st.querySelectorAll('[data-act="tourStart"], [data-act="tipsReset"]').length;
+    switchMode('DIAG');
+    return r;
+  });
+  t.ok(hub.perf && hub.dev && hub.setPerf === 0 && hub.setDev === 0 && hub.diagRows === 1,
+    `진단 창 하나 — 진단 기록 화면에서 성능 진단 · 기기 점검 (${JSON.stringify(hub)})`);
+  t.ok(hub.helpChips === 'tourStart,tipsReset' && hub.helpRows === 2, `도움말 한 줄 — 사용 안내 · 둘러보기 · 말풍선 (${hub.helpChips})`);
   t.ok(/localStorage/.test(diag.body) && /GPS/.test(diag.body), '저장 공간·GPS 상태를 보여 준다');
   t.ok(/diag-test-uncaught/.test(diag.body) && /잡히지 않음/.test(diag.body), '오류 목록에 시각·종류와 함께 나온다');
   const txt = await page.evaluate(async () => { S.lat = 37.123456; S.lon = 127.654321; return diagText(await diagCollect()); });

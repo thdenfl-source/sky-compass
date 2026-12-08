@@ -65,7 +65,7 @@ appOn('map:tick', () => {
 //       비행계획이 있으면 브리핑에서 걸리는 것(연료 · 일몰 · 기상)을 먼저 짚어 준다.
 // 종료: 기록을 멈춰 비행 기록에 저장하고 따라가기를 푼다(GPS 는 그대로 — 끄는 것은 손으로).
 let uxFlightOn = false;
-try { uxFlightOn = localStorage.getItem('uxFlightOn') === '1'; } catch (e) { _swallow(e); }
+try { uxFlightOn = appStore.flag('uxFlightOn', false); } catch (e) { _swallow(e); }
 function _uxFlightSet(on) {
   uxFlightOn = !!on;
   appStore.setFlag('uxFlightOn', uxFlightOn);

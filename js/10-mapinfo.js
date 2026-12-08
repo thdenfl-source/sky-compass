@@ -236,7 +236,7 @@ let _awyLayers = [];
 // 카테고리별 표시 상태: Conventional 항로 / RNAV 항로 / VOR 표지소
 let awyCat = { conv: false, rnav: false, vor: false, aptvor: false, loc: false };
 try {
-  const s = JSON.parse(localStorage.getItem('awyCat') || 'null');
+  const s = appStore.get('awyCat', null);
   // 이전 버전은 VOR이 한 항목이었으므로, 저장값에 aptvor가 없으면 vor 상태를 물려받는다
   if (s) awyCat = { conv: !!s.conv, rnav: !!s.rnav, vor: !!s.vor, loc: !!s.loc,
                     aptvor: s.aptvor === undefined ? !!s.vor : !!s.aptvor };
@@ -494,7 +494,7 @@ const _aspcColors={};
   let i=0; AIRSPACE_DB.forEach(a=>{ if(!(a.grp in _aspcColors)) _aspcColors[a.grp]=pal[i++%pal.length]; });})();
 const _aspcLayers={};   // id -> [layers]
 let aspcOn={};
-try { aspcOn=JSON.parse(localStorage.getItem('aspcOn')||'{}'); } catch(e){ aspcOn={}; }
+try { aspcOn=appStore.get('aspcOn', {}); } catch(e){ aspcOn={}; }
 
 function _aspcDraw(item){
   _aspcClear(item.id);

@@ -279,7 +279,7 @@ function dsFuelUnitSet(u) {
   p.unit = u;
   appStore.set('dsAircraft', p);
   try {
-    const f = JSON.parse(localStorage.getItem('fplFuel') || 'null');
+    const f = appStore.get('fplFuel', null);
     if (f && _fuelStoredConv(f, u)) localStorage.setItem('fplFuel', JSON.stringify(f));
   } catch (e) { _swallow(e); }
   try { fpRender(); } catch (e) { _swallow(e); }
@@ -308,7 +308,7 @@ async function dsAircraftEdit() {
   appStore.setStr('fplPlanKt', String(tas));
   // 이미 넣어 둔 연료가 있으면 소모 · 예비 · 단위를 새 값으로(실린 양은 같은 양 — 단위가 바뀌면 숫자만 바꾼다)
   try {
-    const f = JSON.parse(localStorage.getItem('fplFuel') || 'null');
+    const f = appStore.get('fplFuel', null);
     // 단위가 바뀌면 실린 양(넣은 양 · 쓴 양)도 같은 양으로 바꾼다 — 종전에는 숫자는 그대로 두고 단위만 바꿨다
     if (f && prof.burn > 0) { _fuelStoredConv(f, prof.unit); f.burn = prof.burn; f.reserveMin = prof.reserve; localStorage.setItem('fplFuel', JSON.stringify(f)); }
   } catch (e) { _swallow(e); }

@@ -810,7 +810,7 @@ function act(name, ...args) {
     }
 
     function setGrpToggle(id) {
-      let shut = {}; try { shut = JSON.parse(localStorage.getItem('setShut') || '{}') || {}; } catch (e) { _swallow(e); }
+      let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       shut[id] = !shut[id];
       appStore.set('setShut', shut);
       const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
@@ -853,7 +853,7 @@ function act(name, ...args) {
       // 묶음 — 표시 · 경보 · 항법 보조 · 기록 · 앱. 제목을 누르면 접고 편다(기기에 남는다)
       // 뒤 파일(13-*)이 보탠 줄은 settingsExtraRows(묶음, …) 로 그 묶음 끝에 붙는다
       const xr = g => (typeof settingsExtraRows === 'function' ? settingsExtraRows(g, TOG, ACT) : '');
-      let shut = {}; try { shut = JSON.parse(localStorage.getItem('setShut') || '{}') || {}; } catch (e) { _swallow(e); }
+      let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       const GRP = (id, label, body) => {
         const n = (body.match(/padding:(?:9|8)px 10px;margin-bottom:5px;/g) || []).length;   // 줄 수(TOG · ACT · UNI)
         return `<div class="set-grp${shut[id] ? ' shut' : ''}" data-grp="${id}">` +
@@ -888,14 +888,15 @@ function act(name, ...args) {
         GRP('log', '기록',
           TOG('autorec', '자동 녹화', '지상속도 30kt 를 30초 넘으면 항적 녹화 시작 · 2분 멈추면 끝(GPS)', typeof autoRecOn !== 'undefined' && autoRecOn) +
           xr('log') +
-          ACT(act('switchMode', 'DIAG'), '🩺 진단 기록', '오류 · 저장 공간 · GPS 상태 — 문제가 생기면 복사해서 보내기')) +
+          ACT(act('switchMode', 'DIAG'), '🩺 진단 기록 · 기기 점검', `버전 ${APP_VERSION} · 오류 · 저장 공간 · GPS · 성능 진단 · 기기 점검 — 문제가 생기면 복사해서 보내기`)) +
         GRP('app', '앱 · 오프라인',
           ACT(act('pwaInstall'), '홈 화면에 추가', 'PWA 설치(앱처럼 실행)') +
           ACT(act('prefetchTiles'), '주변 지도 캐시', '현재 화면 주변 타일 미리 저장') +
           ACT(act('routePrefetch'), '🗺 경로 지도 미리 받기', '비행계획 경로 양옆 5NM · 줌 8~12 (오프라인 대비)') +
           ACT(act('backupExport'), '💾 전체 백업 내보내기', '설정 · 포인트·트랙 · 계획 보관함 · 비행 기록을 파일 하나로') +
           ACT(act('backupImport'), '♻ 백업에서 복원', '새 기기에서 백업 파일로 한 번에 되살리기') +
-          ACT(act('showHelpOverlay'), '사용 안내 다시 보기', '시작 안내 오버레이 표시') +
+          ACT(act('showHelpOverlay'), '❓ 도움말 — 사용 안내',
+            `<span class="set-hchip" ${act('tourStart')}>새 기능 둘러보기</span><span class="set-hchip" ${act('tipsReset')}>말풍선 다시 보기</span>`) +
           ACT(act('feedbackOpen'), '💡 건의사항', '프로그램 개선 의견 보내기(관리자만 읽게 암호화) · 관리자 보기') +
           xr('app'));
       footer.innerHTML = cduFooter("switchMode('HOME')");

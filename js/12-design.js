@@ -265,7 +265,7 @@ appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 // 켜 둔 레이어가 있으면 '레이어' 단추에 그 수를 띄운다.
 const LYR_IDS = ['wind-btn', 'notam-btn', 'awy-btn'];
 let lyrGroupOpen = false;
-try { lyrGroupOpen = localStorage.getItem('lyrGroupOpen') === '1'; } catch (e) { _swallow(e); }
+try { lyrGroupOpen = appStore.flag('lyrGroupOpen', false); } catch (e) { _swallow(e); }
 function _lyrRender() {
   const g = document.getElementById('lyr-group'), b = document.getElementById('lyr-btn');
   if (!g || !b) return;

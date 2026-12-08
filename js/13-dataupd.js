@@ -165,9 +165,9 @@ function dataUpdRefresh() {
 // 켜질 때 — 기기에 받아 둔 것을 먼저 적용하고, 오래됐으면 새로 받는다
 (function dataUpdBoot() {
   let rec = null;
-  try { rec = JSON.parse(localStorage.getItem('dataUpd') || 'null'); } catch (e) { _swallow(e); }
+  try { rec = appStore.get('dataUpd', null); } catch (e) { _swallow(e); }
   let arec = null;
-  try { arec = JSON.parse(localStorage.getItem('aipUpd') || 'null'); } catch (e) { appErr('기기 eAIP 자료', e); }
+  try { arec = JSON.parse(localStorage.getItem('aipUpd') || 'null'); } catch (e) { appErr('기기 eAIP 자료', e); }   // 깨진 자료는 알린다(appStore.get 은 조용히 넘긴다)
   if (arec && aipUpdValid(arec.u)) { aipUpd = arec.u; aipUpdApplied = dataUpdApply(arec.u); }   // eAIP 먼저
   if (rec && rec.u) { dataUpd = rec.u; dataUpdApplied = dataUpdApply(rec.u); }                    // 손으로 고친 것을 위에
   if (!rec || Date.now() - rec.at > DATA_UPD_EVERY_MS) setTimeout(() => dataUpdFetch(false), 5000);

@@ -11,7 +11,7 @@
 // 모두 참고용이다. 공식 기상 브리핑을 대신하지 않는다.
 
 const WXD_BRANCH = 'wx-data';   // 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
-const _wxOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
+const _wxOn = (k, d) => appStore.flag(k, d);
 // 'https://…' 이면 그 주소를, 아니면 중계 가지(wx-data)의 파일 이름으로 받는다
 async function _wxJson(src, ms) {
   const bad = e => { if (e instanceof SyntaxError) appErr(`기상 중계 ${String(src).split('/').pop()}`, e); throw e; };

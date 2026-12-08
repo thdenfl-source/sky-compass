@@ -46,6 +46,9 @@ function _diagLocalStorage() {
 }
 
 // 모든 값을 모은다 — 화면과 [복사] 글이 같은 것을 쓴다
+// 진단 기록 · 기기 점검이 함께 쓰는 값
+function appStandalone() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { _swallow(e); return false; } }
+function devScreenText() { return `${screen.width}×${screen.height} · 창 ${innerWidth}×${innerHeight} · ×${(window.devicePixelRatio || 1).toFixed(2)}`; }
 async function diagCollect() {
   const sec = [];
   // 앱
@@ -54,8 +57,7 @@ async function diagCollect() {
   try {
     if (navigator.serviceWorker) sw = navigator.serviceWorker.controller ? '동작 중(오프라인 사용 가능)' : '등록 전 또는 꺼짐';
   } catch (e) { _swallow(e); }
-  let standalone = false;
-  try { standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { _swallow(e); }
+  const standalone = appStandalone();
   sec.push({ t: '앱', rows: [
     ['버전(캐시)', ver],
     ['서비스 워커', sw],
@@ -65,7 +67,7 @@ async function diagCollect() {
   ] });
   // 기기
   sec.push({ t: '기기', rows: [
-    ['화면', `${screen.width}×${screen.height} · 창 ${innerWidth}×${innerHeight} · ×${(window.devicePixelRatio || 1).toFixed(2)}`],
+    ['화면', devScreenText()],
     ['브라우저', navigator.userAgent],
   ] });
   // GPS
@@ -148,7 +150,12 @@ function renderDiagScreen(container, footer, title) {
   title.innerText = '진단 기록';
   const KIND = { '#00e5ff': 'primary', '#ff9e80': 'danger' };
   const btn = (attrs, label, color) => `<div ${attrs} class="ui-btn block ${KIND[color] || ''}">${label}</div>`;
+  // 진단은 여기 한 곳 — 성능 진단(23-help) · 기기 점검(28-check)도 이 화면에서 연다
   container.innerHTML =
+    `<div style="display:flex;gap:5px;margin-bottom:6px;">` +
+      btn(act('perfOpen'), `${icon('pulse', 's')} 기기 성능 진단`, '#00e5ff') +
+      btn(act('devCheckOpen'), `🔧 기기 점검 · 버전`, '#00e5ff') +
+    `</div>` +
     `<div style="display:flex;gap:5px;margin-bottom:4px;">` +
       btn(act('diagCopy', '$el'), '📋 복사', '#00e5ff') +
       btn(act('diagClear'), '🗑 오류 지우기', '#ff9e80') +

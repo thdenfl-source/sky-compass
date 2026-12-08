@@ -444,7 +444,7 @@ let _soloCurrent = 'map';
 // 탭을 누르면 그 창이 자기 쪽 칸에 들어간다. 세로로 돌리면 저절로 한 창으로 돌아간다.
 const SPLIT_MIN_W = 900;
 let splitOn = false;
-try { splitOn = localStorage.getItem('splitView') === '1'; } catch (e) { _swallow(e); }
+try { splitOn = appStore.flag('splitView', false); } catch (e) { _swallow(e); }
 let _splitLeft = 'map', _splitRight = 'plan';
 function splitAvailable() { return window.innerWidth >= SPLIT_MIN_W && window.innerWidth > window.innerHeight; }
 function splitActive() { return splitOn && splitAvailable(); }

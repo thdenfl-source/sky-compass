@@ -37,7 +37,7 @@ const TILE_PROVIDERS = {
 
 function tileCfg() {
   let c = null;
-  try { c = JSON.parse(localStorage.getItem(TILE_KEY) || 'null'); } catch (e) { c = null; }
+  try { c = appStore.get(TILE_KEY, null); } catch (e) { c = null; }
   c = Object.assign({}, TILE_DEF, c && typeof c === 'object' ? c : {});
   c.custom = Object.assign({ map: {}, sat: {} }, c.custom || {});
   return c;

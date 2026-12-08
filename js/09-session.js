@@ -50,7 +50,7 @@ function saveSession(force) {
 
 function restoreSession() {
   let snap = null;
-  try { snap = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch(e) { _swallow(e); }
+  try { snap = appStore.get(SESSION_KEY, null); } catch(e) { _swallow(e); }
   if (!snap || snap.v !== 1 || (Date.now() - snap.ts) > SESSION_TTL) return false;
   try {
     const s = snap.s || {};
@@ -82,7 +82,7 @@ function restoreSession() {
 
 // ── 야간 모드 ──
 let nightMode = false;
-try { nightMode = localStorage.getItem('nightMode') === '1'; } catch(e) { _swallow(e); }
+try { nightMode = appStore.flag('nightMode', false); } catch(e) { _swallow(e); }
 function applyNightMode() { document.body.classList.toggle('night-mode', nightMode); }
 function toggleNightMode() {
   nightMode = !nightMode;

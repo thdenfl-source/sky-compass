@@ -17,7 +17,7 @@ const RX_AC_STALE_MS = 30e3;
 const RX = { port: null, reader: null, kind: '', baud: 0, bytes: 0, gdl: 0, nmea: 0, bad: 0, err: '', t: 0, ownHex: '' };
 const VESSELS = new Map();                   // mmsi → { mmsi, name, type, lat, lon, sog, cog, hdg, t, src }
 const RX_AC = new Map();                     // hex → 20-traffic 의 항공기 꼴 + t
-let aisOn = (() => { try { return localStorage.getItem('aisOn') === '1'; } catch (e) { return false; } })();
+let aisOn = (() => { try { return appStore.flag('aisOn', false); } catch (e) { return false; } })();
 let _aisLayer = null;
 
 // ══════════════════════════════════════════════════════════════════

@@ -32,7 +32,7 @@ function _lbPickFile(cb) {
 // 있고, JSON 또는 GPX(경로 rtept / 지점 wpt)를 가져올 수 있다.
 const FPL_LIB_KEY = 'fplLib';
 function fplLib() {
-  try { const a = JSON.parse(localStorage.getItem(FPL_LIB_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+  try { const a = appStore.get(FPL_LIB_KEY, []); return Array.isArray(a) ? a : []; }
   catch (e) { _swallow(e); return []; }
 }
 function _fplLibSave(arr) {
@@ -335,7 +335,7 @@ function _flogTx(mode, fn) {
     tx.onabort = e => rej(e.target.error);
   }));
 }
-function _flogLsAll() { try { const a = JSON.parse(localStorage.getItem(FLOG_LS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function _flogLsAll() { try { const a = appStore.get(FLOG_LS_KEY, []); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function _flogLsPut(f) {
   const a = _flogLsAll().filter(x => x.id !== f.id);
   a.unshift(f);

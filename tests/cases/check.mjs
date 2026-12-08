@@ -60,7 +60,7 @@ export async function run(page, t) {
   const apk = await page.evaluate(() => {
     switchMode('SETTINGS');
     const html = document.getElementById('mainContentArea').innerHTML;
-    return { btn: !!document.querySelector('[data-act="apkDownload"]'), txt: /APK|안드로이드 앱/.test(html), fn: typeof apkDownload, dev: !!document.querySelector('[data-act="devCheckOpen"]') };
+    return { btn: !!document.querySelector('[data-act="apkDownload"]'), txt: /APK|안드로이드 앱/.test(html), fn: typeof apkDownload, dev: !!document.querySelector('#mainContentArea [data-act="switchMode"][data-arg*="DIAG"]') && !document.querySelector('#mainContentArea [data-act="devCheckOpen"]') };
   });
   t.ok(!apk.btn && !apk.txt && apk.fn === 'undefined' && apk.dev, `설정에 안드로이드 앱(APK) 받기가 없다 (${JSON.stringify(apk)})`);
   const doc = fs.readFileSync(path.join(ROOT, 'docs/device-checklist.md'), 'utf8');

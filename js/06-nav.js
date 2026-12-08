@@ -59,7 +59,7 @@ function _fplPersist() {
 }
 function _fplRestore() {
   try {
-    const s = JSON.parse(localStorage.getItem('fplSave') || 'null');
+    const s = appStore.get('fplSave', null);
     if (s && Array.isArray(s.wps) && s.wps.length) {
       S.wps = s.wps;
       S.awp = (typeof s.awp === 'number' && s.awp < s.wps.length) ? s.awp : -1;
@@ -584,7 +584,7 @@ async function fpSetPlanKt() {
 // 바람(부는 방향 °T, kt)을 넣으면 구간마다 기수(바람 보정)와 지상속도를 셈해 구간 시간에 쓴다.
 // 연료는 '지금 실린 양(FOB) · 시간당 소모 · 예비(분)' 셋 — 단위는 고르는 대로(L·kg·lb·gal).
 function fpPlanWind() {
-  try { const w = JSON.parse(localStorage.getItem('fplWind') || 'null'); if (w && +w.kt > 0) return { dir: normA(+w.dir), kt: +w.kt }; }
+  try { const w = appStore.get('fplWind', null); if (w && +w.kt > 0) return { dir: normA(+w.dir), kt: +w.kt }; }
   catch (e) { _swallow(e); }
   return null;
 }
@@ -601,7 +601,7 @@ function fpPlanWind() {
 // 함께 저장하고, 매번 그 뒤의 몫(now − cnt)만 더한다. 두 창이 같은 몫을 동시에 읽어도
 // 둘 다 같은 기준에서 절대값을 쓰므로 두 번 더해지지 않는다(되도록 navigator.locks 로 한 줄로 세운다).
 function _fuelRaw() {
-  try { const f = JSON.parse(localStorage.getItem('fplFuel') || 'null'); if (f && +f.fob > 0 && +f.burn > 0) return f; }
+  try { const f = appStore.get('fplFuel', null); if (f && +f.fob > 0 && +f.burn > 0) return f; }
   catch (e) { _swallow(e); }
   return null;
 }

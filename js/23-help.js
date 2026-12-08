@@ -89,10 +89,7 @@ function perfOpen() {
     `<div class="ui-btns">${b(1)}${b(3)}${b(10)}</div>`);
 }
 function perfGo(m) { perfStart(m); uiSheetOpen('perf', '기기 성능 진단', `<div id="perf-prog" class="pf-prog"></div><div class="rm-note">재는 동안 다른 화면으로 가도 됩니다 — 끝나면 결과가 뜹니다.</div>`); _perfProgress(); }
-async function perfCopy() { const t = perfText(PERF.res); try { await navigator.clipboard.writeText(t); uiToast('진단 결과를 복사했습니다'); } catch (e) { uiAlert(t); } }
-appOn('cdu:screen', (mode, container) => {
-  if (mode === 'DIAG' && !container.querySelector('[data-act="perfOpen"]')) container.insertAdjacentHTML('afterbegin', `<div ${act('perfOpen')} class="ui-btn block primary" style="margin-bottom:6px;">${icon('pulse', 's')} 기기 성능 진단(1 · 3 · 10분)</div>`);
-});
+async function perfCopy() { const t = perfText(PERF.res); if (await _diagCopyText(t)) uiToast('진단 결과를 복사했습니다'); else uiAlert(t); }
 
 // ══════════════════════════════════════════════════════════════════
 //  29. 글자 · 대비 묶음
@@ -105,7 +102,7 @@ const TXT_PRESETS = {
   night: { t: '야간',   d: '어둡게 · 붉은 딤',          mode: 'night', scale: 1,    dim: 0.3,  bold: false },
 };
 let txtPreset = 'base', txtBold = false;
-try { const v = localStorage.getItem('txtPreset'); if (TXT_PRESETS[v]) txtPreset = v; txtBold = localStorage.getItem('txtBold') === '1'; } catch (e) { _swallow(e); }
+try { const v = localStorage.getItem('txtPreset'); if (TXT_PRESETS[v]) txtPreset = v; txtBold = appStore.flag('txtBold', false); } catch (e) { _swallow(e); }
 function _txtBoldApply() { document.body.classList.toggle('txt-bold', !!txtBold); }
 function txtPresetSet(k) {
   const p = TXT_PRESETS[k]; if (!p) return;
@@ -165,13 +162,11 @@ function _tourShow(s) {
     `<div class="tour-btns"><button data-act="tourEnd">그만</button><button class="pri" data-act="tourNext">${_tourI === TOUR_STEPS.length - 1 ? '마치기' : '다음'}</button></div></div>`;
 }
 function tourEnd() { _tourI = -1; const o = document.getElementById('tour'); if (o) o.remove(); try { mapMoreToggle(false); } catch (e) { _swallow(e); } }
-_SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('tourStart'), '새 기능 둘러보기', '비행 시작 · 도우미 · TAWS · 레이어 · 위치보고 · 공유를 화면에서 짚어 줍니다') });
-_SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('perfOpen'), '기기 성능 진단', 'GPS 간격 · 정확도 · 멈칫함 · 계기 그리기 · 배터리를 몇 분 재서 보고서로') });
 appOn('cdu:screen', (mode, container) => {
   if (mode !== 'XTRA' || container.querySelector('[data-act="tourStart"]')) return;
   container.insertAdjacentHTML('beforeend', `<div class="xt-h">도움</div>` +
     `<div class="xt-row" data-act="tourStart">${icon('info')}<span><b>새 기능 둘러보기</b><small>화면에서 단추를 짚어 줍니다</small></span></div>` +
-    `<div class="xt-row" data-act="perfOpen">${icon('pulse')}<span><b>기기 성능 진단</b><small>GPS · 멈칫함 · 배터리를 몇 분 재서</small></span></div>`);
+    `<div class="xt-row" ${act('switchMode', 'DIAG')}>${icon('pulse')}<span><b>진단 · 기기 점검</b><small>오류 · GPS · 성능 진단 · 기기 점검을 한 화면에서</small></span></div>`);
 });
 
 (function hpCss() {

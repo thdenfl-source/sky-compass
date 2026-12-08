@@ -328,7 +328,7 @@ function tpIconCancel() { _tpIconPick = null; _tpRefresh(); }
 const TRK_DEFAULT_ST = { color: '#00e5ff', dash: 'solid', weight: 3, arrows: false, casing: true, dots: false };
 function tpTrkFolders() {
   let f = null;
-  try { f = JSON.parse(localStorage.getItem('tpTrkFolders') || 'null'); } catch (e) { f = null; }
+  try { f = appStore.get('tpTrkFolders', null); } catch (e) { f = null; }
   if (!Array.isArray(f)) {
     // 예전 평면 트랙 목록 · 한 가지 선 색을 '기본' 폴더로 옮긴다
     const old = _tpLoad('tpTracks');

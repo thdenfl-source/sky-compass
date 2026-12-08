@@ -592,7 +592,7 @@ function uiStateRestore() {
   const s = appStore.get('uiState', null);
   if (!s || typeof s !== 'object') return false;
   let sess = false;
-  try { const x = JSON.parse(localStorage.getItem('flightSession') || 'null'); sess = !!(x && Date.now() - x.ts < 6 * 3600e3); } catch (e) { _swallow(e); }
+  try { const x = appStore.get('flightSession', null); sess = !!(x && Date.now() - x.ts < 6 * 3600e3); } catch (e) { _swallow(e); }
   try {
     if (!sess) {
       if (!!s.f !== !!followMode) toggleFollow();

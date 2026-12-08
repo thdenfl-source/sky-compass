@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4940,"js/00-consent.js"],[5050,"js/00-icons.js"],[5283,"js/01-state.js"],[5965,"js/01-events.js"],[6103,"js/02-math.js"],[6758,"js/03-pfd.js"],[7685,"js/04-map.js"],[8136,"js/05-gps.js"],[8925,"js/05-gps-map.js"],[9813,"js/06-nav.js"],[10627,"js/06-nav-wpt.js"],[11469,"js/07-sim.js"],[11983,"js/08-ifrdb.js"],[12622,"js/09-session.js"],[13833,"js/09-cdu.js"],[15053,"js/10-tools.js"],[15613,"js/10-mapinfo.js"],[16226,"js/10-notam.js"],[16968,"js/10-geo.js"],[17370,"js/10-mappanel.js"],[17549,"js/11-charts.js"],[18199,"js/11-chartcal.js"],[19088,"js/11-chartgeo.js"],[19517,"js/11-chartview.js"],[20303,"js/11c-charts-relay.js"],[20730,"js/12-assist.js"],[21064,"js/12-layers.js"],[21284,"js/12-design.js"],[21626,"js/12-flight.js"],[22025,"js/13-logbook.js"],[22781,"js/13-trackpoint.js"],[23804,"js/13-route.js"],[24091,"js/13-data.js"],[24440,"js/13-turn.js"],[24771,"js/13-hazard.js"],[25478,"js/13-ops.js"],[26301,"js/13-vsd.js"],[26489,"js/13-wind.js"],[26578,"js/13-gpsalt.js"],[26683,"js/13-search.js"],[26776,"js/13-dataupd.js"],[27025,"js/13-vfr.js"],[27464,"js/13-tips.js"],[27533,"js/13-polish.js"],[27741,"js/14-navaid.js"],[28089,"js/15-mapui.js"],[28796,"js/16-iconui.js"],[28945,"js/16-navauto.js"],[29058,"js/16-radio.js"],[29185,"js/17-ux.js"],[29466,"js/18-design.js"],[29879,"js/19-ptsym.js"],[30333,"js/20-wx.js"],[30804,"js/20-traffic.js"],[31317,"js/20-ops2.js"],[31691,"js/20-offline.js"],[32060,"js/21-power.js"],[32149,"js/21-share.js"],[32543,"js/22-qr.js"],[32870,"js/23-terrain.js"],[33232,"js/23-logpdf.js"],[33456,"js/23-help.js"],[33665,"js/24-route.js"],[34070,"js/24-sync.js"],[34357,"js/25-polish.js"],[34370,"js/26-rx.js"],[34816,"js/26-dark.js"],[34936,"js/26-credit.js"],[35008,"js/27-tiles.js"],[35218,"js/28-check.js"],[35438,"js/29-fcst.js"],[35605,"js/29-team.js"],[36331,"js/29-team-ui.js"],[37222,"js/29-native.js"],[37330,"js/30-mapkind.js"],[37483,"js/31-view3d.js"],[38096,"js/32-mission.js"],[38425,"js/32-sea.js"],[38599,"js/32-maritime.js"],[38873,"js/32-drift.js"],[39151,"js/32-smooth.js"],[39248,"js/33-vflight.js"],[39454,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4940,"js/00-consent.js"],[5050,"js/00-icons.js"],[5283,"js/01-state.js"],[5965,"js/01-events.js"],[6106,"js/02-math.js"],[6761,"js/03-pfd.js"],[7688,"js/04-map.js"],[8139,"js/05-gps.js"],[8928,"js/05-gps-map.js"],[9816,"js/06-nav.js"],[10630,"js/06-nav-wpt.js"],[11472,"js/07-sim.js"],[11986,"js/08-ifrdb.js"],[12625,"js/09-session.js"],[13836,"js/09-cdu.js"],[15057,"js/10-tools.js"],[15617,"js/10-mapinfo.js"],[16230,"js/10-notam.js"],[16972,"js/10-geo.js"],[17374,"js/10-mappanel.js"],[17553,"js/11-charts.js"],[18203,"js/11-chartcal.js"],[19092,"js/11-chartgeo.js"],[19521,"js/11-chartview.js"],[20307,"js/11c-charts-relay.js"],[20734,"js/12-assist.js"],[21075,"js/12-layers.js"],[21295,"js/12-design.js"],[21637,"js/12-flight.js"],[22036,"js/13-logbook.js"],[22792,"js/13-trackpoint.js"],[23815,"js/13-route.js"],[24102,"js/13-data.js"],[24451,"js/13-turn.js"],[24782,"js/13-hazard.js"],[25489,"js/13-ops.js"],[26312,"js/13-vsd.js"],[26500,"js/13-wind.js"],[26589,"js/13-gpsalt.js"],[26694,"js/13-search.js"],[26787,"js/13-dataupd.js"],[27036,"js/13-vfr.js"],[27475,"js/13-tips.js"],[27546,"js/13-polish.js"],[27754,"js/14-navaid.js"],[28102,"js/15-mapui.js"],[28809,"js/16-iconui.js"],[28958,"js/16-navauto.js"],[29071,"js/16-radio.js"],[29198,"js/17-ux.js"],[29479,"js/18-design.js"],[29892,"js/19-ptsym.js"],[30346,"js/20-wx.js"],[30817,"js/20-traffic.js"],[31330,"js/20-ops2.js"],[31704,"js/20-offline.js"],[32073,"js/21-power.js"],[32162,"js/21-share.js"],[32556,"js/22-qr.js"],[32883,"js/23-terrain.js"],[33245,"js/23-logpdf.js"],[33469,"js/23-help.js"],[33673,"js/24-route.js"],[34078,"js/24-sync.js"],[34365,"js/25-polish.js"],[34378,"js/26-rx.js"],[34824,"js/26-dark.js"],[34944,"js/26-credit.js"],[35016,"js/27-tiles.js"],[35226,"js/28-check.js"],[35445,"js/29-fcst.js"],[35612,"js/29-team.js"],[36338,"js/29-team-ui.js"],[37229,"js/29-native.js"],[37337,"js/30-mapkind.js"],[37490,"js/31-view3d.js"],[38103,"js/32-mission.js"],[38432,"js/32-sea.js"],[38606,"js/32-maritime.js"],[38880,"js/32-drift.js"],[39158,"js/32-smooth.js"],[39255,"js/33-vflight.js"],[39461,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -5351,7 +5351,7 @@ function _appErrNet$$b(e) {
     (typeof navigator !== 'undefined' && navigator.onLine === false);
 }
 function appErrLog$$b() {
-  try { const a = JSON.parse(localStorage.getItem(APP_ERR_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  try { const a = appStore.get(APP_ERR_KEY, []); return Array.isArray(a) ? a : []; } catch (e) { return []; }
 }
 function appErr$$b(area, e) {
   try {
@@ -5385,7 +5385,7 @@ function _swallowSummary$$b() {
 try {
   _DEBUG = /[?&]debug=1/.test(location.search)
         || location.hostname === 'localhost' || location.hostname === '127.0.0.1'
-        || localStorage.getItem('debug') === '1';
+        || appStore.flag('debug', false);
 } catch (e) { _swallow(e); }
 
 
@@ -5961,7 +5961,7 @@ function clockRender$$b() {
 clockRender();
 } catch (e) { __bundleErr(e); }
 // ── js/01-events.js
-try { __g({ appOn: appOn$$b, appOff: appOff$$b, appEmit: appEmit$$b, appCollect: appCollect$$b, flyLive: flyLive$$b, gpsAgeMs: gpsAgeMs$$b, gpsFresh: gpsFresh$$b, _posKey: _posKey$$b, appEvery: appEvery$$b, _schedTick: _schedTick$$b, appFrame: appFrame$$b, appFrameStop: appFrameStop$$b, appFrameOn: appFrameOn$$b, _frDark: _frDark$$b, _frGap: _frGap$$b, _frAsk: _frAsk$$b, _frKick: _frKick$$b, _frRun: _frRun$$b, appJobs: appJobs$$b });
+try { __g({ appOn: appOn$$b, appOff: appOff$$b, appEmit: appEmit$$b, appCollect: appCollect$$b, flyLive: flyLive$$b, gpsAgeMs: gpsAgeMs$$b, gpsFresh: gpsFresh$$b, _posKey: _posKey$$b, appEvery: appEvery$$b, appEveryStop: appEveryStop$$b, _schedTick: _schedTick$$b, appFrame: appFrame$$b, appFrameStop: appFrameStop$$b, appFrameOn: appFrameOn$$b, _frDark: _frDark$$b, _frGap: _frGap$$b, _frAsk: _frAsk$$b, _frKick: _frKick$$b, _frRun: _frRun$$b, appJobs: appJobs$$b });
 
 
 
@@ -6024,6 +6024,8 @@ function appEvery$$b(name, ms, fn, opts) {
   _jobs.push(j);
   return j;
 }
+
+function appEveryStop$$b(name) { _jobs.forEach(j => { if (j.name === name) j.done = true; }); }
 var _schedWasFlying = false;
 function _schedTick$$b() {
   const now = Date.now(), hidden = appHidden(), flying = flyLive();
@@ -6031,8 +6033,9 @@ function _schedTick$$b() {
 
   if (flying && !_schedWasFlying) _jobs.forEach(j => { if (j.flying && j.next > now) j.next = now; });
   _schedWasFlying = flying;
+  for (let i = _jobs.length - 1; i >= 0; i--) if (_jobs[i].done) _jobs.splice(i, 1);
   for (const j of _jobs) {
-    if (now < j.next - SCHED_SLACK_MS) continue;
+    if (j.done || now < j.next - SCHED_SLACK_MS) continue;
     let period = j.flying && !flying ? Math.max(j.ms * SLOW_FACTOR, 5000) : j.ms;
 
     if (j.visual && typeof batSaverOn === 'function' && batSaverOn()) period *= 2;
@@ -9871,7 +9874,7 @@ function _fplPersist$$b() {
 }
 function _fplRestore$$b() {
   try {
-    const s = JSON.parse(localStorage.getItem('fplSave') || 'null');
+    const s = appStore.get('fplSave', null);
     if (s && Array.isArray(s.wps) && s.wps.length) {
       S.wps = s.wps;
       S.awp = (typeof s.awp === 'number' && s.awp < s.wps.length) ? s.awp : -1;
@@ -10396,7 +10399,7 @@ async function fpSetPlanKt$$b() {
 
 
 function fpPlanWind$$b() {
-  try { const w = JSON.parse(localStorage.getItem('fplWind') || 'null'); if (w && +w.kt > 0) return { dir: normA(+w.dir), kt: +w.kt }; }
+  try { const w = appStore.get('fplWind', null); if (w && +w.kt > 0) return { dir: normA(+w.dir), kt: +w.kt }; }
   catch (e) { _swallow(e); }
   return null;
 }
@@ -10413,7 +10416,7 @@ function fpPlanWind$$b() {
 
 
 function _fuelRaw$$b() {
-  try { const f = JSON.parse(localStorage.getItem('fplFuel') || 'null'); if (f && +f.fob > 0 && +f.burn > 0) return f; }
+  try { const f = appStore.get('fplFuel', null); if (f && +f.fob > 0 && +f.burn > 0) return f; }
   catch (e) { _swallow(e); }
   return null;
 }
@@ -11912,7 +11915,7 @@ var _soloCurrent = 'map';
 
 var SPLIT_MIN_W = 900;
 var splitOn = false;
-try { splitOn = localStorage.getItem('splitView') === '1'; } catch (e) { _swallow(e); }
+try { splitOn = appStore.flag('splitView', false); } catch (e) { _swallow(e); }
 var _splitLeft = 'map', _splitRight = 'plan';
 function splitAvailable$$b() { return window.innerWidth >= SPLIT_MIN_W && window.innerWidth > window.innerHeight; }
 function splitActive$$b() { return splitOn && splitAvailable(); }
@@ -12002,7 +12005,7 @@ var APT_NAME    = Object.fromEntries(AIRPORTS_KR.map(a => [a.icao, a.name]));
 
 async function _getAptInfo$$b(icao) {
   try {
-    const cache = JSON.parse(localStorage.getItem('aptInfoDB2') || '{}');
+    const cache = appStore.get('aptInfoDB2', {});
     if (cache[icao]) return cache[icao];
 
     const keys = await idbGetAllKeys();
@@ -12290,7 +12293,7 @@ initAirportLayer();
 
 
 function customSids$$b() {
-  try { return JSON.parse(localStorage.getItem('customSids') || '{}'); } catch(e) { return {}; }
+  try { return appStore.get('customSids', {}); } catch(e) { return {}; }
 }
 function saveCustomSids$$b(o) {
   appStore.set('customSids', o);
@@ -12671,7 +12674,7 @@ function saveSession$$b(force) {
 
 function restoreSession$$b() {
   let snap = null;
-  try { snap = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch(e) { _swallow(e); }
+  try { snap = appStore.get(SESSION_KEY, null); } catch(e) { _swallow(e); }
   if (!snap || snap.v !== 1 || (Date.now() - snap.ts) > SESSION_TTL) return false;
   try {
     const s = snap.s || {};
@@ -12703,7 +12706,7 @@ function restoreSession$$b() {
 
 
 var nightMode = false;
-try { nightMode = localStorage.getItem('nightMode') === '1'; } catch(e) { _swallow(e); }
+try { nightMode = appStore.flag('nightMode', false); } catch(e) { _swallow(e); }
 function applyNightMode$$b() { document.body.classList.toggle('night-mode', nightMode); }
 function toggleNightMode$$b() {
   nightMode = !nightMode;
@@ -14642,7 +14645,7 @@ function act$$b(name, ...args) {
     }
 
     function setGrpToggle(id) {
-      let shut = {}; try { shut = JSON.parse(localStorage.getItem('setShut') || '{}') || {}; } catch (e) { _swallow(e); }
+      let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       shut[id] = !shut[id];
       appStore.set('setShut', shut);
       const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
@@ -14685,7 +14688,7 @@ function act$$b(name, ...args) {
 
 
       const xr = g => (typeof settingsExtraRows === 'function' ? settingsExtraRows(g, TOG, ACT) : '');
-      let shut = {}; try { shut = JSON.parse(localStorage.getItem('setShut') || '{}') || {}; } catch (e) { _swallow(e); }
+      let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       const GRP = (id, label, body) => {
         const n = (body.match(/padding:(?:9|8)px 10px;margin-bottom:5px;/g) || []).length;
         return `<div class="set-grp${shut[id] ? ' shut' : ''}" data-grp="${id}">` +
@@ -14720,14 +14723,15 @@ function act$$b(name, ...args) {
         GRP('log', '기록',
           TOG('autorec', '자동 녹화', '지상속도 30kt 를 30초 넘으면 항적 녹화 시작 · 2분 멈추면 끝(GPS)', typeof autoRecOn !== 'undefined' && autoRecOn) +
           xr('log') +
-          ACT(act('switchMode', 'DIAG'), '🩺 진단 기록', '오류 · 저장 공간 · GPS 상태 — 문제가 생기면 복사해서 보내기')) +
+          ACT(act('switchMode', 'DIAG'), '🩺 진단 기록 · 기기 점검', `버전 ${APP_VERSION} · 오류 · 저장 공간 · GPS · 성능 진단 · 기기 점검 — 문제가 생기면 복사해서 보내기`)) +
         GRP('app', '앱 · 오프라인',
           ACT(act('pwaInstall'), '홈 화면에 추가', 'PWA 설치(앱처럼 실행)') +
           ACT(act('prefetchTiles'), '주변 지도 캐시', '현재 화면 주변 타일 미리 저장') +
           ACT(act('routePrefetch'), '🗺 경로 지도 미리 받기', '비행계획 경로 양옆 5NM · 줌 8~12 (오프라인 대비)') +
           ACT(act('backupExport'), '💾 전체 백업 내보내기', '설정 · 포인트·트랙 · 계획 보관함 · 비행 기록을 파일 하나로') +
           ACT(act('backupImport'), '♻ 백업에서 복원', '새 기기에서 백업 파일로 한 번에 되살리기') +
-          ACT(act('showHelpOverlay'), '사용 안내 다시 보기', '시작 안내 오버레이 표시') +
+          ACT(act('showHelpOverlay'), '❓ 도움말 — 사용 안내',
+            `<span class="set-hchip" ${act('tourStart')}>새 기능 둘러보기</span><span class="set-hchip" ${act('tipsReset')}>말풍선 다시 보기</span>`) +
           ACT(act('feedbackOpen'), '💡 건의사항', '프로그램 개선 의견 보내기(관리자만 읽게 암호화) · 관리자 보기') +
           xr('app'));
       footer.innerHTML = cduFooter("switchMode('HOME')");
@@ -15090,7 +15094,7 @@ function _trkSaveBackup$$b() {
 function _trkClearBackup$$b() { appStore.del(TRK_BAK_KEY); }
 function _trkLoadBackup$$b() {
   let raw = null;
-  try { raw = JSON.parse(localStorage.getItem(TRK_BAK_KEY) || 'null'); } catch(e) { _swallow(e); }
+  try { raw = appStore.get(TRK_BAK_KEY, null); } catch(e) { _swallow(e); }
 
   const arr = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.pts) ? raw.pts : null);
   if (!arr) return null;
@@ -15295,8 +15299,8 @@ var _aspcAlertState = {};
 
 var inhibAspc = false, inhibTaws = false;
 try {
-  inhibAspc = localStorage.getItem('inhibAspc') === '1';
-  inhibTaws = localStorage.getItem('inhibTaws') === '1';
+  inhibAspc = appStore.flag('inhibAspc', false);
+  inhibTaws = appStore.flag('inhibTaws', false);
 } catch(e) { _swallow(e); }
 function toggleInhibMenu$$b(force) {
   const m = document.getElementById('inhib-menu');
@@ -15483,7 +15487,7 @@ var ENR_FIX_RAW =
 
 var _fixMarkers = [];
 var fixLayerOn = false;
-try { fixLayerOn = localStorage.getItem('fixLayerOn') === '1'; } catch(e) { _swallow(e); }
+try { fixLayerOn = appStore.flag('fixLayerOn', false); } catch(e) { _swallow(e); }
 
 function _enrFixList$$b() {
   const dms = (d, degLen) => (+d.slice(0, degLen)) + (+d.slice(degLen, degLen + 2)) / 60 + (+d.slice(degLen + 2)) / 3600;
@@ -15848,7 +15852,7 @@ var _awyLayers = [];
 
 var awyCat = { conv: false, rnav: false, vor: false, aptvor: false, loc: false };
 try {
-  const s = JSON.parse(localStorage.getItem('awyCat') || 'null');
+  const s = appStore.get('awyCat', null);
 
   if (s) awyCat = { conv: !!s.conv, rnav: !!s.rnav, vor: !!s.vor, loc: !!s.loc,
                     aptvor: s.aptvor === undefined ? !!s.vor : !!s.aptvor };
@@ -16106,7 +16110,7 @@ var _aspcColors={};
   let i=0; AIRSPACE_DB.forEach(a=>{ if(!(a.grp in _aspcColors)) _aspcColors[a.grp]=pal[i++%pal.length]; });})();
 var _aspcLayers={};
 var aspcOn={};
-try { aspcOn=JSON.parse(localStorage.getItem('aspcOn')||'{}'); } catch(e){ aspcOn={}; }
+try { aspcOn=appStore.get('aspcOn', {}); } catch(e){ aspcOn={}; }
 
 function _aspcDraw$$b(item){
   _aspcClear(item.id);
@@ -17675,7 +17679,7 @@ var chartAirportList = [
 
 function loadSavedCharts$$b() {
     try {
-        const raw = JSON.parse(localStorage.getItem('savedCharts') || '[]');
+        const raw = appStore.get('savedCharts', []);
         let dirty = false;
         raw.forEach(c => {
             if (c.url && c.url.startsWith('http://')) { c.url = c.url.replace('http://', 'https://'); dirty = true; }
@@ -18214,7 +18218,7 @@ var _pdfFixList = [];
 
 function _loadChartCalib$$b(key, page) {
     try {
-        const m = JSON.parse(localStorage.getItem('chartCalib') || '{}');
+        const m = appStore.get('chartCalib', {});
         let cal = page != null ? m[`${key}#${page}`] : null;
         if (cal) cal.page = page;
         else { cal = m[key] || null; if (cal) cal.page = null; }
@@ -18228,14 +18232,14 @@ function _loadChartCalib$$b(key, page) {
 }
 function _saveChartCalib$$b(key, cal) {
     try {
-        const m = JSON.parse(localStorage.getItem('chartCalib') || '{}');
+        const m = appStore.get('chartCalib', {});
         m[cal.page != null ? `${key}#${cal.page}` : key] = { pts: cal.pts };
         localStorage.setItem('chartCalib', JSON.stringify(m));
     } catch(e) { _swallow(e); }
 }
 function _pdfClearCalib$$b() {
     try {
-        const m = JSON.parse(localStorage.getItem('chartCalib') || '{}');
+        const m = appStore.get('chartCalib', {});
         const cal = _pdfCalibration;
         delete m[cal && cal.page != null ? `${_pdfChartKey}#${cal.page}` : _pdfChartKey];
         localStorage.setItem('chartCalib', JSON.stringify(m));
@@ -20726,7 +20730,7 @@ function _chartObstDialog$$b(opt) {
 appRegister({ chartRelayUpdate, chartObstPick });
 } catch (e) { __bundleErr(e); }
 // ── js/12-assist.js
-try { __g({ _diagFmtBytes: _diagFmtBytes$$b, _diagTime: _diagTime$$b, _diagAge: _diagAge$$b, _diagLocalStorage: _diagLocalStorage$$b, diagCollect: diagCollect$$b, diagText: diagText$$b, _diagHtml: _diagHtml$$b, renderDiagScreen: renderDiagScreen$$b, _diagCopyText: _diagCopyText$$b, diagCopy: diagCopy$$b, diagClear: diagClear$$b, voiceEnabled: voiceEnabled$$b, _voiceSynth: _voiceSynth$$b, _voicePick: _voicePick$$b, voiceSay: voiceSay$$b, voiceToggle: voiceToggle$$b, voiceIdent: voiceIdent$$b, voiceDist: voiceDist$$b, voiceBearing: voiceBearing$$b, voiceAlert: voiceAlert$$b, _voiceWpTick: _voiceWpTick$$b });
+try { __g({ _diagFmtBytes: _diagFmtBytes$$b, _diagTime: _diagTime$$b, _diagAge: _diagAge$$b, _diagLocalStorage: _diagLocalStorage$$b, appStandalone: appStandalone$$b, devScreenText: devScreenText$$b, diagCollect: diagCollect$$b, diagText: diagText$$b, _diagHtml: _diagHtml$$b, renderDiagScreen: renderDiagScreen$$b, _diagCopyText: _diagCopyText$$b, diagCopy: diagCopy$$b, diagClear: diagClear$$b, voiceEnabled: voiceEnabled$$b, _voiceSynth: _voiceSynth$$b, _voicePick: _voicePick$$b, voiceSay: voiceSay$$b, voiceToggle: voiceToggle$$b, voiceIdent: voiceIdent$$b, voiceDist: voiceDist$$b, voiceBearing: voiceBearing$$b, voiceAlert: voiceAlert$$b, _voiceWpTick: _voiceWpTick$$b });
 
 
 
@@ -20775,6 +20779,9 @@ function _diagLocalStorage$$b() {
 }
 
 
+
+function appStandalone$$b() { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { _swallow(e); return false; } }
+function devScreenText$$b() { return `${screen.width}×${screen.height} · 창 ${innerWidth}×${innerHeight} · ×${(window.devicePixelRatio || 1).toFixed(2)}`; }
 async function diagCollect$$b() {
   const sec = [];
 
@@ -20783,8 +20790,7 @@ async function diagCollect$$b() {
   try {
     if (navigator.serviceWorker) sw = navigator.serviceWorker.controller ? '동작 중(오프라인 사용 가능)' : '등록 전 또는 꺼짐';
   } catch (e) { _swallow(e); }
-  let standalone = false;
-  try { standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { _swallow(e); }
+  const standalone = appStandalone();
   sec.push({ t: '앱', rows: [
     ['버전(캐시)', ver],
     ['서비스 워커', sw],
@@ -20794,7 +20800,7 @@ async function diagCollect$$b() {
   ] });
 
   sec.push({ t: '기기', rows: [
-    ['화면', `${screen.width}×${screen.height} · 창 ${innerWidth}×${innerHeight} · ×${(window.devicePixelRatio || 1).toFixed(2)}`],
+    ['화면', devScreenText()],
     ['브라우저', navigator.userAgent],
   ] });
 
@@ -20877,7 +20883,12 @@ function renderDiagScreen$$b(container, footer, title) {
   title.innerText = '진단 기록';
   const KIND = { '#00e5ff': 'primary', '#ff9e80': 'danger' };
   const btn = (attrs, label, color) => `<div ${attrs} class="ui-btn block ${KIND[color] || ''}">${label}</div>`;
+
   container.innerHTML =
+    `<div style="display:flex;gap:5px;margin-bottom:6px;">` +
+      btn(act('perfOpen'), `${icon('pulse', 's')} 기기 성능 진단`, '#00e5ff') +
+      btn(act('devCheckOpen'), `🔧 기기 점검 · 버전`, '#00e5ff') +
+    `</div>` +
     `<div style="display:flex;gap:5px;margin-bottom:4px;">` +
       btn(act('diagCopy', '$el'), '📋 복사', '#00e5ff') +
       btn(act('diagClear'), '🗑 오류 지우기', '#ff9e80') +
@@ -21548,7 +21559,7 @@ appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 
 var LYR_IDS = ['wind-btn', 'notam-btn', 'awy-btn'];
 var lyrGroupOpen = false;
-try { lyrGroupOpen = localStorage.getItem('lyrGroupOpen') === '1'; } catch (e) { _swallow(e); }
+try { lyrGroupOpen = appStore.flag('lyrGroupOpen', false); } catch (e) { _swallow(e); }
 function _lyrRender$$b() {
   const g = document.getElementById('lyr-group'), b = document.getElementById('lyr-btn');
   if (!g || !b) return;
@@ -22056,7 +22067,7 @@ function _lbPickFile$$b(cb) {
 
 var FPL_LIB_KEY = 'fplLib';
 function fplLib$$b() {
-  try { const a = JSON.parse(localStorage.getItem(FPL_LIB_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+  try { const a = appStore.get(FPL_LIB_KEY, []); return Array.isArray(a) ? a : []; }
   catch (e) { _swallow(e); return []; }
 }
 function _fplLibSave$$b(arr) {
@@ -22359,7 +22370,7 @@ function _flogTx$$b(mode, fn) {
     tx.onabort = e => rej(e.target.error);
   }));
 }
-function _flogLsAll$$b() { try { const a = JSON.parse(localStorage.getItem(FLOG_LS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function _flogLsAll$$b() { try { const a = appStore.get(FLOG_LS_KEY, []); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function _flogLsPut$$b(f) {
   const a = _flogLsAll().filter(x => x.id !== f.id);
   a.unshift(f);
@@ -23108,7 +23119,7 @@ function tpIconCancel$$b() { _tpIconPick = null; _tpRefresh(); }
 var TRK_DEFAULT_ST = { color: '#00e5ff', dash: 'solid', weight: 3, arrows: false, casing: true, dots: false };
 function tpTrkFolders$$b() {
   let f = null;
-  try { f = JSON.parse(localStorage.getItem('tpTrkFolders') || 'null'); } catch (e) { f = null; }
+  try { f = appStore.get('tpTrkFolders', null); } catch (e) { f = null; }
   if (!Array.isArray(f)) {
 
     const old = _tpLoad('tpTracks');
@@ -24909,7 +24920,7 @@ function _hzDbGet$$b(key) {
 
 
 var HZ_MAX_BYTES = 20 * 1024 * 1024, HZ_MAX_CELLS = 600;
-function _hzIndex$$b() { try { return JSON.parse(localStorage.getItem('hzIndex') || '{}') || {}; } catch (e) { return {}; } }
+function _hzIndex$$b() { try { return appStore.get('hzIndex', {}) || {}; } catch (e) { return {}; } }
 function _hzIndexSave$$b(ix) { appStore.set('hzIndex', ix); }
 function _hzTouch$$b(key, sz) {
   const ix = _hzIndex();
@@ -25501,7 +25512,7 @@ var MINS_DEF = { vis: 5000, ceil: 1500, wind: 25, xwind: 15 };
 var MINS_STEP = { vis: 500, ceil: 100, wind: 1, xwind: 1 };
 var MINS_LIM = { vis: [800, 10000], ceil: [300, 5000], wind: [5, 60], xwind: [3, 40] };
 function wxMins$$b() {
-  try { const m = JSON.parse(localStorage.getItem('wxMins') || 'null'); if (m) return Object.assign({}, MINS_DEF, m); } catch (e) { _swallow(e); }
+  try { const m = appStore.get('wxMins', null); if (m) return Object.assign({}, MINS_DEF, m); } catch (e) { _swallow(e); }
   return Object.assign({}, MINS_DEF);
 }
 function wxMinsSet$$b(k, v) {
@@ -25651,7 +25662,7 @@ function _aptFreqs$$b(icao) {
     }
   } catch (e) { _swallow(e); }
   try {
-    const c = JSON.parse(localStorage.getItem('aptInfoDB2') || '{}')[icao];
+    const c = appStore.get('aptInfoDB2', {})[icao];
     if (c && c.freqs && c.freqs.ATIS) out.ATIS = c.freqs.ATIS;
   } catch (e) { _swallow(e); }
   return out;
@@ -25910,7 +25921,7 @@ var FT_ON_AGL_FT = 100, FT_OFF_AGL_FT = 200, FT_ON_UNK_S = 600, FT_FIELD_NM = 1,
 var ftAutoOn = true;
 try { ftAutoOn = localStorage.getItem('ftAuto') !== '0'; } catch (e) { _swallow(e); }
 var _ft = { fastSince: 0, slowSince: 0 };
-function ftLog$$b() { try { const a = JSON.parse(localStorage.getItem('ftLog') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function ftLog$$b() { try { const a = appStore.get('ftLog', []); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function _ftSave$$b(a) { appStore.set('ftLog', a.slice(0, FT_KEEP)); }
 function ftCurrent$$b() { return appStore.peek('ftCur', null); }
 function _ftSetCur$$b(c) { try { if (c) localStorage.setItem('ftCur', JSON.stringify(c)); else localStorage.removeItem('ftCur'); } catch (e) { _swallow(e); } }
@@ -26940,7 +26951,7 @@ function dataUpdRefresh$$b() {
 
 (function dataUpdBoot() {
   let rec = null;
-  try { rec = JSON.parse(localStorage.getItem('dataUpd') || 'null'); } catch (e) { _swallow(e); }
+  try { rec = appStore.get('dataUpd', null); } catch (e) { _swallow(e); }
   let arec = null;
   try { arec = JSON.parse(localStorage.getItem('aipUpd') || 'null'); } catch (e) { appErr('기기 eAIP 자료', e); }
   if (arec && aipUpdValid(arec.u)) { aipUpd = arec.u; aipUpdApplied = dataUpdApply(arec.u); }
@@ -27460,7 +27471,7 @@ appOn('brief:text', B => {
 appRegister({ vfrToggle, vfrSetAll, vfrGrpToggle, vfrGuideTap, vfrGuideToggle, vfrNearToggle, vfrCorRoute });
 } catch (e) { __bundleErr(e); }
 // ── js/13-tips.js
-try { __g({ _tipSeen: _tipSeen$$b, _tipMark: _tipMark$$b, _tipsOn: _tipsOn$$b, _tipVisible: _tipVisible$$b, tipShow: tipShow$$b, tipHide: tipHide$$b, tipsTick: tipsTick$$b, tipsReset: tipsReset$$b });
+try { __g({ _tipSeen: _tipSeen$$b, _tipMark: _tipMark$$b, _tipsOn: _tipsOn$$b, _tipVisible: _tipVisible$$b, tipShow: tipShow$$b, tipHide: tipHide$$b, tipsTick: tipsTick$$b, _tipsArm: _tipsArm$$b, tipsReset: tipsReset$$b });
 
 
 
@@ -27480,7 +27491,7 @@ var TIPS = [
 ];
 var TIP_SHOW_MS = 12000;
 var tipsForce = false, _tipEl = null, _tipT = 0, _tipCur = null;
-function _tipSeen$$b() { try { return JSON.parse(localStorage.getItem('tipSeen') || '{}') || {}; } catch (e) { return {}; } }
+function _tipSeen$$b() { try { return appStore.get('tipSeen', {}) || {}; } catch (e) { return {}; } }
 function _tipMark$$b(key) { const s = _tipSeen(); s[key] = Date.now(); appStore.set('tipSeen', s); }
 function _tipsOn$$b() { return tipsForce || !(navigator.webdriver); }
 function _tipVisible$$b(el) {
@@ -27513,19 +27524,21 @@ function tipHide$$b() { clearTimeout(_tipT); if (_tipEl) { _tipEl.remove(); _tip
 function tipsTick$$b() {
   if (!_tipsOn() || _tipEl) return;
   const seen = _tipSeen();
+
+  if (TIPS.every(t => seen[t.key])) { appEveryStop('tips'); return; }
   for (const t of TIPS) {
     if (seen[t.key]) continue;
     const el = [...document.querySelectorAll(t.sel)].find(_tipVisible);
     if (el) { tipShow(t, el); return; }
   }
 }
+function _tipsArm$$b() { if (!_jobs.some(j => j.name === 'tips' && !j.done)) appEvery('tips', 1500, tipsTick, { visual: true }); }
 function tipsReset$$b() {
   appStore.del('tipSeen');
+  _tipsArm();
   uiToast('새 기능 안내를 다시 보여 드립니다 — 그 기능이 화면에 나올 때 한 번씩');
 }
-appEvery('tips', 1500, tipsTick, { visual: true });
-if (typeof _SETTINGS_EXTRA !== 'undefined')
-  _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('tipsReset'), '💡 새 기능 안내 다시 보기', '바람 추정 · 브리핑 · 경로 단면 … 처음 볼 때의 말풍선') });
+_tipsArm();
 appRegister({ tipHide, tipsReset });
 } catch (e) { __bundleErr(e); }
 // ── js/13-polish.js
@@ -28680,7 +28693,7 @@ function uiStateRestore$$b() {
   const s = appStore.get('uiState', null);
   if (!s || typeof s !== 'object') return false;
   let sess = false;
-  try { const x = JSON.parse(localStorage.getItem('flightSession') || 'null'); sess = !!(x && Date.now() - x.ts < 6 * 3600e3); } catch (e) { _swallow(e); }
+  try { const x = appStore.get('flightSession', null); sess = !!(x && Date.now() - x.ts < 6 * 3600e3); } catch (e) { _swallow(e); }
   try {
     if (!sess) {
       if (!!s.f !== !!followMode) toggleFollow();
@@ -29067,7 +29080,7 @@ try { __g({ _comMemoSave: _comMemoSave$$b, comMemoAdd: comMemoAdd$$b, comMemoDel
 
 var COM_MEMO_MAX = 12;
 var comMemo = [];
-try { comMemo = JSON.parse(localStorage.getItem('comMemo') || '[]') || []; } catch (e) { _swallow(e); }
+try { comMemo = appStore.get('comMemo', []) || []; } catch (e) { _swallow(e); }
 var squawkMemo = '';
 try { squawkMemo = localStorage.getItem('squawkMemo') || ''; } catch (e) { _swallow(e); }
 
@@ -29249,7 +29262,7 @@ appOn('map:tick', () => {
 
 
 var uxFlightOn = false;
-try { uxFlightOn = localStorage.getItem('uxFlightOn') === '1'; } catch (e) { _swallow(e); }
+try { uxFlightOn = appStore.flag('uxFlightOn', false); } catch (e) { _swallow(e); }
 function _uxFlightSet$$b(on) {
   uxFlightOn = !!on;
   appStore.setFlag('uxFlightOn', uxFlightOn);
@@ -29744,7 +29757,7 @@ function dsFuelUnitSet$$b(u) {
   p.unit = u;
   appStore.set('dsAircraft', p);
   try {
-    const f = JSON.parse(localStorage.getItem('fplFuel') || 'null');
+    const f = appStore.get('fplFuel', null);
     if (f && _fuelStoredConv(f, u)) localStorage.setItem('fplFuel', JSON.stringify(f));
   } catch (e) { _swallow(e); }
   try { fpRender(); } catch (e) { _swallow(e); }
@@ -29773,7 +29786,7 @@ async function dsAircraftEdit$$b() {
   appStore.setStr('fplPlanKt', String(tas));
 
   try {
-    const f = JSON.parse(localStorage.getItem('fplFuel') || 'null');
+    const f = appStore.get('fplFuel', null);
 
     if (f && prof.burn > 0) { _fuelStoredConv(f, prof.unit); f.burn = prof.burn; f.reserveMin = prof.reserve; localStorage.setItem('fplFuel', JSON.stringify(f)); }
   } catch (e) { _swallow(e); }
@@ -30343,7 +30356,7 @@ try { __g({ _wxJson: _wxJson$$b, _wxPane: _wxPane$$b, rwyWindAll: rwyWindAll$$b,
 
 
 var WXD_BRANCH = 'wx-data';
-var _wxOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
+var _wxOn = (k, d) => appStore.flag(k, d);
 
 async function _wxJson$$b(src, ms) {
   const bad = e => { if (e instanceof SyntaxError) appErr(`기상 중계 ${String(src).split('/').pop()}`, e); throw e; };
@@ -30810,7 +30823,7 @@ try { __g({ _adsbAt: _adsbAt$$b, adsbNet: adsbNet$$b, adsbNetStale: adsbNetStale
 
 
 
-var _trOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
+var _trOn = (k, d) => appStore.flag(k, d);
 
 
 
@@ -31123,7 +31136,7 @@ var _elcKey = (i, j) => `elc:${i}:${j}`;
 function _elcCellOf$$b(lat, lon) { return [Math.floor(lat / ELC_CELL), Math.floor(lon / ELC_CELL)]; }
 function _elcGet$$b(k) {
   if (_elcMem.has(k)) return _elcMem.get(k);
-  try { const v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && Date.now() - v.t < ELC_TTL_MS) { _elcMem.set(k, v.p); return v.p; } } catch (e) { _swallow(e); }
+  try { const v = appStore.get(k, null); if (v && Date.now() - v.t < ELC_TTL_MS) { _elcMem.set(k, v.p); return v.p; } } catch (e) { _swallow(e); }
   return null;
 }
 function _elcPut$$b(k, p) { _elcMem.set(k, p); appStore.set(k, { t: Date.now(), p }); }
@@ -33544,10 +33557,7 @@ function perfOpen$$b() {
     `<div class="ui-btns">${b(1)}${b(3)}${b(10)}</div>`);
 }
 function perfGo$$b(m) { perfStart(m); uiSheetOpen('perf', '기기 성능 진단', `<div id="perf-prog" class="pf-prog"></div><div class="rm-note">재는 동안 다른 화면으로 가도 됩니다 — 끝나면 결과가 뜹니다.</div>`); _perfProgress(); }
-async function perfCopy$$b() { const t = perfText(PERF.res); try { await navigator.clipboard.writeText(t); uiToast('진단 결과를 복사했습니다'); } catch (e) { uiAlert(t); } }
-appOn('cdu:screen', (mode, container) => {
-  if (mode === 'DIAG' && !container.querySelector('[data-act="perfOpen"]')) container.insertAdjacentHTML('afterbegin', `<div ${act('perfOpen')} class="ui-btn block primary" style="margin-bottom:6px;">${icon('pulse', 's')} 기기 성능 진단(1 · 3 · 10분)</div>`);
-});
+async function perfCopy$$b() { const t = perfText(PERF.res); if (await _diagCopyText(t)) uiToast('진단 결과를 복사했습니다'); else uiAlert(t); }
 
 
 
@@ -33560,7 +33570,7 @@ var TXT_PRESETS = {
   night: { t: '야간',   d: '어둡게 · 붉은 딤',          mode: 'night', scale: 1,    dim: 0.3,  bold: false },
 };
 var txtPreset = 'base', txtBold = false;
-try { const v = localStorage.getItem('txtPreset'); if (TXT_PRESETS[v]) txtPreset = v; txtBold = localStorage.getItem('txtBold') === '1'; } catch (e) { _swallow(e); }
+try { const v = localStorage.getItem('txtPreset'); if (TXT_PRESETS[v]) txtPreset = v; txtBold = appStore.flag('txtBold', false); } catch (e) { _swallow(e); }
 function _txtBoldApply$$b() { document.body.classList.toggle('txt-bold', !!txtBold); }
 function txtPresetSet$$b(k) {
   const p = TXT_PRESETS[k]; if (!p) return;
@@ -33620,13 +33630,11 @@ function _tourShow$$b(s) {
     `<div class="tour-btns"><button data-act="tourEnd">그만</button><button class="pri" data-act="tourNext">${_tourI === TOUR_STEPS.length - 1 ? '마치기' : '다음'}</button></div></div>`;
 }
 function tourEnd$$b() { _tourI = -1; const o = document.getElementById('tour'); if (o) o.remove(); try { mapMoreToggle(false); } catch (e) { _swallow(e); } }
-_SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('tourStart'), '새 기능 둘러보기', '비행 시작 · 도우미 · TAWS · 레이어 · 위치보고 · 공유를 화면에서 짚어 줍니다') });
-_SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('perfOpen'), '기기 성능 진단', 'GPS 간격 · 정확도 · 멈칫함 · 계기 그리기 · 배터리를 몇 분 재서 보고서로') });
 appOn('cdu:screen', (mode, container) => {
   if (mode !== 'XTRA' || container.querySelector('[data-act="tourStart"]')) return;
   container.insertAdjacentHTML('beforeend', `<div class="xt-h">도움</div>` +
     `<div class="xt-row" data-act="tourStart">${icon('info')}<span><b>새 기능 둘러보기</b><small>화면에서 단추를 짚어 줍니다</small></span></div>` +
-    `<div class="xt-row" data-act="perfOpen">${icon('pulse')}<span><b>기기 성능 진단</b><small>GPS · 멈칫함 · 배터리를 몇 분 재서</small></span></div>`);
+    `<div class="xt-row" ${act('switchMode', 'DIAG')}>${icon('pulse')}<span><b>진단 · 기기 점검</b><small>오류 · GPS · 성능 진단 · 기기 점검을 한 화면에서</small></span></div>`);
 });
 
 (function hpCss() {
@@ -34386,7 +34394,7 @@ var RX_AC_STALE_MS = 30e3;
 var RX = { port: null, reader: null, kind: '', baud: 0, bytes: 0, gdl: 0, nmea: 0, bad: 0, err: '', t: 0, ownHex: '' };
 var VESSELS = new Map();
 var RX_AC = new Map();
-var aisOn = (() => { try { return localStorage.getItem('aisOn') === '1'; } catch (e) { return false; } })();
+var aisOn = (() => { try { return appStore.flag('aisOn', false); } catch (e) { return false; } })();
 var _aisLayer = null;
 
 
@@ -34825,7 +34833,7 @@ try { __g({ appDark: appDark$$b, darkStart: darkStart$$b, darkStop: darkStop$$b,
 
 
 var _darkOn = false, _darkTapT = 0, _darkHintTm = 0, _darkHiddenAt = 0, _darkLastTouch = Date.now();
-var darkAuto = (() => { try { return localStorage.getItem('darkAuto') === '1'; } catch (e) { return false; } })();
+var darkAuto = (() => { try { return appStore.flag('darkAuto', false); } catch (e) { return false; } })();
 var DARK_AUTO_MS = 3 * 60e3, DARK_TAP_MS = 2500;
 function appDark$$b() { return _darkOn; }
 
@@ -35044,7 +35052,7 @@ var TILE_PROVIDERS = {
 
 function tileCfg$$b() {
   let c = null;
-  try { c = JSON.parse(localStorage.getItem(TILE_KEY) || 'null'); } catch (e) { c = null; }
+  try { c = appStore.get(TILE_KEY, null); } catch (e) { c = null; }
   c = Object.assign({}, TILE_DEF, c && typeof c === 'object' ? c : {});
   c.custom = Object.assign({ map: {}, sat: {} }, c.custom || {});
   return c;
@@ -35230,7 +35238,7 @@ async function devCheck$$b() {
   const R = [];
 
   R.push(_ckRow('앱', '보안 연결(HTTPS)', window.isSecureContext ? 'ok' : 'bad', window.isSecureContext ? '예 — 위치 · 카메라 · 화면 꺼짐 막기를 쓸 수 있습니다' : '아니오 — 위치 등 주요 기능이 막힙니다'));
-  let standalone = false; try { standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { _swallow(e); }
+  const standalone = appStandalone();
   const native = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
   R.push(_ckRow('앱', '앱 버전', 'ok', await appVersionLabel()));
   R.push(_ckRow('앱', '실행 방식', standalone || native ? 'ok' : 'warn', native ? '설치형 앱(백그라운드 기록 가능)' : standalone ? '홈 화면 앱' : '브라우저 탭 — 홈 화면에 추가하면 화면이 넓고 오프라인이 안정적입니다'));
@@ -35271,7 +35279,7 @@ async function devCheck$$b() {
   R.push(_ckRow('화면', '화면 꺼짐 막기', wl, wlv));
   R.push(_ckRow('화면', '진동(햅틱)', 'vibrate' in navigator ? 'ok' : 'skip', 'vibrate' in navigator ? '됨' : '없음(iOS 웹은 진동이 없습니다)'));
   R.push(_ckRow('화면', '음성 안내', 'speechSynthesis' in window ? 'ok' : 'warn', 'speechSynthesis' in window ? `됨 · 한국어 음성 ${(speechSynthesis.getVoices() || []).filter(v => /^ko/i.test(v.lang)).length}개` : '없음'));
-  R.push(_ckRow('화면', '크기', 'skip', `${screen.width}×${screen.height} · 창 ${innerWidth}×${innerHeight} · ×${(window.devicePixelRatio || 1).toFixed(2)}`));
+  R.push(_ckRow('화면', '크기', 'skip', devScreenText()));
 
   const cam = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia), bd = 'BarcodeDetector' in window;
   R.push(_ckRow('장치', '카메라 QR 읽기', cam ? (bd ? 'ok' : 'warn') : 'bad', !cam ? '카메라 없음 — QR 대신 파일로 주고받기' : bd ? '카메라 · 기본 QR 인식' : '카메라 있음 · 기본 QR 인식 없음(앱 안의 인식기로 — 조금 느림)'));
@@ -35337,7 +35345,7 @@ async function devCheckCopy$$b() {
 
 
 var ERR_ENDPOINT_DEFAULT = 'https://ntfy.sh/skycompass-err-q7v3m9k2x4', ERR_DAY_MAX = 5;
-var errRepOn = (() => { try { return localStorage.getItem('errRep') === '1'; } catch (e) { return false; } })();
+var errRepOn = (() => { try { return appStore.flag('errRep', false); } catch (e) { return false; } })();
 var _errSent = new Set();
 var _errQ = [], _errTm = 0;
 function errEndpoint$$b() { try { return (localStorage.getItem('errRepUrl') || '').trim() || ERR_ENDPOINT_DEFAULT; } catch (e) { return ERR_ENDPOINT_DEFAULT; } }
@@ -35355,7 +35363,7 @@ function errScrub$$b(msg, at) {
 }
 function _errDayOk$$b() {
   const d = new Date().toISOString().slice(0, 10);
-  let c = null; try { c = JSON.parse(localStorage.getItem('errRepDay') || 'null'); } catch (e) { c = null; }
+  let c = null; try { c = appStore.get('errRepDay', null); } catch (e) { c = null; }
   if (!c || c.d !== d) c = { d, n: 0 };
   if (c.n >= ERR_DAY_MAX) return false;
   c.n++; appStore.set('errRepDay', c);
@@ -35415,7 +35423,6 @@ function errRepPreview$$b() {
 
 SET_TOGGLES.errRep = () => { errRepToggle().then(() => { try { if (window.currentMode === 'SETTINGS') switchMode('SETTINGS'); } catch (e) { _swallow(e); } }); return errRepOn; };
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) =>
-  ACT(act('devCheckOpen'), `기기 점검 · 버전 ${APP_VERSION}`, '위치 권한 · GPS · 센서 · 화면 꺼짐 막기 · 저장 · 연결이 이 기기에서 되는지 — 보고서 복사') +
   TOG('errRep', '오류 보고 보내기(익명)', `앱 오류가 나면 오류 문장만 개발자에게 — 위치 · 숫자는 지우고, 하루 ${ERR_DAY_MAX}건까지. 기본 꺼짐`, errRepOn) +
   ACT(act('errRepPreview'), '오류 보고 — 보내는 내용 보기', '켜기 전에 무엇이 가는지 봅니다') });
 appRegister({ devCheckOpen, devCheckGps, devCheckCopy, errRepPreview });
@@ -35639,10 +35646,10 @@ var TEAM = { id: '', key: '', code: '', gname: '', pw: false, name: '', me: '', 
 
 (function teamLoad() {
   try {
-    const c = JSON.parse(localStorage.getItem(TEAM_KEY) || 'null');
+    const c = appStore.get(TEAM_KEY, null);
     if (c && c.id && c.key) Object.assign(TEAM, { id: c.id, key: c.key, code: _teamCodeOk(c.code) ? c.code : '', gname: _teamCleanG(c.gname), pw: !!c.pw,
       name: _teamClean(c.name), me: c.me || _syRand(6), on: false, wasOn: !!c.on, mon: !!c.mon, view: c.view !== false });
-    const m = JSON.parse(localStorage.getItem(TEAM_MSG_KEY) || 'null');
+    const m = appStore.get(TEAM_MSG_KEY, null);
     if (m && m.id === TEAM.id && Array.isArray(m.list)) TEAM.msgs = m.list.filter(x => x && typeof x.id === 'string').slice(-TEAM_MSG_MAX);
     TEAM.unread = TEAM.msgs.filter(x => x.unread).length;
   } catch (e) { _swallow(e); }
@@ -35666,7 +35673,7 @@ function _teamSave$$b() {
 
 function teamGroups$$b() {
   try {
-    const a = JSON.parse(localStorage.getItem(TEAM_GROUPS_KEY) || '[]');
+    const a = appStore.get(TEAM_GROUPS_KEY, []);
     if (!Array.isArray(a)) return [];
     return a.filter(g => g && typeof g.id === 'string' && /^[\w-]{1,32}$/.test(g.id) && typeof g.key === 'string' && /^[\w-]{40,48}$/.test(g.key))
       .map(g => ({ id: g.id, key: g.key, code: _teamCodeOk(g.code) ? g.code : '', gname: _teamCleanG(g.gname), pw: !!g.pw, t: Number.isFinite(g.t) ? g.t : 0 }))
@@ -37514,7 +37521,7 @@ var V3 = {
 var V3_CHASE_DEF = { k: 1, el: 10, az: 0 };
 V3.chase = Object.assign({}, V3_CHASE_DEF);
 try {
-  const ch = JSON.parse(localStorage.getItem('v3Chase') || 'null');
+  const ch = appStore.get('v3Chase', null);
   if (ch && [ch.k, ch.el, ch.az].every(Number.isFinite)) V3.chase = { k: ch.k, el: ch.el, az: ch.az };
 } catch (e) { _swallow(e); }
 try {

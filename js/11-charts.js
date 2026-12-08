@@ -127,7 +127,7 @@ const chartAirportList = [
 // --- Charts Functions ---
 function loadSavedCharts() {
     try {
-        const raw = JSON.parse(localStorage.getItem('savedCharts') || '[]');
+        const raw = appStore.get('savedCharts', []);
         let dirty = false;
         raw.forEach(c => {
             if (c.url && c.url.startsWith('http://')) { c.url = c.url.replace('http://', 'https://'); dirty = true; }

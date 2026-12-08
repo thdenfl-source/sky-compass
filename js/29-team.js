@@ -35,10 +35,10 @@ const TEAM = { id: '', key: '', code: '', gname: '', pw: false, name: '', me: ''
 // 모니터링은 내 위치를 보내지 않으니 그대로 이어 간다.
 (function teamLoad() {
   try {
-    const c = JSON.parse(localStorage.getItem(TEAM_KEY) || 'null');
+    const c = appStore.get(TEAM_KEY, null);
     if (c && c.id && c.key) Object.assign(TEAM, { id: c.id, key: c.key, code: _teamCodeOk(c.code) ? c.code : '', gname: _teamCleanG(c.gname), pw: !!c.pw,
       name: _teamClean(c.name), me: c.me || _syRand(6), on: false, wasOn: !!c.on, mon: !!c.mon, view: c.view !== false });
-    const m = JSON.parse(localStorage.getItem(TEAM_MSG_KEY) || 'null');
+    const m = appStore.get(TEAM_MSG_KEY, null);
     if (m && m.id === TEAM.id && Array.isArray(m.list)) TEAM.msgs = m.list.filter(x => x && typeof x.id === 'string').slice(-TEAM_MSG_MAX);
     TEAM.unread = TEAM.msgs.filter(x => x.unread).length;
   } catch (e) { _swallow(e); }
@@ -62,7 +62,7 @@ function _teamSave() {
 // 중계에는 그룹 목록이 없다(그룹은 번호를 아는 사람만 안다) — 남이 만든 그룹은 번호로 들어가야 목록에 생긴다.
 function teamGroups() {
   try {
-    const a = JSON.parse(localStorage.getItem(TEAM_GROUPS_KEY) || '[]');
+    const a = appStore.get(TEAM_GROUPS_KEY, []);
     if (!Array.isArray(a)) return [];
     return a.filter(g => g && typeof g.id === 'string' && /^[\w-]{1,32}$/.test(g.id) && typeof g.key === 'string' && /^[\w-]{40,48}$/.test(g.key))
       .map(g => ({ id: g.id, key: g.key, code: _teamCodeOk(g.code) ? g.code : '', gname: _teamCleanG(g.gname), pw: !!g.pw, t: Number.isFinite(g.t) ? g.t : 0 }))

@@ -60,6 +60,8 @@ function appEvery(name, ms, fn, opts) {
   _jobs.push(j);
   return j;
 }
+// 더 할 일이 없는 일을 뺀다(다시 걸 때는 appEvery) — 도는 중에 불러도 된다(다음 차례에 빠진다)
+function appEveryStop(name) { _jobs.forEach(j => { if (j.name === name) j.done = true; }); }
 let _schedWasFlying = false;
 function _schedTick() {
   const now = Date.now(), hidden = appHidden(), flying = flyLive();
@@ -67,8 +69,9 @@ function _schedTick() {
   // 날기 시작하면 느리게 돌던 '날 때 일' 을 곧장 — 5초씩 기다리지 않는다
   if (flying && !_schedWasFlying) _jobs.forEach(j => { if (j.flying && j.next > now) j.next = now; });
   _schedWasFlying = flying;
+  for (let i = _jobs.length - 1; i >= 0; i--) if (_jobs[i].done) _jobs.splice(i, 1);
   for (const j of _jobs) {
-    if (now < j.next - SCHED_SLACK_MS) continue;
+    if (j.done || now < j.next - SCHED_SLACK_MS) continue;
     let period = j.flying && !flying ? Math.max(j.ms * SLOW_FACTOR, 5000) : j.ms;
     // 절전 모드(21-power)면 화면 표시만 하는 일은 반으로 줄인다(경보 · 계산은 그대로)
     if (j.visual && typeof batSaverOn === 'function' && batSaverOn()) period *= 2;
