@@ -114,17 +114,8 @@ function _mapScaleRender() {
   el.querySelector('.sc-bar').style.width = s.px + 'px';
   el.querySelector('.sc-lbl').textContent = s.label;
 }
-// 지도가 지금 몇 도 돌아가 있는가(HDG↑ 에서 #map 을 돌린다)
-function mapRotationDeg() {
-  try {
-    const tr = getComputedStyle(document.getElementById('map')).transform;
-    if (!tr || tr === 'none') return 0;
-    const m = tr.match(/matrix\(([^)]+)\)/);
-    if (!m) return 0;
-    const [a, b] = m[1].split(',').map(Number);
-    return Math.atan2(b, a) * 180 / Math.PI;
-  } catch (e) { return 0; }
-}
+// 지도가 지금 몇 도 돌아가 있는가(HDG↑ 에서 #map 을 돌린다) — 돌릴 때 적어 둔 값
+function mapRotationDeg() { return (typeof mapHdgUp !== 'undefined' && mapHdgUp) ? _mapRotDeg : 0; }
 // HDG↑ 에서는 지도째 돌아가 설명창도 비스듬히 누웠다 — 창만 거꾸로 돌려 바로 세운다.
 // 꼭지(가리키는 자리)를 축으로 돌리므로 창은 그 자리에 붙은 채 똑바로 선다.
 function _popupUpright() {
@@ -138,13 +129,17 @@ function _popupUpright() {
   });
 }
 leafMap.on('popupopen', () => { try { _popupUpright(); } catch (e) { _swallow(e); } });
+// 북쪽 화살표 — 지도가 돌 때(map:rotate)만 고친다. 0.1° 아래 차이는 건너뛴다(같은 글이면 다시 쓰지 않는다)
+let _mnLast = '';
 function _mapNorthRender() {
   const el = document.getElementById('map-north');
   if (!el) return;
-  const on = typeof mapHdgUp !== 'undefined' && mapHdgUp;
+  const on = typeof mapHdgUp !== 'undefined' && mapHdgUp, deg = mapRotationDeg().toFixed(1), k = on + deg;
+  if (k === _mnLast) return;
+  _mnLast = k;
   el.classList.toggle('on', on);
-  if (on) el.querySelector('.nr-rose').style.transform = `rotate(${mapRotationDeg().toFixed(1)}deg)`;
-  _popupUpright();
+  if (on) el.querySelector('.nr-rose').style.transform = `rotate(${deg}deg)`;
+  if (document.querySelector('#map .leaflet-popup')) _popupUpright();
 }
 
 (function mapChromeInit() {
@@ -165,12 +160,12 @@ function _mapNorthRender() {
     '<polygon points="15,27 19.5,15 15,17 10.5,15" fill="#cfd8dc"/></svg>' +
     '<span class="nr-n">N</span></div>';
   wrap.appendChild(nr);
-  leafMap.on('zoomend moveend resize', () => { try { _mapScaleRender(); } catch (e) { _swallow(e); } });
+  appOn('map:view', _mapScaleRender);
   setTimeout(() => { try { _mapScaleRender(); } catch (e) { _swallow(e); } }, 200);
 })();
 appEvery('drAlert', 1000, _drAlertTick, { visual: true });
 appEvery('mapStatus', 1000, _mapStatusTick, { visual: true });
-appEvery('mapNorth', 300, _mapNorthRender, { visual: true });
+appOn('map:rotate', _mapNorthRender);
 window.addEventListener('online', () => { try { _mapStatusTick(); } catch (e) { _swallow(e); } });
 window.addEventListener('offline', () => { try { _mapStatusTick(); } catch (e) { _swallow(e); } });
 
@@ -212,7 +207,7 @@ function mapDeclutter() {
 }
 let _dcT = null;
 function mapDeclutterSoon() { clearTimeout(_dcT); _dcT = setTimeout(() => { try { mapDeclutter(); } catch (e) { _swallow(e); } }, 120); }
-leafMap.on('zoomend moveend resize layeradd', mapDeclutterSoon);
+appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 
 // ── 버튼 줄의 '레이어' 묶음 ─────────────────────────────────────────
 // WIND · NOTAM · INFO(픽스 · 항로 · 공역)를 '레이어' 하나로 접어 둔다.

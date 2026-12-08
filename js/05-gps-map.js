@@ -301,7 +301,37 @@ function updateCenterCoord() {
   } catch (e) { _swallow(e); }
   if (el.innerHTML !== h) el.innerHTML = h;
 }
-leafMap.on('move', updateCenterCoord);
+// 따라가기면 updateAcOnMap 이 GPS 마다 고친다 — 화면마다(초당 30번) 움직이는 지도를 따라 다시 쓰지 않는다
+leafMap.on('move', () => { if (!followMode) updateCenterCoord(); });
+
+// ── 지도 보기가 바뀌었다(map:view) — 옮기기 · 확대 · 크기 바뀜을 한 신호로 ──
+// 장애물 · 랜드마크 · 화살표 · 축척 · 정리(declutter) 같은 층은 이 신호만 듣는다.
+// 따라가기면 지도가 화면마다 움직인다 — 그때는 MAP_VIEW_MIN_MS 에 한 번, 거의 안 움직였으면
+// (MAP_VIEW_MIN_PX 아래) 건너뛰고, 멈추면 마지막 자리로 한 번 더 알린다.
+// 손으로 옮기거나 확대하면 곧장 알린다. 확대는 zoomend · moveend 가 함께 오니 같은 자리면 한 번만.
+const MAP_VIEW_MIN_MS = 500, MAP_VIEW_MIN_PX = 8;
+let _mvLast = null, _mvT = 0, _mvTimer = 0, _mvPair = false;
+function _mapViewKey() {
+  const z = leafMap.getZoom(), s = leafMap.getSize();
+  return { p: leafMap.project(leafMap.getCenter(), z), z, w: s.x, h: s.y };
+}
+function _mapViewFire(kind, k) {
+  clearTimeout(_mvTimer); _mvTimer = 0;
+  _mvLast = k || _mapViewKey(); _mvT = Date.now();
+  appEmit('map:view', kind);
+}
+function _mapViewChanged(e) {
+  const k = _mapViewKey(), o = _mvLast, pair = _mvPair;
+  _mvPair = e.type === 'zoomend';
+  const same = o && k.z === o.z && k.w === o.w && k.h === o.h, px = same ? Math.hypot(k.p.x - o.p.x, k.p.y - o.p.y) : Infinity;
+  if (pair && e.type === 'moveend' && px < 0.5) return;   // 확대의 짝 moveend — 방금 같은 자리로 알렸다
+  if (!followMode || !same) return _mapViewFire(e.type, k);
+  if (px < MAP_VIEW_MIN_PX) return;                    // 거의 안 움직였다(제자리 비행)
+  const wait = MAP_VIEW_MIN_MS - (Date.now() - _mvT);
+  if (wait <= 0) return _mapViewFire(e.type, k);
+  if (!_mvTimer) _mvTimer = setTimeout(() => { try { _mapViewFire('moveend'); } catch (er) { _swallow(er); } }, wait);
+}
+leafMap.on('zoomend moveend resize', _mapViewChanged);
 try { updateCenterCoord(); } catch(e) { _swallow(e); }
 
 // In 1인칭, place the aircraft a quarter of the way up from the bottom of the
@@ -444,7 +474,7 @@ function toggleMapOrient() {
     _apply3dBearing();          // 3D 도 즉시 기수 위로
   } else {
     btn.textContent = 'N↑'; btn.classList.remove('hdg-up');
-    document.getElementById('map').style.transform = '';
+    document.getElementById('map').style.transform = ''; _mapRotDeg = 0;
     const ctrl = document.querySelector('.leaflet-control-container');
     if (ctrl) {
       ctrl.style.transform = '';
@@ -461,6 +491,7 @@ function toggleMapOrient() {
     if (!followMode) leafMap.dragging.enable();
   }
   updateAcOnMap();
+  appEmit('map:rotate', _mapRotDeg);
   try { if (typeof orientBtnRender === 'function') orientBtnRender(); } catch (e) { _swallow(e); }
 }
 // ── 레인지 링(거리·방위 링) ──
@@ -543,12 +574,16 @@ function updateAcOnMap(){
   _hdgUpRotate(P.hdg);
   if (typeof ac2Run === 'function') ac2Run();   // 다음 측정까지 화면마다 이어 그린다
 }
+// 지도가 지금 몇 도 돌아가 있는가 — 돌릴 때 적어 둔다(화면에서 되읽지 않는다)
+let _mapRotDeg = 0;
 function _hdgUpRotate(h) {
   if (!mapHdgUp) return;
   // 확대하지 않는다 — 크기(정사각형)로 모서리를 덮으므로 축척이 그대로다
   document.getElementById('map').style.transform = `rotate(${-h}deg)`;
   const ctrl = document.querySelector('.leaflet-control-container');
   if (ctrl) { ctrl.style.transformOrigin='center center'; ctrl.style.transform=`rotate(${h}deg)`; }
+  _mapRotDeg = normAS(-h);
+  appEmit('map:rotate', _mapRotDeg);   // 북쪽 화살표 · 설명창 — 돌 때만 고친다
 }
 // 측정 사이의 한 화면(32-smooth 가 부른다) — 표식 자리 · 기수, 속도 벡터, 따라가기, HDG↑ 만 가볍게
 function acDraw2d(P) {
@@ -838,7 +873,7 @@ function toggleHoldEntry() {
 }
 
 // 항공기가 움직이는 동안 계속 다시 그린다(꺼져 있으면 첫 줄에서 곧장 빠진다)
-appEvery('holdEntry', 400, drawHoldEntry, { visual: true });
+appEvery('holdEntry', 500, drawHoldEntry, { visual: true });
 
 // 좌표 체계(설정 — 도 · 도분 · 도분초 · MGRS)를 바꾸면 지도 아래 좌표 줄을 곧장 다시 쓴다
 appOn('coord:changed', () => { try { updateCenterCoord(); } catch (e) { _swallow(e); } });

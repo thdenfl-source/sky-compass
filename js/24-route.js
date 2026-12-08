@@ -378,7 +378,7 @@ function lmDraw() {
       });
 }
 function lmToggle() { lmOn = !lmOn; appStore.set('lmOn', lmOn); lmDraw(); if (lmOn) lmTick(); _lyPanelSync(); }
-try { leafMap.on('moveend zoomend', () => { lmDraw(); setTimeout(lmTick, 400); }); } catch (e) { _swallow(e); }
+appOn('map:view', () => { lmDraw(); setTimeout(lmTick, 400); });
 appOn('layers:rows', () =>
   `<label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">IC · 댐 · 저수지 · 다리 · 도시(OSM)</span></label>` +
   `<label class="aspc-item"><input type="checkbox" ${routeHazOn ? 'checked' : ''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);

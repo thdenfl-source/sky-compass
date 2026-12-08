@@ -56,12 +56,12 @@ export async function run(page, t) {
     delete document.visibilityState;
     await new Promise(r => setTimeout(r, 900));
     const slowF = f;
-    // 그리기는 200ms 마다 — 바쁜 기계(전체 검사)에서는 0.9초에 두 번밖에 못 돌 때가 있다. 세 번 돌 때까지 3초까지 기다린다
+    // 박자는 0.5초 — 200ms 일도 0.5초마다 돈다. 바쁜 기계(전체 검사)에서는 늦을 수 있어 세 번 돌 때까지 3초까지 기다린다
     for (let t0 = Date.now(); v - hiddenV < 3 && Date.now() - t0 < 3000;) await new Promise(r => setTimeout(r, 100));
     const shownV = v;
     gpsMode = true; lastGpsMs = Date.now();
     const f0 = f;
-    // 날 때는 200ms 마다 — 정해진 0.9초만 재면 바쁜 기계(전체 검사)에서 한 번 늦어 모자란다. 3초까지 기다린다
+    // 날 때는 박자마다(0.5초) — 바쁜 기계(전체 검사)에서 한 번 늦어 모자랄 수 있다. 3초까지 기다린다
     for (let t0 = Date.now(); f - f0 < 3 && Date.now() - t0 < 3000;) { lastGpsMs = Date.now(); await new Promise(r => setTimeout(r, 100)); }
     gpsMode = false;
     return { n: names.length, names, hiddenV, shownV, slowF, fastF: f - f0 };
@@ -69,6 +69,42 @@ export async function run(page, t) {
   t.ok(sc.n >= 25 && ['taws', 'gpsSeq', 'obstAlert', 'turnAlert', 'mapStatus', 'clock'].every(n => sc.names.includes(n)), `흩어진 주기 작업이 한 박자로 (${sc.n}개)`);
   t.ok(sc.hiddenV === 0 && sc.shownV >= 3, `화면 그리기는 앱이 화면 뒤에 있으면 쉰다 (${sc.hiddenV} → ${sc.shownV})`);
   t.ok(sc.slowF <= 1 && sc.fastF >= 3, `날 때 일은 날지 않으면 느리게 (${sc.slowF} → 날 때 ${sc.fastF})`);
+
+  // ── 지도 보기 신호 하나(map:view) · 북쪽 화살표는 돌 때만 ───────────────
+  const mv = await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let n = 0; const fn = () => n++; appOn('map:view', fn);
+    const fm = followMode; followMode = false;
+    leafMap.setView([36.0, 128.0], 9, { animate: false }); await wait(80);
+    n = 0;
+    leafMap.setView([36.2, 128.0], 9, { animate: false }); const hand = n;          // 손으로 옮기면 곧장
+    await wait(80); n = 0;
+    leafMap.setView([36.2, 128.0], 10, { animate: false }); const zoom = n;         // 확대는 zoomend · moveend 짝이어도 한 번
+    await wait(80);
+    followMode = true; n = 0;
+    // 따라가기 — 화면마다(30번/초) 움직여도 0.5초에 한 번 · 멈추면 마지막 자리로 한 번 더
+    const c = leafMap.project(leafMap.getCenter(), 10);
+    for (let i = 1; i <= 30; i++) { leafMap.setView(leafMap.unproject(c.add([i * 3, 0]), 10), 10, { animate: false }); await wait(33); }
+    const fol = n; await wait(600); const tail = n - fol;
+    n = 0;
+    const c2 = leafMap.project(leafMap.getCenter(), 10);
+    for (let i = 1; i <= 10; i++) { leafMap.setView(leafMap.unproject(c2.add([i * 0.3, 0]), 10), 10, { animate: false }); await wait(60); }
+    const hover = n;
+    followMode = fm; appOff('map:view', fn);
+    // 북쪽 화살표
+    const job = appJobs().some(j => j.name === 'mapNorth');
+    S.hdg = 45; toggleMapOrient(); updateAcOnMap();
+    const rot1 = document.querySelector('#map-north .nr-rose').style.transform, deg1 = mapRotationDeg();
+    _hdgUpRotate(270); const rot2 = document.querySelector('#map-north .nr-rose').style.transform;
+    toggleMapOrient(); S.hdg = 0; updateAcOnMap();
+    const off = document.getElementById('map-north').classList.contains('on');
+    return { hand, zoom, fol, tail, hover, job, rot1, deg1, rot2, off, deg0: mapRotationDeg(), tick: SCHED_TICK_MS };
+  });
+  t.ok(mv.hand === 1 && mv.zoom === 1, `손으로 옮기면 곧장 한 번 · 확대도 한 번 (${mv.hand} · ${mv.zoom})`);
+  t.ok(mv.fol >= 1 && mv.fol <= 3 && mv.tail <= 1, `따라가기 1초에 30번 움직여도 지도 층은 ${mv.fol}+${mv.tail}번만 다시 그린다`);
+  t.eq(mv.hover, 0, '제자리 비행(거의 안 움직임)이면 다시 그리지 않는다');
+  t.ok(!mv.job && /rotate\(-45/.test(mv.rot1) && mv.deg1 === -45 && /rotate\(90/.test(mv.rot2), `북쪽 화살표는 지도가 돌 때만 고친다 (${mv.rot1} → ${mv.rot2})`);
+  t.ok(!mv.off && mv.deg0 === 0 && mv.tick === 500, 'N↑ 로 돌아오면 화살표를 감추고 · 주기 작업 박자는 0.5초');
 
   // ── GPS 고도 보정 ─────────────────────────────────────────────────
   const ga = await page.evaluate(() => {

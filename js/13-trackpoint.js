@@ -1014,7 +1014,7 @@ leafMap.on('zoomend', () => {
     }
   } catch (e) { _swallow(e); }
 });
-leafMap.on('zoomend moveend resize', () => { try { _tpRenderArrows(); } catch (e) { _swallow(e); } });
+appOn('map:view', _tpRenderArrows);
 
 // 시작할 때 저장해 둔 표시 상태로 그린다
 try { _tpRenderMapPoints(); tpRenderTracks(); } catch (e) { _swallow(e); }

@@ -32,7 +32,9 @@ function appCollect(name, ...args) {
   return out;
 }
 
-const SCHED_TICK_MS = 200, SLOW_FACTOR = 5;
+// 박자는 0.5초 — 가장 잦은 일이 0.5초다(북쪽 화살표는 지도가 돌 때만 고친다). 0.2초 박자보다 깨는 횟수가 60% 적다.
+// 박자는 조금 늦게 오기도 한다 — 다음 차례를 SCHED_SLACK_MS 앞당겨 봐야 1초 일이 1.5초로 밀리지 않는다.
+const SCHED_TICK_MS = 500, SCHED_SLACK_MS = 60, SLOW_FACTOR = 5;
 const _jobs = [];
 function _schedFlying() {
   try { return (typeof gpsMode !== 'undefined' && gpsMode) || (S.running); } catch (e) { return false; }
@@ -49,7 +51,7 @@ function _schedTick() {
   if (flying && !_schedWasFlying) _jobs.forEach(j => { if (j.flying && j.next > now) j.next = now; });
   _schedWasFlying = flying;
   for (const j of _jobs) {
-    if (now < j.next) continue;
+    if (now < j.next - SCHED_SLACK_MS) continue;
     let period = j.flying && !flying ? Math.max(j.ms * SLOW_FACTOR, 5000) : j.ms;
     // 절전 모드(21-power)면 화면 표시만 하는 일은 반으로 줄인다(경보 · 계산은 그대로)
     if (j.visual && typeof batSaverOn === 'function' && batSaverOn()) period *= 2;

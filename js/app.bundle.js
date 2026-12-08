@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5263,"js/01-state.js"],[5949,"js/01-events.js"],[6021,"js/02-math.js"],[6566,"js/03-pfd.js"],[7489,"js/04-map.js"],[7940,"js/05-gps.js"],[8724,"js/05-gps-map.js"],[9571,"js/06-nav.js"],[10382,"js/06-nav-wpt.js"],[11214,"js/07-sim.js"],[11711,"js/08-ifrdb.js"],[12350,"js/09-session.js"],[13532,"js/09-cdu.js"],[14774,"js/10-tools.js"],[15355,"js/10-mapinfo.js"],[15969,"js/10-notam.js"],[16711,"js/10-geo.js"],[17113,"js/10-mappanel.js"],[17292,"js/11-charts.js"],[17944,"js/11-chartcal.js"],[18833,"js/11-chartgeo.js"],[19262,"js/11-chartview.js"],[20049,"js/11c-charts-relay.js"],[20476,"js/12-assist.js"],[20815,"js/12-layers.js"],[21035,"js/12-design.js"],[21332,"js/12-flight.js"],[21718,"js/13-logbook.js"],[22474,"js/13-trackpoint.js"],[23497,"js/13-route.js"],[23785,"js/13-data.js"],[24140,"js/13-turn.js"],[24452,"js/13-hazard.js"],[25179,"js/13-ops.js"],[26021,"js/13-vsd.js"],[26195,"js/13-wind.js"],[26284,"js/13-gpsalt.js"],[26389,"js/13-search.js"],[26461,"js/13-dataupd.js"],[26710,"js/13-vfr.js"],[27149,"js/13-tips.js"],[27218,"js/13-polish.js"],[27425,"js/14-navaid.js"],[27764,"js/15-mapui.js"],[28474,"js/16-iconui.js"],[28627,"js/16-navauto.js"],[28740,"js/16-radio.js"],[28871,"js/17-ux.js"],[29162,"js/18-design.js"],[29605,"js/19-ptsym.js"],[30059,"js/20-wx.js"],[30539,"js/20-traffic.js"],[31054,"js/20-ops2.js"],[31430,"js/20-offline.js"],[31800,"js/21-power.js"],[31887,"js/21-share.js"],[32284,"js/22-qr.js"],[32611,"js/23-terrain.js"],[33001,"js/23-logpdf.js"],[33226,"js/23-help.js"],[33435,"js/24-route.js"],[33840,"js/24-sync.js"],[34127,"js/25-polish.js"],[34140,"js/26-rx.js"],[34586,"js/26-dark.js"],[34706,"js/26-credit.js"],[34778,"js/27-tiles.js"],[34988,"js/28-check.js"],[35208,"js/29-fcst.js"],[35376,"js/29-team.js"],[36102,"js/29-team-ui.js"],[36993,"js/29-native.js"],[37101,"js/30-mapkind.js"],[37254,"js/31-view3d.js"],[37880,"js/32-mission.js"],[38209,"js/32-sea.js"],[38383,"js/32-maritime.js"],[38671,"js/32-drift.js"],[38949,"js/32-smooth.js"],[39051,"js/33-vflight.js"],[39258,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5263,"js/01-state.js"],[5949,"js/01-events.js"],[6023,"js/02-math.js"],[6568,"js/03-pfd.js"],[7491,"js/04-map.js"],[7942,"js/05-gps.js"],[8726,"js/05-gps-map.js"],[9608,"js/06-nav.js"],[10419,"js/06-nav-wpt.js"],[11251,"js/07-sim.js"],[11748,"js/08-ifrdb.js"],[12387,"js/09-session.js"],[13569,"js/09-cdu.js"],[14811,"js/10-tools.js"],[15392,"js/10-mapinfo.js"],[16006,"js/10-notam.js"],[16748,"js/10-geo.js"],[17150,"js/10-mappanel.js"],[17329,"js/11-charts.js"],[17981,"js/11-chartcal.js"],[18870,"js/11-chartgeo.js"],[19299,"js/11-chartview.js"],[20086,"js/11c-charts-relay.js"],[20513,"js/12-assist.js"],[20852,"js/12-layers.js"],[21072,"js/12-design.js"],[21364,"js/12-flight.js"],[21750,"js/13-logbook.js"],[22506,"js/13-trackpoint.js"],[23529,"js/13-route.js"],[23817,"js/13-data.js"],[24172,"js/13-turn.js"],[24484,"js/13-hazard.js"],[25211,"js/13-ops.js"],[26053,"js/13-vsd.js"],[26227,"js/13-wind.js"],[26316,"js/13-gpsalt.js"],[26421,"js/13-search.js"],[26493,"js/13-dataupd.js"],[26742,"js/13-vfr.js"],[27181,"js/13-tips.js"],[27250,"js/13-polish.js"],[27457,"js/14-navaid.js"],[27796,"js/15-mapui.js"],[28506,"js/16-iconui.js"],[28659,"js/16-navauto.js"],[28772,"js/16-radio.js"],[28903,"js/17-ux.js"],[29194,"js/18-design.js"],[29637,"js/19-ptsym.js"],[30091,"js/20-wx.js"],[30571,"js/20-traffic.js"],[31086,"js/20-ops2.js"],[31462,"js/20-offline.js"],[31832,"js/21-power.js"],[31919,"js/21-share.js"],[32316,"js/22-qr.js"],[32643,"js/23-terrain.js"],[33033,"js/23-logpdf.js"],[33258,"js/23-help.js"],[33467,"js/24-route.js"],[33872,"js/24-sync.js"],[34159,"js/25-polish.js"],[34172,"js/26-rx.js"],[34618,"js/26-dark.js"],[34738,"js/26-credit.js"],[34810,"js/27-tiles.js"],[35020,"js/28-check.js"],[35240,"js/29-fcst.js"],[35408,"js/29-team.js"],[36134,"js/29-team-ui.js"],[37025,"js/29-native.js"],[37133,"js/30-mapkind.js"],[37286,"js/31-view3d.js"],[37912,"js/32-mission.js"],[38241,"js/32-sea.js"],[38415,"js/32-maritime.js"],[38703,"js/32-drift.js"],[38981,"js/32-smooth.js"],[39083,"js/33-vflight.js"],[39290,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -5980,7 +5980,9 @@ function appCollect$$b(name, ...args) {
   return out;
 }
 
-var SCHED_TICK_MS = 200, SLOW_FACTOR = 5;
+
+
+var SCHED_TICK_MS = 500, SCHED_SLACK_MS = 60, SLOW_FACTOR = 5;
 var _jobs = [];
 function _schedFlying$$b() {
   try { return (typeof gpsMode !== 'undefined' && gpsMode) || (S.running); } catch (e) { return false; }
@@ -5997,7 +5999,7 @@ function _schedTick$$b() {
   if (flying && !_schedWasFlying) _jobs.forEach(j => { if (j.flying && j.next > now) j.next = now; });
   _schedWasFlying = flying;
   for (const j of _jobs) {
-    if (now < j.next) continue;
+    if (now < j.next - SCHED_SLACK_MS) continue;
     let period = j.flying && !flying ? Math.max(j.ms * SLOW_FACTOR, 5000) : j.ms;
 
     if (j.visual && typeof batSaverOn === 'function' && batSaverOn()) period *= 2;
@@ -8720,7 +8722,7 @@ function nearField$$b(lat, lon, maxNm) {
 }
 } catch (e) { __bundleErr(e); }
 // ── js/05-gps-map.js
-try { __g({ tawsFlying: tawsFlying$$b, tawsCheck: tawsCheck$$b, _tawsNaShow: _tawsNaShow$$b, updateTerrainCut: updateTerrainCut$$b, _drawTerrainCutFwd: _drawTerrainCutFwd$$b, toggleTcut: toggleTcut$$b, updateHoldLine: updateHoldLine$$b, updateCrsLine: updateCrsLine$$b, updateTrail: updateTrail$$b, _firstSymbolLayerId: _firstSymbolLayerId$$b, _update3dTrail: _update3dTrail$$b, toggleFollow: toggleFollow$$b, updateCenterCoord: updateCenterCoord$$b, _apply3dBearing: _apply3dBearing$$b, _applyFollow: _applyFollow$$b, _hdgUpApplySize: _hdgUpApplySize$$b, hdgUpResize: hdgUpResize$$b, toggleMapOrient: toggleMapOrient$$b, ringAutoRadii: ringAutoRadii$$b, _ringLbl: _ringLbl$$b, _updateRangeRings: _updateRangeRings$$b, toggleRangeRings: toggleRangeRings$$b, _maybeUpdateRings: _maybeUpdateRings$$b, updateAcOnMap: updateAcOnMap$$b, _hdgUpRotate: _hdgUpRotate$$b, acDraw2d: acDraw2d$$b, updateWpMarkers: updateWpMarkers$$b, _holdEntryTarget: _holdEntryTarget$$b, holdEntrySectors: holdEntrySectors$$b, drawHoldEntry: drawHoldEntry$$b, toggleHoldEntry: toggleHoldEntry$$b });
+try { __g({ tawsFlying: tawsFlying$$b, tawsCheck: tawsCheck$$b, _tawsNaShow: _tawsNaShow$$b, updateTerrainCut: updateTerrainCut$$b, _drawTerrainCutFwd: _drawTerrainCutFwd$$b, toggleTcut: toggleTcut$$b, updateHoldLine: updateHoldLine$$b, updateCrsLine: updateCrsLine$$b, updateTrail: updateTrail$$b, _firstSymbolLayerId: _firstSymbolLayerId$$b, _update3dTrail: _update3dTrail$$b, toggleFollow: toggleFollow$$b, updateCenterCoord: updateCenterCoord$$b, _mapViewKey: _mapViewKey$$b, _mapViewFire: _mapViewFire$$b, _mapViewChanged: _mapViewChanged$$b, _apply3dBearing: _apply3dBearing$$b, _applyFollow: _applyFollow$$b, _hdgUpApplySize: _hdgUpApplySize$$b, hdgUpResize: hdgUpResize$$b, toggleMapOrient: toggleMapOrient$$b, ringAutoRadii: ringAutoRadii$$b, _ringLbl: _ringLbl$$b, _updateRangeRings: _updateRangeRings$$b, toggleRangeRings: toggleRangeRings$$b, _maybeUpdateRings: _maybeUpdateRings$$b, updateAcOnMap: updateAcOnMap$$b, _hdgUpRotate: _hdgUpRotate$$b, acDraw2d: acDraw2d$$b, updateWpMarkers: updateWpMarkers$$b, _holdEntryTarget: _holdEntryTarget$$b, holdEntrySectors: holdEntrySectors$$b, drawHoldEntry: drawHoldEntry$$b, toggleHoldEntry: toggleHoldEntry$$b });
 
 
 
@@ -9024,7 +9026,37 @@ function updateCenterCoord$$b() {
   } catch (e) { _swallow(e); }
   if (el.innerHTML !== h) el.innerHTML = h;
 }
-leafMap.on('move', updateCenterCoord);
+
+leafMap.on('move', () => { if (!followMode) updateCenterCoord(); });
+
+
+
+
+
+
+var MAP_VIEW_MIN_MS = 500, MAP_VIEW_MIN_PX = 8;
+var _mvLast = null, _mvT = 0, _mvTimer = 0, _mvPair = false;
+function _mapViewKey$$b() {
+  const z = leafMap.getZoom(), s = leafMap.getSize();
+  return { p: leafMap.project(leafMap.getCenter(), z), z, w: s.x, h: s.y };
+}
+function _mapViewFire$$b(kind, k) {
+  clearTimeout(_mvTimer); _mvTimer = 0;
+  _mvLast = k || _mapViewKey(); _mvT = Date.now();
+  appEmit('map:view', kind);
+}
+function _mapViewChanged$$b(e) {
+  const k = _mapViewKey(), o = _mvLast, pair = _mvPair;
+  _mvPair = e.type === 'zoomend';
+  const same = o && k.z === o.z && k.w === o.w && k.h === o.h, px = same ? Math.hypot(k.p.x - o.p.x, k.p.y - o.p.y) : Infinity;
+  if (pair && e.type === 'moveend' && px < 0.5) return;
+  if (!followMode || !same) return _mapViewFire(e.type, k);
+  if (px < MAP_VIEW_MIN_PX) return;
+  const wait = MAP_VIEW_MIN_MS - (Date.now() - _mvT);
+  if (wait <= 0) return _mapViewFire(e.type, k);
+  if (!_mvTimer) _mvTimer = setTimeout(() => { try { _mapViewFire('moveend'); } catch (er) { _swallow(er); } }, wait);
+}
+leafMap.on('zoomend moveend resize', _mapViewChanged);
 try { updateCenterCoord(); } catch(e) { _swallow(e); }
 
 
@@ -9167,7 +9199,7 @@ function toggleMapOrient$$b() {
     _apply3dBearing();
   } else {
     btn.textContent = 'N↑'; btn.classList.remove('hdg-up');
-    document.getElementById('map').style.transform = '';
+    document.getElementById('map').style.transform = ''; _mapRotDeg = 0;
     const ctrl = document.querySelector('.leaflet-control-container');
     if (ctrl) {
       ctrl.style.transform = '';
@@ -9184,6 +9216,7 @@ function toggleMapOrient$$b() {
     if (!followMode) leafMap.dragging.enable();
   }
   updateAcOnMap();
+  appEmit('map:rotate', _mapRotDeg);
   try { if (typeof orientBtnRender === 'function') orientBtnRender(); } catch (e) { _swallow(e); }
 }
 
@@ -9266,12 +9299,16 @@ function updateAcOnMap$$b(){
   _hdgUpRotate(P.hdg);
   if (typeof ac2Run === 'function') ac2Run();
 }
+
+var _mapRotDeg = 0;
 function _hdgUpRotate$$b(h) {
   if (!mapHdgUp) return;
 
   document.getElementById('map').style.transform = `rotate(${-h}deg)`;
   const ctrl = document.querySelector('.leaflet-control-container');
   if (ctrl) { ctrl.style.transformOrigin='center center'; ctrl.style.transform=`rotate(${h}deg)`; }
+  _mapRotDeg = normAS(-h);
+  appEmit('map:rotate', _mapRotDeg);
 }
 
 function acDraw2d$$b(P) {
@@ -9561,7 +9598,7 @@ function toggleHoldEntry$$b() {
 }
 
 
-appEvery('holdEntry', 400, drawHoldEntry, { visual: true });
+appEvery('holdEntry', 500, drawHoldEntry, { visual: true });
 
 
 appOn('coord:changed', () => { try { updateCenterCoord(); } catch (e) { _swallow(e); } });
@@ -21149,16 +21186,7 @@ function _mapScaleRender$$b() {
   el.querySelector('.sc-lbl').textContent = s.label;
 }
 
-function mapRotationDeg$$b() {
-  try {
-    const tr = getComputedStyle(document.getElementById('map')).transform;
-    if (!tr || tr === 'none') return 0;
-    const m = tr.match(/matrix\(([^)]+)\)/);
-    if (!m) return 0;
-    const [a, b] = m[1].split(',').map(Number);
-    return Math.atan2(b, a) * 180 / Math.PI;
-  } catch (e) { return 0; }
-}
+function mapRotationDeg$$b() { return (typeof mapHdgUp !== 'undefined' && mapHdgUp) ? _mapRotDeg : 0; }
 
 
 function _popupUpright$$b() {
@@ -21172,13 +21200,17 @@ function _popupUpright$$b() {
   });
 }
 leafMap.on('popupopen', () => { try { _popupUpright(); } catch (e) { _swallow(e); } });
+
+var _mnLast = '';
 function _mapNorthRender$$b() {
   const el = document.getElementById('map-north');
   if (!el) return;
-  const on = typeof mapHdgUp !== 'undefined' && mapHdgUp;
+  const on = typeof mapHdgUp !== 'undefined' && mapHdgUp, deg = mapRotationDeg().toFixed(1), k = on + deg;
+  if (k === _mnLast) return;
+  _mnLast = k;
   el.classList.toggle('on', on);
-  if (on) el.querySelector('.nr-rose').style.transform = `rotate(${mapRotationDeg().toFixed(1)}deg)`;
-  _popupUpright();
+  if (on) el.querySelector('.nr-rose').style.transform = `rotate(${deg}deg)`;
+  if (document.querySelector('#map .leaflet-popup')) _popupUpright();
 }
 
 (function mapChromeInit() {
@@ -21199,12 +21231,12 @@ function _mapNorthRender$$b() {
     '<polygon points="15,27 19.5,15 15,17 10.5,15" fill="#cfd8dc"/></svg>' +
     '<span class="nr-n">N</span></div>';
   wrap.appendChild(nr);
-  leafMap.on('zoomend moveend resize', () => { try { _mapScaleRender(); } catch (e) { _swallow(e); } });
+  appOn('map:view', _mapScaleRender);
   setTimeout(() => { try { _mapScaleRender(); } catch (e) { _swallow(e); } }, 200);
 })();
 appEvery('drAlert', 1000, _drAlertTick, { visual: true });
 appEvery('mapStatus', 1000, _mapStatusTick, { visual: true });
-appEvery('mapNorth', 300, _mapNorthRender, { visual: true });
+appOn('map:rotate', _mapNorthRender);
 window.addEventListener('online', () => { try { _mapStatusTick(); } catch (e) { _swallow(e); } });
 window.addEventListener('offline', () => { try { _mapStatusTick(); } catch (e) { _swallow(e); } });
 
@@ -21246,7 +21278,7 @@ function mapDeclutter$$b() {
 }
 var _dcT = null;
 function mapDeclutterSoon$$b() { clearTimeout(_dcT); _dcT = setTimeout(() => { try { mapDeclutter(); } catch (e) { _swallow(e); } }, 120); }
-leafMap.on('zoomend moveend resize layeradd', mapDeclutterSoon);
+appOn('map:view', mapDeclutterSoon); leafMap.on('layeradd', mapDeclutterSoon);
 
 
 
@@ -23487,7 +23519,7 @@ leafMap.on('zoomend', () => {
     }
   } catch (e) { _swallow(e); }
 });
-leafMap.on('zoomend moveend resize', () => { try { _tpRenderArrows(); } catch (e) { _swallow(e); } });
+appOn('map:view', _tpRenderArrows);
 
 
 try { _tpRenderMapPoints(); tpRenderTracks(); } catch (e) { _swallow(e); }
@@ -24770,7 +24802,7 @@ function hzRequestTick$$b() {
   want.forEach(hzWant);
 }
 appEvery('hzRequest', 3000, hzRequestTick, { flying: true });
-try { leafMap.on('moveend', () => { try { hzRequestTick(); hzDraw(); if (msaGridOn) msaDraw(); } catch (e) { _swallow(e); } }); } catch (e) { _swallow(e); }
+appOn('map:view', () => { hzRequestTick(); hzDraw(); if (msaGridOn) msaDraw(); });
 
 
 var _hzGroup = null, _heliGroup = null;
@@ -26916,7 +26948,7 @@ function _vfrNearCheck$$b() {
   if (r && (!_vfrNearAt || distance(r[0], r[1], _vfrNearAt[0], _vfrNearAt[1]) > VFR_NEAR_MOVE_NM)) _vfrDraw();
 }
 appEvery('vfrNear', 10000, _vfrNearCheck, { visual: true });
-leafMap.on('moveend', () => { try { _vfrNearCheck(); } catch (e) { _swallow(e); } });
+appOn('map:view', _vfrNearCheck);
 
 var VFR_PANEL_KEY = 'vfrpts';
 function _vfrRowName$$b(g) {
@@ -28429,7 +28461,7 @@ function _tileShow$$b() {
   dockRender();
 
   setTimeout(() => { try { uiStateRestore(); } catch (e) { _swallow(e); } dockRender(); }, 0);
-  leafMap.on('moveend zoomend', () => { clearTimeout(mapUiInit._t); mapUiInit._t = setTimeout(uiStateSave, 800); });
+  appOn('map:view', () => { clearTimeout(mapUiInit._t); mapUiInit._t = setTimeout(uiStateSave, 800); });
 
   let raf = 0;
   leafMap.on('move', () => {
@@ -33812,7 +33844,7 @@ function lmDraw$$b() {
       });
 }
 function lmToggle$$b() { lmOn = !lmOn; appStore.set('lmOn', lmOn); lmDraw(); if (lmOn) lmTick(); _lyPanelSync(); }
-try { leafMap.on('moveend zoomend', () => { lmDraw(); setTimeout(lmTick, 400); }); } catch (e) { _swallow(e); }
+appOn('map:view', () => { lmDraw(); setTimeout(lmTick, 400); });
 appOn('layers:rows', () =>
   `<label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">IC · 댐 · 저수지 · 다리 · 도시(OSM)</span></label>` +
   `<label class="aspc-item"><input type="checkbox" ${routeHazOn ? 'checked' : ''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);

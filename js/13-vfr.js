@@ -207,7 +207,7 @@ function _vfrNearCheck() {
   if (r && (!_vfrNearAt || distance(r[0], r[1], _vfrNearAt[0], _vfrNearAt[1]) > VFR_NEAR_MOVE_NM)) _vfrDraw();
 }
 appEvery('vfrNear', 10000, _vfrNearCheck, { visual: true });
-leafMap.on('moveend', () => { try { _vfrNearCheck(); } catch (e) { _swallow(e); } });
+appOn('map:view', _vfrNearCheck);
 // INFO 창 — 'VFR 보고지점 · 회랑' 묶음(접힘). 펼치면 비행장마다 한 줄 · ENR 1.2 한 줄 · 지도에 없는 비행장 알림
 const VFR_PANEL_KEY = 'vfrpts';
 function _vfrRowName(g) {

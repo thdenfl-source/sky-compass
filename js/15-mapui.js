@@ -666,7 +666,7 @@ function _tileShow() {
   dockRender();
   // 마지막 화면 — 다른 초기화가 끝난 뒤에
   setTimeout(() => { try { uiStateRestore(); } catch (e) { _swallow(e); } dockRender(); }, 0);
-  leafMap.on('moveend zoomend', () => { clearTimeout(mapUiInit._t); mapUiInit._t = setTimeout(uiStateSave, 800); });
+  appOn('map:view', () => { clearTimeout(mapUiInit._t); mapUiInit._t = setTimeout(uiStateSave, 800); });
   // 손으로 옮기는 동안만 따라 그린다(한 화면에 한 번) — 1인칭이면 지도가 늘 움직이니 1초 일에 맡긴다
   let raf = 0;
   leafMap.on('move', () => {

@@ -319,7 +319,7 @@ function hzRequestTick() {
   want.forEach(hzWant);
 }
 appEvery('hzRequest', 3000, hzRequestTick, { flying: true });
-try { leafMap.on('moveend', () => { try { hzRequestTick(); hzDraw(); if (msaGridOn) msaDraw(); } catch (e) { _swallow(e); } }); } catch (e) { _swallow(e); }
+appOn('map:view', () => { hzRequestTick(); hzDraw(); if (msaGridOn) msaDraw(); });
 
 // ── 지도 그리기 ──────────────────────────────────────────────────
 let _hzGroup = null, _heliGroup = null;
