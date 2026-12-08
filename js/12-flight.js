@@ -8,7 +8,7 @@
 const _fl3 = d => String(Math.round(((d % 360) + 360) % 360) || 360).padStart(3, '0');
 function _flGsKt() {
   try {
-    if (typeof gpsMode !== 'undefined' && gpsMode) return lastGpsMs && Date.now() - lastGpsMs < 15000 ? S.spd : 0;
+    if (typeof gpsMode !== 'undefined' && gpsMode) return gpsFresh(GPS_LIVE_MS) ? S.spd : 0;
     return S.running ? groundSpdKt() : 0;
   } catch (e) { return 0; }
 }
@@ -37,7 +37,7 @@ function _dtoTrack() {
 function gpsSeqCheck() {
   const dto = _dtoTrack();
   if (typeof gpsMode === 'undefined' || !gpsMode) return false;
-  if (!lastGpsMs || Date.now() - lastGpsMs > 15000) return false;
+  if (gpsAgeMs() > GPS_LIVE_MS) return false;
   if (S.awp < 0 || S.awp + 1 >= S.wps.length) return false;
   if (typeof obsOn !== 'undefined' && obsOn) return false;
   try { if (navSuspended()) return false; } catch (e) { _swallow(e); }

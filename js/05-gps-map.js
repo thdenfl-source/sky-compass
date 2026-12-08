@@ -20,7 +20,7 @@ let tawsStatus = { lv: '', field: null };   // lv: '' | 'warn' | 'alt' | 'terr'
 function tawsFlying() {
   try {
     if (S.running && !gpsMode) return true;
-    return !!(gpsMode && lastGpsMs && Date.now() - lastGpsMs < 15000 && S.spd >= 30);
+    return gpsFresh(GPS_LIVE_MS) && S.spd >= 30;
   } catch (e) { return false; }
 }
 function tawsCheck(prof) {

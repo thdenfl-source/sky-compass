@@ -150,7 +150,7 @@ leafMap.on('zoomend', () => { try { if (mtOn) mtDrawPts(); } catch (e) { _swallo
 let _mtCur = null, _mtCand = null, _mtCandN = 0;
 function mtLog() { return appStore.get('mtCrossLog', []) || []; }
 function mtTick() {
-  if (!mtAlertOn || !_opFlying() || !Number.isFinite(S.lat) || !Number.isFinite(S.lon) || !mtGeo()) { _mtCur = null; _mtCand = null; return; }
+  if (!mtAlertOn || !flyLive() || !Number.isFinite(S.lat) || !Number.isFinite(S.lon) || !mtGeo()) { _mtCur = null; _mtCand = null; return; }
   const z = mtZone(S.lat, S.lon);
   if (_mtCur == null) { _mtCur = z; return; }                  // 처음 잡은 자리는 알리지 않는다
   if (z === _mtCur) { _mtCand = null; return; }
@@ -274,7 +274,7 @@ appOn('brief:text', B => {
 });
 // 층을 켰을 때, 날면서 바다 위면 지금 구역
 appOn('status:chips', () => {
-  if (!mtOn || !_opFlying() || !Number.isFinite(S.lat)) return '';
+  if (!mtOn || !flyLive() || !Number.isFinite(S.lat)) return '';
   const z = mtZone(S.lat, S.lon);
   if (!z || z === 'in') return '';
   return _stChip(z === 'ts' ? 'ok' : z === 'cz' ? '' : 'dim', `⚓ ${MT_NAME[z]}`, '해상 경계 — 누르면 넘나듦 기록', 'mtOpen');

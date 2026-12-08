@@ -11,7 +11,6 @@
 const _op3 = d => String(Math.round(((d % 360) + 360) % 360) || 360).padStart(3, '0');
 const _opHm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const _opDur = min => { const m = Math.max(0, Math.round(min)); return m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`; };
-function _opFlying() { try { return (typeof gpsMode !== 'undefined' && gpsMode) || S.running; } catch (e) { return false; } }
 // 뒤 파일이 설정 화면에 보태는 켜고 끄기(09-cdu.js _setToggle 이 찾는다)
 const SET_TOGGLES = {};
 // 묶음(display · alert · nav · log · app) 마다 보탠 줄 — 09-cdu.js 설정 화면이 묶음 끝에 붙인다
@@ -121,7 +120,7 @@ const ACC_WARN_M = 100, ACC_BAD_M = 500;
 let _accCircle = null;
 function gpsAccLevel(m) { return m == null ? '' : m > ACC_BAD_M ? 'bad' : m > ACC_WARN_M ? 'warn' : m > 50 ? 'fair' : 'good'; }
 function gpsAccTick() {
-  const fresh = typeof gpsMode !== 'undefined' && gpsMode && lastGpsMs && Date.now() - lastGpsMs < 8000;
+  const fresh = gpsFresh(GPS_FRESH_MS);
   const acc = fresh && typeof _gpsLastAcc !== 'undefined' ? _gpsLastAcc : null;
   const lvl = gpsAccLevel(acc);
   try {
@@ -245,7 +244,7 @@ function apprPutCom(f) {
   if (typeof comMemoAdd === 'function') comMemoAdd(f, (apprInfo() || {}).icao || '');
 }
 function apprTick() {
-  if (!_opFlying() || !S.wps || S.wps.length < 2) return;
+  if (!flyLive() || !S.wps || S.wps.length < 2) return;
   const w = S.wps[S.wps.length - 1];
   const key = `${w.ident}:${w.lat.toFixed(4)},${w.lon.toFixed(4)}`;
   const d = distance(S.lat, S.lon, w.lat, w.lon);
@@ -410,7 +409,7 @@ function freqSuggestCalc(lat, lon, trk, gs) {
 }
 let _freqSaid = '';
 function freqTick() {
-  freqSuggest = _opFlying() ? freqSuggestCalc(null, null, S.hdg, _flGsKt()) : null;
+  freqSuggest = flyLive() ? freqSuggestCalc(null, null, S.hdg, _flGsKt()) : null;
   if (freqSuggest && freqSuggest.next && _freqSaid !== freqSuggest.name) {
     _freqSaid = freqSuggest.name;
     uiToast(`📻 곧 ${freqSuggest.name} — ${freqSuggest.unit} ${freqSuggest.freq} (상태줄을 누르면 주파수 메모에)`, 'info', 6000);
@@ -422,7 +421,7 @@ function freqChipTap() {
 }
 appOn('status:chips', () => freqSuggest
   ? _stChip(freqSuggest.next ? 'warn' : '', `📻 ${freqSuggest.next ? '→ ' : ''}${freqSuggest.unit} ${freqSuggest.freq}`, `${freqSuggest.name} — 누르면 주파수 메모에 남긴다`, 'freqChipTap') : '');
-appEvery('freq', 3000, freqTick, { flying: true });
+appEvery('freq', 3000, freqTick, { flying: true, pos: true });
 
 // ══════════════════════════════════════════════════════════════════
 //  이·착륙 시각 자동 기록
@@ -469,7 +468,7 @@ function ftTick(nowMs) {
   const now = nowMs || Date.now();
   if (typeof gpsMode === 'undefined' || !gpsMode) { _ft.fastSince = _ft.slowSince = 0; return; }
   // 새 위치가 없는 동안은 세지 않는다 — 끊긴 GPS 는 0kt 가 아니라 '모름' 이다
-  if (!(lastGpsMs && Date.now() - lastGpsMs < FT_FIX_MS)) { _ft.fastSince = _ft.slowSince = 0; return; }
+  if (!(gpsAgeMs() < FT_FIX_MS)) { _ft.fastSince = _ft.slowSince = 0; return; }
   const gs = Number.isFinite(S.spd) ? S.spd : 0, cur = ftCurrent(), agl = ftAglFt();
   if (!cur) {
     if (gs >= FT_OFF_KT || (agl != null && agl >= FT_OFF_AGL_FT)) {

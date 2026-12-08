@@ -703,7 +703,7 @@ async function fpSetFuel() {
 
 // [{ legNm, legCrs(°M|null), legHdg(°M|null), legGs, legMin, toNm, toMin, etaMs|null, fuelAt|null, passed }]
 function fpLegTimes() {
-  const live = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
+  const live = flyLive();
   let gs = 0; try { gs = live ? groundSpdKt() : 0; } catch (e) { _swallow(e); }
   const useLive = gs > 30;
   const tas = fpPlanKt(), wind = fpPlanWind(), fuel = fpFuel();

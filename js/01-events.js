@@ -12,10 +12,12 @@
 //      appCollect('layers:rows')          레이어 패널 줄 HTML 을 모은다
 //    듣는 쪽의 오류는 삼켜 진단 기록에 남긴다 — 한 기능의 오류가 다른 기능을 막지 않는다.
 // ② 주기 작업 — 1~3초마다 도는 setInterval 이 파일마다 흩어져 39개였다. 하나의 박자로 모은다.
-//      appEvery(이름, ms, fn, { visual, flying })
+//      appEvery(이름, ms, fn, { visual, flying, pos })
 //        visual: 화면 그리기 — 앱이 화면 뒤에 있으면 쉰다
 //        flying: 날 때 일 — 날지 않으면 SLOW_FACTOR 배 느리게(상태를 걷을 수 있게 아주 멈추지는 않는다)
-//    경보·자동 넘김·기록처럼 화면 뒤에서도 해야 하는 일은 둘 다 주지 않는다.
+//        pos:    자리로만 셈하는 안내 — 자리가 그대로면 쉰다(POS_MAX_MS 마다는 한 번)
+//    경보·자동 넘김·기록처럼 화면 뒤에서도 해야 하는 일은 visual 을 주지 않는다.
+//    경보·자동 넘김·기록은 pos 도 주지 않는다(같은 자리라도 시간으로 세는 것이 있다).
 
 const _evtMap = Object.create(null);
 function appOn(name, fn) { (_evtMap[name] = _evtMap[name] || []).push(fn); return fn; }
@@ -36,17 +38,32 @@ function appCollect(name, ...args) {
 // 박자는 조금 늦게 오기도 한다 — 다음 차례를 SCHED_SLACK_MS 앞당겨 봐야 1초 일이 1.5초로 밀리지 않는다.
 const SCHED_TICK_MS = 500, SCHED_SLACK_MS = 60, SLOW_FACTOR = 5;
 const _jobs = [];
-function _schedFlying() {
-  try { return (typeof gpsMode !== 'undefined' && gpsMode) || (S.running); } catch (e) { return false; }
+// ── 비행 상태 · GPS 신선도 — 한 곳에서 ────────────────────────────────
+// 종전에는 '날고 있다'(GPS 를 켰거나 자동 검사가 비행 중으로 켠 때)를 열 곳 남짓이 저마다 적었고
+// (_opFlying · _trFlying · _voiceFlying · 주기 작업 …), 'GPS 위치가 아직 살아 있나' 도 아홉 곳에서 따로 셈했다.
+//   flyLive()          GPS 를 켰거나 비행 중(S.running)
+//   gpsAgeMs(now)      마지막 GPS 위치가 몇 ms 전인가(없으면 Infinity)
+//   gpsFresh(ms)       GPS 를 켰고 마지막 위치가 ms 안쪽인가 — GPS_FRESH_MS(8초 · 상태 칩 · 정확도) · GPS_LIVE_MS(15초 · 자동 넘김 · 지형)
+const GPS_FRESH_MS = 8000, GPS_LIVE_MS = 15000;
+function flyLive() { try { return (typeof gpsMode !== 'undefined' && gpsMode) || !!S.running; } catch (e) { return false; } }
+function gpsAgeMs(now) { try { return lastGpsMs ? (now || Date.now()) - lastGpsMs : Infinity; } catch (e) { return Infinity; } }
+function gpsFresh(ms) { try { return !!(typeof gpsMode !== 'undefined' && gpsMode) && gpsAgeMs() < ms; } catch (e) { return false; } }
+// 자리가 바뀌었나 — { pos: true } 일(주파수 · 관제권 안내 · 드론 구역 · NAV 자동 · 장애물 받기)은
+// 자리(위치 · 고도 · 진로 · 속도 · 계획 · 새 GPS 위치)가 그대로면 쉰다 — GPS 가 멈췄거나 끊겼는데도
+// 같은 자리로 거듭 셈하던 것을 줄인다. 그래도 POS_MAX_MS 마다는 한 번 돈다(켜고 끈 것 · 시간으로 바뀌는 것).
+const POS_MAX_MS = 5000;
+function _posKey() {
+  try { return [S.lat, S.lon, S.alt, S.hdg, S.spd, S.awp, S.fwp, (S.wps || []).length, flyLive(), typeof lastGpsMs !== 'undefined' ? lastGpsMs : 0].join(); } catch (e) { return ''; }
 }
 function appEvery(name, ms, fn, opts) {
-  const j = Object.assign({ name, ms, fn, next: Date.now() + ms, runs: 0, cost: 0 }, opts || {});
+  const j = Object.assign({ name, ms, fn, next: Date.now() + ms, runs: 0, cost: 0, skips: 0 }, opts || {});
   _jobs.push(j);
   return j;
 }
 let _schedWasFlying = false;
 function _schedTick() {
-  const now = Date.now(), hidden = appHidden(), flying = _schedFlying();
+  const now = Date.now(), hidden = appHidden(), flying = flyLive();
+  let pk = null;
   // 날기 시작하면 느리게 돌던 '날 때 일' 을 곧장 — 5초씩 기다리지 않는다
   if (flying && !_schedWasFlying) _jobs.forEach(j => { if (j.flying && j.next > now) j.next = now; });
   _schedWasFlying = flying;
@@ -58,6 +75,11 @@ function _schedTick() {
     j.next = now + period;
     // 화면 끄기(26-dark)도 숨은 것과 같다 — 그리기만 하는 일은 쉰다(GPS · 기록 · 경보는 돈다)
     if (j.visual && (hidden || (typeof appDark === 'function' && appDark()))) continue;
+    if (j.pos) {
+      if (pk == null) pk = _posKey();
+      if (pk === j.posKey && now - (j.posAt || 0) < POS_MAX_MS) { j.skips++; continue; }
+      j.posKey = pk; j.posAt = now;
+    }
     const t0 = performance.now();
     try { j.fn(now); } catch (e) { _swallow(e); }
     j.runs++; j.cost += performance.now() - t0;
@@ -107,7 +129,7 @@ function _frRun() {
 }
 
 // 진단용 — 무엇이 얼마나 자주, 얼마나 오래 도는가
-function appJobs() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual: !!j.visual, flying: !!j.flying, runs: j.runs, avgMs: j.runs ? +(j.cost / j.runs).toFixed(2) : 0 })); }
+function appJobs() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual: !!j.visual, flying: !!j.flying, pos: !!j.pos, runs: j.runs, skips: j.skips, avgMs: j.runs ? +(j.cost / j.runs).toFixed(2) : 0 })); }
 
 // 앞 파일(01-state)의 시계 — 이 파일보다 먼저 읽혀 여기서 건다
 if (typeof clockRender === 'function') appEvery('clock', 1000, clockRender, { visual: true });

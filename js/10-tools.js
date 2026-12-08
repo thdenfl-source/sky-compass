@@ -227,7 +227,7 @@ async function _wakeAcquire() {
 function _wakeRelease() {
   try { if (_wakeLock) { _wakeLock.release(); _wakeLock = null; } } catch(e) { _swallow(e); }
 }
-function _wakeWanted() { return gpsMode || S.running || _trkRec || (typeof appDark === 'function' && appDark()); }
+function _wakeWanted() { return flyLive() || _trkRec || (typeof appDark === 'function' && appDark()); }
 appEvery('wakeLock', 5000, () => { _wakeWanted() ? _wakeAcquire() : _wakeRelease(); });
 // 백그라운드 복귀 시 OS가 해제한 락 재획득
 document.addEventListener('visibilitychange', () => {
@@ -363,7 +363,7 @@ function _aspcFmtFt(v) { return v === Infinity ? 'UNL' : v === -Infinity ? 'GND'
 function _aspcAlertCheck() {
   const el = document.getElementById('aspc-alert');
   if (!el) return;
-  if (inhibAspc || !(gpsMode || S.running)) { el.className = ''; _aspcAlertState = {}; return; }
+  if (inhibAspc || !flyLive()) { el.className = ''; _aspcAlertState = {}; return; }
   let insideA = null, nearA = null, nearD = ASPC_WARN_NM, clearA = null, clearV = '';
   const alt = S.alt || 0;
   AIRSPACE_DB.forEach(a => {

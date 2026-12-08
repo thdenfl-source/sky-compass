@@ -187,7 +187,7 @@ function turnAlertTick() {
   const el = document.getElementById('turn-alert');
   if (!el) return;
   let cls = '', txt = '';
-  const flying = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
+  const flying = flyLive();
   const a = flying ? turnAdvice() : null;
   if (a && a.toTurnS <= TURN_WARN_S && a.toTurnS > -20) {
     const dir = a.t.right ? '우' : '좌';
@@ -284,7 +284,7 @@ function trendRedraw() {
     _trendTicks = L.layerGroup().addTo(leafMap);
   }
   const gs = _flGsKt();
-  const flying = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
+  const flying = flyLive();
   const on = trendOn && flying && gs >= 5;
   const trk = S.hdg || 0, rate = on ? _trendTurnRate() : 0;
   const key = on ? [(+S.lat).toFixed(5), (+S.lon).toFixed(5), gs.toFixed(1), trk.toFixed(1), rate.toFixed(2)].join() : '';

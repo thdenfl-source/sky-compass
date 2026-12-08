@@ -104,7 +104,7 @@ function _nearestAirport() {
 }
 async function _autoMetarTick() {
   if (!autoMetarOn) return;
-  if (!(gpsMode || S.running)) return;             // 실제 비행/시뮬 중에만
+  if (!flyLive()) return;             // 실제 비행/시뮬 중에만
   if (Date.now() - _autoMetarLast < 5 * 60 * 1000) return;   // 5분 스로틀
   const near = _nearestAirport();
   if (!near || near.d > 60) return;                // 60NM 넘으면 생략

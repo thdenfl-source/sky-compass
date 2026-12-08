@@ -318,7 +318,7 @@ function hzRequestTick() {
   } catch (e) { _swallow(e); }
   want.forEach(hzWant);
 }
-appEvery('hzRequest', 3000, hzRequestTick, { flying: true });
+appEvery('hzRequest', 3000, hzRequestTick, { flying: true, pos: true });
 appOn('map:view', () => { hzRequestTick(); hzDraw(); if (msaGridOn) msaDraw(); });
 
 // ── 지도 그리기 ──────────────────────────────────────────────────
@@ -670,7 +670,7 @@ function msaDraw() {
   if ((i1 - i0 + 1) * (j1 - j0 + 1) > 400) return;
   const cur = Number.isFinite(S.lat) ? Math.floor(S.lat / MSA_CELL) + ':' + Math.floor(S.lon / MSA_CELL) : '';
   // 고도를 모르면(ALT N/A) 낮다 · 높다를 셈하지 않는다(남은 옛 고도로 칠하지 않는다)
-  const flying = ((typeof gpsMode !== 'undefined' && gpsMode) || S.running) && altValid();
+  const flying = flyLive() && altValid();
   const alt = S.alt || 0;
   // 덜 시끄럽게 — 기체 둘레(MSA_NEAR_NM) · 경로 곁(MSA_ROUTE_NM) 칸만 진하게, 나머지는 옅게.
   // 날고 있으면 지금 고도보다 높은 칸을 따로 강조한다(그 칸으로 가면 낮다는 뜻)
@@ -704,7 +704,7 @@ function msaHere() {
 appOn('status:chips', () => {
   if (!msaGridOn) return '';
   const v = msaHere();
-  const flying = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
+  const flying = flyLive();
   if (v == null) return '';
   const lbl = `MSA ${unitAlt === 'm' ? uAltC(v) : v.toLocaleString()}`;
   // 고도를 모르면 견주지 않고 주의 색으로 '고도 없음' 을 함께 적는다

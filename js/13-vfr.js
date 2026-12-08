@@ -39,7 +39,7 @@ function _vfrAptName(icao) {
 // shown 이면 지도에 켠 묶음의 것만 — 짝(same)이 꺼져 있으면 이쪽 이름으로 그린다.
 // 근처만의 기준 — 날고 있으면(또는 GPS) 기체, 아니면 지도 가운데
 function _vfrNearRef() {
-  let fly = false; try { fly = _opFlying() || (typeof gpsMode !== 'undefined' && gpsMode); } catch (e) { _swallow(e); }
+  let fly = false; try { fly = flyLive() || (typeof gpsMode !== 'undefined' && gpsMode); } catch (e) { _swallow(e); }
   if (fly && Number.isFinite(S.lat) && Number.isFinite(S.lon)) return [S.lat, S.lon];
   try { const c = leafMap.getCenter(); return [c.lat, c.lng]; } catch (e) { return null; }
 }
@@ -366,7 +366,7 @@ let vfrGuideOn = appStore.flag('vfrGuideOn', true);
 function vfrGuideTick() {
   // 관제권 · P73 둘 다면 먼저 닿는 쪽(같으면 P73 — 금지구역)
   let a = null, c = null;
-  if (vfrGuideOn && _opFlying()) { const gs = _flGsKt(); a = vfrGuideCalc(S.lat, S.lon, S.hdg, gs); c = vfrCorGuideCalc(S.lat, S.lon, S.hdg, gs); }
+  if (vfrGuideOn && flyLive()) { const gs = _flGsKt(); a = vfrGuideCalc(S.lat, S.lon, S.hdg, gs); c = vfrCorGuideCalc(S.lat, S.lon, S.hdg, gs); }
   vfrGuide = a && c ? (c.inMin <= a.inMin ? c : a) : (a || c);
   if (!vfrGuide) { _vfrSaid = ''; return; }
   const key = vfrGuide.icao || vfrGuide.ctr;
@@ -384,7 +384,7 @@ function vfrGuideToggle() { vfrGuideOn = !vfrGuideOn; appStore.setFlag('vfrGuide
 appOn('status:chips', () => vfrGuide && vfrGuide.point
   ? _stChip('warn', `🧭 ${vfrGuide.point.approx ? '≈' : ''}${escHtml(vfrGuide.point.ident)} ${_fl3(toMag(vfrGuide.point.brg))}° ${uDist(vfrGuide.point.dist)}${vfrGuide.freq ? ` · ${vfrGuide.freq}` : ''}`,
       vfrGuide.kind === 'cor' ? 'P73 금지구역 앞 — VFR 회랑 진입점 · 누르면 주파수 메모에' : `${escHtml(vfrGuide.ctr)} 관제권 진입 전 — 누르면 주파수 메모에`, 'vfrGuideTap') : '');
-appEvery('vfrGuide', 3000, vfrGuideTick, { flying: true });
+appEvery('vfrGuide', 3000, vfrGuideTick, { flying: true, pos: true });
 
 try { _vfrDraw(); } catch (e) { _swallow(e); }
 // ──────────────────────────────────────────────────────────────────

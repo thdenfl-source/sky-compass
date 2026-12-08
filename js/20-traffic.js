@@ -8,7 +8,6 @@
 //    운동장, OSM). 받아 둔 칸만 쓰므로 출발 전에 '후보 받기'를 한 번 해 둔다.
 
 const _trOn = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
-const _trFlying = () => { try { return (typeof gpsMode !== 'undefined' && gpsMode) || S.running; } catch (e) { return false; } };
 
 // ══════════════════════════════════════════════════════════════════
 //  8. 주변 항공기(ADS-B)
@@ -221,7 +220,7 @@ function _adsbTag() {
 }
 // 가까운 항공기 TRAFFIC 경고(한 대에 1분에 한 번) — 인터넷 자료(10초) · 수신기(1초) 둘 다 여기로
 function trafficAlertsCheck() {
-  if (!_trFlying()) return;
+  if (!flyLive()) return;
   const now = Date.now();
   adsbList().forEach(a => {
     const rel = trafficRel(a, S.lat, S.lon, S.alt);
@@ -241,7 +240,7 @@ function trafficTick(force) {
   const since = Date.now() - Math.max(_adsb.t || 0, _adsb.tryT || 0);
   if (force !== true) {
     if (typeof batSaverOn === 'function' && batSaverOn() && since < 19000) return;   // 절전 — 20초마다
-    if (!_trFlying() && since < ADSB_IDLE_MS - 1000) return;                           // 지상에서 둘러볼 때 — 30초마다
+    if (!flyLive() && since < ADSB_IDLE_MS - 1000) return;                           // 지상에서 둘러볼 때 — 30초마다
   }
   adsbFetch().then(trafficAlertsCheck).catch(_swallow);
 }
@@ -297,7 +296,7 @@ function uaRouteHits() {
   return A.filter(a => pts.some(p => _uaDist(a, p.lat, p.lon) <= 0.3));
 }
 function droneTick() {
-  if (!droneOn || !_trFlying()) return;
+  if (!droneOn || !flyLive()) return;
   const now = Date.now();
   uaAreas().forEach(a => {
     const d = _uaDist(a, S.lat, S.lon);
@@ -307,7 +306,7 @@ function droneTick() {
     try { voiceSay('초경량 비행구역, 주의.', 'uaarea', 300000); } catch (e) { _swallow(e); }
   });
 }
-appEvery('droneUa', 3000, droneTick, { flying: true });
+appEvery('droneUa', 3000, droneTick, { flying: true, pos: true });
 
 // ══════════════════════════════════════════════════════════════════
 //  10. 경로 따라 비상 착륙 후보

@@ -151,7 +151,7 @@ appOn('plan:list', () => { if (S.wps.length && navigator.onLine !== false) fpWxR
 // ──────────────────────────────────────────────────────────────────
 let _fuelWarned = '';
 function fuelWarnTick() {
-  const flying = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
+  const flying = flyLive();
   if (!flying || !S.wps.length) return;
   const LT = fpLegTimes();
   if (!LT.fuel || !LT.fuelLow) { _fuelWarned = ''; return; }

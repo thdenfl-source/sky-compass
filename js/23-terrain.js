@@ -73,7 +73,7 @@ let tawsRefFt = 1500;
 try { const v = +localStorage.getItem('tawsRefFt'); if (v >= 0 && v <= 20000) tawsRefFt = v; } catch (e) { _swallow(e); }
 let _tawsLayer = null, _tawsBand = null;
 function tawsAltFt() {
-  const live = typeof gpsMode !== 'undefined' && gpsMode && typeof lastGpsMs !== 'undefined' && Date.now() - lastGpsMs < 15000;
+  const live = gpsFresh(GPS_LIVE_MS);
   return live ? Math.round(S.alt || 0) : tawsRefFt;
 }
 // 한 픽셀의 색 — [r, g, b, a] (a=0 이면 칠하지 않는다)

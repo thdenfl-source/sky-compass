@@ -692,7 +692,7 @@ function vnavAlertCheck() {
   if (!el) return;
   const vn = (vnavActive ? vnavCalc() : null);
   // 강하(각도<0)이고 비행 중일 때만
-  if (!vn || vn.err || vnavAngle >= 0 || !(gpsMode || S.running)) {
+  if (!vn || vn.err || vnavAngle >= 0 || !flyLive()) {
     if (_vnavAlertState) { _vnavAlertState = ''; el.className = ''; el.textContent = ''; }
     return;
   }

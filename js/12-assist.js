@@ -284,10 +284,6 @@ function voiceBearing(deg) {
   const d = String(Math.round(((deg % 360) + 360) % 360) || 360).padStart(3, '0');
   return d.split('').join(' ');
 }
-// 날고 있는가(지상에서 앱만 켜 둔 때는 말하지 않는다)
-function _voiceFlying() {
-  try { return (typeof gpsMode !== 'undefined' && gpsMode) || (S && S.running); } catch (e) { return false; }
-}
 
 // 경보 쪽에서 부르는 자리 — 각 경보가 상태가 바뀌는 순간 한 번 부른다
 function voiceAlert(kind, info) {
@@ -307,7 +303,7 @@ function voiceAlert(kind, info) {
 // 활성 웨이포인트에 1NM 안쪽으로 들어서는 순간 — 1초마다 본다
 let _voiceWpNear = { key: '', inside: false };
 function _voiceWpTick() {
-  if (!_voiceOn || !_voiceFlying()) return;
+  if (!_voiceOn || !flyLive()) return;
   if (!S || S.awp < 0 || S.awp >= S.wps.length) { _voiceWpNear = { key: '', inside: false }; return; }
   const w = S.wps[S.awp];
   const key = `${S.awp}:${w.ident}:${w.lat.toFixed(4)},${w.lon.toFixed(4)}`;
@@ -325,7 +321,7 @@ appEvery('voiceWp', 1000, _voiceWpTick, { flying: true });
 
 // 다음 웨이포인트로 넘어가는 순간(자동 시퀀싱·SUSP 해제) — selectWP 가 알린다
 appOn('wp:select', (i, before) => {
-  if (_voiceOn && _voiceFlying() && before >= 0 && i === before + 1 && S.wps[i]) {
+  if (_voiceOn && flyLive() && before >= 0 && i === before + 1 && S.wps[i]) {
     const w = S.wps[i];
     let brg = bearing(S.lat, S.lon, w.lat, w.lon);
     try { brg = toMag(brg); } catch (e) { /* 자편차 없으면 진방위 */ }

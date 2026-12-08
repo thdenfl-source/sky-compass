@@ -24,8 +24,7 @@
 // ── GPS 상태 하나 — 상태 칩 · DR 경보 · 숫자 흐림(17-ux) · PFD 맨 윗줄이 함께 쓴다 ──
 // gpsFixState: 수신기만 본 상태(off · search · stale · ok) — 상태 칩
 // gpsState:    DR 을 얹은 상태(lost · dr 가 먼저) — 경보 · 흐림
-const GPS_FRESH_MS = 8000;
-function gpsFixState() {
+function gpsFixState() {   // GPS_FRESH_MS — 01-events
   try {
     if (typeof gpsMode === 'undefined' || !gpsMode) return 'off';
     if (!lastGpsMs) return 'search';

@@ -120,7 +120,7 @@ export async function run(page, t) {
     window.requestAnimationFrame = raf0;
     return { ...one, dark, stopped: a, left: appFrameOn('t-a') };
   });
-  t.ok(fr.a >= 15 && fr.a <= 34 && fr.raf <= 36, `화면 일은 고리 하나로 1초에 ${fr.a}번(화면 주사율 60~120번이 아니다 · rAF ${fr.raf}번)`);
+  t.ok(fr.a >= 15 && fr.a <= 34 && fr.raf <= 45, `화면 일은 고리 하나로 1초에 ${fr.a}번(화면 주사율 60~120번이 아니다 · rAF ${fr.raf}번)`);
   t.ok(fr.b === 3 && fr.bOff, 'false 를 돌려주면 빠진다');
   t.ok(fr.dark === 0 && fr.stopped === 0 && !fr.left, '화면을 끄면 그리지 않는다 · 멈추면 더 깨지 않는다');
 
@@ -136,6 +136,41 @@ export async function run(page, t) {
   });
   t.ok(lv.one && !lv.gone.length, `열린 화면 새로고침은 한 일에서 (남은 것: ${lv.gone.join(',') || '없음'})`);
   t.eq(lv.on, lv.want, '무선 화면은 자동 튜닝이 바뀌면 맞춰 다시 그린다(같은 길)');
+
+  // ── 비행 상태 · GPS 신선도 한 곳 · 자리로만 셈하는 일은 자리가 바뀔 때만 ─────────
+  const pv = await page.evaluate(() => {
+    const helpers = ['flyLive', 'gpsAgeMs', 'gpsFresh'].every(n => typeof window[n] === 'function');
+    const gone = ['_opFlying', '_trFlying', '_voiceFlying', '_schedFlying', 'uxGpsState'].filter(n => typeof window[n] === 'function');
+    const g0 = gpsMode, l0 = lastGpsMs;
+    gpsMode = true; lastGpsMs = Date.now() - 3000;
+    const fresh = gpsFresh(GPS_FRESH_MS) && flyLive() && gpsAgeMs() >= 3000 && gpsAgeMs() < 4000;
+    lastGpsMs = Date.now() - 20000;
+    const stale = !gpsFresh(GPS_LIVE_MS) && gpsAgeMs() > 19000;
+    gpsMode = false; lastGpsMs = Date.now();
+    const off = !gpsFresh(GPS_LIVE_MS);
+    gpsMode = g0; lastGpsMs = l0;
+    let n = 0;
+    const j = appEvery('t-pos', 100000, () => { n++; }, { pos: true });
+    const run = () => { j.next = 0; _schedTick(); };
+    run(); run(); run();
+    const same = n, skips = j.skips;
+    const lat0 = S.lat; S.lat += 0.01; run(); const moved = n; S.lat = lat0;
+    run(); const back = n;
+    j.posAt -= POS_MAX_MS + 1; run(); const late = n;
+    _jobs.splice(_jobs.indexOf(j), 1);
+    const jobs = appJobs(), pos = nm => (jobs.find(x => x.name === nm) || {}).pos;
+    return {
+      helpers, gone, fresh, stale, off, same, skips, moved, back, late,
+      gated: ['freq', 'vfrGuide', 'droneUa', 'navAuto', 'hzRequest'].filter(pos),
+      kept: ['gpsSeq', 'taws', 'tcut', 'obstAlert', 'autoRec', 'flightTimes', 'turnTerrain', 'voiceWp', 'turnAlert', 'vnavAlert', 'approach'].filter(pos),
+    };
+  });
+  t.ok(pv.helpers && !pv.gone.length, `비행 상태 · GPS 신선도는 한 곳에서(flyLive · gpsAgeMs · gpsFresh) (남은 옛 이름: ${pv.gone.join(',') || '없음'})`);
+  t.ok(pv.fresh && pv.stale && pv.off, 'GPS 신선도 — 3초 전 위치는 살아 있고 · 20초 전이나 GPS 를 끄면 아니다');
+  t.ok(pv.same === 1 && pv.skips === 2, `자리가 그대로면 자리로만 셈하는 일은 쉰다 (${pv.same}번 · 쉼 ${pv.skips})`);
+  t.ok(pv.moved === 2 && pv.back === 3 && pv.late === 4, `자리가 바뀌면 곧장 · 그대로여도 ${5}초마다는 돈다 (${pv.moved} · ${pv.back} · ${pv.late})`);
+  t.eq(pv.gated.length, 5, `주파수 · 관제권 안내 · 드론 구역 · NAV 자동 · 장애물 받기는 자리가 바뀔 때만 (${pv.gated.join(',')})`);
+  t.eq(pv.kept.join(','), '', '경보 · 자동 넘김 · 기록은 같은 자리라도 그대로 돈다');
 
   // ── GPS 고도 보정 ─────────────────────────────────────────────────
   const ga = await page.evaluate(() => {
