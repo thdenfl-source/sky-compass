@@ -533,13 +533,7 @@ function _wxGet(url, sig, opt = {}) {
       .finally(() => _wxInflight.delete(url));
     _wxInflight.set(url, p);
   }
-  if (!sig) return p;
-  if (sig.aborted) return Promise.reject(new Error('aborted'));
-  return new Promise((res, rej) => {
-    const stop = () => rej(new Error('aborted'));
-    sig.addEventListener('abort', stop, { once: true });
-    p.then(res, rej).finally(() => sig.removeEventListener('abort', stop));
-  });
+  return sigWrap(p, sig);
 }
 
 async function _corsFetch(url, opt) {
@@ -628,33 +622,32 @@ function metarAgeTxt(obsMs, now) {
   if (h >= 48) return `${Math.floor(h / 24)}일 전 관측`;
   return `${h}시간${min % 60 && h < 6 ? ' ' + (min % 60) + '분' : ''} 전 관측`;
 }
-// metar.json → { ICAO: { raw, obs(ms) } } — 몇 분 동안 같은 것을 쓰고, 못 받으면 1분은 다시 두드리지 않는다
-function metarRelayLoad() {
-  const now = Date.now(), R = _metarRelay;
-  if (R.map && now - R.at < METAR_RELAY_TTL_MS) return Promise.resolve(R.map);
+// wx-data 의 목록 파일(metar.json · taf.json) → { ICAO: … } — ttl 동안 같은 것을 쓰고, 못 받으면 1분은 다시
+// 두드리지 않는다(그동안 앞 자료를 그대로 낸다). R 은 _metarRelay · _tafRelay(gen 은 수집 상태 화면이 읽는다).
+function _wxListLoad(R, file, ttl, name, item) {
+  const now = Date.now();
+  if (R.map && now - R.at < ttl) return Promise.resolve(R.map);
   if (R.failAt && now - R.failAt < 60e3) return Promise.resolve(R.map);
   if (R.p) return R.p;
-  R.p = (async () => {
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
-    try {
-      const r = await relayFetch('wx-data', 'metar.json', { signal: ctl.signal, cache: 'no-cache' });
-      const j = await r.json();
-      if (!j || !Array.isArray(j.list)) throw new Error('형식');
-      const map = {};
-      j.list.forEach(o => {
-        if (!o || !o.icao || !o.raw) return;
-        const obs = typeof o.obs === 'number' ? (o.obs < 1e12 ? o.obs * 1000 : o.obs) : Date.parse(o.obs || '') || metarObsMs(o.raw);
-        map[String(o.icao).toUpperCase()] = { raw: String(o.raw).replace(/^(METAR|SPECI)\s+/, ''), obs: obs || null };
-      });
-      Object.assign(R, { at: Date.now(), failAt: 0, gen: Date.parse(j.generated || '') || 0, map });
-      return map;
-    } catch (e) {
-      appErr('METAR 중계', e);
-      R.failAt = Date.now();
-      return R.map;
-    } finally { clearTimeout(tm); R.p = null; }
-  })();
+  R.p = relayJson('wx-data', file).then(({ j }) => {
+    if (!j || !Array.isArray(j.list)) throw new Error('형식');
+    const map = {};
+    j.list.forEach(o => { if (o && o.icao && o.raw) map[String(o.icao).toUpperCase()] = item(o, j); });
+    Object.assign(R, { at: Date.now(), failAt: 0, gen: Date.parse(j.generated || '') || 0, map });
+    return map;
+  }).catch(e => {
+    appErr(name, e);
+    R.failAt = Date.now();
+    return R.map;
+  }).finally(() => { R.p = null; });
   return R.p;
+}
+// metar.json → { ICAO: { raw, obs(ms) } }
+function metarRelayLoad() {
+  return _wxListLoad(_metarRelay, 'metar.json', METAR_RELAY_TTL_MS, 'METAR 중계', o => {
+    const obs = typeof o.obs === 'number' ? (o.obs < 1e12 ? o.obs * 1000 : o.obs) : Date.parse(o.obs || '') || metarObsMs(o.raw);
+    return { raw: String(o.raw).replace(/^(METAR|SPECI)\s+/, ''), obs: obs || null };
+  });
 }
 // 한 공항의 METAR — { raw, obsMs, stale, src, official }. 공식 → IVAO → VATSIM (→ metar-taf.com) 차례로,
 // 관측이 새것이면 곧장 그것을 쓴다. 모두 오래됐으면 그중 가장 새 관측을 stale 로 돌려준다. 아무것도 없으면 던진다.
@@ -786,32 +779,9 @@ function tafActive(tf, ms) {
 }
 // taf.json → { ICAO: { raw, issued, from, to } }
 function tafRelayLoad() {
-  const now = Date.now(), R = _tafRelay;
-  if (R.map && now - R.at < TAF_RELAY_TTL_MS) return Promise.resolve(R.map);
-  if (R.failAt && now - R.failAt < 60e3) return Promise.resolve(R.map);
-  if (R.p) return R.p;
-  R.p = (async () => {
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
-    try {
-      const r = await relayFetch('wx-data', 'taf.json', { signal: ctl.signal, cache: 'no-cache' });
-      const j = await r.json();
-      if (!j || !Array.isArray(j.list)) throw new Error('형식');
-      const map = {};
-      const ms = v => (typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : Date.parse(v || '') || null);
-      j.list.forEach(o => {
-        if (!o || !o.icao || !o.raw) return;
-        const raw = String(o.raw).replace(/\s+/g, ' ').trim();
-        map[String(o.icao).toUpperCase()] = { raw, issued: ms(o.issued), from: ms(o.from), to: ms(o.to), src: j.src || METAR_SRC_OFFICIAL };
-      });
-      Object.assign(R, { at: Date.now(), failAt: 0, gen: Date.parse(j.generated || '') || 0, map });
-      return map;
-    } catch (e) {
-      appErr('TAF 중계', e);
-      R.failAt = Date.now();
-      return R.map;
-    } finally { clearTimeout(tm); R.p = null; }
-  })();
-  return R.p;
+  const ms = v => (typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : Date.parse(v || '') || null);
+  return _wxListLoad(_tafRelay, 'taf.json', TAF_RELAY_TTL_MS, 'TAF 중계', (o, j) =>
+    ({ raw: String(o.raw).replace(/\s+/g, ' ').trim(), issued: ms(o.issued), from: ms(o.from), to: ms(o.to), src: j.src || METAR_SRC_OFFICIAL }));
 }
 // 한 공항의 TAF — { raw, issued, from, to, src, tf(풀이) } · 없으면 null
 async function tafGet(icao) {
@@ -1018,8 +988,9 @@ function _parseAtisGuru(body, icao) {
 }
 
 // ① GitHub Actions 가 모아 둔 국내 공항 ATIS (scripts/atis_scrape.py → atis-data 가지).
-// 한 장에 모든 공항이 들어 있으므로 한 번 받아 여러 공항에 쓴다(2분 캐시 —
-// 수집이 10분 간격이라 그보다 자주 받을 까닭이 없다).
+// 한 장에 모든 공항이 들어 있으므로 한 번 받아 여러 공항에 쓴다(ATIS_RELAY_TTL_MS 캐시 —
+// 수집이 10분 간격이라 그보다 자주 받을 까닭이 없다. METAR 중계와 같은 5분).
+const ATIS_RELAY_TTL_MS = 5 * 60e3;
 // 'atis-data' 가지의 atis.json — 주소는 relayFetch(00-app.js)가 고른다(이 저장소 → 개발판 Map)
 let _atisRelayCache = null;   // { ts, data }
 // 수집 상태(13-ops) — METAR · TAF 는 3시간, ATIS 는 1시간마다 모은다
@@ -1029,16 +1000,10 @@ appOn('data:collect', () => [
   { name: 'ATIS 중계', gen: _atisRelayCache && _atisRelayCache.data ? Date.parse(_atisRelayCache.data.generated || '') : null, maxH: 6 },
 ]);
 async function _atisRelay(icao, sig) {
-  let data = _atisRelayCache && Date.now() - _atisRelayCache.ts < 2 * 60 * 1000 ? _atisRelayCache.data : null;
+  let data = _atisRelayCache && Date.now() - _atisRelayCache.ts < ATIS_RELAY_TTL_MS ? _atisRelayCache.data : null;
   if (!data) {
-    const ctl = new AbortController();
-    const stop = () => ctl.abort();
-    if (sig) sig.addEventListener('abort', stop, { once: true });
-    const to = setTimeout(stop, 5000);
-    try {
-      const r = await relayFetch('atis-data', 'atis.json', { signal: ctl.signal, cache: 'no-cache' });
-      try { data = JSON.parse(await r.text()); } catch (e) { appErr('ATIS 중계', e); throw e; }
-    } finally { clearTimeout(to); if (sig) sig.removeEventListener('abort', stop); }
+    try { data = (await relayJson('atis-data', 'atis.json', { ms: 5000, sig })).j; }
+    catch (e) { if (e instanceof SyntaxError) appErr('ATIS 중계', e); throw e; }
     _atisRelayCache = { ts: Date.now(), data };
   }
   const up = String(icao).toUpperCase();

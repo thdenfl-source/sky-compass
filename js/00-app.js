@@ -90,6 +90,35 @@ async function relayFetch(branch, file, init, query, pin) {
   throw err;
 }
 
+// 부른 쪽의 중단 신호(sig)로 그 쪽만 그만둔다 — 함께 기다리는 다른 쪽과 받기 자체는 그대로 둔다
+function sigWrap(p, sig) {
+  if (!sig) return p;
+  if (sig.aborted) return Promise.reject(new DOMException('aborted', 'AbortError'));
+  return new Promise((res, rej) => {
+    const stop = () => rej(new DOMException('aborted', 'AbortError'));
+    sig.addEventListener('abort', stop, { once: true });
+    p.then(res, rej).finally(() => sig.removeEventListener('abort', stop));
+  });
+}
+
+// ── 중계 JSON 받기(METAR · TAF · ATIS · NOTAM · 기상 층 · 해상 · eAIP) ─────────────
+// 한도 시간 · 부른 쪽 중단 · 같은 파일을 동시에 부르면 한 번만 받기를 여기서 한다. 다시 받는 간격은 부르는 쪽이
+// 정한다(수집 주기와 화면마다 다르다). 돌려주는 값 { j, text, repo } — 못 받으면 던진다(형식이 틀리면 SyntaxError,
+// 한도를 넘기면 AbortError). opt.ms — 한도(기본 6초) · opt.sig — 부른 쪽 중단 신호.
+const _relayInflight = new Map();
+function relayJson(branch, file, opt = {}) {
+  const k = branch + '/' + file;
+  let p = _relayInflight.get(k);
+  if (!p) {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), opt.ms || 6000);
+    p = relayFetch(branch, file, { signal: ctl.signal, cache: 'no-cache' })
+      .then(async r => { const text = await r.text(); return { j: JSON.parse(text), text, repo: r.relayRepo }; })
+      .finally(() => { clearTimeout(tm); _relayInflight.delete(k); });
+    _relayInflight.set(k, p);
+  }
+  return sigWrap(p, opt.sig);
+}
+
 // ── Open-Meteo 받기(바람 층 · 공항 바람 · 경로 예보 · 표류 · 바깥 기온) ───────────────
 // 여러 지점은 latitude=a,b&longitude=x,y 로 묶어 한 번에 부른다(지점 차례대로 배열이 온다 — omLatLon).
 // 같은 주소는 opt.ttl(기본 OM_TTL_MS) 동안 다시 받지 않고, 동시에 부르면 한 번만 받는다. 실패는 기억하지 않는다.

@@ -107,19 +107,15 @@ function _notamCachePut(text) {
 }
 
 async function _notamFetch() {
-  const ctl = new AbortController();
-  const to = setTimeout(() => ctl.abort(), NOTAM_FETCH_MS);
   try {
-    const r = await relayFetch('notam-data', 'notam.json', { signal: ctl.signal, cache: 'no-cache' });
-    const text = await r.text();
-    const d = JSON.parse(text);
+    const { j: d, text } = await relayJson('notam-data', 'notam.json', { ms: NOTAM_FETCH_MS });
     if (!d || !Array.isArray(d.notams)) throw new Error('자료 형식이 다릅니다');
     return { d, text };
   } catch (e) {
     if (e && e.name === 'AbortError') throw new Error('응답이 없습니다(시간 초과)');
     appErr('NOTAM 중계', e);
     throw e;
-  } finally { clearTimeout(to); }
+  }
 }
 
 // 받아서 그린다. 못 받으면 기기에 남은 마지막 자료로, 그것도 없으면 알린다.

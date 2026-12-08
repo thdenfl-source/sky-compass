@@ -15,13 +15,13 @@ const _wxOn = (k, d) => { try { const v = localStorage.getItem(k); return v === 
 const _wxHm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 // 'https://…' 이면 그 주소를, 아니면 중계 가지(wx-data)의 파일 이름으로 받는다
 async function _wxJson(src, ms) {
+  const bad = e => { if (e instanceof SyntaxError) appErr(`기상 중계 ${String(src).split('/').pop()}`, e); throw e; };
+  if (!/^https?:\/\//.test(src)) return relayJson(WXD_BRANCH, src, { ms: ms || 8000 }).then(x => x.j, bad);
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 8000);
   try {
-    const init = { signal: ctl.signal, cache: 'no-cache' };
-    let r;
-    if (/^https?:\/\//.test(src)) { r = await fetch(src, init); if (!r.ok) throw new Error('HTTP ' + r.status); }
-    else r = await relayFetch(WXD_BRANCH, src, init);
-    try { return await r.json(); } catch (e) { appErr(`기상 중계 ${String(src).split('/').pop()}`, e); throw e; }
+    const r = await fetch(src, { signal: ctl.signal, cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json().catch(bad);
   } finally { clearTimeout(tm); }
 }
 // 지도 위 기상 층 — 경로·기호 아래, 바탕 지도 위
