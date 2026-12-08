@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4355,"js/00-splash.js"],[4421,"js/00-storage.js"],[4553,"js/00-ui.js"],[4834,"js/00-consent.js"],[4944,"js/00-icons.js"],[5174,"js/01-state.js"],[5860,"js/01-events.js"],[5932,"js/02-math.js"],[6472,"js/03-pfd.js"],[7395,"js/04-map.js"],[7859,"js/05-gps.js"],[8627,"js/05-gps-map.js"],[9474,"js/06-nav.js"],[10285,"js/06-nav-wpt.js"],[11117,"js/07-sim.js"],[11614,"js/08-ifrdb.js"],[12251,"js/09-session.js"],[13471,"js/09-cdu.js"],[14713,"js/10-tools.js"],[15294,"js/10-mapinfo.js"],[15939,"js/10-notam.js"],[16685,"js/10-geo.js"],[17087,"js/10-mappanel.js"],[17266,"js/11-charts.js"],[17918,"js/11-chartcal.js"],[18807,"js/11-chartgeo.js"],[19236,"js/11-chartview.js"],[20023,"js/11c-charts-relay.js"],[20449,"js/12-assist.js"],[20788,"js/12-layers.js"],[21008,"js/12-design.js"],[21305,"js/12-flight.js"],[21691,"js/13-logbook.js"],[22447,"js/13-trackpoint.js"],[23470,"js/13-route.js"],[23758,"js/13-data.js"],[24110,"js/13-turn.js"],[24422,"js/13-hazard.js"],[25141,"js/13-ops.js"],[25983,"js/13-vsd.js"],[26157,"js/13-wind.js"],[26246,"js/13-gpsalt.js"],[26351,"js/13-search.js"],[26423,"js/13-dataupd.js"],[26665,"js/13-vfr.js"],[27104,"js/13-tips.js"],[27173,"js/13-polish.js"],[27380,"js/14-navaid.js"],[27719,"js/15-mapui.js"],[28429,"js/16-iconui.js"],[28582,"js/16-navauto.js"],[28695,"js/16-radio.js"],[28826,"js/17-ux.js"],[29117,"js/18-design.js"],[29560,"js/19-ptsym.js"],[30014,"js/20-wx.js"],[30494,"js/20-traffic.js"],[31005,"js/20-ops2.js"],[31381,"js/20-offline.js"],[31749,"js/21-power.js"],[31836,"js/21-share.js"],[32233,"js/22-qr.js"],[32562,"js/23-terrain.js"],[32977,"js/23-logpdf.js"],[33202,"js/23-help.js"],[33411,"js/24-route.js"],[33823,"js/24-sync.js"],[34089,"js/25-polish.js"],[34102,"js/26-rx.js"],[34548,"js/26-dark.js"],[34668,"js/26-credit.js"],[34740,"js/27-tiles.js"],[34950,"js/28-check.js"],[35170,"js/29-fcst.js"],[35341,"js/29-team.js"],[36076,"js/29-team-ui.js"],[36967,"js/29-native.js"],[37081,"js/30-mapkind.js"],[37234,"js/31-view3d.js"],[37863,"js/32-mission.js"],[38192,"js/32-sea.js"],[38366,"js/32-maritime.js"],[38654,"js/32-drift.js"],[38938,"js/32-smooth.js"],[39040,"js/33-vflight.js"],[39247,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4355,"js/00-splash.js"],[4421,"js/00-storage.js"],[4553,"js/00-ui.js"],[4834,"js/00-consent.js"],[4944,"js/00-icons.js"],[5174,"js/01-state.js"],[5860,"js/01-events.js"],[5932,"js/02-math.js"],[6472,"js/03-pfd.js"],[7395,"js/04-map.js"],[7859,"js/05-gps.js"],[8627,"js/05-gps-map.js"],[9474,"js/06-nav.js"],[10285,"js/06-nav-wpt.js"],[11117,"js/07-sim.js"],[11614,"js/08-ifrdb.js"],[12253,"js/09-session.js"],[13482,"js/09-cdu.js"],[14724,"js/10-tools.js"],[15305,"js/10-mapinfo.js"],[15950,"js/10-notam.js"],[16696,"js/10-geo.js"],[17098,"js/10-mappanel.js"],[17277,"js/11-charts.js"],[17929,"js/11-chartcal.js"],[18818,"js/11-chartgeo.js"],[19247,"js/11-chartview.js"],[20034,"js/11c-charts-relay.js"],[20460,"js/12-assist.js"],[20799,"js/12-layers.js"],[21019,"js/12-design.js"],[21316,"js/12-flight.js"],[21702,"js/13-logbook.js"],[22458,"js/13-trackpoint.js"],[23481,"js/13-route.js"],[23769,"js/13-data.js"],[24121,"js/13-turn.js"],[24433,"js/13-hazard.js"],[25152,"js/13-ops.js"],[25994,"js/13-vsd.js"],[26168,"js/13-wind.js"],[26257,"js/13-gpsalt.js"],[26362,"js/13-search.js"],[26434,"js/13-dataupd.js"],[26676,"js/13-vfr.js"],[27115,"js/13-tips.js"],[27184,"js/13-polish.js"],[27391,"js/14-navaid.js"],[27730,"js/15-mapui.js"],[28440,"js/16-iconui.js"],[28593,"js/16-navauto.js"],[28706,"js/16-radio.js"],[28837,"js/17-ux.js"],[29128,"js/18-design.js"],[29571,"js/19-ptsym.js"],[30025,"js/20-wx.js"],[30505,"js/20-traffic.js"],[31016,"js/20-ops2.js"],[31392,"js/20-offline.js"],[31760,"js/21-power.js"],[31847,"js/21-share.js"],[32244,"js/22-qr.js"],[32573,"js/23-terrain.js"],[32988,"js/23-logpdf.js"],[33213,"js/23-help.js"],[33422,"js/24-route.js"],[33834,"js/24-sync.js"],[34100,"js/25-polish.js"],[34113,"js/26-rx.js"],[34559,"js/26-dark.js"],[34679,"js/26-credit.js"],[34751,"js/27-tiles.js"],[34961,"js/28-check.js"],[35181,"js/29-fcst.js"],[35352,"js/29-team.js"],[36087,"js/29-team-ui.js"],[36978,"js/29-native.js"],[37092,"js/30-mapkind.js"],[37245,"js/31-view3d.js"],[37874,"js/32-mission.js"],[38203,"js/32-sea.js"],[38377,"js/32-maritime.js"],[38665,"js/32-drift.js"],[38949,"js/32-smooth.js"],[39051,"js/33-vflight.js"],[39258,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -11820,8 +11820,10 @@ async function showAptAtis$$b(icao, name, latlng) {
 
 
 
+  const relay = _atisRelay(icao, sig);
+  const hasFresh = l => l.some(d => { const a = _atisAgeMin(d); return a !== null && a <= ATIS_FRESH_MIN; });
   const jobs = [/^[KP][A-Z0-9]{3}$/.test(icao) ? _faaDatis(icao, sig) : Promise.reject(new Error('not US')),
-                _atisRelay(icao, sig), _atisGuru(icao, sig)];
+                relay, relay.then(l => (hasFresh(l) ? [] : _atisGuru(icao, sig)), () => _atisGuru(icao, sig))];
   const tries = await Promise.allSettled(jobs);
   if (ctl.signal.aborted) return;
   const val = i => (tries[i].status === 'fulfilled' ? tries[i].value : []);
@@ -12247,7 +12249,7 @@ function closeHelp$$b() {
 }
 } catch (e) { __bundleErr(e); }
 // ── js/09-session.js
-try { __g({ saveSession: saveSession$$b, restoreSession: restoreSession$$b, applyNightMode: applyNightMode$$b, toggleNightMode: toggleNightMode$$b, _nearestAirport: _nearestAirport$$b, _autoMetarTick: _autoMetarTick$$b, _oatFetchOne: _oatFetchOne$$b, _oatTick: _oatTick$$b, oatInfo: oatInfo$$b, pwaInstall: pwaInstall$$b, _lonLatToTile: _lonLatToTile$$b, prefetchTiles: prefetchTiles$$b, hardReload: hardReload$$b, _exitArm: _exitArm$$b, _backStep: _backStep$$b, init: init$$b, togglePpMenu: togglePpMenu$$b, chAddWaypoint: chAddWaypoint$$b, ppAddWaypoint: ppAddWaypoint$$b, _wxGet: _wxGet$$b, _ivaoMetar: _ivaoMetar$$b, _vatsimMetar: _vatsimMetar$$b, _metarTafScrape: _metarTafScrape$$b, metarObsMs: metarObsMs$$b, metarStale: metarStale$$b, metarAgeTxt: metarAgeTxt$$b, metarRelayLoad: metarRelayLoad$$b, metarGet: metarGet$$b, metarSrcHtml: metarSrcHtml$$b, tafTimeMs: tafTimeMs$$b, tafParse: tafParse$$b, tafActive: tafActive$$b, tafRelayLoad: tafRelayLoad$$b, tafGet: tafGet$$b, tafAgeTxt: tafAgeTxt$$b, tafSummary: tafSummary$$b, tafBlockHtml: tafBlockHtml$$b, tafLineText: tafLineText$$b, _faaDatis: _faaDatis$$b, _looksAtis: _looksAtis$$b, _atisMeta: _atisMeta$$b, _stampMs: _stampMs$$b, _agoMs: _agoMs$$b, _parseAtisGuru: _parseAtisGuru$$b, _atisRelay: _atisRelay$$b, _atisWhyTxt: _atisWhyTxt$$b, _atisGuru: _atisGuru$$b, _atisAgeMin: _atisAgeMin$$b, atisFreqOf: atisFreqOf$$b, _parseMetar: _parseMetar$$b, renderWxMetar: renderWxMetar$$b });
+try { __g({ saveSession: saveSession$$b, restoreSession: restoreSession$$b, applyNightMode: applyNightMode$$b, toggleNightMode: toggleNightMode$$b, _nearestAirport: _nearestAirport$$b, _autoMetarTick: _autoMetarTick$$b, _oatFetchOne: _oatFetchOne$$b, _oatTick: _oatTick$$b, oatInfo: oatInfo$$b, pwaInstall: pwaInstall$$b, _lonLatToTile: _lonLatToTile$$b, prefetchTiles: prefetchTiles$$b, hardReload: hardReload$$b, _exitArm: _exitArm$$b, _backStep: _backStep$$b, init: init$$b, togglePpMenu: togglePpMenu$$b, chAddWaypoint: chAddWaypoint$$b, ppAddWaypoint: ppAddWaypoint$$b, _wxGet: _wxGet$$b, _corsFetch: _corsFetch$$b, _ivaoMetar: _ivaoMetar$$b, _vatsimMetar: _vatsimMetar$$b, _metarTafScrape: _metarTafScrape$$b, metarObsMs: metarObsMs$$b, metarStale: metarStale$$b, metarAgeTxt: metarAgeTxt$$b, metarRelayLoad: metarRelayLoad$$b, metarGet: metarGet$$b, metarSrcHtml: metarSrcHtml$$b, tafTimeMs: tafTimeMs$$b, tafParse: tafParse$$b, tafActive: tafActive$$b, tafRelayLoad: tafRelayLoad$$b, tafGet: tafGet$$b, tafAgeTxt: tafAgeTxt$$b, tafSummary: tafSummary$$b, tafBlockHtml: tafBlockHtml$$b, tafLineText: tafLineText$$b, _faaDatis: _faaDatis$$b, _looksAtis: _looksAtis$$b, _atisMeta: _atisMeta$$b, _stampMs: _stampMs$$b, _agoMs: _agoMs$$b, _parseAtisGuru: _parseAtisGuru$$b, _atisRelay: _atisRelay$$b, _atisWhyTxt: _atisWhyTxt$$b, _atisGuru: _atisGuru$$b, _atisAgeMin: _atisAgeMin$$b, atisFreqOf: atisFreqOf$$b, _parseMetar: _parseMetar$$b, renderWxMetar: renderWxMetar$$b });
 
 
 
@@ -12766,50 +12768,70 @@ function ppAddWaypoint$$b() {
 
 var _wxCache = new Map();
 var WX_CACHE_TTL = 10 * 60 * 1000;
-
-
-var raceValid = (promises, guard) => {
-  const race = new Promise((resolve, reject) => {
-    let pending = promises.length, lastErr = null;
-    if (!pending) return reject(new Error('no sources'));
-    promises.forEach(p => p
-      .then(v => { if (guard(v)) resolve(v); else if (--pending === 0) reject(lastErr || new Error('no valid data')); })
-      .catch(e => { lastErr = e; if (--pending === 0) reject(e); })
-    );
-  });
-  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000));
-  return Promise.race([race, timeout]);
-};
+var _wxInflight = new Map();
+var _corsRoute = new Map();
+var CORS_ROUTES = [
+  u => u,
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://corsproxy.io/?' + encodeURIComponent(u),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+];
 
 
 
-async function _wxGet$$b(url, sig, opt = {}) {
+
+
+function _wxGet$$b(url, sig, opt = {}) {
   const c = _wxCache.get(url);
-  if (c && Date.now() - c.ts < WX_CACHE_TTL) return c.data;
+  if (c && Date.now() - c.ts < WX_CACHE_TTL) return Promise.resolve(c.data);
+  let p = _wxInflight.get(url);
+  if (!p) {
+    p = _corsFetch(url, opt).then(body => { _wxCache.set(url, { data: body, ts: Date.now() }); return body; })
+      .finally(() => _wxInflight.delete(url));
+    _wxInflight.set(url, p);
+  }
+  if (!sig) return p;
+  if (sig.aborted) return Promise.reject(new Error('aborted'));
+  return new Promise((res, rej) => {
+    const stop = () => rej(new Error('aborted'));
+    sig.addEventListener('abort', stop, { once: true });
+    p.then(res, rej).finally(() => sig.removeEventListener('abort', stop));
+  });
+}
 
-  const proxies = [
-    url,
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-    'https://corsproxy.io/?' + encodeURIComponent(url),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
-  ];
-
-  const tryFetch = async (u) => {
-    const r = await fetch(u, { signal: sig });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const body = (await r.text()).trim();
-    if (!opt.html && body.startsWith('<')) throw new Error('html');
-    if (!body) throw new Error('empty');
-    return body;
+async function _corsFetch$$b(url, opt) {
+  let host = url;
+  try { host = new URL(url).host; } catch (e) { _swallow(e); }
+  const ms = opt.ms || 3000;
+  const all = new AbortController();
+  const stopAll = setTimeout(() => all.abort(), ms);
+  const tryRoute = (i, budget) => {
+    const c = new AbortController(), kill = () => c.abort();
+    all.signal.addEventListener('abort', kill, { once: true });
+    const t = budget ? setTimeout(kill, budget) : 0;
+    return fetch(CORS_ROUTES[i](url), { signal: c.signal }).then(async r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const body = (await r.text()).trim();
+      if (!body) throw new Error('empty');
+      if (!opt.html && body.startsWith('<')) throw new Error('html');
+      if (opt.check && !opt.check(body)) throw new Error('no match');
+      _corsRoute.set(host, i);
+      return body;
+    }).finally(() => { clearTimeout(t); all.signal.removeEventListener('abort', kill); });
   };
-
-  const body = await Promise.race([
-    Promise.any(proxies.map(u => tryFetch(u))),
-    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), opt.ms || 3000)),
-  ]);
-
-  if (body) _wxCache.set(url, { data: body, ts: Date.now() });
-  return body;
+  try {
+    const known = _corsRoute.get(host);
+    if (known != null) {
+      try { return await tryRoute(known, Math.round(ms * 0.6)); } catch (e) { if (all.signal.aborted) throw e; }
+      _corsRoute.delete(host);
+    }
+    return await Promise.any(CORS_ROUTES.map((_, i) => i).filter(i => i !== known).map(i => tryRoute(i)));
+  } catch (e) {
+    throw all.signal.aborted ? new Error('timeout') : e;
+  } finally {
+    clearTimeout(stopAll);
+    all.abort();
+  }
 }
 
 function _ivaoMetar$$b(icao, sig) {
@@ -12819,24 +12841,13 @@ function _vatsimMetar$$b(icao, sig) {
   return _wxGet(`https://metar.vatsim.net/metar.php?id=${icao}`, sig);
 }
 
+
 async function _metarTafScrape$$b(icao, sig) {
-  const target = `https://metar-taf.com/metar/${icao}`;
-  const proxies = [
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(target),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target),
-    'https://corsproxy.io/?' + encodeURIComponent(target),
-  ];
   const re = new RegExp(icao + '\\s+\\d{6}Z\\b[^<\\n]*', 'i');
-  return Promise.any(proxies.map(async px => {
-    const r = await fetch(px, { signal: sig });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const html = await r.text();
-    const m = html.match(re);
-    if (!m) throw new Error('no match');
-    const txt = m[0].replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
-    if (txt.length < 8) throw new Error('too short');
-    return txt;
-  }));
+  const html = await _wxGet(`https://metar-taf.com/metar/${icao}`, sig, { html: true, ms: 8000, check: b => re.test(b) });
+  const txt = html.match(re)[0].replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  if (txt.length < 8) throw new Error('too short');
+  return txt;
 }
 
 

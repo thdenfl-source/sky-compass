@@ -508,58 +508,78 @@ function ppAddWaypoint() {
 }
 
 
-// ── METAR/TAF fetcher ──
-// Strategy: fire all 6 transport options simultaneously and take the FIRST
-// valid response (Promise.any). Then cache by URL for 5 min.
-// aviationweather.gov blocks some proxies → wider net + JSON wrapper
-// (allorigins /get) lets us verify upstream HTTP status to filter HTML errors.
-
+// ── 남의 서버에서 글 받기(바로 · CORS 프록시) ──
+// 바로 받기가 막히는 곳(CORS)은 공짜 CORS 프록시를 거친다. 종전에는 넷(바로 + 프록시 셋)을 늘 함께 던져
+// 한 번에 네 번씩 요청했다. 이제는
+//   · 호스트마다 지난번에 된 길을 기억해 그 길로 하나만 먼저 묻고(한도의 60%), 안 되면 나머지를 함께 던진다
+//   · 하나가 되면 나머지 요청은 끊는다
+//   · 같은 주소를 동시에 부르면 한 번만 받고, 받은 글은 WX_CACHE_TTL 동안 다시 받지 않는다
 const _wxCache = new Map();
 const WX_CACHE_TTL = 10 * 60 * 1000;
+const _wxInflight = new Map();
+const _corsRoute = new Map();                  // 호스트 → 지난번에 된 길(CORS_ROUTES 번호)
+const CORS_ROUTES = [
+  u => u,                                      // 바로(모바일 등 CORS 를 허용하는 곳)
+  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+  u => 'https://corsproxy.io/?' + encodeURIComponent(u),
+  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u),
+];
 
-// 첫 번째 유효 결과 반환, 3초 초과 시 timeout으로 reject
-const raceValid = (promises, guard) => {
-  const race = new Promise((resolve, reject) => {
-    let pending = promises.length, lastErr = null;
-    if (!pending) return reject(new Error('no sources'));
-    promises.forEach(p => p
-      .then(v => { if (guard(v)) resolve(v); else if (--pending === 0) reject(lastErr || new Error('no valid data')); })
-      .catch(e => { lastErr = e; if (--pending === 0) reject(e); })
-    );
-  });
-  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000));
-  return Promise.race([race, timeout]);
-};
-
-// opt.html — HTML 페이지를 그대로 받는다(기본은 '<' 로 시작하면 오류 페이지로 본다)
-// opt.ms   — 기다리는 한도(기본 3초). 남의 웹 페이지는 프록시를 거치면 더 걸린다.
-async function _wxGet(url, sig, opt = {}) {
+// opt.html  — HTML 페이지를 그대로 받는다(기본은 '<' 로 시작하면 오류 페이지로 본다)
+// opt.ms    — 기다리는 한도(기본 3초). 남의 웹 페이지는 프록시를 거치면 더 걸린다.
+// opt.check — 받은 글이 쓸 만한지 본다(거짓이면 그 길은 안 된 것으로 치고 다른 길을 기다린다)
+// sig       — 부른 쪽이 그만두면 그쪽만 그만둔다(같이 기다리던 다른 쪽과 캐시는 그대로 받는다)
+function _wxGet(url, sig, opt = {}) {
   const c = _wxCache.get(url);
-  if (c && Date.now() - c.ts < WX_CACHE_TTL) return c.data;
+  if (c && Date.now() - c.ts < WX_CACHE_TTL) return Promise.resolve(c.data);
+  let p = _wxInflight.get(url);
+  if (!p) {
+    p = _corsFetch(url, opt).then(body => { _wxCache.set(url, { data: body, ts: Date.now() }); return body; })
+      .finally(() => _wxInflight.delete(url));
+    _wxInflight.set(url, p);
+  }
+  if (!sig) return p;
+  if (sig.aborted) return Promise.reject(new Error('aborted'));
+  return new Promise((res, rej) => {
+    const stop = () => rej(new Error('aborted'));
+    sig.addEventListener('abort', stop, { once: true });
+    p.then(res, rej).finally(() => sig.removeEventListener('abort', stop));
+  });
+}
 
-  const proxies = [
-    url, // 직접 시도 (모바일 등 CORS 허용 환경)
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
-    'https://corsproxy.io/?' + encodeURIComponent(url),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url),
-  ];
-
-  const tryFetch = async (u) => {
-    const r = await fetch(u, { signal: sig });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const body = (await r.text()).trim();
-    if (!opt.html && body.startsWith('<')) throw new Error('html');
-    if (!body) throw new Error('empty');
-    return body;
+async function _corsFetch(url, opt) {
+  let host = url;
+  try { host = new URL(url).host; } catch (e) { _swallow(e); }
+  const ms = opt.ms || 3000;
+  const all = new AbortController();
+  const stopAll = setTimeout(() => all.abort(), ms);
+  const tryRoute = (i, budget) => {
+    const c = new AbortController(), kill = () => c.abort();
+    all.signal.addEventListener('abort', kill, { once: true });
+    const t = budget ? setTimeout(kill, budget) : 0;
+    return fetch(CORS_ROUTES[i](url), { signal: c.signal }).then(async r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const body = (await r.text()).trim();
+      if (!body) throw new Error('empty');
+      if (!opt.html && body.startsWith('<')) throw new Error('html');
+      if (opt.check && !opt.check(body)) throw new Error('no match');
+      _corsRoute.set(host, i);
+      return body;
+    }).finally(() => { clearTimeout(t); all.signal.removeEventListener('abort', kill); });
   };
-
-  const body = await Promise.race([
-    Promise.any(proxies.map(u => tryFetch(u))),
-    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), opt.ms || 3000)),
-  ]);
-
-  if (body) _wxCache.set(url, { data: body, ts: Date.now() });
-  return body;
+  try {
+    const known = _corsRoute.get(host);
+    if (known != null) {
+      try { return await tryRoute(known, Math.round(ms * 0.6)); } catch (e) { if (all.signal.aborted) throw e; }
+      _corsRoute.delete(host);
+    }
+    return await Promise.any(CORS_ROUTES.map((_, i) => i).filter(i => i !== known).map(i => tryRoute(i)));
+  } catch (e) {
+    throw all.signal.aborted ? new Error('timeout') : e;
+  } finally {
+    clearTimeout(stopAll);
+    all.abort();                               // 하나가 되었으면 나머지 요청을 끊는다
+  }
 }
 
 function _ivaoMetar(icao, sig) {
@@ -569,24 +589,13 @@ function _vatsimMetar(icao, sig) {
   return _wxGet(`https://metar.vatsim.net/metar.php?id=${icao}`, sig);
 }
 
+// metar-taf.com 페이지에서 METAR 한 줄을 뽑는다(그 공항 관측이 든 페이지만 쓸 만한 것으로 친다)
 async function _metarTafScrape(icao, sig) {
-  const target = `https://metar-taf.com/metar/${icao}`;
-  const proxies = [
-    'https://api.allorigins.win/raw?url=' + encodeURIComponent(target),
-    'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(target),
-    'https://corsproxy.io/?' + encodeURIComponent(target),
-  ];
   const re = new RegExp(icao + '\\s+\\d{6}Z\\b[^<\\n]*', 'i');
-  return Promise.any(proxies.map(async px => {
-    const r = await fetch(px, { signal: sig });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const html = await r.text();
-    const m = html.match(re);
-    if (!m) throw new Error('no match');
-    const txt = m[0].replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
-    if (txt.length < 8) throw new Error('too short');
-    return txt;
-  }));
+  const html = await _wxGet(`https://metar-taf.com/metar/${icao}`, sig, { html: true, ms: 8000, check: b => re.test(b) });
+  const txt = html.match(re)[0].replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  if (txt.length < 8) throw new Error('too short');
+  return txt;
 }
 
 // ── METAR 한 곳에서 받기 — 공식(aviationweather.gov) 먼저, 비공식은 갈음으로 ─────────────

@@ -204,11 +204,13 @@ async function showAptAtis(icao, name, latlng) {
     popup.on('remove', () => document.body.classList.remove('map-read-open'));
   } catch (e) { _swallow(e); }
 
-  // FAA 는 미국 공항에만 있으므로 그때만 부른다. 셋을 함께 던져 오는 대로
-  // 쓰되 FAA(공식 원문) → 모아 둔 atis.guru(_atisRelay) → 프록시로 직접 받은
-  // atis.guru 순으로 앞세운다. 두 atis.guru 가 모두 있으면 더 새것을 쓴다.
+  // FAA 는 미국 공항에만 있으므로 그때만 부른다. FAA(공식 원문) → 모아 둔 atis.guru(_atisRelay) →
+  // 프록시로 직접 받은 atis.guru 순으로 앞세운다. 두 atis.guru 가 모두 있으면 더 새것을 쓴다.
+  // 프록시로 직접 받기는 모아 둔 것에 새 원문(ATIS_FRESH_MIN 안)이 없을 때만 한다 — 공짜 프록시를 덜 쓴다.
+  const relay = _atisRelay(icao, sig);
+  const hasFresh = l => l.some(d => { const a = _atisAgeMin(d); return a !== null && a <= ATIS_FRESH_MIN; });
   const jobs = [/^[KP][A-Z0-9]{3}$/.test(icao) ? _faaDatis(icao, sig) : Promise.reject(new Error('not US')),
-                _atisRelay(icao, sig), _atisGuru(icao, sig)];
+                relay, relay.then(l => (hasFresh(l) ? [] : _atisGuru(icao, sig)), () => _atisGuru(icao, sig))];
   const tries = await Promise.allSettled(jobs);
   if (ctl.signal.aborted) return;
   const val = i => (tries[i].status === 'fulfilled' ? tries[i].value : []);
