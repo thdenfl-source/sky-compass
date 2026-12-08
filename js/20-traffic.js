@@ -17,7 +17,10 @@ const ADSB_SRC = [
   (lat, lon, nm) => `https://api.adsb.lol/v2/point/${lat.toFixed(4)}/${lon.toFixed(4)}/${nm}`,
   (lat, lon, nm) => `https://api.airplanes.live/v2/point/${lat.toFixed(4)}/${lon.toFixed(4)}/${nm}`,
 ];
-const ADSB_NM = 25, ADSB_EVERY_MS = 10000, ADSB_STALE_S = 60;
+// ADSB_IDLE_MS — GPS 항법도 시뮬레이션도 하지 않을 때(지상에서 둘러볼 때)는 이만큼마다만 받는다.
+// 헬기는 제자리 비행(속도 0)도 하므로 속도로 지상을 가리지 않는다 — GPS 를 켜면 늘 10초마다.
+const ADSB_NM = 25, ADSB_EVERY_MS = 10000, ADSB_IDLE_MS = 30000, ADSB_STALE_S = 60;
+let _adsbGood = 0;                  // 지난번에 답한 수신망(ADSB_SRC 번호) — 그것부터 묻는다
 const TFC_WARN_NM = 2, TFC_WARN_FT = 1000, TFC_CAUTION_NM = 5;
 let adsbOn = _trOn('adsbOn', false), _adsb = { list: [], t: 0, err: '', src: '' }, _adsbLayer = null, _adsbBusy = false;
 const _tfcWarned = new Map();
@@ -116,13 +119,14 @@ async function adsbFetch() {
   if (_adsbBusy) return _adsb;
   _adsbBusy = true;
   try {
-    for (let i = 0; i < ADSB_SRC.length; i++) {
+    for (const i of [_adsbGood, ...ADSB_SRC.map((_, k) => k).filter(k => k !== _adsbGood)]) {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
       try {
         const r = await fetch(ADSB_SRC[i](S.lat, S.lon, ADSB_NM), { signal: ctl.signal, cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const ft = Date.now();
         _adsb = { list: adsbParse(await r.json(), ft), t: ft, err: '', src: i ? 'airplanes.live' : 'adsb.lol' };
+        _adsbGood = i;
         return _adsb;
       } catch (e) { _swallow(e); } finally { clearTimeout(tm); }
     }
@@ -228,20 +232,24 @@ function trafficAlertsCheck() {
     try { voiceSay(`트래픽, ${clock}시 방향.`, 'traffic', 20000); } catch (e) { _swallow(e); }
   });
 }
-function trafficTick() {
+function trafficTick(force) {
   if (!adsbOn || appHidden()) return;
   // 수신기가 살아 있으면 인터넷으로 받지 않는다(수신기가 1초마다 그리고 경고한다)
   if (typeof rxLive === 'function' && rxLive()) return;
   // 오프라인 — 받지는 못해도 묵은 항공기는 지우고 표에 알린다
   if (navigator.onLine === false) { _adsbDraw(); return; }
-  if (typeof batSaverOn === 'function' && batSaverOn() && Date.now() - _adsb.t < 19000) return;   // 절전 — 20초마다
+  const since = Date.now() - Math.max(_adsb.t || 0, _adsb.tryT || 0);
+  if (force !== true) {
+    if (typeof batSaverOn === 'function' && batSaverOn() && since < 19000) return;   // 절전 — 20초마다
+    if (!_trFlying() && since < ADSB_IDLE_MS - 1000) return;                           // 지상에서 둘러볼 때 — 30초마다
+  }
   adsbFetch().then(trafficAlertsCheck).catch(_swallow);
 }
 appEvery('adsb', ADSB_EVERY_MS, trafficTick);
 function adsbToggle(on) {
   adsbOn = typeof on === 'boolean' ? on : !adsbOn;
   appStore.setFlag('adsbOn', adsbOn);
-  if (adsbOn) { uiToast('주변 항공기 — 공개 ADS-B 자료(지연 · 누락 있음, 참고용)', '', 4000); trafficTick(); }
+  if (adsbOn) { uiToast('주변 항공기 — 공개 ADS-B 자료(지연 · 누락 있음, 참고용)', '', 4000); trafficTick(true); }
   _adsbDraw(); _lyPanelSync();
 }
 async function adsbOwnHexSet() {

@@ -1,6 +1,6 @@
 {
  "note": "두 저장소(sky-compass · Map)의 앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다. 두 저장소에서 같아야 한다.",
- "all": "5feb5f450b003b40",
+ "all": "df0598b7a4065ef2",
  "n": 260,
  "files": {
   "css/base.css": "565c585a0f2f1cfc",
@@ -69,7 +69,7 @@
   "js/19-ptsym.js": "580f21e54a404d5b",
   "js/20-offline.js": "0767f07936266e17",
   "js/20-ops2.js": "a20ce1606502e84d",
-  "js/20-traffic.js": "fe533dcea96a2db8",
+  "js/20-traffic.js": "4cdd47c03028e73f",
   "js/20-wx.js": "4f73e9ea604040d5",
   "js/21-power.js": "d96a8322bb0bbfcf",
   "js/21-share.js": "840b67a7c4b38d4a",
@@ -145,7 +145,7 @@
   "tests/cases/drift.mjs": "474a464d4773b14f",
   "tests/cases/escape.mjs": "4fa5357f335a194b",
   "tests/cases/exitguard.mjs": "ab3c4d2610de7b30",
-  "tests/cases/extra.mjs": "5e75710d99e1b4bf",
+  "tests/cases/extra.mjs": "0273519141c3a1e7",
   "tests/cases/feedback.mjs": "bf6876a31fe582f2",
   "tests/cases/fix2nav.mjs": "ccc663c7ce5f1058",
   "tests/cases/fix2sw.mjs": "706e58a661c54996",

@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4627,"js/00-ui.js"],[4908,"js/00-consent.js"],[5018,"js/00-icons.js"],[5248,"js/01-state.js"],[5934,"js/01-events.js"],[6006,"js/02-math.js"],[6551,"js/03-pfd.js"],[7474,"js/04-map.js"],[7925,"js/05-gps.js"],[8709,"js/05-gps-map.js"],[9556,"js/06-nav.js"],[10367,"js/06-nav-wpt.js"],[11199,"js/07-sim.js"],[11696,"js/08-ifrdb.js"],[12335,"js/09-session.js"],[13517,"js/09-cdu.js"],[14759,"js/10-tools.js"],[15340,"js/10-mapinfo.js"],[15954,"js/10-notam.js"],[16696,"js/10-geo.js"],[17098,"js/10-mappanel.js"],[17277,"js/11-charts.js"],[17929,"js/11-chartcal.js"],[18818,"js/11-chartgeo.js"],[19247,"js/11-chartview.js"],[20034,"js/11c-charts-relay.js"],[20461,"js/12-assist.js"],[20800,"js/12-layers.js"],[21020,"js/12-design.js"],[21317,"js/12-flight.js"],[21703,"js/13-logbook.js"],[22459,"js/13-trackpoint.js"],[23482,"js/13-route.js"],[23770,"js/13-data.js"],[24125,"js/13-turn.js"],[24437,"js/13-hazard.js"],[25164,"js/13-ops.js"],[26006,"js/13-vsd.js"],[26180,"js/13-wind.js"],[26269,"js/13-gpsalt.js"],[26374,"js/13-search.js"],[26446,"js/13-dataupd.js"],[26695,"js/13-vfr.js"],[27134,"js/13-tips.js"],[27203,"js/13-polish.js"],[27410,"js/14-navaid.js"],[27749,"js/15-mapui.js"],[28459,"js/16-iconui.js"],[28612,"js/16-navauto.js"],[28725,"js/16-radio.js"],[28856,"js/17-ux.js"],[29147,"js/18-design.js"],[29590,"js/19-ptsym.js"],[30044,"js/20-wx.js"],[30524,"js/20-traffic.js"],[31031,"js/20-ops2.js"],[31407,"js/20-offline.js"],[31777,"js/21-power.js"],[31864,"js/21-share.js"],[32261,"js/22-qr.js"],[32590,"js/23-terrain.js"],[32980,"js/23-logpdf.js"],[33205,"js/23-help.js"],[33414,"js/24-route.js"],[33819,"js/24-sync.js"],[34085,"js/25-polish.js"],[34098,"js/26-rx.js"],[34544,"js/26-dark.js"],[34664,"js/26-credit.js"],[34736,"js/27-tiles.js"],[34946,"js/28-check.js"],[35166,"js/29-fcst.js"],[35334,"js/29-team.js"],[36069,"js/29-team-ui.js"],[36960,"js/29-native.js"],[37074,"js/30-mapkind.js"],[37227,"js/31-view3d.js"],[37853,"js/32-mission.js"],[38182,"js/32-sea.js"],[38356,"js/32-maritime.js"],[38644,"js/32-drift.js"],[38922,"js/32-smooth.js"],[39024,"js/33-vflight.js"],[39231,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4627,"js/00-ui.js"],[4908,"js/00-consent.js"],[5018,"js/00-icons.js"],[5248,"js/01-state.js"],[5934,"js/01-events.js"],[6006,"js/02-math.js"],[6551,"js/03-pfd.js"],[7474,"js/04-map.js"],[7925,"js/05-gps.js"],[8709,"js/05-gps-map.js"],[9556,"js/06-nav.js"],[10367,"js/06-nav-wpt.js"],[11199,"js/07-sim.js"],[11696,"js/08-ifrdb.js"],[12335,"js/09-session.js"],[13517,"js/09-cdu.js"],[14759,"js/10-tools.js"],[15340,"js/10-mapinfo.js"],[15954,"js/10-notam.js"],[16696,"js/10-geo.js"],[17098,"js/10-mappanel.js"],[17277,"js/11-charts.js"],[17929,"js/11-chartcal.js"],[18818,"js/11-chartgeo.js"],[19247,"js/11-chartview.js"],[20034,"js/11c-charts-relay.js"],[20461,"js/12-assist.js"],[20800,"js/12-layers.js"],[21020,"js/12-design.js"],[21317,"js/12-flight.js"],[21703,"js/13-logbook.js"],[22459,"js/13-trackpoint.js"],[23482,"js/13-route.js"],[23770,"js/13-data.js"],[24125,"js/13-turn.js"],[24437,"js/13-hazard.js"],[25164,"js/13-ops.js"],[26006,"js/13-vsd.js"],[26180,"js/13-wind.js"],[26269,"js/13-gpsalt.js"],[26374,"js/13-search.js"],[26446,"js/13-dataupd.js"],[26695,"js/13-vfr.js"],[27134,"js/13-tips.js"],[27203,"js/13-polish.js"],[27410,"js/14-navaid.js"],[27749,"js/15-mapui.js"],[28459,"js/16-iconui.js"],[28612,"js/16-navauto.js"],[28725,"js/16-radio.js"],[28856,"js/17-ux.js"],[29147,"js/18-design.js"],[29590,"js/19-ptsym.js"],[30044,"js/20-wx.js"],[30524,"js/20-traffic.js"],[31039,"js/20-ops2.js"],[31415,"js/20-offline.js"],[31785,"js/21-power.js"],[31872,"js/21-share.js"],[32269,"js/22-qr.js"],[32598,"js/23-terrain.js"],[32988,"js/23-logpdf.js"],[33213,"js/23-help.js"],[33422,"js/24-route.js"],[33827,"js/24-sync.js"],[34093,"js/25-polish.js"],[34106,"js/26-rx.js"],[34552,"js/26-dark.js"],[34672,"js/26-credit.js"],[34744,"js/27-tiles.js"],[34954,"js/28-check.js"],[35174,"js/29-fcst.js"],[35342,"js/29-team.js"],[36077,"js/29-team-ui.js"],[36968,"js/29-native.js"],[37082,"js/30-mapkind.js"],[37235,"js/31-view3d.js"],[37861,"js/32-mission.js"],[38190,"js/32-sea.js"],[38364,"js/32-maritime.js"],[38652,"js/32-drift.js"],[38930,"js/32-smooth.js"],[39032,"js/33-vflight.js"],[39239,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -30540,7 +30540,10 @@ var ADSB_SRC = [
   (lat, lon, nm) => `https://api.adsb.lol/v2/point/${lat.toFixed(4)}/${lon.toFixed(4)}/${nm}`,
   (lat, lon, nm) => `https://api.airplanes.live/v2/point/${lat.toFixed(4)}/${lon.toFixed(4)}/${nm}`,
 ];
-var ADSB_NM = 25, ADSB_EVERY_MS = 10000, ADSB_STALE_S = 60;
+
+
+var ADSB_NM = 25, ADSB_EVERY_MS = 10000, ADSB_IDLE_MS = 30000, ADSB_STALE_S = 60;
+var _adsbGood = 0;
 var TFC_WARN_NM = 2, TFC_WARN_FT = 1000, TFC_CAUTION_NM = 5;
 var adsbOn = _trOn('adsbOn', false), _adsb = { list: [], t: 0, err: '', src: '' }, _adsbLayer = null, _adsbBusy = false;
 var _tfcWarned = new Map();
@@ -30639,13 +30642,14 @@ async function adsbFetch$$b() {
   if (_adsbBusy) return _adsb;
   _adsbBusy = true;
   try {
-    for (let i = 0; i < ADSB_SRC.length; i++) {
+    for (const i of [_adsbGood, ...ADSB_SRC.map((_, k) => k).filter(k => k !== _adsbGood)]) {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
       try {
         const r = await fetch(ADSB_SRC[i](S.lat, S.lon, ADSB_NM), { signal: ctl.signal, cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const ft = Date.now();
         _adsb = { list: adsbParse(await r.json(), ft), t: ft, err: '', src: i ? 'airplanes.live' : 'adsb.lol' };
+        _adsbGood = i;
         return _adsb;
       } catch (e) { _swallow(e); } finally { clearTimeout(tm); }
     }
@@ -30751,20 +30755,24 @@ function trafficAlertsCheck$$b() {
     try { voiceSay(`트래픽, ${clock}시 방향.`, 'traffic', 20000); } catch (e) { _swallow(e); }
   });
 }
-function trafficTick$$b() {
+function trafficTick$$b(force) {
   if (!adsbOn || appHidden()) return;
 
   if (typeof rxLive === 'function' && rxLive()) return;
 
   if (navigator.onLine === false) { _adsbDraw(); return; }
-  if (typeof batSaverOn === 'function' && batSaverOn() && Date.now() - _adsb.t < 19000) return;
+  const since = Date.now() - Math.max(_adsb.t || 0, _adsb.tryT || 0);
+  if (force !== true) {
+    if (typeof batSaverOn === 'function' && batSaverOn() && since < 19000) return;
+    if (!_trFlying() && since < ADSB_IDLE_MS - 1000) return;
+  }
   adsbFetch().then(trafficAlertsCheck).catch(_swallow);
 }
 appEvery('adsb', ADSB_EVERY_MS, trafficTick);
 function adsbToggle$$b(on) {
   adsbOn = typeof on === 'boolean' ? on : !adsbOn;
   appStore.setFlag('adsbOn', adsbOn);
-  if (adsbOn) { uiToast('주변 항공기 — 공개 ADS-B 자료(지연 · 누락 있음, 참고용)', '', 4000); trafficTick(); }
+  if (adsbOn) { uiToast('주변 항공기 — 공개 ADS-B 자료(지연 · 누락 있음, 참고용)', '', 4000); trafficTick(true); }
   _adsbDraw(); _lyPanelSync();
 }
 async function adsbOwnHexSet$$b() {

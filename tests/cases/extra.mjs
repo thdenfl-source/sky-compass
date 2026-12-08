@@ -122,6 +122,26 @@ export async function run(page, t) {
   t.ok(/TRAFFIC \d+시 방향/.test(ad.toast || ''), `날 때 가까운 항공기를 시계 방향으로 알린다 (${ad.toast})`);
   t.ok(ad.marks === 2 && /주변 2대/.test(ad.tag || '') && ad.warn === 'warn', '지도에 항공기 기호 · 주변 대수 표(경고 색)');
   t.ok(ad.off, 'ADS-B 를 끄면 기호와 표가 사라진다');
+  // 지난번에 답한 수신망부터 · GPS 항법을 쓰지 않을 때는 30초마다
+  const ad2 = await page.evaluate(async () => {
+    const keepF = window.fetch, keepOn = adsbOn, keepG = _adsbGood, hits = [];
+    window.fetch = async u => { u = String(u); hits.push(u); if (u.includes('adsb.lol')) throw new TypeError('busy'); return { ok: true, json: async () => ({ ac: [] }) }; };
+    try {
+      adsbOn = true; gpsMode = false; S.running = false; _adsbGood = 0;
+      _adsb = { list: [], t: 0, err: '', src: '' };
+      trafficTick(); await new Promise(r => setTimeout(r, 50));
+      const first = hits.length;
+      trafficTick(); await new Promise(r => setTimeout(r, 50));
+      const idle = hits.length - first;
+      gpsMode = true; hits.length = 0;
+      trafficTick(); await new Promise(r => setTimeout(r, 50));
+      const fly = hits.slice();
+      gpsMode = false;
+      return { first, idle, fly: fly.length, via: fly[0] || '', src: _adsb.src };
+    } finally { window.fetch = keepF; adsbOn = keepOn; _adsbGood = keepG; gpsMode = false; _adsbDraw(); }
+  });
+  t.ok(ad2.first === 2 && ad2.fly === 1 && /airplanes\.live/.test(ad2.via) && ad2.src === 'airplanes.live', `ADS-B 는 지난번에 답한 수신망부터 묻는다 (처음 ${ad2.first}번 → ${ad2.fly}번)`);
+  t.eq(ad2.idle, 0, 'GPS 항법을 쓰지 않을 때는 30초 안에 다시 받지 않는다(날 때는 10초마다)');
 
   // ── 9. 드론 · 초경량 비행구역 ─────────────────────────────────────
   const dr = await page.evaluate(async () => {
