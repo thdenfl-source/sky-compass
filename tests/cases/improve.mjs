@@ -124,6 +124,19 @@ export async function run(page, t) {
   t.ok(fr.b === 3 && fr.bOff, 'false 를 돌려주면 빠진다');
   t.ok(fr.dark === 0 && fr.stopped === 0 && !fr.left, '화면을 끄면 그리지 않는다 · 멈추면 더 깨지 않는다');
 
+  // ── 열린 화면을 새 값으로 — 한 일(screenLive) ──────────────────────────
+  const lv = await page.evaluate(() => {
+    const names = appJobs().map(j => j.name);
+    navGo('cdu'); switchMode('NAVRADIO');
+    const before = navAutoOn; navAutoOn = !before; _cduLiveAt.NAVRADIO = 0; screenLiveTick();
+    const el = document.querySelector('#mainContentArea .rd-auto'), on = el ? el.classList.contains('on') : null;
+    navAutoOn = before; _cduLiveAt.NAVRADIO = 0; screenLiveTick();
+    navGo('map');
+    return { one: names.includes('screenLive'), gone: ['nrstRefresh', 'radioScreen', 'vnavReadout'].filter(n => names.includes(n)), on, want: !before };
+  });
+  t.ok(lv.one && !lv.gone.length, `열린 화면 새로고침은 한 일에서 (남은 것: ${lv.gone.join(',') || '없음'})`);
+  t.eq(lv.on, lv.want, '무선 화면은 자동 튜닝이 바뀌면 맞춰 다시 그린다(같은 길)');
+
   // ── GPS 고도 보정 ─────────────────────────────────────────────────
   const ga = await page.evaluate(() => {
     localStorage.removeItem('gpsAltMode'); localStorage.removeItem('gpsAltOffsetFt');

@@ -734,13 +734,13 @@ function _vnavReadoutHtml() {
     R('TOD까지', (vn.todDist>0? uDist(vn.todDist)+' 후 강하' : '지금 강하'), '#facc15') +
     `</div>`;
 }
-// UTIL VNAV 화면이 열려 있으면 리드아웃을 1초마다 실시간 갱신(입력 포커스는 유지)
-appEvery('vnavReadout', 1000, () => {
-  if (typeof currentMode !== 'undefined' && currentMode === 'UTIL' && typeof utilTab !== 'undefined' && utilTab === 'VNAV') {
+// UTIL VNAV 화면이 열려 있으면 리드아웃을 1초마다 실시간 갱신(입력 포커스는 유지) — 열린 화면 한 일(12-flight)에 붙는다
+appOn('screen:live', m => {
+  if (m === 'UTIL' && typeof utilTab !== 'undefined' && utilTab === 'VNAV') {
     const el = document.getElementById('vnav-readout');
-    if (el) el.innerHTML = _vnavReadoutHtml();
+    if (el) { const h = _vnavReadoutHtml(); if (h !== el._vnH) { el._vnH = h; el.innerHTML = h; } }
   }
-}, { visual: true });
+});
 
 // 전방 지형 단면 — 기수 방향으로 DIST NM 을 N 칸으로 나눠 표고(ft)를 잰다.
 // T-CUT 그림과 HTAWS 경보가 같은 값을 쓴다. 표고를 모르는 칸은 0 으로 그리되 miss · gap[i] 로 알린다

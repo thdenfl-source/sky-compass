@@ -272,6 +272,13 @@ function _domPatchText(live, fresh) {
   while ((x = a.nextNode()) && (y = b.nextNode())) if (x.nodeValue !== y.nodeValue) { x.nodeValue = y.nodeValue; n++; }
   return n;
 }
+// 모양이 같으면 글자만 고친다 — 고쳤으면 true(CDU · PLAN 지점 카드가 함께 쓴다)
+function cduLivePatch(box, fresh) {
+  const kids = el => { let x = ''; for (const c of el.childNodes) x += _domShape(c); return x; };
+  if (kids(box) !== kids(fresh)) return false;
+  _domPatchText(box, fresh);
+  return true;
+}
 // 화면 하나를 새 값으로 — 'text'(글자만 고침) · 'rebuild'(다시 그림) · 'wait'(손가락이 닿아 있어 미룸)
 function cduLiveRefresh(m) {
   const box = document.getElementById('mainContentArea');
@@ -279,18 +286,28 @@ function cduLiveRefresh(m) {
   const tmp = document.createElement('div'), foot = document.createElement('div'), ttl = document.createElement('div');
   CDU_SCREENS[m](tmp, foot, ttl);
   appEmit('cdu:screen', m, tmp, foot, ttl);
-  const kids = el => { let x = ''; for (const c of el.childNodes) x += _domShape(c); return x; };
-  if (kids(box) === kids(tmp)) { _domPatchText(box, tmp); return 'text'; }
+  if (cduLivePatch(box, tmp)) return 'text';
   if (_cduPtrDown && Date.now() - _cduPtrDown < 10000) return 'wait';
   const sc = box.scrollTop;
   switchMode(m);
   box.scrollTop = sc;
   return 'rebuild';
 }
-appEvery('nrstRefresh', 2000, () => {
-  const m = window.currentMode;
-  if (m === 'EMERG' || m === 'NRST') cduLiveRefresh(m);
-}, { visual: true });
+// ── 열린 화면을 새 값으로 — 한 일에서 ───────────────────────────────
+// 종전에는 네 갈래였다: PLAN 지점 카드는 0.5초마다 통째로 다시 그리고 저장까지, NRST · EMERG 는 2초마다
+// 글자만, 무선 화면은 2초마다 자동 튜닝 단추만 보고 통째로, UTIL VNAV 는 1초마다 리드아웃만.
+// 이제 1초 일 하나가 열린 화면을 본다 — CDU 는 CDU_LIVE_MS 에 적힌 화면만 그 간격으로 cduLiveRefresh
+// (모양이 같으면 글자만 · 다르면 다시 그림), PLAN 지점 카드도 같은 길(fpLiveRefresh).
+// 화면 한 조각만 고치는 것은 appOn('screen:live', fn(mode)) 로 붙는다(UTIL VNAV 리드아웃).
+const CDU_LIVE_MS = { EMERG: 2000, NRST: 2000 };
+const _cduLiveAt = {};
+function screenLiveTick() {
+  const m = window.currentMode, ms = CDU_LIVE_MS[m], now = Date.now();
+  if (ms && now - (_cduLiveAt[m] || 0) >= ms - 100) { _cduLiveAt[m] = now; cduLiveRefresh(m); }
+  try { fpLiveRefresh(); } catch (e) { _swallow(e); }
+  appEmit('screen:live', m);
+}
+appEvery('screenLive', 1000, screenLiveTick, { visual: true });
 
 // ──────────────────────────────────────────────────────────────────
 //  일몰 · 박명

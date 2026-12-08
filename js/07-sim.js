@@ -166,7 +166,6 @@ function simStep(ts){
   let _slow = false;
   try {
   try { updateSuspBtn(); } catch(e) { _swallow(e); }
-  try { fpWptLiveTick(ts); } catch(e) { _swallow(e); }
   // 스톱워치 — 실제 시간으로 흐른다
   if (_swPrevTs !== null) {
     const _swReal = ts - _swPrevTs;

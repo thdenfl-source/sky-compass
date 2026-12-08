@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5266,"js/01-state.js"],[5952,"js/01-events.js"],[6068,"js/02-math.js"],[6613,"js/03-pfd.js"],[7536,"js/04-map.js"],[7987,"js/05-gps.js"],[8771,"js/05-gps-map.js"],[9659,"js/06-nav.js"],[10470,"js/06-nav-wpt.js"],[11302,"js/07-sim.js"],[11817,"js/08-ifrdb.js"],[12456,"js/09-session.js"],[13638,"js/09-cdu.js"],[14880,"js/10-tools.js"],[15461,"js/10-mapinfo.js"],[16075,"js/10-notam.js"],[16817,"js/10-geo.js"],[17219,"js/10-mappanel.js"],[17398,"js/11-charts.js"],[18050,"js/11-chartcal.js"],[18939,"js/11-chartgeo.js"],[19368,"js/11-chartview.js"],[20155,"js/11c-charts-relay.js"],[20582,"js/12-assist.js"],[20921,"js/12-layers.js"],[21141,"js/12-design.js"],[21484,"js/12-flight.js"],[21870,"js/13-logbook.js"],[22626,"js/13-trackpoint.js"],[23649,"js/13-route.js"],[23937,"js/13-data.js"],[24292,"js/13-turn.js"],[24615,"js/13-hazard.js"],[25342,"js/13-ops.js"],[26184,"js/13-vsd.js"],[26358,"js/13-wind.js"],[26447,"js/13-gpsalt.js"],[26552,"js/13-search.js"],[26624,"js/13-dataupd.js"],[26873,"js/13-vfr.js"],[27312,"js/13-tips.js"],[27381,"js/13-polish.js"],[27589,"js/14-navaid.js"],[27928,"js/15-mapui.js"],[28637,"js/16-iconui.js"],[28786,"js/16-navauto.js"],[28899,"js/16-radio.js"],[29030,"js/17-ux.js"],[29311,"js/18-design.js"],[29754,"js/19-ptsym.js"],[30208,"js/20-wx.js"],[30688,"js/20-traffic.js"],[31203,"js/20-ops2.js"],[31579,"js/20-offline.js"],[31948,"js/21-power.js"],[32035,"js/21-share.js"],[32432,"js/22-qr.js"],[32759,"js/23-terrain.js"],[33149,"js/23-logpdf.js"],[33374,"js/23-help.js"],[33583,"js/24-route.js"],[33988,"js/24-sync.js"],[34275,"js/25-polish.js"],[34288,"js/26-rx.js"],[34734,"js/26-dark.js"],[34854,"js/26-credit.js"],[34926,"js/27-tiles.js"],[35136,"js/28-check.js"],[35356,"js/29-fcst.js"],[35524,"js/29-team.js"],[36250,"js/29-team-ui.js"],[37141,"js/29-native.js"],[37249,"js/30-mapkind.js"],[37402,"js/31-view3d.js"],[38023,"js/32-mission.js"],[38352,"js/32-sea.js"],[38526,"js/32-maritime.js"],[38814,"js/32-drift.js"],[39092,"js/32-smooth.js"],[39189,"js/33-vflight.js"],[39396,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5266,"js/01-state.js"],[5952,"js/01-events.js"],[6068,"js/02-math.js"],[6613,"js/03-pfd.js"],[7536,"js/04-map.js"],[7987,"js/05-gps.js"],[8771,"js/05-gps-map.js"],[9659,"js/06-nav.js"],[10470,"js/06-nav-wpt.js"],[11312,"js/07-sim.js"],[11826,"js/08-ifrdb.js"],[12465,"js/09-session.js"],[13647,"js/09-cdu.js"],[14889,"js/10-tools.js"],[15470,"js/10-mapinfo.js"],[16084,"js/10-notam.js"],[16826,"js/10-geo.js"],[17228,"js/10-mappanel.js"],[17407,"js/11-charts.js"],[18059,"js/11-chartcal.js"],[18948,"js/11-chartgeo.js"],[19377,"js/11-chartview.js"],[20164,"js/11c-charts-relay.js"],[20591,"js/12-assist.js"],[20930,"js/12-layers.js"],[21150,"js/12-design.js"],[21493,"js/12-flight.js"],[21896,"js/13-logbook.js"],[22652,"js/13-trackpoint.js"],[23675,"js/13-route.js"],[23963,"js/13-data.js"],[24318,"js/13-turn.js"],[24641,"js/13-hazard.js"],[25368,"js/13-ops.js"],[26210,"js/13-vsd.js"],[26384,"js/13-wind.js"],[26473,"js/13-gpsalt.js"],[26578,"js/13-search.js"],[26650,"js/13-dataupd.js"],[26899,"js/13-vfr.js"],[27338,"js/13-tips.js"],[27407,"js/13-polish.js"],[27615,"js/14-navaid.js"],[27954,"js/15-mapui.js"],[28663,"js/16-iconui.js"],[28812,"js/16-navauto.js"],[28925,"js/16-radio.js"],[29052,"js/17-ux.js"],[29333,"js/18-design.js"],[29776,"js/19-ptsym.js"],[30230,"js/20-wx.js"],[30710,"js/20-traffic.js"],[31225,"js/20-ops2.js"],[31601,"js/20-offline.js"],[31970,"js/21-power.js"],[32057,"js/21-share.js"],[32454,"js/22-qr.js"],[32781,"js/23-terrain.js"],[33171,"js/23-logpdf.js"],[33396,"js/23-help.js"],[33605,"js/24-route.js"],[34010,"js/24-sync.js"],[34297,"js/25-polish.js"],[34310,"js/26-rx.js"],[34756,"js/26-dark.js"],[34876,"js/26-credit.js"],[34948,"js/27-tiles.js"],[35158,"js/28-check.js"],[35378,"js/29-fcst.js"],[35546,"js/29-team.js"],[36272,"js/29-team-ui.js"],[37163,"js/29-native.js"],[37271,"js/30-mapkind.js"],[37424,"js/31-view3d.js"],[38045,"js/32-mission.js"],[38374,"js/32-sea.js"],[38548,"js/32-maritime.js"],[38836,"js/32-drift.js"],[39114,"js/32-smooth.js"],[39211,"js/33-vflight.js"],[39418,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -8721,12 +8721,12 @@ function _vnavReadoutHtml$$b() {
     `</div>`;
 }
 
-appEvery('vnavReadout', 1000, () => {
-  if (typeof currentMode !== 'undefined' && currentMode === 'UTIL' && typeof utilTab !== 'undefined' && utilTab === 'VNAV') {
+appOn('screen:live', m => {
+  if (m === 'UTIL' && typeof utilTab !== 'undefined' && utilTab === 'VNAV') {
     const el = document.getElementById('vnav-readout');
-    if (el) el.innerHTML = _vnavReadoutHtml();
+    if (el) { const h = _vnavReadoutHtml(); if (h !== el._vnH) { el._vnH = h; el.innerHTML = h; } }
   }
-}, { visual: true });
+});
 
 
 
@@ -10466,7 +10466,7 @@ function fpRenderList$$b(area, title, footer) {
 }
 } catch (e) { __bundleErr(e); }
 // ── js/06-nav-wpt.js
-try { __g({ fpWptOpen: fpWptOpen$$b, fpRenderWpt: fpRenderWpt$$b, _fpSavePickHtml: _fpSavePickHtml$$b, fpWptSavePt: fpWptSavePt$$b, fpWptSaveTo: fpWptSaveTo$$b, fpWptSaveNew: fpWptSaveNew$$b, fpWptNoop: fpWptNoop$$b, fpWptDirect: fpWptDirect$$b, fpWptLiveTick: fpWptLiveTick$$b, fpWptDel: fpWptDel$$b, fpWptRename: fpWptRename$$b, fpWptCoord: fpWptCoord$$b, fpWptNum: fpWptNum$$b, fpConfirmWptNum: fpConfirmWptNum$$b, fpRenderAdd: fpRenderAdd$$b, fpAddPP: fpAddPP$$b, fpAddPreset: fpAddPreset$$b, fpRenderIdent: fpRenderIdent$$b, _fpCoordRef: _fpCoordRef$$b, _fpCoordNow: _fpCoordNow$$b, fpRenderCoord: fpRenderCoord$$b, fpRenderGrid: fpRenderGrid$$b, fpGridClear: fpGridClear$$b, fpRenderIfr: fpRenderIfr$$b, sidNewAddFix: sidNewAddFix$$b, sidNewDelFix: sidNewDelFix$$b, sidNewSave: sidNewSave$$b, fpRenderSidNew: fpRenderSidNew$$b, fpSetIfrPhase: fpSetIfrPhase$$b, fpType: fpType$$b, fpBksp: fpBksp$$b, fpConfirmIdent: fpConfirmIdent$$b, fpConfirmCoord: fpConfirmCoord$$b, fpConfirmGrid: fpConfirmGrid$$b, _fpCoordDone: _fpCoordDone$$b, parseDegrees: parseDegrees$$b, _fpOriginMoveAircraft: _fpOriginMoveAircraft$$b, pushWP: pushWP$$b, removeWP: removeWP$$b, selectWP: selectWP$$b, clearFP: clearFP$$b, fpRenderGeo: fpRenderGeo$$b, fpGeoSearch: fpGeoSearch$$b, fpGeoPick: fpGeoPick$$b });
+try { __g({ fpWptOpen: fpWptOpen$$b, fpRenderWpt: fpRenderWpt$$b, _fpSavePickHtml: _fpSavePickHtml$$b, fpWptSavePt: fpWptSavePt$$b, fpWptSaveTo: fpWptSaveTo$$b, fpWptSaveNew: fpWptSaveNew$$b, fpWptNoop: fpWptNoop$$b, fpWptDirect: fpWptDirect$$b, fpLiveRefresh: fpLiveRefresh$$b, fpWptDel: fpWptDel$$b, fpWptRename: fpWptRename$$b, fpWptCoord: fpWptCoord$$b, fpWptNum: fpWptNum$$b, fpConfirmWptNum: fpConfirmWptNum$$b, fpRenderAdd: fpRenderAdd$$b, fpAddPP: fpAddPP$$b, fpAddPreset: fpAddPreset$$b, fpRenderIdent: fpRenderIdent$$b, _fpCoordRef: _fpCoordRef$$b, _fpCoordNow: _fpCoordNow$$b, fpRenderCoord: fpRenderCoord$$b, fpRenderGrid: fpRenderGrid$$b, fpGridClear: fpGridClear$$b, fpRenderIfr: fpRenderIfr$$b, sidNewAddFix: sidNewAddFix$$b, sidNewDelFix: sidNewDelFix$$b, sidNewSave: sidNewSave$$b, fpRenderSidNew: fpRenderSidNew$$b, fpSetIfrPhase: fpSetIfrPhase$$b, fpType: fpType$$b, fpBksp: fpBksp$$b, fpConfirmIdent: fpConfirmIdent$$b, fpConfirmCoord: fpConfirmCoord$$b, fpConfirmGrid: fpConfirmGrid$$b, _fpCoordDone: _fpCoordDone$$b, parseDegrees: parseDegrees$$b, _fpOriginMoveAircraft: _fpOriginMoveAircraft$$b, pushWP: pushWP$$b, removeWP: removeWP$$b, selectWP: selectWP$$b, clearFP: clearFP$$b, fpRenderGeo: fpRenderGeo$$b, fpGeoSearch: fpGeoSearch$$b, fpGeoPick: fpGeoPick$$b });
 
 
 
@@ -10670,12 +10670,22 @@ function fpWptDirect$$b() {
 
 
 
-var _fpWptTick = 0;
-function fpWptLiveTick$$b(nowMs) {
-  if (fpMode !== 'WPT' || fpNumFld) return;
-  if (nowMs - _fpWptTick < 500) return;
-  _fpWptTick = nowMs;
+
+
+function fpLiveRefresh$$b() {
+  if (fpMode !== 'WPT' || fpNumFld) return '';
+  const area = document.getElementById('fp-content-area'), title = document.getElementById('fp-mode-title');
+  if (!area) return '';
+  const tmp = document.createElement('div'), ttl = document.createElement('div'), foot = document.createElement('div');
+  fpRenderWpt(tmp, ttl, foot);
+  if (fpMode !== 'WPT') return '';
+  appEmit('fp:screen', fpMode, tmp, ttl, foot);
+  if (cduLivePatch(area, tmp)) {
+    if (title && title.textContent !== ttl.textContent) title.textContent = ttl.textContent;
+    return 'text';
+  }
   fpRender();
+  return 'rebuild';
 }
 async function fpWptDel$$b() {
   const wp = S.wps[fpWptIdx];
@@ -11467,7 +11477,6 @@ function simStep$$b(ts){
   let _slow = false;
   try {
   try { updateSuspBtn(); } catch(e) { _swallow(e); }
-  try { fpWptLiveTick(ts); } catch(e) { _swallow(e); }
 
   if (_swPrevTs !== null) {
     const _swReal = ts - _swPrevTs;
@@ -21480,7 +21489,7 @@ appOn('panel:opening', panelId => {
 appRegister({ toggleLayerGroup });
 } catch (e) { __bundleErr(e); }
 // ── js/12-flight.js
-try { __g({ _flGsKt: _flGsKt$$b, dtoMarkOrigin: dtoMarkOrigin$$b, _dtoTrack: _dtoTrack$$b, gpsSeqCheck: gpsSeqCheck$$b, nrstList: nrstList$$b, nrstDirect: nrstDirect$$b, renderNrstScreen: renderNrstScreen$$b, nrstOpen: nrstOpen$$b, nearestVor: nearestVor$$b, _emAptFind: _emAptFind$$b, emergRefInfo: emergRefInfo$$b, emergRefPick: emergRefPick$$b, emergRefSet: emergRefSet$$b, emergRefClear: emergRefClear$$b, _emPlanApts: _emPlanApts$$b, emergencyInfo: emergencyInfo$$b, emergencyText: emergencyText$$b, renderEmergScreen: renderEmergScreen$$b, _emRefHtml: _emRefHtml$$b, emergencyCopy: emergencyCopy$$b, _domShape: _domShape$$b, _domPatchText: _domPatchText$$b, cduLiveRefresh: cduLiveRefresh$$b, sunState: sunState$$b, sunChipHtml: sunChipHtml$$b, sunAlertTick: sunAlertTick$$b, autoRecToggle: autoRecToggle$$b, autoRecTick: autoRecTick$$b });
+try { __g({ _flGsKt: _flGsKt$$b, dtoMarkOrigin: dtoMarkOrigin$$b, _dtoTrack: _dtoTrack$$b, gpsSeqCheck: gpsSeqCheck$$b, nrstList: nrstList$$b, nrstDirect: nrstDirect$$b, renderNrstScreen: renderNrstScreen$$b, nrstOpen: nrstOpen$$b, nearestVor: nearestVor$$b, _emAptFind: _emAptFind$$b, emergRefInfo: emergRefInfo$$b, emergRefPick: emergRefPick$$b, emergRefSet: emergRefSet$$b, emergRefClear: emergRefClear$$b, _emPlanApts: _emPlanApts$$b, emergencyInfo: emergencyInfo$$b, emergencyText: emergencyText$$b, renderEmergScreen: renderEmergScreen$$b, _emRefHtml: _emRefHtml$$b, emergencyCopy: emergencyCopy$$b, _domShape: _domShape$$b, _domPatchText: _domPatchText$$b, cduLivePatch: cduLivePatch$$b, cduLiveRefresh: cduLiveRefresh$$b, screenLiveTick: screenLiveTick$$b, sunState: sunState$$b, sunChipHtml: sunChipHtml$$b, sunAlertTick: sunAlertTick$$b, autoRecToggle: autoRecToggle$$b, autoRecTick: autoRecTick$$b });
 
 
 
@@ -21756,24 +21765,41 @@ function _domPatchText$$b(live, fresh) {
   return n;
 }
 
+function cduLivePatch$$b(box, fresh) {
+  const kids = el => { let x = ''; for (const c of el.childNodes) x += _domShape(c); return x; };
+  if (kids(box) !== kids(fresh)) return false;
+  _domPatchText(box, fresh);
+  return true;
+}
+
 function cduLiveRefresh$$b(m) {
   const box = document.getElementById('mainContentArea');
   if (!box || typeof CDU_SCREENS[m] !== 'function') return '';
   const tmp = document.createElement('div'), foot = document.createElement('div'), ttl = document.createElement('div');
   CDU_SCREENS[m](tmp, foot, ttl);
   appEmit('cdu:screen', m, tmp, foot, ttl);
-  const kids = el => { let x = ''; for (const c of el.childNodes) x += _domShape(c); return x; };
-  if (kids(box) === kids(tmp)) { _domPatchText(box, tmp); return 'text'; }
+  if (cduLivePatch(box, tmp)) return 'text';
   if (_cduPtrDown && Date.now() - _cduPtrDown < 10000) return 'wait';
   const sc = box.scrollTop;
   switchMode(m);
   box.scrollTop = sc;
   return 'rebuild';
 }
-appEvery('nrstRefresh', 2000, () => {
-  const m = window.currentMode;
-  if (m === 'EMERG' || m === 'NRST') cduLiveRefresh(m);
-}, { visual: true });
+
+
+
+
+
+
+var CDU_LIVE_MS = { EMERG: 2000, NRST: 2000 };
+var _cduLiveAt = {};
+function screenLiveTick$$b() {
+  const m = window.currentMode, ms = CDU_LIVE_MS[m], now = Date.now();
+  if (ms && now - (_cduLiveAt[m] || 0) >= ms - 100) { _cduLiveAt[m] = now; cduLiveRefresh(m); }
+  try { fpLiveRefresh(); } catch (e) { _swallow(e); }
+  appEmit('screen:live', m);
+}
+appEvery('screenLive', 1000, screenLiveTick, { visual: true });
 
 
 
@@ -29016,12 +29042,8 @@ function renderNavRadioScreen$$b(container, footer, title) {
 }
 CDU_SCREENS.NAVRADIO = renderNavRadioScreen;
 
-appEvery('radioScreen', 2000, () => {
-  if (window.currentMode !== 'NAVRADIO') return;
-  const el = document.querySelector('#mainContentArea .rd-auto');
-  const on = typeof navAutoOn !== 'undefined' && navAutoOn;
-  if (el && el.classList.contains('on') !== on) switchMode('NAVRADIO');
-}, { visual: true });
+
+CDU_LIVE_MS.NAVRADIO = 2000;
 
 appRegister({ comMemoAdd, comMemoDel, comMemoPrompt, squawkSet });
 } catch (e) { __bundleErr(e); }

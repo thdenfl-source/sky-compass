@@ -28,7 +28,7 @@ function fpRenderWpt(area, title, footer) {
   // 이 지점으로 들어오는 레그 코스.
   // 활성 지점이면 '실제로 나는 코스선' 에서 읽는다 — 카드가 딴소리를 하면 안 된다.
   // Direct To 로 잡은 구간은 그 선이 현재 위치에서 시작하므로, 항공기가 움직이면
-  // 이 값도 따라 움직인다(아래 fpWptLiveTick 이 카드를 되그린다).
+  // 이 값도 따라 움직인다(아래 fpLiveRefresh 가 카드의 글자를 고친다).
   const _L = isA ? activeCourseLine() : null;
   const legCrs = _L ? fmtA(toMag(courseCrsHere(_L)))
                     : fmtA(toMag(bearing((i > 0 ? S.wps[i - 1] : S).lat,
@@ -198,15 +198,25 @@ function fpWptDirect() {
   fpGo('LIST');
 }
 
-// 카드가 열려 있는 동안 값이 굳지 않게 되그린다.
+// 카드가 열려 있는 동안 값이 굳지 않게(열린 화면 한 일 — 12-flight screenLiveTick, 1초).
 // Direct To 구간의 레그 코스·거리는 항공기가 움직이면 같이 움직인다.
+// 종전에는 0.5초마다 카드를 통째로 다시 그리고 저장까지 했다. 이제 새 카드를 보이지 않는 곳에 그려 보고
+// 모양(줄 · 단추)이 같으면 바뀐 글자만 그 자리에서 고친다(CDU NRST 와 같은 길 — cduLivePatch). 모양이 바뀌면 다시 그린다.
 // 입력(숫자판) 중에는 건드리지 않는다 — 치던 값이 지워진다.
-let _fpWptTick = 0;
-function fpWptLiveTick(nowMs) {
-  if (fpMode !== 'WPT' || fpNumFld) return;
-  if (nowMs - _fpWptTick < 500) return;
-  _fpWptTick = nowMs;
+function fpLiveRefresh() {
+  if (fpMode !== 'WPT' || fpNumFld) return '';
+  const area = document.getElementById('fp-content-area'), title = document.getElementById('fp-mode-title');
+  if (!area) return '';
+  const tmp = document.createElement('div'), ttl = document.createElement('div'), foot = document.createElement('div');
+  fpRenderWpt(tmp, ttl, foot);
+  if (fpMode !== 'WPT') return '';                     // 지점이 사라져 목록으로 갔다
+  appEmit('fp:screen', fpMode, tmp, ttl, foot);
+  if (cduLivePatch(area, tmp)) {
+    if (title && title.textContent !== ttl.textContent) title.textContent = ttl.textContent;
+    return 'text';
+  }
   fpRender();
+  return 'rebuild';
 }
 async function fpWptDel() {
   const wp = S.wps[fpWptIdx];
