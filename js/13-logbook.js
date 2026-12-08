@@ -333,6 +333,19 @@ async function flogAll() {
   ls.forEach(f => { if (!list.some(x => x.id === f.id)) list.push(f); });
   return list.sort((a, b) => b.start - a.start);
 }
+// 기록 번호만(새것부터) — 기록 번호(id)는 시작 시각이다(flogMake). 몇 개인지 · 가장 새것 · 오래된 것을
+// 고를 때 점까지 담긴 기록 전부(최대 500회)를 읽지 않는다
+async function _flogIds() {
+  let ids = [];
+  try { ids = (await _flogTx('readonly', st => st.getAllKeys())) || []; } catch (e) { _swallow(e); }
+  _flogLsAll().forEach(f => { if (!ids.includes(f.id)) ids.push(f.id); });
+  return ids.sort((a, b) => b - a);
+}
+// 가장 최근 기록 하나(비행 종료 요약 · 23-logpdf)
+async function flogLatest() {
+  const ids = await _flogIds();
+  return ids.length ? flogGet(ids[0]) : null;
+}
 async function flogGet(id) {
   try { const f = await _flogTx('readonly', st => st.get(id)); if (f) return f; } catch (e) { _swallow(e); }
   return _flogLsAll().find(f => f.id === id) || null;
@@ -343,10 +356,10 @@ async function flogPut(f) {
   // 오래된 기록 정리 — 방금 넣은 것은 지우지 않는다(옛 날짜의 GPX 를 가져오면 시각순으로
   // 맨 뒤라, 종전에는 가져오자마자 지워졌다). 지울 때 · 가득 차 갈 때는 말한다.
   try {
-    const all = await flogAll();
-    const others = all.filter(x => x.id !== f.id);
+    const all = await _flogIds();
+    const others = all.filter(id => id !== f.id);
     const old = others.slice(Math.max(0, FLOG_KEEP - 1));
-    for (const o of old) await flogDelete(o.id, true);
+    for (const id of old) await flogDelete(id);
     if (old.length) uiToast(`비행 기록이 ${FLOG_KEEP}개를 넘어 가장 오래된 ${old.length}개를 지웠습니다 — 남길 기록은 GPX · CSV 로 내보내 두십시오`, 'warn', 8000);
     else if (all.length >= FLOG_WARN) uiToast(`비행 기록 ${all.length}/${FLOG_KEEP}개 — 가득 차면 오래된 것부터 지워집니다. CSV · GPX 로 내보내 두십시오`, 'warn', 6000);
   } catch (e) { _swallow(e); }

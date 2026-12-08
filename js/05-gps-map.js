@@ -234,6 +234,20 @@ function updateTrail(){
   trailLine.setLatLngs(S.trail.map(t=>[t[0],t[1]]));
   _update3dTrail();
 }
+// 지나온 자리(S.trail) 한 점 — 10m 넘게 움직였을 때만, TRAIL_MAX 점까지. GPS(05-gps) · 추측 항법(14-navaid)이 함께 쓴다.
+// 지도 선은 이어 그린다 — 종전에는 점 하나마다 600점을 새 배열로 만들어 통째로 다시 깔았다.
+// (선이 자리와 어긋나 있으면 — 되살림 · 지움 뒤 — 통째로 다시 깐다)
+const TRAIL_MAX = 600;
+function trailPush(lat, lon) {
+  const tr = S.trail, last = tr[tr.length - 1];
+  if (last && distance(last[0], last[1], lat, lon) <= 0.01) return false;
+  const ll = trailLine.getLatLngs(), inStep = ll.length === tr.length;
+  tr.push([lat, lon]);
+  if (tr.length > TRAIL_MAX) { tr.shift(); if (inStep) ll.shift(); }
+  if (inStep) { trailLine.addLatLng([lat, lon]); _update3dTrail(); }
+  else updateTrail();
+  return true;
+}
 
 // Returns the id of the first symbol layer (labels etc.) in the current style,
 // so we can insert the trail layer just below it — rendered ON terrain tiles.

@@ -399,13 +399,7 @@ function applyGPS(pos) {
   S.lat = lat; S.lon = lon;
   _gpsPrev = { lat, lon, ms: nowMs, alt: hasAlt ? S.alt : null };
 
-  // Trail
-  const last = S.trail[S.trail.length - 1];
-  if (!last || distance(last[0], last[1], S.lat, S.lon) > 0.01) {
-    S.trail.push([S.lat, S.lon]);
-    if (S.trail.length > 600) S.trail.shift();
-    updateTrail();
-  }
+  trailPush(S.lat, S.lon);   // 지나온 자리(05-gps-map)
   leafMap.setView([S.lat, S.lon]);
   updateAcOnMap();
   updateNav();

@@ -273,12 +273,7 @@ function drTick() {
   }
   if (drStep(now)) {
     try {
-      const last = S.trail[S.trail.length - 1];
-      if (!last || distance(last[0], last[1], S.lat, S.lon) > 0.01) {
-        S.trail.push([S.lat, S.lon]);
-        if (S.trail.length > 600) S.trail.shift();
-        updateTrail();
-      }
+      trailPush(S.lat, S.lon);
       leafMap.setView([S.lat, S.lon]);
       updateAcOnMap();
       updateNav();

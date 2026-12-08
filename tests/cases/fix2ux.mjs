@@ -289,7 +289,7 @@ export async function run(page, t) {
   const fl = await page.evaluate(async () => {
     const out = { keep: FLOG_KEEP };
     // 이미 꽉 찬 상태(KEEP 개)에서 옛 날짜 GPX 를 가져와도 그것은 남는다
-    const now = Date.now(), mk = (i, start) => ({ id: 'T' + i, name: 'f' + i, start, end: start + 60000, n: 2, distNM: 1, pts: [] });
+    const now = Date.now(), mk = (i, start) => ({ id: start, name: 'f' + i, start, end: start + 60000, n: 2, distNM: 1, pts: [] });   // 번호는 시작 시각(flogMake)
     await _flogTx('readwrite', st => { for (let i = 0; i < FLOG_KEEP; i++) st.put(mk(i, now - i * 1000)); return null; });
     const said = [], keepT = uiToast;
     uiToast = function (m) { said.push(String(m)); return keepT.apply(this, arguments); };
@@ -297,7 +297,9 @@ export async function run(page, t) {
     await flogPut(old);
     uiToast = keepT;
     const all = await flogAll();
-    out.oldKept = all.some(f => f.id === 'TOLD'); out.n = all.length;
+    out.oldKept = all.some(f => f.id === old.id); out.n = all.length;
+    out.oldestGone = !all.some(f => f.id === now - (FLOG_KEEP - 1) * 1000);   // 그다음 오래된 것이 빠졌다
+    out.latest = ((await flogLatest()) || {}).id === now;
     out.warn = said.join(' ');
     setSolo('cdu'); switchMode('FLIGHTLOG');
     await new Promise(r => setTimeout(r, 400));
@@ -308,8 +310,22 @@ export async function run(page, t) {
     return out;
   });
   t.ok(fl.keep >= 500, `비행 기록을 ${fl.keep}회까지 둔다 (종전 30)`);
-  t.ok(fl.oldKept && fl.n === fl.keep, `방금 가져온 옛 기록은 지우지 않는다 (${fl.n}개)`);
+  t.ok(fl.oldKept && fl.n === fl.keep && fl.oldestGone, `방금 가져온 옛 기록은 지우지 않고, 그다음 오래된 것을 지운다 (${fl.n}개)`);
   t.ok(/내보내/.test(fl.warn), `가득 차 지울 때는 알린다 (${fl.warn.slice(0, 40)})`);
+  t.ok(fl.latest, '가장 최근 기록은 기록 번호만 읽고 찾는다(비행 종료 요약)');
+  // 지나온 자리 — 점 하나마다 통째로 다시 깔지 않고 이어 그린다 · 600점에서 앞을 뺀다
+  const tr = await page.evaluate(() => {
+    const keep = S.trail; S.trail = []; updateTrail();
+    let sets = 0; const k = trailLine.setLatLngs;
+    trailLine.setLatLngs = function () { sets++; return k.apply(this, arguments); };
+    for (let i = 0; i < TRAIL_MAX + 5; i++) trailPush(37 + i * 0.001, 127);
+    const ll = trailLine.getLatLngs();
+    const r = { n: S.trail.length, ln: ll.length, sets, first: S.trail[0][0], lfirst: ll[0].lat, same: trailPush(S.trail[S.trail.length - 1][0], 127) };
+    delete trailLine.setLatLngs; S.trail = keep; updateTrail();
+    return r;
+  });
+  t.ok(tr.n === 600 && tr.ln === tr.n && tr.sets === 0 && Math.abs(tr.first - tr.lfirst) < 1e-9 && tr.same === false,
+    `지나온 자리는 이어 그린다 (${tr.n}점 · 선 ${tr.ln}점 · 통째로 다시 깔기 ${tr.sets}번)`);
   t.ok(/내보내/.test(fl.notice), '목록 화면에 "가득 차 간다 — 내보내 두라" 를 띄운다');
   t.ok(!/[A-Za-z]{4}/.test(fl.title), `비행 기록 화면 제목은 한국어 (${fl.title})`);
 

@@ -174,7 +174,7 @@ async function flightSummaryFor(id) {
 // 비행 종료(17-ux flightEnd) → 저장된 녹화로 요약
 appOn('flight:ended', async () => {
   try {
-    const list = await flogAll(), f = list[0];
+    const f = await flogLatest();
     if (f && Date.now() - f.end < 15 * 60e3) {
       const ft = ftLog().find(r => r.on >= f.start - 300e3) || null;
       setTimeout(() => flightSummaryOpen(flightSummary(f, ft)), 400);

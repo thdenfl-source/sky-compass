@@ -19,14 +19,14 @@ const SESSION_TTL = 6 * 3600 * 1000;   // 6시간 이내 스냅샷만 복원
 const SESSION_REFRESH_MS = 10 * 60e3;
 let _sessLast = '', _sessAt = 0;
 let _sessOff = false;   // ⟳ 새로 시작 — 떠나는 길(pagehide)에 세션을 다시 적지 않게
-// 지나온 자리(600점)는 늘어날 때만 글로 바꾼다 — 종전에는 4초마다 600점을 다시 글로 바꿔 견줬다
+// 지나온 자리(TRAIL_MAX 600점 · 05-gps-map)는 늘어날 때만 글로 바꾼다 — 종전에는 4초마다 600점을 다시 글로 바꿔 견줬다
 let _sessTrSig = '', _sessTrJs = '[]';
 function _sessTrailJson() {
-  const tr = S.trail || [], n = tr.length, a = tr[Math.max(0, n - 600)], z = tr[n - 1];
+  const tr = S.trail || [], n = tr.length, a = tr[Math.max(0, n - TRAIL_MAX)], z = tr[n - 1];
   const sig = n ? `${n}|${a[0]},${a[1]}|${z[0]},${z[1]}` : '0';
   if (sig !== _sessTrSig) {
     _sessTrSig = sig;
-    _sessTrJs = JSON.stringify(tr.slice(-600).map(t => [+(+t[0]).toFixed(5), +(+t[1]).toFixed(5)]));
+    _sessTrJs = JSON.stringify(tr.slice(-TRAIL_MAX).map(t => [+(+t[0]).toFixed(5), +(+t[1]).toFixed(5)]));
   }
   return _sessTrJs;
 }
