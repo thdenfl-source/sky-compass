@@ -100,7 +100,7 @@ async function _teamDerive(code, pw) {
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('skycompass-team-id|' + code)));
   const base = await crypto.subtle.importKey('raw', enc.encode(code + '|' + (pw || '')), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('skycompass-team-key|' + code), iterations: 120000 }, base, 256);
-  return { id: 'g' + _b64u(h).slice(0, 15), key: _b64u(new Uint8Array(bits)) };
+  return { id: 'g' + b64Enc(h, true).slice(0, 15), key: b64Enc(new Uint8Array(bits), true) };
 }
 function _teamCryptoOk() {
   if (typeof crypto !== 'undefined' && crypto.subtle) return true;
@@ -135,11 +135,8 @@ async function teamCreate(gname, pw, callsign) {
 async function _teamProbe(d) {
   const r = { ok: 0, bad: 0, gn: '', net: true };
   try {
-    const res = await fetch(`${SYNC_RELAY}navaid-team-${d.id}/json?poll=1&since=${Math.floor((Date.now() - 12 * 3600e3) / 1000)}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const lines = (await res.text()).split('\n').filter(Boolean).slice(-40);
-    for (const line of lines) {
-      let m; try { m = JSON.parse(line); } catch (e) { continue; }
+    const msgs = (await ntfyPoll(`navaid-team-${d.id}`, Date.now() - 12 * 3600e3)).slice(-40);
+    for (const m of msgs) {
       if (m.event !== 'message' || !/^NXTEAM\|/.test(m.message || '')) continue;
       try { const o = await syncOpen(m.message.slice(7), d.key); r.ok++; if (o && typeof o.gn === 'string' && o.gn) r.gn = _teamCleanG(o.gn); } catch (e) { r.bad++; }
     }
@@ -290,11 +287,7 @@ async function teamNameSet() {
 //  보내기
 // ══════════════════════════════════════════════════════════════════
 // 소식 하나를 그룹 열쇠로 봉해 올린다. 큰 것은 조각('NXTEAMP|묶음|i|n|조각')으로.
-async function _teamPostRaw(body) {
-  const r = await fetch(SYNC_RELAY + teamTopic(), { method: 'POST', body, cache: 'no-store' });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return true;
-}
+function _teamPostRaw(body) { return ntfyPost(teamTopic(), body); }
 async function _teamPost(obj) {
   if (!TEAM.id || navigator.onLine === false) return false;
   const o = Object.assign({ m: TEAM.me, n: teamCallsign(), r: TEAM.mon ? 'mon' : 'ac' }, obj);
@@ -457,13 +450,11 @@ async function teamPoll() {
   let n = 0, kinds = new Set();
   const topic = teamTopic();
   try {
-    const r = await fetch(`${SYNC_RELAY}${topic}/json?poll=1&since=${Math.floor((TEAM.since || Date.now() - TEAM_BACK_MS) / 1000)}`, { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const text = await r.text();
+    const msgs = await ntfyPoll(topic, TEAM.since || Date.now() - TEAM_BACK_MS);
     if (teamTopic() !== topic) return 0;               // 받는 사이 그룹을 바꿨다 — 지난 그룹 것은 버린다
-    for (const line of text.split('\n').filter(Boolean)) {
+    for (const m of msgs) {
       if (teamTopic() !== topic) break;
-      try { const k = await _teamIngest(JSON.parse(line)); if (k) { n++; kinds.add(k); } } catch (e) { _swallow(e); }
+      try { const k = await _teamIngest(m); if (k) { n++; kinds.add(k); } } catch (e) { _swallow(e); }
     }
     TEAM.err = '';
   } catch (e) { TEAM.err = '중계에 닿지 못함'; }

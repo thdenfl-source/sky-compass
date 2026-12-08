@@ -16,8 +16,6 @@ const QR_PART = 600, QR_FLIP_MS = 900;
 
 // ── 줄이기 · 풀기 ────────────────────────────────────────────────
 // 'z' + base64url(deflate-raw(JSON)) — 줄일 수 없는 브라우저면 'j' + base64url(JSON)
-const _b64u = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
-const _unb64u = str => { const b = atob(str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4)); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 async function _qrStream(bytes, Ctor, fmt) {
   const s = new Blob([bytes]).stream().pipeThrough(new Ctor(fmt));
   return new Uint8Array(await new Response(s).arrayBuffer());
@@ -25,13 +23,13 @@ async function _qrStream(bytes, Ctor, fmt) {
 async function nxPack(obj) {
   const raw = new TextEncoder().encode(JSON.stringify(obj));
   if (typeof CompressionStream !== 'undefined') {
-    try { return 'z' + _b64u(await _qrStream(raw, CompressionStream, 'deflate-raw')); } catch (e) { _swallow(e); }
+    try { return 'z' + b64Enc(await _qrStream(raw, CompressionStream, 'deflate-raw'), true); } catch (e) { _swallow(e); }
   }
-  return 'j' + _b64u(raw);
+  return 'j' + b64Enc(raw, true);
 }
 async function nxUnpack(s) {
   const t = String(s || '').trim();
-  let bytes = _unb64u(t.slice(1));
+  let bytes = b64Dec(t.slice(1));
   if (t[0] === 'z') bytes = await _qrStream(bytes, DecompressionStream, 'deflate-raw');
   else if (t[0] !== 'j') throw new Error('형식');
   return JSON.parse(new TextDecoder().decode(bytes));

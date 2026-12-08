@@ -433,7 +433,7 @@ function _teamImgUrlOk(u) {
 const _teamImgAad = id => new TextEncoder().encode('skycompass-team-img|' + id);
 async function _teamImgSeal(bytes, id) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: _teamImgAad(id) }, await _syKey(_unb64u(TEAM.key)), bytes));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: _teamImgAad(id) }, await _syKey(TEAM.key), bytes));
   const out = new Uint8Array(13 + ct.length); out[0] = 1; out.set(iv, 1); out.set(ct, 13);
   return out;
 }
@@ -441,7 +441,7 @@ async function _teamImgOpen(buf, id) {
   const bad = new Error('bad'); bad.bad = true;
   if (!(buf.length > 30 && buf[0] === 1)) throw bad;
   let pt;
-  try { pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(1, 13), additionalData: _teamImgAad(id) }, await _syKey(_unb64u(TEAM.key)), buf.slice(13))); }
+  try { pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(1, 13), additionalData: _teamImgAad(id) }, await _syKey(TEAM.key), buf.slice(13))); }
   catch (e) { throw bad; }
   if (!(pt[0] === 0xff && pt[1] === 0xd8)) throw bad;          // JPEG 만
   return pt;

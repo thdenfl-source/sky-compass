@@ -90,6 +90,21 @@ async function relayFetch(branch, file, init, query, pin) {
   throw err;
 }
 
+// ── base64 — QR · 동기화 · 팀 공유 · 건의사항 · 수신기가 함께 쓴다 ─────────────────
+// b64Enc(bytes, url) — url 이면 주소에 넣을 수 있는 꼴(+/ → -_ · 끝의 = 없이). b64Dec 는 두 꼴 다 읽는다(빈칸은 무시).
+function b64Enc(bytes, url) {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  const b = btoa(s);
+  return url ? b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') : b;
+}
+function b64Dec(str) {
+  const s = String(str || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+  const bin = atob(s + '==='.slice((s.length + 3) % 4)), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+
 // 부른 쪽의 중단 신호(sig)로 그 쪽만 그만둔다 — 함께 기다리는 다른 쪽과 받기 자체는 그대로 둔다
 function sigWrap(p, sig) {
   if (!sig) return p;
