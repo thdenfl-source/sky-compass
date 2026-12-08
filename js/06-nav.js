@@ -50,8 +50,12 @@ let fpIfrPhase = 'dep';
 function fpGo(mode) { fpMode = mode; if(mode==='IDENT'||mode==='LAT'||mode==='LON') fpInputBuf=''; if (mode === 'LAT') fpGridSeeded = false; fpRender(); }
 
 // FPL 자동 저장 — 새로고침해도 비행계획 유지
+// PLAN 을 그릴 때마다 부른다 — 적힌 것과 같으면 적지 않는다(저장소 쓰기는 화면을 멈추게 하는 동기 작업이다)
 function _fplPersist() {
-  appStore.set('fplSave', { wps: S.wps, awp: S.awp });
+  try {
+    const js = JSON.stringify({ wps: S.wps, awp: S.awp });
+    if (localStorage.getItem('fplSave') !== js) appStore.setStr('fplSave', js);
+  } catch (e) { _swallow(e); }
 }
 function _fplRestore() {
   try {

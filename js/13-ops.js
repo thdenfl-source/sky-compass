@@ -443,7 +443,7 @@ try { ftAutoOn = localStorage.getItem('ftAuto') !== '0'; } catch (e) { _swallow(
 const _ft = { fastSince: 0, slowSince: 0 };
 function ftLog() { try { const a = JSON.parse(localStorage.getItem('ftLog') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function _ftSave(a) { appStore.set('ftLog', a.slice(0, FT_KEEP)); }
-function ftCurrent() { try { return JSON.parse(localStorage.getItem('ftCur') || 'null'); } catch (e) { return null; } }
+function ftCurrent() { return appStore.peek('ftCur', null); }   // 매초 읽는다(비행 시간 · 알림 · 연료 · 절전) — 글이 그대로면 다시 풀지 않는다
 function _ftSetCur(c) { try { if (c) localStorage.setItem('ftCur', JSON.stringify(c)); else localStorage.removeItem('ftCur'); } catch (e) { _swallow(e); } }
 function ftPlace(lat, lon) {
   let best = null, bd = 3;

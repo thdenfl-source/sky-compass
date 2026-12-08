@@ -45,9 +45,9 @@ const RM_DEF = [
   { id: 'wx', name: '기상 다시 확인', min: 60, on: false },
 ];
 const RM_MIN = 5, RM_MAX = 180, RM_STEP = 5;
-function rmList() { const a = appStore.get('rmList', null); return Array.isArray(a) && a.length ? a : RM_DEF.map(x => Object.assign({}, x)); }
+function rmList() { const a = appStore.peek('rmList', null); return Array.isArray(a) && a.length ? a : RM_DEF.map(x => Object.assign({}, x)); }   // 매초 읽는다 — 고치면 _rmSave
 function _rmSave(a) { appStore.set('rmList', a); }
-function rmState() { return appStore.get('rmRun', null); }            // { start, fired:{id:k} }
+function rmState() { return appStore.peek('rmRun', null); }           // { start, fired:{id:k} } — 매초 읽는다 · 고치면 appStore.set
 let rmAuto = appStore.get('rmAuto', true) !== false;
 function rmStart(at) {
   appStore.set('rmRun', { start: at || Date.now(), fired: {} });

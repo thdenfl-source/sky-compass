@@ -19,21 +19,31 @@ const SESSION_TTL = 6 * 3600 * 1000;   // 6시간 이내 스냅샷만 복원
 const SESSION_REFRESH_MS = 10 * 60e3;
 let _sessLast = '', _sessAt = 0;
 let _sessOff = false;   // ⟳ 새로 시작 — 떠나는 길(pagehide)에 세션을 다시 적지 않게
+// 지나온 자리(600점)는 늘어날 때만 글로 바꾼다 — 종전에는 4초마다 600점을 다시 글로 바꿔 견줬다
+let _sessTrSig = '', _sessTrJs = '[]';
+function _sessTrailJson() {
+  const tr = S.trail || [], n = tr.length, a = tr[Math.max(0, n - 600)], z = tr[n - 1];
+  const sig = n ? `${n}|${a[0]},${a[1]}|${z[0]},${z[1]}` : '0';
+  if (sig !== _sessTrSig) {
+    _sessTrSig = sig;
+    _sessTrJs = JSON.stringify(tr.slice(-600).map(t => [+(+t[0]).toFixed(5), +(+t[1]).toFixed(5)]));
+  }
+  return _sessTrJs;
+}
 function saveSession(force) {
   if (_sessOff) return;
   try {
-    const body = {
+    const head = JSON.stringify({
       s: { lat:S.lat, lon:S.lon, hdg:S.hdg, spd:S.spd, alt:S.alt, pit:S.pit, bnk:S.bnk,
            crs:S.crs, vs:S.vs, wps:S.wps, awp:S.awp, fwp:S.fwp },
       gps: gpsMode,
       nav: { obsOn, navSrc, navRadios, vorObsCrs },
       view: { mapHdgUp, followMode, screen: _soloCurrent },
-      // 지도 위 지나온 자리(초록 선) — 다른 화면에 갔다 와서 앱이 새로 열려도 남게
-      trail: (S.trail || []).slice(-600).map(t => [+(+t[0]).toFixed(5), +(+t[1]).toFixed(5)]),
-    };
-    const js = JSON.stringify(body), now = Date.now();
+    });
+    // 지도 위 지나온 자리(초록 선) — 다른 화면에 갔다 와서 앱이 새로 열려도 남게
+    const js = head.slice(0, -1) + ',"trail":' + _sessTrailJson() + '}', now = Date.now();
     if (force !== true && js === _sessLast && now - _sessAt < SESSION_REFRESH_MS) return;
-    localStorage.setItem(SESSION_KEY, JSON.stringify(Object.assign({ v: 1, ts: now }, body)));
+    localStorage.setItem(SESSION_KEY, `{"v":1,"ts":${now},` + js.slice(1));
     _sessLast = js; _sessAt = now;
   } catch(e) { _swallow(e); }
 }

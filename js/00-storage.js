@@ -97,8 +97,22 @@ function appDbName(base) { return APP_IS_DEV ? `${base}-dev` : String(base); }
 //   appStore.setFlag(키, 켬)
 //   appStore.setStr(키, 글)      글 그대로 적는다(꽉 차서 못 적으면 false)
 //   appStore.del(키)
+//   appStore.peek(키, 기본값)    매초 읽는 값 — 글이 그대로면 지난번에 푼 값을 그대로 돌려준다(JSON.parse 를 되풀이하지 않는다).
+//                                돌려받은 값은 읽기만 한다 — 고쳤으면 set 으로 적는다(적으면 글이 바뀌어 다음에 새로 푼다)
+const _storePeek = new Map();
 const appStore = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  peek(k, d) {
+    try {
+      const v = localStorage.getItem(k);
+      if (v == null) return d;
+      const c = _storePeek.get(k);
+      if (c && c.raw === v) return c.val;
+      const val = JSON.parse(v);
+      _storePeek.set(k, { raw: v, val });
+      return val;
+    } catch (e) { return d; }
+  },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { _storeErr(e); return false; } },
   flag(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } },
   setFlag(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); return true; } catch (e) { _storeErr(e); return false; } },
