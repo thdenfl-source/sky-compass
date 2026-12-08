@@ -33,9 +33,7 @@ function routeTiles(pts, zMin, zMax, corridorNm) {
     if (pts.length === 1) add(pts[0].lat, pts[0].lon);
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i];
-      const d = distance(a.lat, a.lon, b.lat, b.lon), k = Math.max(1, Math.ceil(d / step));
-      const brg = bearing(a.lat, a.lon, b.lat, b.lon);
-      for (let j = 0; j <= k; j++) { const p = destPoint(a.lat, a.lon, brg, d * j / k); add(p[0], p[1]); }
+      legSplit([a.lat, a.lon], [b.lat, b.lon], step).forEach(p => add(p[0], p[1]));
     }
   }
   return [...out.values()];

@@ -208,7 +208,7 @@ function _vsdxBands(pts) {
   try {
     pts.forEach((p, i) => AIRSPACE_DB.forEach(a => {
       if (a.grp === 'FIR' || a.grp === 'KADIZ' || /APP 교신권|서산 반경권/.test(a.grp)) return;
-      if (_aspcDistNM(a, p.lat, p.lon) > 0) return;
+      if (_aspcDistNM(a, p.lat, p.lon, 0) > 0) return;
       const r = aspcAltRange(a.alt, p.ft); if (!r) return;
       let b = bands.get(a.id);
       if (!b) { b = { name: a.name, grp: a.grp, lo: r.lo, hi: Math.min(r.hi, 20000), segs: [] }; bands.set(a.id, b); }

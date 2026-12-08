@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6649,"js/03-pfd.js"],[7572,"js/04-map.js"],[8023,"js/05-gps.js"],[8814,"js/05-gps-map.js"],[9702,"js/06-nav.js"],[10517,"js/06-nav-wpt.js"],[11359,"js/07-sim.js"],[11873,"js/08-ifrdb.js"],[12512,"js/09-session.js"],[13704,"js/09-cdu.js"],[14946,"js/10-tools.js"],[15527,"js/10-mapinfo.js"],[16141,"js/10-notam.js"],[16883,"js/10-geo.js"],[17285,"js/10-mappanel.js"],[17464,"js/11-charts.js"],[18116,"js/11-chartcal.js"],[19005,"js/11-chartgeo.js"],[19434,"js/11-chartview.js"],[20221,"js/11c-charts-relay.js"],[20648,"js/12-assist.js"],[20983,"js/12-layers.js"],[21203,"js/12-design.js"],[21545,"js/12-flight.js"],[21948,"js/13-logbook.js"],[22704,"js/13-trackpoint.js"],[23727,"js/13-route.js"],[24015,"js/13-data.js"],[24370,"js/13-turn.js"],[24701,"js/13-hazard.js"],[25436,"js/13-ops.js"],[26277,"js/13-vsd.js"],[26466,"js/13-wind.js"],[26555,"js/13-gpsalt.js"],[26660,"js/13-search.js"],[26732,"js/13-dataupd.js"],[26981,"js/13-vfr.js"],[27420,"js/13-tips.js"],[27489,"js/13-polish.js"],[27697,"js/14-navaid.js"],[28036,"js/15-mapui.js"],[28745,"js/16-iconui.js"],[28894,"js/16-navauto.js"],[29007,"js/16-radio.js"],[29134,"js/17-ux.js"],[29415,"js/18-design.js"],[29858,"js/19-ptsym.js"],[30312,"js/20-wx.js"],[30792,"js/20-traffic.js"],[31306,"js/20-ops2.js"],[31682,"js/20-offline.js"],[32051,"js/21-power.js"],[32138,"js/21-share.js"],[32535,"js/22-qr.js"],[32862,"js/23-terrain.js"],[33224,"js/23-logpdf.js"],[33449,"js/23-help.js"],[33658,"js/24-route.js"],[34063,"js/24-sync.js"],[34350,"js/25-polish.js"],[34363,"js/26-rx.js"],[34809,"js/26-dark.js"],[34929,"js/26-credit.js"],[35001,"js/27-tiles.js"],[35211,"js/28-check.js"],[35431,"js/29-fcst.js"],[35599,"js/29-team.js"],[36325,"js/29-team-ui.js"],[37216,"js/29-native.js"],[37324,"js/30-mapkind.js"],[37477,"js/31-view3d.js"],[38098,"js/32-mission.js"],[38427,"js/32-sea.js"],[38601,"js/32-maritime.js"],[38889,"js/32-drift.js"],[39167,"js/32-smooth.js"],[39264,"js/33-vflight.js"],[39471,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6738,"js/03-pfd.js"],[7661,"js/04-map.js"],[8112,"js/05-gps.js"],[8903,"js/05-gps-map.js"],[9791,"js/06-nav.js"],[10606,"js/06-nav-wpt.js"],[11448,"js/07-sim.js"],[11962,"js/08-ifrdb.js"],[12601,"js/09-session.js"],[13793,"js/09-cdu.js"],[15035,"js/10-tools.js"],[15595,"js/10-mapinfo.js"],[16209,"js/10-notam.js"],[16951,"js/10-geo.js"],[17353,"js/10-mappanel.js"],[17532,"js/11-charts.js"],[18184,"js/11-chartcal.js"],[19073,"js/11-chartgeo.js"],[19502,"js/11-chartview.js"],[20289,"js/11c-charts-relay.js"],[20716,"js/12-assist.js"],[21051,"js/12-layers.js"],[21271,"js/12-design.js"],[21613,"js/12-flight.js"],[22016,"js/13-logbook.js"],[22772,"js/13-trackpoint.js"],[23795,"js/13-route.js"],[24083,"js/13-data.js"],[24436,"js/13-turn.js"],[24767,"js/13-hazard.js"],[25474,"js/13-ops.js"],[26305,"js/13-vsd.js"],[26494,"js/13-wind.js"],[26583,"js/13-gpsalt.js"],[26688,"js/13-search.js"],[26760,"js/13-dataupd.js"],[27009,"js/13-vfr.js"],[27448,"js/13-tips.js"],[27517,"js/13-polish.js"],[27725,"js/14-navaid.js"],[28064,"js/15-mapui.js"],[28773,"js/16-iconui.js"],[28922,"js/16-navauto.js"],[29035,"js/16-radio.js"],[29162,"js/17-ux.js"],[29443,"js/18-design.js"],[29886,"js/19-ptsym.js"],[30340,"js/20-wx.js"],[30812,"js/20-traffic.js"],[31326,"js/20-ops2.js"],[31702,"js/20-offline.js"],[32071,"js/21-power.js"],[32158,"js/21-share.js"],[32552,"js/22-qr.js"],[32879,"js/23-terrain.js"],[33241,"js/23-logpdf.js"],[33466,"js/23-help.js"],[33675,"js/24-route.js"],[34080,"js/24-sync.js"],[34367,"js/25-polish.js"],[34380,"js/26-rx.js"],[34826,"js/26-dark.js"],[34946,"js/26-credit.js"],[35018,"js/27-tiles.js"],[35228,"js/28-check.js"],[35448,"js/29-fcst.js"],[35616,"js/29-team.js"],[36342,"js/29-team-ui.js"],[37233,"js/29-native.js"],[37341,"js/30-mapkind.js"],[37494,"js/31-view3d.js"],[38107,"js/32-mission.js"],[38436,"js/32-sea.js"],[38610,"js/32-maritime.js"],[38884,"js/32-drift.js"],[39162,"js/32-smooth.js"],[39259,"js/33-vflight.js"],[39466,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -6100,7 +6100,7 @@ function appJobs$$b() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual:
 if (typeof clockRender === 'function') appEvery('clock', 1000, clockRender, { visual: true });
 } catch (e) { __bundleErr(e); }
 // ── js/02-math.js
-try { __g({ uTemp: uTemp$$b, uAlt: uAlt$$b, uAltC: uAltC$$b, uDistC: uDistC$$b, uDist: uDist$$b, uSpd: uSpd$$b, setUnit: setUnit$$b, normA: normA$$b, normAS: normAS$$b, fmtA: fmtA$$b, bearing: bearing$$b, distance: distance$$b, destPoint: destPoint$$b, _sunTimes: _sunTimes$$b, _mnRaDec: _mnRaDec$$b, _mnSun: _mnSun$$b, _mnCoords: _mnCoords$$b, moonPos: moonPos$$b, moonIllum: moonIllum$$b, moonTimes: moonTimes$$b, nightLight: nightLight$$b, moonNightPeak: moonNightPeak$$b, moonPhaseName: moonPhaseName$$b, tileXY: tileXY$$b, arcPoints: arcPoints$$b, crossTrack: crossTrack$$b, decToDMS: decToDMS$$b, _cpAxis: _cpAxis$$b, coordAxis: coordAxis$$b, utmZoneOf: utmZoneOf$$b, utmFromLL: utmFromLL$$b, llFromUtm: llFromUtm$$b, coordFmtUtm: coordFmtUtm$$b, coordFmtMgrs: coordFmtMgrs$$b, coordParseGrid: coordParseGrid$$b, _cpDd: _cpDd$$b, _cpDdm2: _cpDdm2$$b, coordFmt: coordFmt$$b, coordFmtOther: coordFmtOther$$b, coordFmtSub: coordFmtSub$$b, coordFmtCopy: coordFmtCopy$$b, coordSysSet: coordSysSet$$b, coordSysHint: coordSysHint$$b, coordSysEg: coordSysEg$$b, coordParseAxis: coordParseAxis$$b, coordGridHead: coordGridHead$$b, coordParse: coordParse$$b });
+try { __g({ uTemp: uTemp$$b, uAlt: uAlt$$b, uAltC: uAltC$$b, uDistC: uDistC$$b, uDist: uDist$$b, uSpd: uSpd$$b, setUnit: setUnit$$b, normA: normA$$b, normAS: normAS$$b, fmtA: fmtA$$b, bearing: bearing$$b, distance: distance$$b, destPoint: destPoint$$b, _sunTimes: _sunTimes$$b, _mnRaDec: _mnRaDec$$b, _mnSun: _mnSun$$b, _mnCoords: _mnCoords$$b, moonPos: moonPos$$b, moonIllum: moonIllum$$b, moonTimes: moonTimes$$b, nightLight: nightLight$$b, moonNightPeak: moonNightPeak$$b, moonPhaseName: moonPhaseName$$b, tileXY: tileXY$$b, arcPoints: arcPoints$$b, crossTrack: crossTrack$$b, geoBox: geoBox$$b, polyBox: polyBox$$b, inBox: inBox$$b, boxMeets: boxMeets$$b, boxDistNM: boxDistNM$$b, pointInPoly: pointInPoly$$b, segDistXY: segDistXY$$b, segSegDistXY: segSegDistXY$$b, polyEdgeNM: polyEdgeNM$$b, legSplit: legSplit$$b, routeSamples: routeSamples$$b, decToDMS: decToDMS$$b, _cpAxis: _cpAxis$$b, coordAxis: coordAxis$$b, utmZoneOf: utmZoneOf$$b, utmFromLL: utmFromLL$$b, llFromUtm: llFromUtm$$b, coordFmtUtm: coordFmtUtm$$b, coordFmtMgrs: coordFmtMgrs$$b, coordParseGrid: coordParseGrid$$b, _cpDd: _cpDd$$b, _cpDdm2: _cpDdm2$$b, coordFmt: coordFmt$$b, coordFmtOther: coordFmtOther$$b, coordFmtSub: coordFmtSub$$b, coordFmtCopy: coordFmtCopy$$b, coordSysSet: coordSysSet$$b, coordSysHint: coordSysHint$$b, coordSysEg: coordSysEg$$b, coordParseAxis: coordParseAxis$$b, coordGridHead: coordGridHead$$b, coordParse: coordParse$$b });
 
 
 
@@ -6358,6 +6358,95 @@ function crossTrack$$b(la1,lo1,la2,lo2,laA,loA) {
   const t12=bearing(la1,lo1,la2,lo2)*D2R;
   const t13=bearing(la1,lo1,laA,loA)*D2R;
   return Math.asin(Math.sin(d13/R_NM)*Math.sin(t13-t12))*R_NM;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function geoBox$$b(pts, padNm) {
+  let s = Infinity, n = -Infinity, w = Infinity, e = -Infinity;
+  for (const p of pts) {
+    const la = Array.isArray(p) ? p[0] : p.lat, lo = Array.isArray(p) ? p[1] : p.lon;
+    if (la < s) s = la; if (la > n) n = la; if (lo < w) w = lo; if (lo > e) e = lo;
+  }
+  const pad = (padNm || 0) / 60, padLon = pad / Math.max(0.2, Math.cos(((s + n) / 2) * D2R));
+  return { s: s - pad, n: n + pad, w: w - padLon, e: e + padLon };
+}
+var _polyBoxMemo = new WeakMap();
+function polyBox$$b(poly) {
+  let b = _polyBoxMemo.get(poly);
+  if (!b) { b = geoBox(poly, 0); _polyBoxMemo.set(poly, b); }
+  return b;
+}
+function inBox$$b(lat, lon, b) { return !!b && lat >= b.s && lat <= b.n && lon >= b.w && lon <= b.e; }
+function boxMeets$$b(a, b) { return !!a && !!b && a.s <= b.n && a.n >= b.s && a.w <= b.e && a.e >= b.w; }
+function boxDistNM$$b(b, lat, lon) {
+  const dy = Math.max(0, b.s - lat, lat - b.n) * 60, dx = Math.max(0, b.w - lon, lon - b.e) * Math.cos(lat * D2R) * 60;
+  return Math.hypot(dx, dy);
+}
+function pointInPoly$$b(poly, lat, lon) {
+  if (!inBox(lat, lon, polyBox(poly))) return false;
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const yi = poly[i][0], xi = poly[i][1], yj = poly[j][0], xj = poly[j][1];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function segDistXY$$b(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+  let u = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0;
+  u = Math.max(0, Math.min(1, u));
+  const x = a[0] + u * dx - p[0], y = a[1] + u * dy - p[1];
+  return { d: Math.hypot(x, y), u };
+}
+function segSegDistXY$$b(a, b, c, d) {
+  const cross = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const d1 = cross(a, b, c), d2 = cross(a, b, d), d3 = cross(c, d, a), d4 = cross(c, d, b);
+  if (((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0))) return { d: 0, u: d3 / (d3 - d4) };
+  const opts = [segDistXY(c, a, b), segDistXY(d, a, b)];
+  const e = segDistXY(a, c, d), f = segDistXY(b, c, d);
+  opts.push({ d: e.d, u: 0 }, { d: f.d, u: 1 });
+  return opts.reduce((m, o) => o.d < m.d ? o : m);
+}
+function polyEdgeNM$$b(poly, lat, lon) {
+  const k = Math.cos(lat * D2R) * 60, p = [lon * k, lat * 60];
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const r = segDistXY(p, [poly[j][1] * k, poly[j][0] * 60], [poly[i][1] * k, poly[i][0] * 60]);
+    if (r.d < best) best = r.d;
+  }
+  return best;
+}
+function legSplit$$b(a, b, maxNm) {
+  const d = distance(a[0], a[1], b[0], b[1]);
+  const n = Math.max(1, Math.ceil(d / maxNm - 1e-9)), crs = bearing(a[0], a[1], b[0], b[1]);
+  const out = [a];
+  for (let k = 1; k < n; k++) out.push(destPoint(a[0], a[1], crs, d * k / n));
+  out.push(b);
+  return out;
+}
+function routeSamples$$b(stepNm, wps) {
+  wps = wps || S.wps;
+  const out = [];
+  for (let i = 1; i < wps.length; i++) {
+    legSplit([wps[i - 1].lat, wps[i - 1].lon], [wps[i].lat, wps[i].lon], stepNm).forEach(p => out.push({ lat: p[0], lon: p[1], leg: i }));
+  }
+  return out;
 }
 
 
@@ -14942,7 +15031,7 @@ switchMode('HOME');
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/10-tools.js
-try { __g({ _trkSaveBackup: _trkSaveBackup$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcPointIn: _aspcPointIn$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
+try { __g({ _trkSaveBackup: _trkSaveBackup$$b, _trkClearBackup: _trkClearBackup$$b, _trkLoadBackup: _trkLoadBackup$$b, _trkSegments: _trkSegments$$b, _trkRedraw: _trkRedraw$$b, _trkStartTimer: _trkStartTimer$$b, toggleTrackRec: toggleTrackRec$$b, _trkPosLive: _trkPosLive$$b, _trkCapture: _trkCapture$$b, _trkStop: _trkStop$$b, _trkToGpx: _trkToGpx$$b, _trkRestoreOnStart: _trkRestoreOnStart$$b, _trkDownload: _trkDownload$$b, _wakeAcquire: _wakeAcquire$$b, _wakeRelease: _wakeRelease$$b, _wakeWanted: _wakeWanted$$b, toggleInhibMenu: toggleInhibMenu$$b, toggleInhib: toggleInhib$$b, _inhibRender: _inhibRender$$b, _aspcDistNM: _aspcDistNM$$b, _aspcAltVal: _aspcAltVal$$b, aspcAltRange: aspcAltRange$$b, aspcVertical: aspcVertical$$b, _aspcFmtFt: _aspcFmtFt$$b, _aspcAlertCheck: _aspcAlertCheck$$b, _enrFixList: _enrFixList$$b, _mapSymPopup: _mapSymPopup$$b, _fixPopupHtml: _fixPopupHtml$$b, _afldIndexOf: _afldIndexOf$$b, _mapOpenWpt: _mapOpenWpt$$b, _mapSaveWptPt: _mapSaveWptPt$$b, _mapOpenAirfield: _mapOpenAirfield$$b, _aptInfoAvailable: _aptInfoAvailable$$b, mapAptWx: mapAptWx$$b, mapAptAtis: mapAptAtis$$b, mapTuneNav: mapTuneNav$$b, fixCopyCoord: fixCopyCoord$$b, fixAddToPlan: fixAddToPlan$$b });
 
 
 
@@ -15219,35 +15308,14 @@ function _inhibRender$$b() {
 }
 setTimeout(_inhibRender, 100);
 
-function _aspcPointIn$$b(a, lat, lon) {
-  if (a.circle) return distance(lat, lon, a.circle.c[0], a.circle.c[1]) <= a.circle.r;
 
-  const p = a.poly; let inside = false;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const yi = p[i][0], xi = p[i][1], yj = p[j][0], xj = p[j][1];
-    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-function _aspcDistNM$$b(a, lat, lon) {
+
+
+function _aspcDistNM$$b(a, lat, lon, maxNm) {
   if (a.circle) return Math.max(0, distance(lat, lon, a.circle.c[0], a.circle.c[1]) - a.circle.r);
-  if (_aspcPointIn(a, lat, lon)) return 0;
-
-  const k = Math.cos(lat * D2R);
-  const px = lon * k * 60, py = lat * 60;
-  let best = Infinity;
-  const p = a.poly;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const ax = p[j][1] * k * 60, ay = p[j][0] * 60;
-    const bx = p[i][1] * k * 60, by = p[i][0] * 60;
-    const dx = bx - ax, dy = by - ay;
-    const L2 = dx * dx + dy * dy;
-    let t = L2 ? ((px - ax) * dx + (py - ay) * dy) / L2 : 0;
-    t = Math.max(0, Math.min(1, t));
-    const qx = ax + t * dx, qy = ay + t * dy;
-    best = Math.min(best, Math.hypot(px - qx, py - qy));
-  }
-  return best;
+  if (maxNm != null) { const bd = boxDistNM(polyBox(a.poly), lat, lon); if (bd > maxNm) return bd; }
+  if (pointInPoly(a.poly, lat, lon)) return 0;
+  return polyEdgeNM(a.poly, lat, lon);
 }
 
 
@@ -15314,7 +15382,7 @@ function _aspcAlertCheck$$b() {
   AIRSPACE_DB.forEach(a => {
     if (!aspcOn[a.id]) return;
     if (a.grp === 'FIR' || a.grp === 'KADIZ') return;
-    const d = _aspcDistNM(a, S.lat, S.lon);
+    const d = _aspcDistNM(a, S.lat, S.lon, ASPC_WARN_NM);
     if (d > ASPC_WARN_NM) return;
 
     const v = aspcVertical(a, alt);
@@ -16307,7 +16375,7 @@ function notamAlongRoute$$b(pts, untilMs, locs) {
   if (!data || !Array.isArray(data.notams) || !pts || !pts.length) return null;
   const now = Date.now(), L = (locs || []).map(x => String(x).toUpperCase());
   const ok = p => Array.isArray(p) && p.length && p.every(x => Array.isArray(x) && isFinite(x[0]) && isFinite(x[1]));
-  const near = a => pts.some(p => _aspcDistNM(a, p.lat, p.lon) <= NOTAM_ROUTE_NM);
+  const near = a => pts.some(p => _aspcDistNM(a, p.lat, p.lon, NOTAM_ROUTE_NM) <= NOTAM_ROUTE_NM);
   const list = [];
   data.notams.forEach(n => {
     if (!n || typeof n !== 'object' || /^QKKKK/i.test(n.qcode || '')) return;
@@ -16337,7 +16405,7 @@ async function notamPrefetch$$b() {
 appOn('brief:data', B => {
   try {
     const eta = Date.now() + (B.min || 0) * 60000;
-    B.notam = notamAlongRoute(_routeSamples(1), eta, fpWxAirports()) || { none: true };
+    B.notam = notamAlongRoute(routeSamples(1), eta, fpWxAirports()) || { none: true };
   } catch (e) { _swallow(e); }
 });
 appOn('brief:secs', (B, sec, li) => {
@@ -24047,9 +24115,7 @@ function routeTiles$$b(pts, zMin, zMax, corridorNm) {
     if (pts.length === 1) add(pts[0].lat, pts[0].lon);
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1], b = pts[i];
-      const d = distance(a.lat, a.lon, b.lat, b.lon), k = Math.max(1, Math.ceil(d / step));
-      const brg = bearing(a.lat, a.lon, b.lat, b.lon);
-      for (let j = 0; j <= k; j++) { const p = destPoint(a.lat, a.lon, brg, d * j / k); add(p[0], p[1]); }
+      legSplit([a.lat, a.lon], [b.lat, b.lon], step).forEach(p => add(p[0], p[1]));
     }
   }
   return [...out.values()];
@@ -24697,7 +24763,7 @@ appEvery('trendDraw', 1000, trendRedraw, { visual: true });
 appRegister({ routeTurnsToggle, trendToggle, wpFlyToggle });
 } catch (e) { __bundleErr(e); }
 // ── js/13-hazard.js
-try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, hzBoxOf: hzBoxOf$$b, hzInBox: hzInBox$$b, hzBoxMeets: hzBoxMeets$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, _segDist: _segDist$$b, _segSegDist: _segSegDist$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
+try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
 
 
 
@@ -24773,16 +24839,6 @@ function hzTopFt$$b(o, groundFt) {
   return groundFt + (o.h || 0) * FT;
 }
 appOn('data:updated', () => { _hzAipVer++; _hzVer++; _msaObstVersion++; });
-
-function hzBoxOf$$b(pts, nm) {
-  const la = pts.map(p => Array.isArray(p) ? p[0] : p.lat), lo = pts.map(p => Array.isArray(p) ? p[1] : p.lon);
-  const pad = (nm || 0) / 60, s = Math.min(...la) - pad, n = Math.max(...la) + pad;
-  const padLon = pad / Math.max(0.2, Math.cos(((s + n) / 2) * D2R));
-  return { s, n, w: Math.min(...lo) - padLon, e: Math.max(...lo) + padLon };
-}
-function hzInBox$$b(lat, lon, b) { return !!b && lat >= b.s && lat <= b.n && lon >= b.w && lon <= b.e; }
-function hzBoxMeets$$b(a, b) { return !!a && !!b && a.s <= b.n && a.n >= b.s && a.w <= b.e && a.e >= b.w; }
-
 
 function _hzBbox$$b(kind, i, j) {
   const c = kind === 'h' ? HZ_HELI_CELL : HZ_OBST_CELL;
@@ -25160,25 +25216,7 @@ var OBST_CORR_NM = 0.15, OBST_WARN_FT = 100, OBST_CAUTION_FT = 300;
 function _hzXY$$b(lat0, lon0, lat, lon) {
   return [(lon - lon0) * 60 * Math.cos(lat0 * D2R), (lat - lat0) * 60];
 }
-function _segDist$$b(p, a, b) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
-  let u = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0;
-  u = Math.max(0, Math.min(1, u));
-  const x = a[0] + u * dx - p[0], y = a[1] + u * dy - p[1];
-  return { d: Math.hypot(x, y), u };
-}
-function _segSegDist$$b(a, b, c, d) {
-  const cross = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-  const d1 = cross(a, b, c), d2 = cross(a, b, d), d3 = cross(c, d, a), d4 = cross(c, d, b);
-  if (((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0))) {
-    const u = d3 / (d3 - d4);
-    return { d: 0, u };
-  }
-  const opts = [_segDist(c, a, b), _segDist(d, a, b)];
-  const e = _segDist(a, c, d), f = _segDist(b, c, d);
-  opts.push({ d: e.d, u: 0 }, { d: f.d, u: 1 });
-  return opts.reduce((m, o) => o.d < m.d ? o : m);
-}
+
 
 
 var _otMemo = null;
@@ -25227,7 +25265,7 @@ function obstThreats$$b(opts) {
       if (Math.min(c[1], d[1]) > yHi || Math.max(c[1], d[1]) < yLo) continue;
 
       for (let s = 0; s + 1 < P.length; s++) {
-        const r = _segSegDist(P[s], P[s + 1], c, d);
+        const r = segSegDistXY(P[s], P[s + 1], c, d);
         if (r.d > OBST_CORR_NM) continue;
         const nm = cum[s] + r.u * (cum[s + 1] - cum[s]);
         if (!best || r.d < best.d - 1e-9 || (Math.abs(r.d - best.d) <= 1e-9 && nm < best.nm)) best = { d: r.d, nm, p: l.pts[k], p2: l.pts[k + 1] };
@@ -25241,7 +25279,7 @@ function obstThreats$$b(opts) {
     if (q[1] < yLo || q[1] > yHi || q[0] < xLo || q[0] > xHi) return;
     let best = null;
     for (let s = 0; s + 1 < P.length; s++) {
-      const r = _segDist(q, P[s], P[s + 1]);
+      const r = segDistXY(q, P[s], P[s + 1]);
       if (r.d <= OBST_CORR_NM && (!best || r.d < best.d)) best = { d: r.d, nm: cum[s] + r.u * (cum[s + 1] - cum[s]) };
     }
     if (best) consider(o, best.nm, [o.lat, o.lon]);
@@ -25382,7 +25420,7 @@ function msaDraw$$b() {
   const alt = S.alt || 0;
 
 
-  const rpts = typeof _routeSamples === 'function' && S.wps && S.wps.length > 1 ? _routeSamples(2) : [];
+  const rpts = S.wps && S.wps.length > 1 ? routeSamples(2) : [];
   const nearAc = (la, lo) => Number.isFinite(S.lat) && distance(S.lat, S.lon, la, lo) <= MSA_NEAR_NM;
   const nearRoute = (la, lo) => rpts.some(p => Math.abs(p.lat - la) < 0.1 && distance(p.lat, p.lon, la, lo) <= MSA_ROUTE_NM);
   _msaGroup = L.layerGroup();
@@ -25432,7 +25470,7 @@ try { hzRequestTick(); hzDraw(); } catch (e) { _swallow(e); }
 appRegister({ obstToggle, heliToggle, msaToggle, obstWarnToggle, mapDirectToPoint });
 } catch (e) { __bundleErr(e); }
 // ── js/13-ops.js
-try { __g({ settingsExtraRows: settingsExtraRows$$b, wxMins: wxMins$$b, wxMinsSet: wxMinsSet$$b, wxMinsStep: wxMinsStep$$b, metarWind: metarWind$$b, rwyHeadings: rwyHeadings$$b, rwyWind: rwyWind$$b, wxMinsCheck: wxMinsCheck$$b, renderMinsScreen: renderMinsScreen$$b, wxMinsReset: wxMinsReset$$b, gpsAccLevel: gpsAccLevel$$b, gpsAccTick: gpsAccTick$$b, apprAirport: apprAirport$$b, _aptFreqs: _aptFreqs$$b, apprInfo: apprInfo$$b, apprCardHtml: apprCardHtml$$b, apprShow: apprShow$$b, apprMini: apprMini$$b, apprExpand: apprExpand$$b, apprClose: apprClose$$b, apprPutCom: apprPutCom$$b, apprTick: apprTick$$b, divertTo: divertTo$$b, pbdParse: pbdParse$$b, pbdBase: pbdBase$$b, pbdResolve: pbdResolve$$b, rulerFromAc: rulerFromAc$$b, _vhf: _vhf$$b, _infoOk: _infoOk$$b, _appFreqByName: _appFreqByName$$b, aspcFreqFor: aspcFreqFor$$b, freqSuggestCalc: freqSuggestCalc$$b, freqTick: freqTick$$b, freqChipTap: freqChipTap$$b, ftLog: ftLog$$b, _ftSave: _ftSave$$b, ftCurrent: ftCurrent$$b, _ftSetCur: _ftSetCur$$b, ftPlace: ftPlace$$b, ftAglFt: ftAglFt$$b, ftTick: ftTick$$b, ftToggle: ftToggle$$b, ftToggleHere: ftToggleHere$$b, ftDelete: ftDelete$$b, ftCsv: ftCsv$$b, ftExportCsv: ftExportCsv$$b, renderFtimesScreen: renderFtimesScreen$$b, _routeSamples: _routeSamples$$b, briefData: briefData$$b, _briefObstTop: _briefObstTop$$b, briefText: briefText$$b, renderBriefScreen: renderBriefScreen$$b, _briefMoonTxt: _briefMoonTxt$$b, briefStatus: briefStatus$$b, briefJump: briefJump$$b, briefOpen: briefOpen$$b, briefRefresh: briefRefresh$$b, briefCopy: briefCopy$$b, briefShare: briefShare$$b, _ymAge: _ymAge$$b, dataValidity: dataValidity$$b, _dcAgo: _dcAgo$$b, dataCollect: dataCollect$$b, renderDataScreen: renderDataScreen$$b });
+try { __g({ settingsExtraRows: settingsExtraRows$$b, wxMins: wxMins$$b, wxMinsSet: wxMinsSet$$b, wxMinsStep: wxMinsStep$$b, metarWind: metarWind$$b, rwyHeadings: rwyHeadings$$b, rwyWind: rwyWind$$b, wxMinsCheck: wxMinsCheck$$b, renderMinsScreen: renderMinsScreen$$b, wxMinsReset: wxMinsReset$$b, gpsAccLevel: gpsAccLevel$$b, gpsAccTick: gpsAccTick$$b, apprAirport: apprAirport$$b, _aptFreqs: _aptFreqs$$b, apprInfo: apprInfo$$b, apprCardHtml: apprCardHtml$$b, apprShow: apprShow$$b, apprMini: apprMini$$b, apprExpand: apprExpand$$b, apprClose: apprClose$$b, apprPutCom: apprPutCom$$b, apprTick: apprTick$$b, divertTo: divertTo$$b, pbdParse: pbdParse$$b, pbdBase: pbdBase$$b, pbdResolve: pbdResolve$$b, rulerFromAc: rulerFromAc$$b, _vhf: _vhf$$b, _infoOk: _infoOk$$b, _appFreqByName: _appFreqByName$$b, aspcFreqFor: aspcFreqFor$$b, freqSuggestCalc: freqSuggestCalc$$b, freqTick: freqTick$$b, freqChipTap: freqChipTap$$b, ftLog: ftLog$$b, _ftSave: _ftSave$$b, ftCurrent: ftCurrent$$b, _ftSetCur: _ftSetCur$$b, ftPlace: ftPlace$$b, ftAglFt: ftAglFt$$b, ftTick: ftTick$$b, ftToggle: ftToggle$$b, ftToggleHere: ftToggleHere$$b, ftDelete: ftDelete$$b, ftCsv: ftCsv$$b, ftExportCsv: ftExportCsv$$b, renderFtimesScreen: renderFtimesScreen$$b, briefData: briefData$$b, _briefObstTop: _briefObstTop$$b, briefText: briefText$$b, renderBriefScreen: renderBriefScreen$$b, _briefMoonTxt: _briefMoonTxt$$b, briefStatus: briefStatus$$b, briefJump: briefJump$$b, briefOpen: briefOpen$$b, briefRefresh: briefRefresh$$b, briefCopy: briefCopy$$b, briefShare: briefShare$$b, _ymAge: _ymAge$$b, dataValidity: dataValidity$$b, _dcAgo: _dcAgo$$b, dataCollect: dataCollect$$b, renderDataScreen: renderDataScreen$$b });
 
 
 
@@ -25834,8 +25872,8 @@ function freqSuggestCalc$$b(lat, lon, trk, gs) {
     if (!FREQ_GRPS.test(a.grp)) return;
     const fr = aspcFreqFor(a); if (!fr) return;
     const c = { a, fr };
-    if (_aspcDistNM(a, lat, lon) <= 0.001) { if (_freqBetter(c, inside)) inside = c; }
-    else if (ahead && _aspcDistNM(a, ahead[0], ahead[1]) <= 0.001) { if (_freqBetter(c, next)) next = c; }
+    if (_aspcDistNM(a, lat, lon, 0.001) <= 0.001) { if (_freqBetter(c, inside)) inside = c; }
+    else if (ahead && _aspcDistNM(a, ahead[0], ahead[1], 0.001) <= 0.001) { if (_freqBetter(c, next)) next = c; }
   });
 
   if (next && inside && (next.fr.unit === inside.fr.unit || !_freqBetter(next, inside))) next = null;
@@ -25988,16 +26026,6 @@ _SETTINGS_EXTRA.push({ grp: 'log', fn: (TOG, ACT) => TOG('ftauto', '이·착륙 
 
 
 
-function _routeSamples$$b(stepNm) {
-  const out = [];
-  for (let i = 1; i < S.wps.length; i++) {
-    const a = S.wps[i - 1], b = S.wps[i];
-    const d = distance(a.lat, a.lon, b.lat, b.lon), crs = bearing(a.lat, a.lon, b.lat, b.lon);
-    const n = Math.max(1, Math.ceil(d / stepNm));
-    for (let k = 0; k <= n; k++) { const p = destPoint(a.lat, a.lon, crs, d * k / n); out.push({ lat: p[0], lon: p[1], leg: i }); }
-  }
-  return out;
-}
 function briefData$$b() {
   if (!S.wps || S.wps.length < 2) return null;
   const B = { dep: S.wps[0].ident, dest: S.wps[S.wps.length - 1].ident, n: S.wps.length };
@@ -26021,13 +26049,13 @@ function briefData$$b() {
     }
   } catch (e) { _swallow(e); }
 
-  const pts = _routeSamples(0.5);
+  const pts = routeSamples(0.5);
   const seen = new Map();
   let maxTerr = 0, terrMiss = 0, maxMsa = 0;
   pts.forEach(p => {
     AIRSPACE_DB.forEach(a => {
       if (a.grp === 'FIR' || a.grp === 'KADIZ' || seen.has(a.id)) return;
-      if (_aspcDistNM(a, p.lat, p.lon) <= 0.001) seen.set(a.id, a);
+      if (_aspcDistNM(a, p.lat, p.lon, 0.001) <= 0.001) seen.set(a.id, a);
     });
     const e = _tcElev(p.lat, p.lon);
     if (e == null) terrMiss++; else maxTerr = Math.max(maxTerr, Math.max(0, e) * 3.28084);
@@ -26044,8 +26072,8 @@ function briefData$$b() {
     const { lines, obs } = hzObstacles();
     const near = [];
     const chk = (o, lat, lon) => { for (const p of pts) if (distance(p.lat, p.lon, lat, lon) < 0.3) { near.push(o); return true; } return false; };
-    const bx = pts.length ? hzBoxOf(pts, 0.5) : null;
-    obs.forEach(o => { if (hzInBox(o.lat, o.lon, bx)) chk(o, o.lat, o.lon); });
+    const bx = pts.length ? geoBox(pts, 0.5) : null;
+    obs.forEach(o => { if (inBox(o.lat, o.lon, bx)) chk(o, o.lat, o.lon); });
     lines.forEach(l => { l.pts.some(q => chk(l, q[0], q[1])); });
     B.obst = { n: near.length, lines: near.filter(o => o.k === 'line' || o.k === 'aerial').length,
                maxH: near.reduce((m, o) => Math.max(m, o.h || 0), 0),
@@ -26342,19 +26370,19 @@ function vsdSample$$b(L, n, opts) {
     const { lines, obs } = data;
     const xy = (p, lat, lon) => [(lon - p.lon) * 60 * Math.cos(p.lat * D2R), (lat - p.lat) * 60];
     const put = (best, x) => { if (best) obst.push({ d: best.p.d, topFt: hzTopFt(x, best.p.ft), k: x.k, name: x.name || '' }); };
-    const bx = hzBoxOf(pts, 0.3);
+    const bx = geoBox(pts, 0.3);
     obs.forEach(x => {
-      if (!hzInBox(x.lat, x.lon, bx)) return;
+      if (!inBox(x.lat, x.lon, bx)) return;
       let best = null;
       pts.forEach(p => { const dd = distance(p.lat, p.lon, x.lat, x.lon); if (dd < VSD_OBST_NM && (!best || dd < best.dd)) best = { dd, p }; });
       put(best, x);
     });
     lines.forEach(l => {
-      if (!hzBoxMeets(hzBoxOf(l.pts, 0), bx)) return;
+      if (!boxMeets(geoBox(l.pts, 0), bx)) return;
       let best = null;
       pts.forEach(p => {
         for (let k = 0; k + 1 < l.pts.length; k++) {
-          const r = _segDist([0, 0], xy(p, l.pts[k][0], l.pts[k][1]), xy(p, l.pts[k + 1][0], l.pts[k + 1][1]));
+          const r = segDistXY([0, 0], xy(p, l.pts[k][0], l.pts[k][1]), xy(p, l.pts[k + 1][0], l.pts[k + 1][1]));
           if (r.d < VSD_OBST_NM && (!best || r.d < best.dd)) best = { dd: r.d, p };
         }
       });
@@ -27242,8 +27270,8 @@ function vfrGuideCalc$$b(lat, lon, trk, gs) {
   let best = null;
   AIRSPACE_DB.forEach(a => {
     if (a.grp !== '관제권') return;
-    if (_aspcDistNM(a, lat, lon) <= 0.001) return;
-    const hit = ahead.find(x => _aspcDistNM(a, x.p[0], x.p[1]) <= 0.001);
+    if (_aspcDistNM(a, lat, lon, 0.001) <= 0.001) return;
+    const hit = ahead.find(x => _aspcDistNM(a, x.p[0], x.p[1], 0.001) <= 0.001);
     if (!hit) return;
     const size = (_vfrCtrCenter(a) || { r: 99 }).r;
     if (!best || hit.m < best.m || (hit.m === best.m && size < best.size)) best = { a, m: hit.m, size };
@@ -27286,16 +27314,16 @@ function _vfrOnCorridor$$b(lat, lon) {
   const xy = q => [(q[1] - lon) * 60 * Math.cos(lat * D2R), (q[0] - lat) * 60];
   return VFR_CORRIDORS.some(c => {
     const pts = vfrCorridorPts(c);
-    for (let k = 0; k + 1 < pts.length; k++) if (_segDist([0, 0], xy(pts[k]), xy(pts[k + 1])).d <= VFR_ON_COR_NM) return true;
+    for (let k = 0; k + 1 < pts.length; k++) if (segDistXY([0, 0], xy(pts[k]), xy(pts[k + 1])).d <= VFR_ON_COR_NM) return true;
     return false;
   });
 }
 function vfrCorGuideCalc$$b(lat, lon, trk, gs) {
   if (!(gs > 20) || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   const P = _vfrP73(); if (!P.length) return null;
-  if (P.some(a => _aspcDistNM(a, lat, lon) <= 0.001)) return null;
+  if (P.some(a => _aspcDistNM(a, lat, lon, 0.001) <= 0.001)) return null;
   trk = trk == null ? 0 : trk;
-  const hit = VFR_COR_AHEAD_MIN.find(m => { const p = destPoint(lat, lon, trk, gs * m / 60); return P.some(a => _aspcDistNM(a, p[0], p[1]) <= 0.001); });
+  const hit = VFR_COR_AHEAD_MIN.find(m => { const p = destPoint(lat, lon, trk, gs * m / 60); return P.some(a => _aspcDistNM(a, p[0], p[1], 0.001) <= 0.001); });
   if (hit == null || _vfrOnCorridor(lat, lon)) return null;
   const ids = new Set(VFR_CORRIDORS.flatMap(c => c.via || []));
   const cand = [...ids].map(vfrPoint).filter(p => p && _vfrOk(p)).map(p => {
@@ -27387,7 +27415,7 @@ function vfrBriefData$$b() {
   });
   let cor = [];
   try {
-    const rp = _routeSamples(1);
+    const rp = routeSamples(1);
     cor = VFR_CORRIDORS.filter(c => vfrCorridorPts(c).some(q => rp.some(p => distance(p.lat, p.lon, q[0], q[1]) <= VFR_BRIEF_COR_NM)))
       .map(c => ({ name: c.name, alt: c.alt || '', unit: c.unit || '', freq: c.freq || '' }));
   } catch (e) { _swallow(e); }
@@ -30308,7 +30336,7 @@ function ptSymCount$$b(set) { return PT_SYM_SETS[set].cats.reduce((n, c) => n + 
 appRegister({ ptSymTab });
 } catch (e) { __bundleErr(e); }
 // ── js/20-wx.js
-try { __g({ _wxJson: _wxJson$$b, _wxPane: _wxPane$$b, rwyWindAll: rwyWindAll$$b, rwyWindText: rwyWindText$$b, rwyWindHtml: rwyWindHtml$$b, metarTempQnh: metarTempQnh$$b, aptElevFt: aptElevFt$$b, densityAlt: densityAlt$$b, aptDensityAlt: aptDensityAlt$$b, daRowHtml: daRowHtml$$b, daWarnCycle: daWarnCycle$$b, _sigHaz: _sigHaz$$b, sigmetParse: sigmetParse$$b, sigmetFetch: sigmetFetch$$b, sigmetActive: sigmetActive$$b, sigmetStatus: sigmetStatus$$b, _wxAgo: _wxAgo$$b, sigmetText: sigmetText$$b, _sigDraw: _sigDraw$$b, _pip: _pip$$b, sigmetOnRoute: sigmetOnRoute$$b, sigmetToggle: sigmetToggle$$b, radarIndex: radarIndex$$b, radarTileUrl: radarTileUrl$$b, _radShow: _radShow$$b, _radTag: _radTag$$b, radarPlay: radarPlay$$b, radarRefresh: radarRefresh$$b, radarToggle: radarToggle$$b, lightningParse: lightningParse$$b, lightningFetch: lightningFetch$$b, lightningTagHtml: lightningTagHtml$$b, _lgtDraw: _lgtDraw$$b, lightningNear: lightningNear$$b, lightningOnRoute: lightningOnRoute$$b, lightningTick: lightningTick$$b, lightningToggle: lightningToggle$$b });
+try { __g({ _wxJson: _wxJson$$b, _wxPane: _wxPane$$b, rwyWindAll: rwyWindAll$$b, rwyWindText: rwyWindText$$b, rwyWindHtml: rwyWindHtml$$b, metarTempQnh: metarTempQnh$$b, aptElevFt: aptElevFt$$b, densityAlt: densityAlt$$b, aptDensityAlt: aptDensityAlt$$b, daRowHtml: daRowHtml$$b, daWarnCycle: daWarnCycle$$b, _sigHaz: _sigHaz$$b, sigmetParse: sigmetParse$$b, sigmetFetch: sigmetFetch$$b, sigmetActive: sigmetActive$$b, sigmetStatus: sigmetStatus$$b, _wxAgo: _wxAgo$$b, sigmetText: sigmetText$$b, _sigDraw: _sigDraw$$b, sigmetOnRoute: sigmetOnRoute$$b, sigmetToggle: sigmetToggle$$b, radarIndex: radarIndex$$b, radarTileUrl: radarTileUrl$$b, _radShow: _radShow$$b, _radTag: _radTag$$b, radarPlay: radarPlay$$b, radarRefresh: radarRefresh$$b, radarToggle: radarToggle$$b, lightningParse: lightningParse$$b, lightningFetch: lightningFetch$$b, lightningTagHtml: lightningTagHtml$$b, _lgtDraw: _lgtDraw$$b, lightningNear: lightningNear$$b, lightningOnRoute: lightningOnRoute$$b, lightningTick: lightningTick$$b, lightningToggle: lightningToggle$$b });
 
 
 
@@ -30536,20 +30564,12 @@ function _sigDraw$$b() {
   });
   _sigLayer.addTo(leafMap);
 }
-function _pip$$b(poly, lat, lon) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const yi = poly[i][0], xi = poly[i][1], yj = poly[j][0], xj = poly[j][1];
-    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
 
 function sigmetOnRoute$$b() {
   const list = sigmetActive();
   if (!S.wps || S.wps.length < 2 || !list.length) return [];
-  const pts = _routeSamples(2);
-  return list.filter(s => pts.some(p => _pip(s.poly, p.lat, p.lon)));
+  const pts = routeSamples(2);
+  return list.filter(s => pts.some(p => pointInPoly(s.poly, p.lat, p.lon)));
 }
 function sigmetToggle$$b(on) {
   sigmetOn = typeof on === 'boolean' ? on : !sigmetOn;
@@ -30679,7 +30699,7 @@ function lightningNear$$b(lat, lon, nm, min) {
 }
 function lightningOnRoute$$b(nm, min) {
   if (!S.wps || S.wps.length < 2 || !_lgt.list.length) return [];
-  const pts = _routeSamples(2), now = Date.now();
+  const pts = routeSamples(2), now = Date.now();
   return _lgt.list.filter(s => now - s.t < (min || 30) * 60e3 && pts.some(p => distance(p.lat, p.lon, s.lat, s.lon) <= (nm || LGT_WARN_NM)));
 }
 function lightningTick$$b() {
@@ -31063,7 +31083,7 @@ var UA_NEAR_NM = 1;
 var droneOn = _trOn('droneOn', true), _droneLayer = null;
 var _uaWarned = new Map();
 function uaAreas$$b() { return Array.isArray(UA_AREAS) ? UA_AREAS.filter(a => a && Array.isArray(a.poly) && a.poly.length >= 3) : []; }
-function _uaDist$$b(a, lat, lon) { try { return _aspcDistNM(a, lat, lon); } catch (e) { return Infinity; } }
+function _uaDist$$b(a, lat, lon) { try { return _aspcDistNM(a, lat, lon, UA_NEAR_NM); } catch (e) { return Infinity; } }
 function _droneDraw$$b() {
   if (typeof leafMap === 'undefined') return;
   if (_droneLayer) { try { leafMap.removeLayer(_droneLayer); } catch (e) { _swallow(e); } _droneLayer = null; }
@@ -31083,7 +31103,7 @@ function droneToggle$$b(on) {
 function uaRouteHits$$b() {
   const A = uaAreas();
   if (!A.length || !S.wps || S.wps.length < 2) return [];
-  const pts = _routeSamples(0.5);
+  const pts = routeSamples(0.5);
   return A.filter(a => pts.some(p => _uaDist(a, p.lat, p.lon) <= 0.3));
 }
 function droneTick$$b() {
@@ -31134,7 +31154,7 @@ function elcParse$$b(j) {
 function _elcCellsOnRoute$$b() {
   const set = new Map();
   if (!S.wps || S.wps.length < 2) return [];
-  _routeSamples(2).forEach(p => {
+  routeSamples(2).forEach(p => {
     const dLat = ELC_NM / 60, dLon = ELC_NM / 60 / Math.cos(p.lat * D2R);
     [[-dLat, -dLon], [-dLat, dLon], [dLat, -dLon], [dLat, dLon], [0, 0]].forEach(([a, b]) => {
       const [i, j] = _elcCellOf(p.lat + a, p.lon + b); set.set(_elcKey(i, j), [i, j]);
@@ -31179,7 +31199,7 @@ function elcAll$$b(lat, lon, nm) {
 function elcRoute$$b(nm) {
   const R = nm || ELC_NM;
   if (!S.wps || S.wps.length < 2) return null;
-  const pts = _routeSamples(1);
+  const pts = routeSamples(1);
   let along = 0; pts.forEach((p, i) => { if (i) along += distance(pts[i - 1].lat, pts[i - 1].lon, p.lat, p.lon); p.at = along; });
   const all = elcAll();
   const cands = [];
@@ -32406,10 +32426,7 @@ function folderImportFile$$b(kind) {
 var TF_MAX_WPS = 30, TF_TOL0 = 0.1;
 function _tfDist$$b(p, a, b) {
   const k = Math.cos(p.lat * D2R) * 60;
-  const ax = a.lon * k, ay = a.lat * 60, bx = b.lon * k, by = b.lat * 60, px = p.lon * k, py = p.lat * 60;
-  const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-  const u = L2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
-  return Math.hypot(px - (ax + u * dx), py - (ay + u * dy));
+  return segDistXY([p.lon * k, p.lat * 60], [a.lon * k, a.lat * 60], [b.lon * k, b.lat * 60]).d;
 }
 function trackSimplify$$b(pts, tol) {
   if (pts.length <= 2) return pts.slice();
@@ -33069,7 +33086,7 @@ function _vsdxBands$$b(pts) {
   try {
     pts.forEach((p, i) => AIRSPACE_DB.forEach(a => {
       if (a.grp === 'FIR' || a.grp === 'KADIZ' || /APP 교신권|서산 반경권/.test(a.grp)) return;
-      if (_aspcDistNM(a, p.lat, p.lon) > 0) return;
+      if (_aspcDistNM(a, p.lat, p.lon, 0) > 0) return;
       const r = aspcAltRange(a.alt, p.ft); if (!r) return;
       let b = bands.get(a.id);
       if (!b) { b = { name: a.name, grp: a.grp, lo: r.lo, hi: Math.min(r.hi, 20000), segs: [] }; bands.set(a.id, b); }
@@ -33731,7 +33748,7 @@ function legAltFt$$b(i) {
   return planAltFt;
 }
 function _rhCellsWanted$$b() {
-  try { _routeSamples(0.15).forEach(p => hzWant(hzCellKey('o', p.lat, p.lon))); } catch (e) { _swallow(e); }
+  try { routeSamples(0.15).forEach(p => hzWant(hzCellKey('o', p.lat, p.lon))); } catch (e) { _swallow(e); }
 }
 function routeHazards$$b() {
   if (!S.wps || S.wps.length < 2) return null;
@@ -35449,9 +35466,9 @@ function fcstPoints$$b(wps) {
   out.push({ lat: wps[0].lat, lon: wps[0].lon, nm: 0, name: wps[0].ident, leg: 0 });
   for (let i = 1; i < wps.length; i++) {
     const a = wps[i - 1], b = wps[i], d = distance(a.lat, a.lon, b.lat, b.lon), crs = bearing(a.lat, a.lon, b.lat, b.lon);
-    const k = Math.max(1, Math.ceil(d / FC_SPLIT_NM));
+    const ps = legSplit([a.lat, a.lon], [b.lat, b.lon], FC_SPLIT_NM), k = ps.length - 1;
     for (let j = 1; j <= k; j++) {
-      const p = j === k ? [b.lat, b.lon] : destPoint(a.lat, a.lon, crs, d * j / k);
+      const p = ps[j];
       out.push({ lat: p[0], lon: p[1], nm: at + d * j / k, name: j === k ? b.ident : `${a.ident}→${b.ident} ${Math.round(d * j / k)}NM`, leg: i, crs });
     }
     at += d;
@@ -37473,7 +37490,7 @@ appRegister({ mapKindOpen, mapKindPick, mapKindCustomSave });
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/31-view3d.js
-try { __g({ _v3Elev: _v3Elev$$b, _v3TileFailed: _v3TileFailed$$b, _v3Agl: _v3Agl$$b, _v3Split: _v3Split$$b, _v3Quad: _v3Quad$$b, _v3Box: _v3Box$$b, _v3AspcRing: _v3AspcRing$$b, _v3Airspaces: _v3Airspaces$$b, _v3Route: _v3Route$$b, _v3VfrAltFt: _v3VfrAltFt$$b, _v3Points: _v3Points$$b, _v3Ensure: _v3Ensure$$b, _v3RibbonNear: _v3RibbonNear$$b, _v3Labels: _v3Labels$$b, _v3Sig: _v3Sig$$b, _v3Ref: _v3Ref$$b, v3Build: v3Build$$b, _v3AcAlt: _v3AcAlt$$b, _v3Shown: _v3Shown$$b, _v3Step: _v3Step$$b, _v3Run: _v3Run$$b, v3CamPose: v3CamPose$$b, v3ChaseStep: v3ChaseStep$$b, v3CamActive: v3CamActive$$b, v3CamApply: v3CamApply$$b, _v3Marker: _v3Marker$$b, _v3Aircraft: _v3Aircraft$$b, v3SetCam: v3SetCam$$b, v3Toggle2d3d: v3Toggle2d3d$$b, v3UiSync: v3UiSync$$b, _v3PadSync: _v3PadSync$$b, _v3Layout: _v3Layout$$b, v3PadWake: v3PadWake$$b, v3PadShow: v3PadShow$$b, v3Hold: v3Hold$$b, v3Tick: v3Tick$$b });
+try { __g({ _v3Elev: _v3Elev$$b, _v3TileFailed: _v3TileFailed$$b, _v3Agl: _v3Agl$$b, _v3Quad: _v3Quad$$b, _v3Box: _v3Box$$b, _v3AspcRing: _v3AspcRing$$b, _v3Airspaces: _v3Airspaces$$b, _v3Route: _v3Route$$b, _v3VfrAltFt: _v3VfrAltFt$$b, _v3Points: _v3Points$$b, _v3Ensure: _v3Ensure$$b, _v3RibbonNear: _v3RibbonNear$$b, _v3Labels: _v3Labels$$b, _v3Sig: _v3Sig$$b, _v3Ref: _v3Ref$$b, v3Build: v3Build$$b, _v3AcAlt: _v3AcAlt$$b, _v3Shown: _v3Shown$$b, _v3Step: _v3Step$$b, _v3Run: _v3Run$$b, v3CamPose: v3CamPose$$b, v3ChaseStep: v3ChaseStep$$b, v3CamActive: v3CamActive$$b, v3CamApply: v3CamApply$$b, _v3Marker: _v3Marker$$b, _v3Aircraft: _v3Aircraft$$b, v3SetCam: v3SetCam$$b, v3Toggle2d3d: v3Toggle2d3d$$b, v3UiSync: v3UiSync$$b, _v3PadSync: _v3PadSync$$b, _v3Layout: _v3Layout$$b, v3PadWake: v3PadWake$$b, v3PadShow: v3PadShow$$b, v3Hold: v3Hold$$b, v3Tick: v3Tick$$b });
 
 
 
@@ -37538,14 +37555,6 @@ function _v3Agl$$b(mslFt, lat, lon) {
 
 
 
-function _v3Split$$b(a, b, maxNM) {
-  const d = distance(a[0], a[1], b[0], b[1]);
-  const n = Math.max(1, Math.ceil(d / maxNM - 1e-9)), crs = bearing(a[0], a[1], b[0], b[1]);
-  const out = [a];
-  for (let k = 1; k < n; k++) out.push(destPoint(a[0], a[1], crs, d * k / n));
-  out.push(b);
-  return out;
-}
 
 function _v3Quad$$b(a, b, wM) {
   const crs = bearing(a[0], a[1], b[0], b[1]), h = wM / 2 / 1852;
@@ -37576,14 +37585,14 @@ function _v3Airspaces$$b(ref) {
   const col = typeof _aspcColors === 'object' ? _aspcColors : {};
   for (const a of AIRSPACE_DB) {
     if (!aspcOn[a.id]) continue;
-    let d = 0; try { d = _aspcDistNM(a, ref[0], ref[1]); } catch (e) { d = 0; }
+    let d = 0; try { d = _aspcDistNM(a, ref[0], ref[1], V3_RANGE_NM); } catch (e) { d = 0; }
     if (d > V3_RANGE_NM) continue;
     const ring = _v3AspcRing(a); if (!ring) continue;
     const c = col[a.grp] || '#8ac6ff';
     const known = aspcAltRange(a.alt, 0);
     if (!known) { flat.push({ type: 'Feature', properties: { c }, geometry: { type: 'LineString', coordinates: ring.map(p => [p[1], p[0]]) } }); continue; }
     for (let i = 1; i < ring.length; i++) {
-      const pts = _v3Split(ring[i - 1], ring[i], V3_WALL_PIECE_NM);
+      const pts = legSplit(ring[i - 1], ring[i], V3_WALL_PIECE_NM);
       for (let k = 1; k < pts.length; k++) {
         const m = _v3Mid(pts[k - 1], pts[k]);
         if (distance(ref[0], ref[1], m[0], m[1]) > V3_WALL_NM) continue;
@@ -37612,7 +37621,7 @@ function _v3Route$$b() {
     const altFt = legAltFt(i);
     const active = i === S.awp;
     const c = active ? '#ff3df0' : '#d9dcff';
-    const pts = _v3Split(a, b, V3_ROUTE_PIECE_NM);
+    const pts = legSplit(a, b, V3_ROUTE_PIECE_NM);
     for (let k = 1; k < pts.length; k++) {
       const m = _v3Mid(pts[k - 1], pts[k]);
       const agl = _v3Agl(altFt, m[0], m[1]);
@@ -38550,7 +38559,7 @@ function seaOpen$$b() {
 function seaRouteMax$$b() {
   if (!_sea || !S.wps || S.wps.length < 2) return null;
   let best = null;
-  _routeSamples(2).forEach(p => {
+  routeSamples(2).forEach(p => {
     const w = seaWaveAt(p.lat, p.lon);
     if (w && (!best || w.h > best.h)) best = { h: w.h, leg: p.leg };
   });
@@ -38637,11 +38646,7 @@ function mtGeo$$b() {
   if (_mtG) return _mtG;
   if (typeof MARITIME === 'undefined') return null;
   const M = MARITIME;
-  const ring = s => {
-    const p = _mtDec(s), bb = [90, -90, 180, -180];
-    p.forEach(q => { bb[0] = Math.min(bb[0], q[0]); bb[1] = Math.max(bb[1], q[0]); bb[2] = Math.min(bb[2], q[1]); bb[3] = Math.max(bb[3], q[1]); });
-    return { p, bb };
-  };
+  const ring = s => ({ p: _mtDec(s) });
   _mtG = {
     ts: { lines: M.ts.lines.map(_mtDec), rings: M.ts.rings.map(ring) },
     cz: { lines: M.cz.lines.map(_mtDec), rings: M.cz.rings.map(ring) },
@@ -38653,29 +38658,19 @@ function mtGeo$$b() {
   _mtG.tsEdge = _mtG.ts.rings.concat(_mtG.iw).map(r => r.p);
   return _mtG;
 }
-function _mtIn$$b(lat, lon, r) {
-  if (lat < r.bb[0] || lat > r.bb[1] || lon < r.bb[2] || lon > r.bb[3]) return false;
-  const p = r.p;
-  let c = false;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    if ((p[i][0] > lat) !== (p[j][0] > lat) && lon < (p[j][1] - p[i][1]) * (lat - p[i][0]) / (p[j][0] - p[i][0]) + p[i][1]) c = !c;
-  }
-  return c;
-}
+function _mtIn$$b(lat, lon, r) { return pointInPoly(r.p, lat, lon); }
 
 function _mtNear$$b(lat, lon, lines) {
   const kx = Math.cos(lat * D2R) * 60, ky = 60;
   let best = Infinity, bp = null;
   for (const L of lines) {
     for (let i = 1; i < L.length; i++) {
-      const ax = (L[i - 1][1] - lon) * kx, ay = (L[i - 1][0] - lat) * ky, bx = (L[i][1] - lon) * kx, by = (L[i][0] - lat) * ky;
-      const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
-      const t = l2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / l2)) : 0;
-      const x = ax + t * dx, y = ay + t * dy, d = x * x + y * y;
-      if (d < best) { best = d; bp = [lat + y / ky, lon + x / kx]; }
+      const a = [(L[i - 1][1] - lon) * kx, (L[i - 1][0] - lat) * ky], b = [(L[i][1] - lon) * kx, (L[i][0] - lat) * ky];
+      const r = segDistXY([0, 0], a, b);
+      if (r.d < best) { best = r.d; bp = [lat + (a[1] + r.u * (b[1] - a[1])) / ky, lon + (a[0] + r.u * (b[0] - a[0])) / kx]; }
     }
   }
-  return { d: Math.sqrt(best), lat: bp ? bp[0] : null, lon: bp ? bp[1] : null };
+  return { d: best, lat: bp ? bp[0] : null, lon: bp ? bp[1] : null };
 }
 
 
@@ -38833,7 +38828,7 @@ function mtRouteCross$$b() {
   if (!S.wps || S.wps.length < 2 || !mtGeo()) return null;
   const out = [];
   let prev = null;
-  _routeSamples(1).forEach(p => {
+  routeSamples(1).forEach(p => {
     const z = mtZone(p.lat, p.lon);
     if (prev && z !== prev.z && z !== 'in' && prev.z !== 'in') {
       const a = S.wps[p.leg - 1], b = S.wps[p.leg];
@@ -38843,7 +38838,7 @@ function mtRouteCross$$b() {
     }
     if (z !== 'in' || !prev) prev = { z };
   });
-  const zs = new Set(_routeSamples(2).map(p => mtZone(p.lat, p.lon)));
+  const zs = new Set(routeSamples(2).map(p => mtZone(p.lat, p.lon)));
   return { list: out, max: zs.has('out') ? 'out' : zs.has('cz') ? 'cz' : zs.has('ts') ? 'ts' : 'in' };
 }
 

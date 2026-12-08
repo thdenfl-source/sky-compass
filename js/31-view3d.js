@@ -61,15 +61,7 @@ function _v3Agl(mslFt, lat, lon) {
 }
 
 // ── 도형 조각 ────────────────────────────────────────────────────────
-// a → b 를 maxNM 이하 조각으로 나눈 점들(끝점 포함)
-function _v3Split(a, b, maxNM) {
-  const d = distance(a[0], a[1], b[0], b[1]);
-  const n = Math.max(1, Math.ceil(d / maxNM - 1e-9)), crs = bearing(a[0], a[1], b[0], b[1]);
-  const out = [a];
-  for (let k = 1; k < n; k++) out.push(destPoint(a[0], a[1], crs, d * k / n));
-  out.push(b);
-  return out;
-}
+// a → b 를 조각으로 나누기는 02-math legSplit
 // a → b 를 따라 폭 wM(m)의 가느다란 네모(GeoJSON 고리, [lon, lat])
 function _v3Quad(a, b, wM) {
   const crs = bearing(a[0], a[1], b[0], b[1]), h = wM / 2 / 1852;
@@ -100,14 +92,14 @@ function _v3Airspaces(ref) {
   const col = typeof _aspcColors === 'object' ? _aspcColors : {};
   for (const a of AIRSPACE_DB) {
     if (!aspcOn[a.id]) continue;
-    let d = 0; try { d = _aspcDistNM(a, ref[0], ref[1]); } catch (e) { d = 0; }
+    let d = 0; try { d = _aspcDistNM(a, ref[0], ref[1], V3_RANGE_NM); } catch (e) { d = 0; }
     if (d > V3_RANGE_NM) continue;
     const ring = _v3AspcRing(a); if (!ring) continue;
     const c = col[a.grp] || '#8ac6ff';
     const known = aspcAltRange(a.alt, 0);
     if (!known) { flat.push({ type: 'Feature', properties: { c }, geometry: { type: 'LineString', coordinates: ring.map(p => [p[1], p[0]]) } }); continue; }
     for (let i = 1; i < ring.length; i++) {
-      const pts = _v3Split(ring[i - 1], ring[i], V3_WALL_PIECE_NM);
+      const pts = legSplit(ring[i - 1], ring[i], V3_WALL_PIECE_NM);
       for (let k = 1; k < pts.length; k++) {
         const m = _v3Mid(pts[k - 1], pts[k]);
         if (distance(ref[0], ref[1], m[0], m[1]) > V3_WALL_NM) continue;   // 넓은 공역은 가까운 벽만
@@ -136,7 +128,7 @@ function _v3Route() {
     const altFt = legAltFt(i);
     const active = i === S.awp;
     const c = active ? '#ff3df0' : '#d9dcff';
-    const pts = _v3Split(a, b, V3_ROUTE_PIECE_NM);
+    const pts = legSplit(a, b, V3_ROUTE_PIECE_NM);
     for (let k = 1; k < pts.length; k++) {
       const m = _v3Mid(pts[k - 1], pts[k]);
       const agl = _v3Agl(altFt, m[0], m[1]);

@@ -74,7 +74,7 @@ function legAltFt(i) {          // i = 다리 끝 지점
   return planAltFt;
 }
 function _rhCellsWanted() {     // 경로를 따라 장애물 칸을 받아 두게 한다
-  try { _routeSamples(0.15).forEach(p => hzWant(hzCellKey('o', p.lat, p.lon))); } catch (e) { _swallow(e); }
+  try { routeSamples(0.15).forEach(p => hzWant(hzCellKey('o', p.lat, p.lon))); } catch (e) { _swallow(e); }
 }
 function routeHazards() {
   if (!S.wps || S.wps.length < 2) return null;

@@ -269,10 +269,7 @@ function folderImportFile(kind) {
 const TF_MAX_WPS = 30, TF_TOL0 = 0.1;
 function _tfDist(p, a, b) {
   const k = Math.cos(p.lat * D2R) * 60;
-  const ax = a.lon * k, ay = a.lat * 60, bx = b.lon * k, by = b.lat * 60, px = p.lon * k, py = p.lat * 60;
-  const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-  const u = L2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
-  return Math.hypot(px - (ax + u * dx), py - (ay + u * dy));
+  return segDistXY([p.lon * k, p.lat * 60], [a.lon * k, a.lat * 60], [b.lon * k, b.lat * 60]).d;
 }
 function trackSimplify(pts, tol) {
   if (pts.length <= 2) return pts.slice();

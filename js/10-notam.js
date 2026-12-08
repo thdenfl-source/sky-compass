@@ -167,7 +167,7 @@ function notamAlongRoute(pts, untilMs, locs) {
   if (!data || !Array.isArray(data.notams) || !pts || !pts.length) return null;
   const now = Date.now(), L = (locs || []).map(x => String(x).toUpperCase());
   const ok = p => Array.isArray(p) && p.length && p.every(x => Array.isArray(x) && isFinite(x[0]) && isFinite(x[1]));
-  const near = a => pts.some(p => _aspcDistNM(a, p.lat, p.lon) <= NOTAM_ROUTE_NM);
+  const near = a => pts.some(p => _aspcDistNM(a, p.lat, p.lon, NOTAM_ROUTE_NM) <= NOTAM_ROUTE_NM);
   const list = [];
   data.notams.forEach(n => {
     if (!n || typeof n !== 'object' || /^QKKKK/i.test(n.qcode || '')) return;
@@ -197,7 +197,7 @@ async function notamPrefetch() {
 appOn('brief:data', B => {
   try {
     const eta = Date.now() + (B.min || 0) * 60000;
-    B.notam = notamAlongRoute(_routeSamples(1), eta, fpWxAirports()) || { none: true };
+    B.notam = notamAlongRoute(routeSamples(1), eta, fpWxAirports()) || { none: true };
   } catch (e) { _swallow(e); }
 });
 appOn('brief:secs', (B, sec, li) => {

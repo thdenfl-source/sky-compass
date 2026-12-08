@@ -19,9 +19,9 @@ function fcstPoints(wps) {
   out.push({ lat: wps[0].lat, lon: wps[0].lon, nm: 0, name: wps[0].ident, leg: 0 });
   for (let i = 1; i < wps.length; i++) {
     const a = wps[i - 1], b = wps[i], d = distance(a.lat, a.lon, b.lat, b.lon), crs = bearing(a.lat, a.lon, b.lat, b.lon);
-    const k = Math.max(1, Math.ceil(d / FC_SPLIT_NM));
+    const ps = legSplit([a.lat, a.lon], [b.lat, b.lon], FC_SPLIT_NM), k = ps.length - 1;
     for (let j = 1; j <= k; j++) {
-      const p = j === k ? [b.lat, b.lon] : destPoint(a.lat, a.lon, crs, d * j / k);
+      const p = ps[j];
       out.push({ lat: p[0], lon: p[1], nm: at + d * j / k, name: j === k ? b.ident : `${a.ident}→${b.ident} ${Math.round(d * j / k)}NM`, leg: i, crs });
     }
     at += d;

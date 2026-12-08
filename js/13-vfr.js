@@ -262,8 +262,8 @@ function vfrGuideCalc(lat, lon, trk, gs) {
   let best = null;
   AIRSPACE_DB.forEach(a => {
     if (a.grp !== '관제권') return;
-    if (_aspcDistNM(a, lat, lon) <= 0.001) return;                 // 이미 안 — 안내하지 않는다
-    const hit = ahead.find(x => _aspcDistNM(a, x.p[0], x.p[1]) <= 0.001);
+    if (_aspcDistNM(a, lat, lon, 0.001) <= 0.001) return;                 // 이미 안 — 안내하지 않는다
+    const hit = ahead.find(x => _aspcDistNM(a, x.p[0], x.p[1], 0.001) <= 0.001);
     if (!hit) return;
     const size = (_vfrCtrCenter(a) || { r: 99 }).r;
     if (!best || hit.m < best.m || (hit.m === best.m && size < best.size)) best = { a, m: hit.m, size };
@@ -306,16 +306,16 @@ function _vfrOnCorridor(lat, lon) {
   const xy = q => [(q[1] - lon) * 60 * Math.cos(lat * D2R), (q[0] - lat) * 60];
   return VFR_CORRIDORS.some(c => {
     const pts = vfrCorridorPts(c);
-    for (let k = 0; k + 1 < pts.length; k++) if (_segDist([0, 0], xy(pts[k]), xy(pts[k + 1])).d <= VFR_ON_COR_NM) return true;
+    for (let k = 0; k + 1 < pts.length; k++) if (segDistXY([0, 0], xy(pts[k]), xy(pts[k + 1])).d <= VFR_ON_COR_NM) return true;
     return false;
   });
 }
 function vfrCorGuideCalc(lat, lon, trk, gs) {
   if (!(gs > 20) || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   const P = _vfrP73(); if (!P.length) return null;
-  if (P.some(a => _aspcDistNM(a, lat, lon) <= 0.001)) return null;     // 이미 안 — 공역 경보가 맡는다
+  if (P.some(a => _aspcDistNM(a, lat, lon, 0.001) <= 0.001)) return null;     // 이미 안 — 공역 경보가 맡는다
   trk = trk == null ? 0 : trk;
-  const hit = VFR_COR_AHEAD_MIN.find(m => { const p = destPoint(lat, lon, trk, gs * m / 60); return P.some(a => _aspcDistNM(a, p[0], p[1]) <= 0.001); });
+  const hit = VFR_COR_AHEAD_MIN.find(m => { const p = destPoint(lat, lon, trk, gs * m / 60); return P.some(a => _aspcDistNM(a, p[0], p[1], 0.001) <= 0.001); });
   if (hit == null || _vfrOnCorridor(lat, lon)) return null;
   const ids = new Set(VFR_CORRIDORS.flatMap(c => c.via || []));
   const cand = [...ids].map(vfrPoint).filter(p => p && _vfrOk(p)).map(p => {
@@ -407,7 +407,7 @@ function vfrBriefData() {
   });
   let cor = [];
   try {
-    const rp = _routeSamples(1);
+    const rp = routeSamples(1);
     cor = VFR_CORRIDORS.filter(c => vfrCorridorPts(c).some(q => rp.some(p => distance(p.lat, p.lon, q[0], q[1]) <= VFR_BRIEF_COR_NM)))
       .map(c => ({ name: c.name, alt: c.alt || '', unit: c.unit || '', freq: c.freq || '' }));
   } catch (e) { _swallow(e); }

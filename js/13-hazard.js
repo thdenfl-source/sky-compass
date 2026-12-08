@@ -73,16 +73,6 @@ function hzTopFt(o, groundFt) {
   return groundFt + (o.h || 0) * FT;
 }
 appOn('data:updated', () => { _hzAipVer++; _hzVer++; _msaObstVersion++; });
-// 점들(경로 · 단면)의 둘레 상자 — 전국 AIP 장애물을 하나하나 거리로 재기 전에 거른다
-function hzBoxOf(pts, nm) {
-  const la = pts.map(p => Array.isArray(p) ? p[0] : p.lat), lo = pts.map(p => Array.isArray(p) ? p[1] : p.lon);
-  const pad = (nm || 0) / 60, s = Math.min(...la) - pad, n = Math.max(...la) + pad;
-  const padLon = pad / Math.max(0.2, Math.cos(((s + n) / 2) * D2R));
-  return { s, n, w: Math.min(...lo) - padLon, e: Math.max(...lo) + padLon };
-}
-function hzInBox(lat, lon, b) { return !!b && lat >= b.s && lat <= b.n && lon >= b.w && lon <= b.e; }
-function hzBoxMeets(a, b) { return !!a && !!b && a.s <= b.n && a.n >= b.s && a.w <= b.e && a.e >= b.w; }
-
 // ── Overpass 질의 ────────────────────────────────────────────────
 function _hzBbox(kind, i, j) {
   const c = kind === 'h' ? HZ_HELI_CELL : HZ_OBST_CELL;
@@ -460,25 +450,7 @@ const OBST_CORR_NM = 0.15, OBST_WARN_FT = 100, OBST_CAUTION_FT = 300;
 function _hzXY(lat0, lon0, lat, lon) {
   return [(lon - lon0) * 60 * Math.cos(lat0 * D2R), (lat - lat0) * 60];   // NM
 }
-function _segDist(p, a, b) {          // 점 p 와 선분 ab 의 거리 · 위치(0~1)
-  const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
-  let u = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0;
-  u = Math.max(0, Math.min(1, u));
-  const x = a[0] + u * dx - p[0], y = a[1] + u * dy - p[1];
-  return { d: Math.hypot(x, y), u };
-}
-function _segSegDist(a, b, c, d) {    // 두 선분 사이 최단거리, 그때 ab 위 위치(0~1)
-  const cross = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
-  const d1 = cross(a, b, c), d2 = cross(a, b, d), d3 = cross(c, d, a), d4 = cross(c, d, b);
-  if (((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0))) {
-    const u = d3 / (d3 - d4);
-    return { d: 0, u };
-  }
-  const opts = [_segDist(c, a, b), _segDist(d, a, b)];
-  const e = _segDist(a, c, d), f = _segDist(b, c, d);
-  opts.push({ d: e.d, u: 0 }, { d: f.d, u: 1 });
-  return opts.reduce((m, o) => o.d < m.d ? o : m);
-}
+// 점-선분 · 선분-선분 거리는 02-math(segDistXY · segSegDistXY)
 // 같은 길 · 같은 고도 · 같은 장애물 · 같은 지형 자료면 앞서 셈한 것 — 장애물 경보와 선회 예측(둘 다 2초)이
 // 같은 박자에 같은 셈을 했고, GPS 위치 사이에도 거듭 셈했다. 높이를 모르는 것이 있으면 두지 않는다(다시 읽어 받기를 건다).
 let _otMemo = null;
@@ -527,7 +499,7 @@ function obstThreats(opts) {
       if (Math.min(c[1], d[1]) > yHi || Math.max(c[1], d[1]) < yLo) continue;
       // 길 전체에서 가장 가까이 가는 곳(가로지르면 그 자리) — 통로에 처음 드는 곳이 아니라
       for (let s = 0; s + 1 < P.length; s++) {
-        const r = _segSegDist(P[s], P[s + 1], c, d);
+        const r = segSegDistXY(P[s], P[s + 1], c, d);
         if (r.d > OBST_CORR_NM) continue;
         const nm = cum[s] + r.u * (cum[s + 1] - cum[s]);
         if (!best || r.d < best.d - 1e-9 || (Math.abs(r.d - best.d) <= 1e-9 && nm < best.nm)) best = { d: r.d, nm, p: l.pts[k], p2: l.pts[k + 1] };
@@ -541,7 +513,7 @@ function obstThreats(opts) {
     if (q[1] < yLo || q[1] > yHi || q[0] < xLo || q[0] > xHi) return;     // 갈 길 둘레 밖(AIP 장애물은 전국 것이 다 들어 있다)
     let best = null;
     for (let s = 0; s + 1 < P.length; s++) {
-      const r = _segDist(q, P[s], P[s + 1]);
+      const r = segDistXY(q, P[s], P[s + 1]);
       if (r.d <= OBST_CORR_NM && (!best || r.d < best.d)) best = { d: r.d, nm: cum[s] + r.u * (cum[s + 1] - cum[s]) };
     }
     if (best) consider(o, best.nm, [o.lat, o.lon]);
@@ -682,7 +654,7 @@ function msaDraw() {
   const alt = S.alt || 0;
   // 덜 시끄럽게 — 기체 둘레(MSA_NEAR_NM) · 경로 곁(MSA_ROUTE_NM) 칸만 진하게, 나머지는 옅게.
   // 날고 있으면 지금 고도보다 높은 칸을 따로 강조한다(그 칸으로 가면 낮다는 뜻)
-  const rpts = typeof _routeSamples === 'function' && S.wps && S.wps.length > 1 ? _routeSamples(2) : [];
+  const rpts = S.wps && S.wps.length > 1 ? routeSamples(2) : [];
   const nearAc = (la, lo) => Number.isFinite(S.lat) && distance(S.lat, S.lon, la, lo) <= MSA_NEAR_NM;
   const nearRoute = (la, lo) => rpts.some(p => Math.abs(p.lat - la) < 0.1 && distance(p.lat, p.lon, la, lo) <= MSA_ROUTE_NM);
   _msaGroup = L.layerGroup();

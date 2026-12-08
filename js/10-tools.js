@@ -274,35 +274,14 @@ function _inhibRender() {
 }
 setTimeout(_inhibRender, 100);   // 초기 상태 반영
 
-function _aspcPointIn(a, lat, lon) {
-  if (a.circle) return distance(lat, lon, a.circle.c[0], a.circle.c[1]) <= a.circle.r;
-  // ray casting
-  const p = a.poly; let inside = false;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const yi = p[i][0], xi = p[i][1], yj = p[j][0], xj = p[j][1];
-    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-function _aspcDistNM(a, lat, lon) {
+// 공역까지 거리(NM, 안이면 0) — 원은 중심 거리 − 반지름, 다각형은 테두리까지(02-math).
+// maxNm 을 주면 '그 안쪽인가' 만 묻는 것 — 둘레 상자까지가 이미 그보다 멀면 테두리를 하나하나 재지 않고
+// 상자까지 거리(maxNm 보다 크다)를 돌려준다. 공역 경보 · 브리핑 · 주파수 · VFR 안내가 수백 공역을 매번 다 쟀다.
+function _aspcDistNM(a, lat, lon, maxNm) {
   if (a.circle) return Math.max(0, distance(lat, lon, a.circle.c[0], a.circle.c[1]) - a.circle.r);
-  if (_aspcPointIn(a, lat, lon)) return 0;
-  // 등장방형 근사 평면에서 점-선분 최소거리(NM)
-  const k = Math.cos(lat * D2R);
-  const px = lon * k * 60, py = lat * 60;
-  let best = Infinity;
-  const p = a.poly;
-  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
-    const ax = p[j][1] * k * 60, ay = p[j][0] * 60;
-    const bx = p[i][1] * k * 60, by = p[i][0] * 60;
-    const dx = bx - ax, dy = by - ay;
-    const L2 = dx * dx + dy * dy;
-    let t = L2 ? ((px - ax) * dx + (py - ay) * dy) / L2 : 0;
-    t = Math.max(0, Math.min(1, t));
-    const qx = ax + t * dx, qy = ay + t * dy;
-    best = Math.min(best, Math.hypot(px - qx, py - qy));
-  }
-  return best;
+  if (maxNm != null) { const bd = boxDistNM(polyBox(a.poly), lat, lon); if (bd > maxNm) return bd; }
+  if (pointInPoly(a.poly, lat, lon)) return 0;
+  return polyEdgeNM(a.poly, lat, lon);
 }
 // ── 공역의 고도 범위 ──────────────────────────────────────────────
 // 자료의 alt 글자("FL150/GND", "SFC~1,500ft", "3 000 ft AGL/GND" …)를 읽어 { lo, hi }(ft)로.
@@ -369,7 +348,7 @@ function _aspcAlertCheck() {
   AIRSPACE_DB.forEach(a => {
     if (!aspcOn[a.id]) return;
     if (a.grp === 'FIR' || a.grp === 'KADIZ') return;   // 광역 경계는 진입 경보 제외
-    const d = _aspcDistNM(a, S.lat, S.lon);
+    const d = _aspcDistNM(a, S.lat, S.lon, ASPC_WARN_NM);
     if (d > ASPC_WARN_NM) return;
     // 높이로 비켜 가면 경보하지 않는다 — 대신 '위/아래로 통과' 만 알린다
     const v = aspcVertical(a, alt);

@@ -66,19 +66,19 @@ function vsdSample(L, n, opts) {
     const { lines, obs } = data;
     const xy = (p, lat, lon) => [(lon - p.lon) * 60 * Math.cos(p.lat * D2R), (lat - p.lat) * 60];
     const put = (best, x) => { if (best) obst.push({ d: best.p.d, topFt: hzTopFt(x, best.p.ft), k: x.k, name: x.name || '' }); };
-    const bx = hzBoxOf(pts, 0.3);
+    const bx = geoBox(pts, 0.3);
     obs.forEach(x => {
-      if (!hzInBox(x.lat, x.lon, bx)) return;
+      if (!inBox(x.lat, x.lon, bx)) return;
       let best = null;
       pts.forEach(p => { const dd = distance(p.lat, p.lon, x.lat, x.lon); if (dd < VSD_OBST_NM && (!best || dd < best.dd)) best = { dd, p }; });
       put(best, x);
     });
     lines.forEach(l => {
-      if (!hzBoxMeets(hzBoxOf(l.pts, 0), bx)) return;           // 둘레 상자가 겹치지 않는 송전선은 재지 않는다(긴 경간도 놓치지 않게 선의 상자로)
+      if (!boxMeets(geoBox(l.pts, 0), bx)) return;           // 둘레 상자가 겹치지 않는 송전선은 재지 않는다(긴 경간도 놓치지 않게 선의 상자로)
       let best = null;
       pts.forEach(p => {
         for (let k = 0; k + 1 < l.pts.length; k++) {
-          const r = _segDist([0, 0], xy(p, l.pts[k][0], l.pts[k][1]), xy(p, l.pts[k + 1][0], l.pts[k + 1][1]));
+          const r = segDistXY([0, 0], xy(p, l.pts[k][0], l.pts[k][1]), xy(p, l.pts[k + 1][0], l.pts[k + 1][1]));
           if (r.d < VSD_OBST_NM && (!best || r.d < best.dd)) best = { dd: r.d, p };
         }
       });

@@ -124,7 +124,7 @@ function seaOpen() {
 function seaRouteMax() {
   if (!_sea || !S.wps || S.wps.length < 2) return null;
   let best = null;
-  _routeSamples(2).forEach(p => {
+  routeSamples(2).forEach(p => {
     const w = seaWaveAt(p.lat, p.lon);
     if (w && (!best || w.h > best.h)) best = { h: w.h, leg: p.leg };
   });

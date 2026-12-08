@@ -216,6 +216,38 @@ export async function run(page, t) {
   t.ok(Math.abs(la.stLon - 127.0) < 1e-6 && la.cvLon > 127.0, '직진이면 기수 방향 직선, 우선회 중이면 오른쪽으로 휜 길');
   t.ok(la.straight === 0 && la.turning === 1, `선회 중이면 휜 길 위의 장애물을 찾는다(직진 길로는 못 찾던 것) (${la.straight} → ${la.turning})`);
 
+  // ── 도형 한 곳(02-math) — 둘레 상자로 걸러도 판정은 같다 ─────────────────
+  const gm = await page.evaluate(() => {
+    const gone = ['_pip', '_aspcPointIn', '_v3Split', '_segDist', '_segSegDist', 'hzBoxOf', 'hzInBox', '_routeSamples'].filter(n => typeof window[n] === 'function');
+    const ray = (poly, lat, lon) => {     // 옛 셈(상자 없이)
+      let c = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const yi = poly[i][0], xi = poly[i][1], yj = poly[j][0], xj = poly[j][1];
+        if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) c = !c;
+      }
+      return c;
+    };
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const polys = AIRSPACE_DB.filter(a => a.poly && a.poly.length > 2);
+    let n = 0, pipBad = 0, nearBad = 0, boundBad = 0;
+    for (let k = 0; k < 600; k++) {
+      const a = polys[Math.floor(rnd() * polys.length)], b = polyBox(a.poly);
+      const lat = b.s - 0.2 + rnd() * (b.n - b.s + 0.4), lon = b.w - 0.2 + rnd() * (b.e - b.w + 0.4);
+      n++;
+      if (pointInPoly(a.poly, lat, lon) !== ray(a.poly, lat, lon)) pipBad++;
+      const full = _aspcDistNM(a, lat, lon);
+      if (!(boxDistNM(b, lat, lon) <= polyEdgeNM(a.poly, lat, lon) + 1e-9)) boundBad++;
+      for (const m of [0, 0.001, 1, 5]) if ((_aspcDistNM(a, lat, lon, m) <= m) !== (full <= m)) nearBad++;
+    }
+    const sp = legSplit([37, 127], [37, 127.5], 5), rs = routeSamples(10, [{ lat: 37, lon: 127 }, { lat: 37, lon: 127.5 }, { lat: 37.3, lon: 127.5 }]);
+    return { gone, n, pipBad, nearBad, boundBad, polys: polys.length,
+      split: sp.length === 6 && sp[0][1] === 127 && sp[5][1] === 127.5, rs: rs.length === 4 + 3 && rs[0].leg === 1 && rs[6].leg === 2 };
+  });
+  t.eq(gm.gone.join(','), '', '다각형 안 · 점-선분 · 구간 나누기는 02-math 한 곳에서(옛 사본 없음)');
+  t.ok(gm.polys > 20 && gm.pipBad === 0, `다각형 안 판정 — 둘레 상자로 걸러도 옛 셈과 같다 (${gm.n}점 · 다름 ${gm.pipBad})`);
+  t.ok(gm.boundBad === 0 && gm.nearBad === 0, `공역 거리 — 상자까지 거리는 테두리 거리보다 길지 않고 · '그 안쪽인가' 판정은 다 잰 것과 같다 (어긋남 ${gm.boundBad} · ${gm.nearBad})`);
+  t.ok(gm.split && gm.rs, '구간 나누기 · 경로 점 찍기(끝점 그대로 · 구간마다 양 끝)');
+
   // ── 앞보기 함께 쓰기 — 같은 자리 · 같은 자료면 다시 셈하지 않는다 ─────────────
   const lm = await page.evaluate(() => {
     const o = { lat: 37.51, lon: 127.01, trk: 30, gs: 100, rate: 2 };

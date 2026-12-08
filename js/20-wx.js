@@ -225,20 +225,12 @@ function _sigDraw() {
   });
   _sigLayer.addTo(leafMap);
 }
-function _pip(poly, lat, lon) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const yi = poly[i][0], xi = poly[i][1], yj = poly[j][0], xj = poly[j][1];
-    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
 // 비행 경로가 지나는 SIGMET
 function sigmetOnRoute() {
   const list = sigmetActive();
   if (!S.wps || S.wps.length < 2 || !list.length) return [];
-  const pts = _routeSamples(2);
-  return list.filter(s => pts.some(p => _pip(s.poly, p.lat, p.lon)));
+  const pts = routeSamples(2);
+  return list.filter(s => pts.some(p => pointInPoly(s.poly, p.lat, p.lon)));
 }
 function sigmetToggle(on) {
   sigmetOn = typeof on === 'boolean' ? on : !sigmetOn;
@@ -368,7 +360,7 @@ function lightningNear(lat, lon, nm, min) {
 }
 function lightningOnRoute(nm, min) {
   if (!S.wps || S.wps.length < 2 || !_lgt.list.length) return [];
-  const pts = _routeSamples(2), now = Date.now();
+  const pts = routeSamples(2), now = Date.now();
   return _lgt.list.filter(s => now - s.t < (min || 30) * 60e3 && pts.some(p => distance(p.lat, p.lon, s.lat, s.lon) <= (nm || LGT_WARN_NM)));
 }
 function lightningTick() {

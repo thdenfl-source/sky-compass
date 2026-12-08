@@ -399,8 +399,8 @@ function freqSuggestCalc(lat, lon, trk, gs) {
     if (!FREQ_GRPS.test(a.grp)) return;
     const fr = aspcFreqFor(a); if (!fr) return;
     const c = { a, fr };
-    if (_aspcDistNM(a, lat, lon) <= 0.001) { if (_freqBetter(c, inside)) inside = c; }
-    else if (ahead && _aspcDistNM(a, ahead[0], ahead[1]) <= 0.001) { if (_freqBetter(c, next)) next = c; }
+    if (_aspcDistNM(a, lat, lon, 0.001) <= 0.001) { if (_freqBetter(c, inside)) inside = c; }
+    else if (ahead && _aspcDistNM(a, ahead[0], ahead[1], 0.001) <= 0.001) { if (_freqBetter(c, next)) next = c; }
   });
   // 같은 관제 기관이거나 더 넓은 곳으로 나가는 것은 제안하지 않는다
   if (next && inside && (next.fr.unit === inside.fr.unit || !_freqBetter(next, inside))) next = null;
@@ -553,16 +553,6 @@ _SETTINGS_EXTRA.push({ grp: 'log', fn: (TOG, ACT) => TOG('ftauto', '이·착륙 
 // ══════════════════════════════════════════════════════════════════
 // 경로 · 연료 · 기상(개인 기준) · 일몰 · 지나는 공역(높이·주파수) · 경로 최고 지형/MSA ·
 // 경로 가까이의 장애물(받아 둔 구간) · 자료 기준일. 글로 복사하거나 공유할 수 있다.
-function _routeSamples(stepNm) {
-  const out = [];
-  for (let i = 1; i < S.wps.length; i++) {
-    const a = S.wps[i - 1], b = S.wps[i];
-    const d = distance(a.lat, a.lon, b.lat, b.lon), crs = bearing(a.lat, a.lon, b.lat, b.lon);
-    const n = Math.max(1, Math.ceil(d / stepNm));
-    for (let k = 0; k <= n; k++) { const p = destPoint(a.lat, a.lon, crs, d * k / n); out.push({ lat: p[0], lon: p[1], leg: i }); }
-  }
-  return out;
-}
 function briefData() {
   if (!S.wps || S.wps.length < 2) return null;
   const B = { dep: S.wps[0].ident, dest: S.wps[S.wps.length - 1].ident, n: S.wps.length };
@@ -586,13 +576,13 @@ function briefData() {
     }
   } catch (e) { _swallow(e); }
   // 공역 · 지형 · MSA — 0.5NM 마다
-  const pts = _routeSamples(0.5);
+  const pts = routeSamples(0.5);
   const seen = new Map();
   let maxTerr = 0, terrMiss = 0, maxMsa = 0;
   pts.forEach(p => {
     AIRSPACE_DB.forEach(a => {
       if (a.grp === 'FIR' || a.grp === 'KADIZ' || seen.has(a.id)) return;
-      if (_aspcDistNM(a, p.lat, p.lon) <= 0.001) seen.set(a.id, a);
+      if (_aspcDistNM(a, p.lat, p.lon, 0.001) <= 0.001) seen.set(a.id, a);
     });
     const e = _tcElev(p.lat, p.lon);
     if (e == null) terrMiss++; else maxTerr = Math.max(maxTerr, Math.max(0, e) * 3.28084);
@@ -609,8 +599,8 @@ function briefData() {
     const { lines, obs } = hzObstacles();
     const near = [];
     const chk = (o, lat, lon) => { for (const p of pts) if (distance(p.lat, p.lon, lat, lon) < 0.3) { near.push(o); return true; } return false; };
-    const bx = pts.length ? hzBoxOf(pts, 0.5) : null;
-    obs.forEach(o => { if (hzInBox(o.lat, o.lon, bx)) chk(o, o.lat, o.lon); });
+    const bx = pts.length ? geoBox(pts, 0.5) : null;
+    obs.forEach(o => { if (inBox(o.lat, o.lon, bx)) chk(o, o.lat, o.lon); });
     lines.forEach(l => { l.pts.some(q => chk(l, q[0], q[1])); });
     B.obst = { n: near.length, lines: near.filter(o => o.k === 'line' || o.k === 'aerial').length,
                maxH: near.reduce((m, o) => Math.max(m, o.h || 0), 0),

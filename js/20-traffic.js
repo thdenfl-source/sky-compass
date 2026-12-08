@@ -272,7 +272,7 @@ const UA_NEAR_NM = 1;
 let droneOn = _trOn('droneOn', true), _droneLayer = null;
 const _uaWarned = new Map();
 function uaAreas() { return Array.isArray(UA_AREAS) ? UA_AREAS.filter(a => a && Array.isArray(a.poly) && a.poly.length >= 3) : []; }
-function _uaDist(a, lat, lon) { try { return _aspcDistNM(a, lat, lon); } catch (e) { return Infinity; } }
+function _uaDist(a, lat, lon) { try { return _aspcDistNM(a, lat, lon, UA_NEAR_NM); } catch (e) { return Infinity; } }   // 1NM 안쪽만 묻는다(0.3 · 1)
 function _droneDraw() {
   if (typeof leafMap === 'undefined') return;
   if (_droneLayer) { try { leafMap.removeLayer(_droneLayer); } catch (e) { _swallow(e); } _droneLayer = null; }
@@ -292,7 +292,7 @@ function droneToggle(on) {
 function uaRouteHits() {
   const A = uaAreas();
   if (!A.length || !S.wps || S.wps.length < 2) return [];
-  const pts = _routeSamples(0.5);
+  const pts = routeSamples(0.5);
   return A.filter(a => pts.some(p => _uaDist(a, p.lat, p.lon) <= 0.3));
 }
 function droneTick() {
@@ -343,7 +343,7 @@ function elcParse(j) {
 function _elcCellsOnRoute() {
   const set = new Map();
   if (!S.wps || S.wps.length < 2) return [];
-  _routeSamples(2).forEach(p => {
+  routeSamples(2).forEach(p => {
     const dLat = ELC_NM / 60, dLon = ELC_NM / 60 / Math.cos(p.lat * D2R);
     [[-dLat, -dLon], [-dLat, dLon], [dLat, -dLon], [dLat, dLon], [0, 0]].forEach(([a, b]) => {
       const [i, j] = _elcCellOf(p.lat + a, p.lon + b); set.set(_elcKey(i, j), [i, j]);
@@ -388,7 +388,7 @@ function elcAll(lat, lon, nm) {
 function elcRoute(nm) {
   const R = nm || ELC_NM;
   if (!S.wps || S.wps.length < 2) return null;
-  const pts = _routeSamples(1);
+  const pts = routeSamples(1);
   let along = 0; pts.forEach((p, i) => { if (i) along += distance(pts[i - 1].lat, pts[i - 1].lon, p.lat, p.lon); p.at = along; });
   const all = elcAll();
   const cands = [];

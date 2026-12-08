@@ -258,6 +258,95 @@ function crossTrack(la1,lo1,la2,lo2,laA,loA) {
 }
 
 // ══════════════════════════════════════════════════════════════════
+//  도형 — 한 곳에서
+// ══════════════════════════════════════════════════════════════════
+// 종전에는 '점이 다각형 안인가' 를 공역(10-tools) · SIGMET(20-wx) · 해상 경계(32-maritime)가,
+// '점과 선분의 거리' 를 장애물(13-hazard) · 공역 · 항적 줄이기(21-share) · 해상 경계가,
+// '구간을 조각으로 나누기' 를 브리핑(13-ops) · 오프라인 받기(13-data) · 경로 예보(29-fcst) · 3D(31-view3d)가 저마다 적었다.
+// 다각형의 둘레 상자는 한 번 셈해 두고, 상자 밖이면 하나하나 재지 않는다.
+//   geoBox(pts, padNm)          점들([lat, lon] 또는 {lat, lon})의 둘레 상자 { s, n, w, e } — padNm 만큼 넓혀
+//   polyBox(poly)               다각형의 둘레 상자(다각형마다 한 번 셈해 둔다 — 고치지 않는 자료에만)
+//   inBox(lat, lon, b) · boxMeets(a, b)   상자 안인가 · 두 상자가 겹치나
+//   boxDistNM(b, lat, lon)      상자까지 거리(NM, 안이면 0) — 상자 안 무엇까지의 거리(polyEdgeNM)보다 길지 않다
+//   pointInPoly(poly, lat, lon) 점이 다각형 [[lat, lon], …] 안인가(상자 밖이면 곧장 아니다)
+//   segDistXY(p, a, b)          평면 점 p 와 선분 ab 의 거리 · 위치 { d, u(0~1) }
+//   segSegDistXY(a, b, c, d)    평면 두 선분 사이 최단거리 · 그때 ab 위 위치 { d, u }
+//   polyEdgeNM(poly, lat, lon)  다각형 테두리까지 가장 가까운 거리(NM — 자리 둘레를 평면으로 편다)
+//   legSplit(a, b, maxNm)       a → b([lat, lon])를 maxNm 이하 조각으로 나눈 점들(끝점 a · b 그대로)
+//   routeSamples(stepNm, wps)   경로(기본 S.wps)를 stepNm 마다 [{ lat, lon, leg }] — 구간마다 양 끝을 넣는다
+function geoBox(pts, padNm) {
+  let s = Infinity, n = -Infinity, w = Infinity, e = -Infinity;
+  for (const p of pts) {
+    const la = Array.isArray(p) ? p[0] : p.lat, lo = Array.isArray(p) ? p[1] : p.lon;
+    if (la < s) s = la; if (la > n) n = la; if (lo < w) w = lo; if (lo > e) e = lo;
+  }
+  const pad = (padNm || 0) / 60, padLon = pad / Math.max(0.2, Math.cos(((s + n) / 2) * D2R));
+  return { s: s - pad, n: n + pad, w: w - padLon, e: e + padLon };
+}
+const _polyBoxMemo = new WeakMap();
+function polyBox(poly) {
+  let b = _polyBoxMemo.get(poly);
+  if (!b) { b = geoBox(poly, 0); _polyBoxMemo.set(poly, b); }
+  return b;
+}
+function inBox(lat, lon, b) { return !!b && lat >= b.s && lat <= b.n && lon >= b.w && lon <= b.e; }
+function boxMeets(a, b) { return !!a && !!b && a.s <= b.n && a.n >= b.s && a.w <= b.e && a.e >= b.w; }
+function boxDistNM(b, lat, lon) {
+  const dy = Math.max(0, b.s - lat, lat - b.n) * 60, dx = Math.max(0, b.w - lon, lon - b.e) * Math.cos(lat * D2R) * 60;
+  return Math.hypot(dx, dy);
+}
+function pointInPoly(poly, lat, lon) {
+  if (!inBox(lat, lon, polyBox(poly))) return false;
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const yi = poly[i][0], xi = poly[i][1], yj = poly[j][0], xj = poly[j][1];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function segDistXY(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;
+  let u = L2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2 : 0;
+  u = Math.max(0, Math.min(1, u));
+  const x = a[0] + u * dx - p[0], y = a[1] + u * dy - p[1];
+  return { d: Math.hypot(x, y), u };
+}
+function segSegDistXY(a, b, c, d) {
+  const cross = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const d1 = cross(a, b, c), d2 = cross(a, b, d), d3 = cross(c, d, a), d4 = cross(c, d, b);
+  if (((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0))) return { d: 0, u: d3 / (d3 - d4) };
+  const opts = [segDistXY(c, a, b), segDistXY(d, a, b)];
+  const e = segDistXY(a, c, d), f = segDistXY(b, c, d);
+  opts.push({ d: e.d, u: 0 }, { d: f.d, u: 1 });
+  return opts.reduce((m, o) => o.d < m.d ? o : m);
+}
+function polyEdgeNM(poly, lat, lon) {
+  const k = Math.cos(lat * D2R) * 60, p = [lon * k, lat * 60];
+  let best = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const r = segDistXY(p, [poly[j][1] * k, poly[j][0] * 60], [poly[i][1] * k, poly[i][0] * 60]);
+    if (r.d < best) best = r.d;
+  }
+  return best;
+}
+function legSplit(a, b, maxNm) {
+  const d = distance(a[0], a[1], b[0], b[1]);
+  const n = Math.max(1, Math.ceil(d / maxNm - 1e-9)), crs = bearing(a[0], a[1], b[0], b[1]);
+  const out = [a];
+  for (let k = 1; k < n; k++) out.push(destPoint(a[0], a[1], crs, d * k / n));
+  out.push(b);
+  return out;
+}
+function routeSamples(stepNm, wps) {
+  wps = wps || S.wps;
+  const out = [];
+  for (let i = 1; i < wps.length; i++) {
+    legSplit([wps[i - 1].lat, wps[i - 1].lon], [wps[i].lat, wps[i].lon], stepNm).forEach(p => out.push({ lat: p[0], lon: p[1], leg: i }));
+  }
+  return out;
+}
+
+// ══════════════════════════════════════════════════════════════════
 //  좌표 — 해석 · 표기 한 곳(주소 검색 · D→ · 차트 보정 · NOTAM · 포인트 · 비상 화면이 함께 쓴다)
 // ══════════════════════════════════════════════════════════════════
 //  표기: coordFmt(설정한 좌표 체계 — 도 · 도분 · 도분초 · MGRS, 아래 '좌표 체계') ·
