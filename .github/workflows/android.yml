@@ -65,9 +65,21 @@ jobs:
           node scripts/app-version.mjs >> "$GITHUB_OUTPUT"
           node scripts/app-version.mjs
 
+      # 받은 것은 캐시에 — 빌드마다 npm 꾸러미 · 그레이들 라이브러리(수백 MB)를 다시 받지 않는다.
+      # 안드로이드 프로젝트는 빌드 때 만들어져(cap add) setup-java 의 cache: gradle 은 쓸 수 없다(그때는 gradle 파일이 없다)
+      - name: npm · 그레이들 캐시
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: android-${{ runner.os }}-${{ hashFiles('native/package.json', 'native/scripts/patch-android.mjs') }}
+          restore-keys: android-${{ runner.os }}-
+
       - name: 의존성
         working-directory: native
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --prefer-offline
 
       - name: 웹 파일 · 안드로이드 프로젝트 만들기
         working-directory: native

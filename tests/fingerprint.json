@@ -1,6 +1,6 @@
 {
  "note": "두 저장소(sky-compass · Map)의 앱 코드 지문 — scripts/fingerprint.mjs --write 로 만든다. 두 저장소에서 같아야 한다.",
- "all": "cb7426ba7da6eaa6",
+ "all": "0bf4b3f246743011",
  "n": 261,
  "files": {
   "css/base.css": "565c585a0f2f1cfc",
@@ -139,7 +139,7 @@
   "tests/cases/csp.mjs": "82e8f4c6e01aa4aa",
   "tests/cases/design.mjs": "e80e0909114639db",
   "tests/cases/design2.mjs": "f99976c4480048ba",
-  "tests/cases/dialog.mjs": "e6a7b6c63d1deec0",
+  "tests/cases/dialog.mjs": "4bff8c5d8bd53064",
   "tests/cases/directto.mjs": "b46e279d983fa148",
   "tests/cases/dme.mjs": "5422cec98885de81",
   "tests/cases/dmearc.mjs": "c1922b57c0742d85",
@@ -239,8 +239,8 @@
   "tests/fixtures/wx/marine.json": "256de29dbfd41171",
   "tests/fixtures/wx/metar.json": "5a8b0d83eee3d94d",
   "tests/fixtures/wx/taf.json": "d437c2fea2779e7b",
-  "tests/lib/env.mjs": "0e54b08cc80cf390",
-  "tests/run.mjs": "a6a80eeb34c8d498",
+  "tests/lib/env.mjs": "6abfd11e0ac7b4ce",
+  "tests/run.mjs": "f543351ce4eba63b",
   "vendor/README.md": "10a541886f6aa69e",
   "vendor/images/layers-2x.png": "066daca850d8ffbe",
   "vendor/images/layers.png": "1dbbe9d028e292f3",
