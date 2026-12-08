@@ -85,7 +85,9 @@ export async function run(page, t) {
     // 따라가기 — 화면마다(30번/초) 움직여도 0.5초에 한 번 · 멈추면 마지막 자리로 한 번 더
     const c = leafMap.project(leafMap.getCenter(), 10);
     for (let i = 1; i <= 30; i++) { leafMap.setView(leafMap.unproject(c.add([i * 3, 0]), 10), 10, { animate: false }); await wait(33); }
-    const fol = n; await wait(600); const tail = n - fol;
+    const fol = n; await wait(600);
+    for (let t0 = Date.now(); _mvTimer && Date.now() - t0 < 1500;) await wait(50);   // 늦게 오는 마지막 한 번까지(부하가 걸리면 늦다)
+    const tail = n - fol;
     n = 0;
     const c2 = leafMap.project(leafMap.getCenter(), 10);
     for (let i = 1; i <= 10; i++) { leafMap.setView(leafMap.unproject(c2.add([i * 0.3, 0]), 10), 10, { animate: false }); await wait(60); }
@@ -339,6 +341,36 @@ export async function run(page, t) {
   t.ok(se.sugg.length >= 2 && se.sugg.some(s => /BOPTA/.test(s)) && /^BOP/.test(se.sugg[0]) && /^BOP/.test(se.sugg[1]) && /픽스/.test(se.sugg[0]), `치는 동안 후보 — 이름이 그렇게 시작하는 것이 먼저, 같으면 가까운 것 (${se.sugg.slice(0, 3).join(' | ')})`);
   t.eq(se.added, 'BOPTA', '후보를 누르면 넣는다');
   t.eq(se.added2, 'HOMEBASE', 'Enter 로 내 포인트도 넣는다');
+
+  // ── 이름 색인 하나 · 가까운 것 찾기 한 벌 ────────────────────────────────
+  const ix = await page.evaluate(() => {
+    _idIdx = null;
+    const L = identIndex(), seen = new Map();
+    let dup = 0;
+    L.forEach(x => { const k = `${x.ident}@${x.lat.toFixed(3)},${x.lon.toFixed(3)}`; if (seen.has(k)) dup++; seen.set(k, x.kind); });
+    const v = ENR_VORS.find(x => Number.isFinite(x.lat)), vk = seen.get(`${v.id}@${v.lat.toFixed(3)},${v.lon.toFixed(3)}`);
+    const tf = Object.keys(TERMINAL_FIXES)[0];
+    const f = identFind(v.id), fv = identFind(v.id, ['fix', 'vor']), none = identFind('ZZZZZ9');
+    const pb = pbdBase('RKTU'), pv = pbdBase(v.id);
+    const cp = coordParse(`${v.id}090/10`);
+    // 가까운 것 — 줄 세운 첫째와 같다(헬기장 · 공항 · 최대 거리)
+    let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let bad = 0;
+    for (let k = 0; k < 50; k++) {
+      const lat = 34 + rnd() * 4, lon = 126 + rnd() * 3;
+      const s = AIRPORTS_KR.map(a => ({ a, d: distance(lat, lon, a.lat, a.lon) })).sort((p, q) => p.d - q.d)[0];
+      const n = nearest(AIRPORTS_KR, lat, lon);
+      if (!n || n.x !== s.a || Math.abs(n.d - s.d) > 1e-12) bad++;
+      const m = nearest(AIRPORTS_KR, lat, lon, s.d - 1e-6);
+      if (m) bad++;
+    }
+    return { n: L.length, dup, vk, tfOk: !!identFind(tf), f: f && f.kind, fv: fv && fv.kind, none, pb: pb && pb.lat === AIRPORTS_KR.find(a => a.icao === 'RKTU').lat,
+      pv: pv && pv.lat === v.lat, cp: !!(cp && /R090/.test(cp.via || '')), bad, gone: typeof hzNearestHelis === 'function' && !/\.sort\(/.test(String(nearest)) };
+  });
+  t.ok(ix.n > 100 && ix.dup === 0, `이름 색인 — 같은 이름 · 같은 자리는 하나만(VOR 이 픽스로 또 들어가지 않는다) (${ix.n}개 · 겹침 ${ix.dup})`);
+  t.ok(ix.vk === 'vor' && ix.f === 'vor' && ix.fv === 'vor' && ix.tfOk && ix.none === null, `VOR 은 VOR 로 한 번 · 이름이 꼭 같은 것 찾기(identFind) (${ix.vk})`);
+  t.ok(ix.pb && ix.pv && ix.cp, '방위·거리 기준점 · VOR 래디얼도 같은 색인으로 찾는다');
+  t.ok(ix.bad === 0 && ix.gone, `가까운 것 찾기 한 벌(nearest) — 줄 세운 첫째와 같고 · 최대 거리를 넘으면 없다 (어긋남 ${ix.bad})`);
 
   // ── 장애물 자료 저장 한도 ────────────────────────────────────────
   const hs = await page.evaluate(async () => {

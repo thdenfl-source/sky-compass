@@ -120,14 +120,10 @@ function nrstOpen() { try { setSolo('cdu'); } catch (e) { _swallow(e); } switchM
 //  비상 화면 — 무전으로 위치를 불러 주기 좋게
 // ──────────────────────────────────────────────────────────────────
 function nearestVor() {
-  let best = null;
-  ENR_VORS.forEach(v => {
-    if (!Number.isFinite(v.lat)) return;
-    const d = distance(v.lat, v.lon, S.lat, S.lon);
-    if (!best || d < best.d) best = { v, d };
-  });
-  if (!best) return null;
-  return { id: best.v.id, name: best.v.name, freq: best.v.freq, radial: toMag(bearing(best.v.lat, best.v.lon, S.lat, S.lon)), d: best.d };
+  const n = nearest(ENR_VORS, S.lat, S.lon);
+  if (!n) return null;
+  const v = n.x;
+  return { id: v.id, name: v.name, freq: v.freq, radial: toMag(bearing(v.lat, v.lon, S.lat, S.lon)), d: n.d };
 }
 // ── 기준 공항 — 가장 가까운 공항 말고도, 고른 공항(ICAO) 기준으로 위치를 불러 준다 ──
 // 관제가 아는 공항(출발 · 도착 · 관할 비행장)을 기준으로 "RKSS 기준 045° 12NM" 처럼 말하는 편이

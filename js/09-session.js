@@ -95,12 +95,8 @@ function toggleNightMode() {
 let autoMetarOn = true, _autoMetarLast = 0, _autoMetarIcao = '';
 try { autoMetarOn = localStorage.getItem('autoMetarOn') !== '0'; } catch(e) { _swallow(e); }
 function _nearestAirport() {
-  let best = null, bd = Infinity;
-  (WX_AIRPORTS || []).forEach(a => {
-    const d = distance(S.lat, S.lon, a.lat, a.lon);
-    if (d < bd) { bd = d; best = a; }
-  });
-  return best ? { a: best, d: bd } : null;
+  const n = nearest(WX_AIRPORTS, S.lat, S.lon);
+  return n ? { a: n.x, d: n.d } : null;
 }
 async function _autoMetarTick() {
   if (!autoMetarOn) return;

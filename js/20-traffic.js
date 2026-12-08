@@ -393,9 +393,8 @@ function elcRoute(nm) {
   const all = elcAll();
   const cands = [];
   all.forEach(c => {
-    let best = null;
-    pts.forEach(p => { const d = distance(p.lat, p.lon, c.lat, c.lon); if (d <= R && (!best || d < best.d)) best = { d, at: p.at }; });
-    if (best) cands.push(Object.assign({}, c, { off: best.d, at: best.at }));
+    const n = nearest(pts, c.lat, c.lon, R);
+    if (n) cands.push(Object.assign({}, c, { off: n.d, at: n.x.at }));
   });
   // 0.5NM 마다 가장 가까운 후보까지 — R 넘게 비는 구간
   const gaps = [];

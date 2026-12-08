@@ -160,9 +160,8 @@ function apprAirport(w) {
   if (!w) return null;
   const ex = AIRPORTS_KR.find(a => a.icao === String(w.ident).toUpperCase());
   if (ex) return ex;
-  let best = null, bd = 3;
-  AIRPORTS_KR.forEach(a => { const d = distance(w.lat, w.lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  return best;
+  const n = nearest(AIRPORTS_KR, w.lat, w.lon, 3);
+  return n ? n.x : null;
 }
 function _aptFreqs(icao) {
   const out = {};
@@ -197,7 +196,7 @@ function apprInfo() {
     const wx = _fpWx[ap.icao];
     if (wx && !wx.err && !(fpWxStale(wx))) { info.metar = wx.raw; info.mins = wxMinsCheck(ap.icao, wx); }
   } else {
-    try { const h = hzNearestHelis(1, w.lat, w.lon)[0]; if (h && h.d < 0.5) info.name = h.name || '헬기장'; } catch (e) { _swallow(e); }
+    try { const h = nearest(hzHelis(), w.lat, w.lon, 0.5); if (h && h.d < 0.5) info.name = h.x.name || '헬기장'; } catch (e) { _swallow(e); }
   }
   return info;
 }
@@ -311,12 +310,8 @@ function pbdParse(s) {
 }
 function pbdBase(id) {
   const w = S.wps.find(x => String(x.ident).toUpperCase() === id); if (w) return { lat: w.lat, lon: w.lon };
-  const a = AIRPORTS_KR.find(x => x.icao === id); if (a) return { lat: a.lat, lon: a.lon };
-  if (typeof ENR_VORS !== 'undefined') { const v = ENR_VORS.find(x => x.id === id); if (v) return { lat: v.lat, lon: v.lon }; }
-  if (IFR_FIXES[id]) return { lat: IFR_FIXES[id].lat, lon: IFR_FIXES[id].lon };
-  if (TERMINAL_FIXES[id]) return { lat: TERMINAL_FIXES[id][0], lon: TERMINAL_FIXES[id][1] };
-  if (typeof NAVAID_NDB !== 'undefined') { const n = NAVAID_NDB.find(x => x.id === id); if (n) return { lat: n.lat, lon: n.lon }; }
-  return null;
+  const x = identFind(id, ['apt', 'vor', 'fix', 'tfix', 'ndb']);   // 이름 색인 하나(13-search)
+  return x ? { lat: x.lat, lon: x.lon } : null;
 }
 function pbdResolve(s) {
   const p = pbdParse(s); if (!p) return null;
@@ -445,10 +440,9 @@ function _ftSave(a) { appStore.set('ftLog', a.slice(0, FT_KEEP)); }
 function ftCurrent() { return appStore.peek('ftCur', null); }   // 매초 읽는다(비행 시간 · 알림 · 연료 · 절전) — 글이 그대로면 다시 풀지 않는다
 function _ftSetCur(c) { try { if (c) localStorage.setItem('ftCur', JSON.stringify(c)); else localStorage.removeItem('ftCur'); } catch (e) { _swallow(e); } }
 function ftPlace(lat, lon) {
-  let best = null, bd = 3;
-  AIRPORTS_KR.forEach(a => { const d = distance(lat, lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  if (best) return best.icao;
-  try { const h = hzNearestHelis(1, lat, lon)[0]; if (h && h.d < 1) return h.name || 'Ⓗ'; } catch (e) { _swallow(e); }
+  const a = nearest(AIRPORTS_KR, lat, lon, 3);
+  if (a) return a.x.icao;
+  try { const h = nearest(hzHelis(), lat, lon, 1); if (h && h.d < 1) return h.x.name || 'Ⓗ'; } catch (e) { _swallow(e); }
   return `${lat.toFixed(3)},${lon.toFixed(3)}`;
 }
 // 땅에서의 높이(ft) — 고도를 믿을 수 없거나 땅 높이를 모르면 null.

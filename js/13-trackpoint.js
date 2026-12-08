@@ -361,9 +361,9 @@ function _tpTrkLen(t) { let d = 0; for (let k = 1; k < t.pts.length; k++) d += d
 // ── 지도에 그리기 ──
 let _tpTrackLayer = null, _tpArrowLayer = null;
 function _tpTrkPopup(fd, t, latlng) {
-  let best = null, bd = Infinity;
-  t.pts.forEach((p, k) => { const d = distance(latlng.lat, latlng.lng, p.lat, p.lon); if (d < bd) { bd = d; best = { p, k }; } });
-  if (!best) return;
+  const n = nearest(t.pts, latlng.lat, latlng.lng);
+  if (!n) return;
+  const best = { p: n.x, k: n.i };
   const p = best.p, name = p.ident || ('P' + (best.k + 1));
   const rows = [
     `<div style="color:#0077aa;font-weight:bold;font-size:12px;">📍 ${escHtml(name)}</div>`,

@@ -69,9 +69,8 @@ function vsdSample(L, n, opts) {
     const bx = geoBox(pts, 0.3);
     obs.forEach(x => {
       if (!inBox(x.lat, x.lon, bx)) return;
-      let best = null;
-      pts.forEach(p => { const dd = distance(p.lat, p.lon, x.lat, x.lon); if (dd < VSD_OBST_NM && (!best || dd < best.dd)) best = { dd, p }; });
-      put(best, x);
+      const n = nearest(pts, x.lat, x.lon, VSD_OBST_NM);
+      put(n && { p: n.x }, x);
     });
     lines.forEach(l => {
       if (!boxMeets(geoBox(l.pts, 0), bx)) return;           // 둘레 상자가 겹치지 않는 송전선은 재지 않는다(긴 경간도 놓치지 않게 선의 상자로)

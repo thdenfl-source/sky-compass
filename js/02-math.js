@@ -274,6 +274,20 @@ function crossTrack(la1,lo1,la2,lo2,laA,loA) {
 //   polyEdgeNM(poly, lat, lon)  다각형 테두리까지 가장 가까운 거리(NM — 자리 둘레를 평면으로 편다)
 //   legSplit(a, b, maxNm)       a → b([lat, lon])를 maxNm 이하 조각으로 나눈 점들(끝점 a · b 그대로)
 //   routeSamples(stepNm, wps)   경로(기본 S.wps)를 stepNm 마다 [{ lat, lon, leg }] — 구간마다 양 끝을 넣는다
+//   nearest(list, lat, lon, maxNm)  가장 가까운 하나 { x, d, i }(maxNm 넘으면 null) — 원소는 {lat, lon} 또는 [lat, lon].
+//     하나만 찾을 때 모두에 거리를 붙여 줄 세우지 않는다. 거리가 같으면 앞의 것.
+function nearest(list, lat, lon, maxNm) {
+  let best = -1, bd = maxNm == null ? Infinity : maxNm;
+  const L = list || [];
+  for (let i = 0; i < L.length; i++) {
+    const p = L[i]; if (!p) continue;
+    const la = Array.isArray(p) ? p[0] : p.lat, lo = Array.isArray(p) ? p[1] : p.lon;
+    if (!Number.isFinite(la) || !Number.isFinite(lo)) continue;
+    const d = distance(lat, lon, la, lo);
+    if (d < bd || (best < 0 && d <= bd)) { bd = d; best = i; }
+  }
+  return best < 0 ? null : { x: L[best], d: bd, i: best };
+}
 function geoBox(pts, padNm) {
   let s = Infinity, n = -Infinity, w = Infinity, e = -Infinity;
   for (const p of pts) {
@@ -596,7 +610,7 @@ function coordParse(input) {
     const id = m[1], rad = +m[2], dist = +m[3];
     if (rad > 360 || !(dist > 0) || dist > 250) return null;
     let b = null;
-    if (typeof ENR_VORS !== 'undefined') { const v = ENR_VORS.find(x => x.id === id); if (v) b = { lat: v.lat, lon: v.lon }; }
+    if (typeof identFind === 'function') { const v = identFind(id, ['vor']); if (v) b = { lat: v.lat, lon: v.lon }; }   // 이름 색인 하나(13-search)
     if (!b && typeof pbdBase === 'function') b = pbdBase(id);
     if (!b) return null;
     const q = destPoint(b.lat, b.lon, toTrue(rad % 360), dist);

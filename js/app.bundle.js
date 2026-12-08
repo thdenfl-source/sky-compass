@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6738,"js/03-pfd.js"],[7661,"js/04-map.js"],[8112,"js/05-gps.js"],[8903,"js/05-gps-map.js"],[9791,"js/06-nav.js"],[10606,"js/06-nav-wpt.js"],[11448,"js/07-sim.js"],[11962,"js/08-ifrdb.js"],[12601,"js/09-session.js"],[13793,"js/09-cdu.js"],[15035,"js/10-tools.js"],[15595,"js/10-mapinfo.js"],[16209,"js/10-notam.js"],[16951,"js/10-geo.js"],[17353,"js/10-mappanel.js"],[17532,"js/11-charts.js"],[18184,"js/11-chartcal.js"],[19073,"js/11-chartgeo.js"],[19502,"js/11-chartview.js"],[20289,"js/11c-charts-relay.js"],[20716,"js/12-assist.js"],[21051,"js/12-layers.js"],[21271,"js/12-design.js"],[21613,"js/12-flight.js"],[22016,"js/13-logbook.js"],[22772,"js/13-trackpoint.js"],[23795,"js/13-route.js"],[24083,"js/13-data.js"],[24436,"js/13-turn.js"],[24767,"js/13-hazard.js"],[25474,"js/13-ops.js"],[26305,"js/13-vsd.js"],[26494,"js/13-wind.js"],[26583,"js/13-gpsalt.js"],[26688,"js/13-search.js"],[26760,"js/13-dataupd.js"],[27009,"js/13-vfr.js"],[27448,"js/13-tips.js"],[27517,"js/13-polish.js"],[27725,"js/14-navaid.js"],[28064,"js/15-mapui.js"],[28773,"js/16-iconui.js"],[28922,"js/16-navauto.js"],[29035,"js/16-radio.js"],[29162,"js/17-ux.js"],[29443,"js/18-design.js"],[29886,"js/19-ptsym.js"],[30340,"js/20-wx.js"],[30812,"js/20-traffic.js"],[31326,"js/20-ops2.js"],[31702,"js/20-offline.js"],[32071,"js/21-power.js"],[32158,"js/21-share.js"],[32552,"js/22-qr.js"],[32879,"js/23-terrain.js"],[33241,"js/23-logpdf.js"],[33466,"js/23-help.js"],[33675,"js/24-route.js"],[34080,"js/24-sync.js"],[34367,"js/25-polish.js"],[34380,"js/26-rx.js"],[34826,"js/26-dark.js"],[34946,"js/26-credit.js"],[35018,"js/27-tiles.js"],[35228,"js/28-check.js"],[35448,"js/29-fcst.js"],[35616,"js/29-team.js"],[36342,"js/29-team-ui.js"],[37233,"js/29-native.js"],[37341,"js/30-mapkind.js"],[37494,"js/31-view3d.js"],[38107,"js/32-mission.js"],[38436,"js/32-sea.js"],[38610,"js/32-maritime.js"],[38884,"js/32-drift.js"],[39162,"js/32-smooth.js"],[39259,"js/33-vflight.js"],[39466,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5962,"js/01-events.js"],[6100,"js/02-math.js"],[6748,"js/03-pfd.js"],[7671,"js/04-map.js"],[8122,"js/05-gps.js"],[8911,"js/05-gps-map.js"],[9799,"js/06-nav.js"],[10614,"js/06-nav-wpt.js"],[11456,"js/07-sim.js"],[11970,"js/08-ifrdb.js"],[12609,"js/09-session.js"],[13797,"js/09-cdu.js"],[15039,"js/10-tools.js"],[15599,"js/10-mapinfo.js"],[16213,"js/10-notam.js"],[16955,"js/10-geo.js"],[17357,"js/10-mappanel.js"],[17536,"js/11-charts.js"],[18188,"js/11-chartcal.js"],[19077,"js/11-chartgeo.js"],[19506,"js/11-chartview.js"],[20293,"js/11c-charts-relay.js"],[20720,"js/12-assist.js"],[21055,"js/12-layers.js"],[21275,"js/12-design.js"],[21617,"js/12-flight.js"],[22016,"js/13-logbook.js"],[22772,"js/13-trackpoint.js"],[23795,"js/13-route.js"],[24082,"js/13-data.js"],[24431,"js/13-turn.js"],[24762,"js/13-hazard.js"],[25469,"js/13-ops.js"],[26294,"js/13-vsd.js"],[26482,"js/13-wind.js"],[26571,"js/13-gpsalt.js"],[26676,"js/13-search.js"],[26769,"js/13-dataupd.js"],[27018,"js/13-vfr.js"],[27457,"js/13-tips.js"],[27526,"js/13-polish.js"],[27734,"js/14-navaid.js"],[28073,"js/15-mapui.js"],[28782,"js/16-iconui.js"],[28931,"js/16-navauto.js"],[29044,"js/16-radio.js"],[29171,"js/17-ux.js"],[29452,"js/18-design.js"],[29895,"js/19-ptsym.js"],[30349,"js/20-wx.js"],[30821,"js/20-traffic.js"],[31334,"js/20-ops2.js"],[31710,"js/20-offline.js"],[32079,"js/21-power.js"],[32166,"js/21-share.js"],[32560,"js/22-qr.js"],[32887,"js/23-terrain.js"],[33249,"js/23-logpdf.js"],[33474,"js/23-help.js"],[33683,"js/24-route.js"],[34088,"js/24-sync.js"],[34375,"js/25-polish.js"],[34388,"js/26-rx.js"],[34834,"js/26-dark.js"],[34954,"js/26-credit.js"],[35026,"js/27-tiles.js"],[35236,"js/28-check.js"],[35456,"js/29-fcst.js"],[35624,"js/29-team.js"],[36350,"js/29-team-ui.js"],[37241,"js/29-native.js"],[37349,"js/30-mapkind.js"],[37502,"js/31-view3d.js"],[38115,"js/32-mission.js"],[38444,"js/32-sea.js"],[38618,"js/32-maritime.js"],[38892,"js/32-drift.js"],[39170,"js/32-smooth.js"],[39267,"js/33-vflight.js"],[39474,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -5622,12 +5622,8 @@ function _resolveVor$$b(freq, id) {
     const cand = locs().filter(x => sameF(x.freq, freq));
     if (cand.length === 1) return asLoc(cand[0]);
     if (cand.length > 1) {
-      let best = cand[0], bd = Infinity;
-      cand.forEach(x => {
-        const d = distance(S.lat, S.lon, x.lat, x.lon);
-        if (d < bd) { bd = d; best = x; }
-      });
-      return asLoc(best);
+      const n = nearest(cand, S.lat, S.lon);
+      return asLoc(n ? n.x : cand[0]);
     }
   }
   return null;
@@ -6100,7 +6096,7 @@ function appJobs$$b() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual:
 if (typeof clockRender === 'function') appEvery('clock', 1000, clockRender, { visual: true });
 } catch (e) { __bundleErr(e); }
 // ── js/02-math.js
-try { __g({ uTemp: uTemp$$b, uAlt: uAlt$$b, uAltC: uAltC$$b, uDistC: uDistC$$b, uDist: uDist$$b, uSpd: uSpd$$b, setUnit: setUnit$$b, normA: normA$$b, normAS: normAS$$b, fmtA: fmtA$$b, bearing: bearing$$b, distance: distance$$b, destPoint: destPoint$$b, _sunTimes: _sunTimes$$b, _mnRaDec: _mnRaDec$$b, _mnSun: _mnSun$$b, _mnCoords: _mnCoords$$b, moonPos: moonPos$$b, moonIllum: moonIllum$$b, moonTimes: moonTimes$$b, nightLight: nightLight$$b, moonNightPeak: moonNightPeak$$b, moonPhaseName: moonPhaseName$$b, tileXY: tileXY$$b, arcPoints: arcPoints$$b, crossTrack: crossTrack$$b, geoBox: geoBox$$b, polyBox: polyBox$$b, inBox: inBox$$b, boxMeets: boxMeets$$b, boxDistNM: boxDistNM$$b, pointInPoly: pointInPoly$$b, segDistXY: segDistXY$$b, segSegDistXY: segSegDistXY$$b, polyEdgeNM: polyEdgeNM$$b, legSplit: legSplit$$b, routeSamples: routeSamples$$b, decToDMS: decToDMS$$b, _cpAxis: _cpAxis$$b, coordAxis: coordAxis$$b, utmZoneOf: utmZoneOf$$b, utmFromLL: utmFromLL$$b, llFromUtm: llFromUtm$$b, coordFmtUtm: coordFmtUtm$$b, coordFmtMgrs: coordFmtMgrs$$b, coordParseGrid: coordParseGrid$$b, _cpDd: _cpDd$$b, _cpDdm2: _cpDdm2$$b, coordFmt: coordFmt$$b, coordFmtOther: coordFmtOther$$b, coordFmtSub: coordFmtSub$$b, coordFmtCopy: coordFmtCopy$$b, coordSysSet: coordSysSet$$b, coordSysHint: coordSysHint$$b, coordSysEg: coordSysEg$$b, coordParseAxis: coordParseAxis$$b, coordGridHead: coordGridHead$$b, coordParse: coordParse$$b });
+try { __g({ uTemp: uTemp$$b, uAlt: uAlt$$b, uAltC: uAltC$$b, uDistC: uDistC$$b, uDist: uDist$$b, uSpd: uSpd$$b, setUnit: setUnit$$b, normA: normA$$b, normAS: normAS$$b, fmtA: fmtA$$b, bearing: bearing$$b, distance: distance$$b, destPoint: destPoint$$b, _sunTimes: _sunTimes$$b, _mnRaDec: _mnRaDec$$b, _mnSun: _mnSun$$b, _mnCoords: _mnCoords$$b, moonPos: moonPos$$b, moonIllum: moonIllum$$b, moonTimes: moonTimes$$b, nightLight: nightLight$$b, moonNightPeak: moonNightPeak$$b, moonPhaseName: moonPhaseName$$b, tileXY: tileXY$$b, arcPoints: arcPoints$$b, crossTrack: crossTrack$$b, nearest: nearest$$b, geoBox: geoBox$$b, polyBox: polyBox$$b, inBox: inBox$$b, boxMeets: boxMeets$$b, boxDistNM: boxDistNM$$b, pointInPoly: pointInPoly$$b, segDistXY: segDistXY$$b, segSegDistXY: segSegDistXY$$b, polyEdgeNM: polyEdgeNM$$b, legSplit: legSplit$$b, routeSamples: routeSamples$$b, decToDMS: decToDMS$$b, _cpAxis: _cpAxis$$b, coordAxis: coordAxis$$b, utmZoneOf: utmZoneOf$$b, utmFromLL: utmFromLL$$b, llFromUtm: llFromUtm$$b, coordFmtUtm: coordFmtUtm$$b, coordFmtMgrs: coordFmtMgrs$$b, coordParseGrid: coordParseGrid$$b, _cpDd: _cpDd$$b, _cpDdm2: _cpDdm2$$b, coordFmt: coordFmt$$b, coordFmtOther: coordFmtOther$$b, coordFmtSub: coordFmtSub$$b, coordFmtCopy: coordFmtCopy$$b, coordSysSet: coordSysSet$$b, coordSysHint: coordSysHint$$b, coordSysEg: coordSysEg$$b, coordParseAxis: coordParseAxis$$b, coordGridHead: coordGridHead$$b, coordParse: coordParse$$b });
 
 
 
@@ -6377,6 +6373,20 @@ function crossTrack$$b(la1,lo1,la2,lo2,laA,loA) {
 
 
 
+
+
+function nearest$$b(list, lat, lon, maxNm) {
+  let best = -1, bd = maxNm == null ? Infinity : maxNm;
+  const L = list || [];
+  for (let i = 0; i < L.length; i++) {
+    const p = L[i]; if (!p) continue;
+    const la = Array.isArray(p) ? p[0] : p.lat, lo = Array.isArray(p) ? p[1] : p.lon;
+    if (!Number.isFinite(la) || !Number.isFinite(lo)) continue;
+    const d = distance(lat, lon, la, lo);
+    if (d < bd || (best < 0 && d <= bd)) { bd = d; best = i; }
+  }
+  return best < 0 ? null : { x: L[best], d: bd, i: best };
+}
 function geoBox$$b(pts, padNm) {
   let s = Infinity, n = -Infinity, w = Infinity, e = -Infinity;
   for (const p of pts) {
@@ -6699,7 +6709,7 @@ function coordParse$$b(input) {
     const id = m[1], rad = +m[2], dist = +m[3];
     if (rad > 360 || !(dist > 0) || dist > 250) return null;
     let b = null;
-    if (typeof ENR_VORS !== 'undefined') { const v = ENR_VORS.find(x => x.id === id); if (v) b = { lat: v.lat, lon: v.lon }; }
+    if (typeof identFind === 'function') { const v = identFind(id, ['vor']); if (v) b = { lat: v.lat, lon: v.lon }; }
     if (!b && typeof pbdBase === 'function') b = pbdBase(id);
     if (!b) return null;
     const q = destPoint(b.lat, b.lon, toTrue(rad % 360), dist);
@@ -8882,13 +8892,11 @@ function terrainProfile$$b(N, DIST) {
 function nearField$$b(lat, lon, maxNm) {
   let best = null;
   try {
-    AIRPORTS_KR.forEach(a => {
-      const d = distance(lat, lon, a.lat, a.lon);
-      if (d <= maxNm && (!best || d < best.d)) best = { id: a.icao, lat: a.lat, lon: a.lon, d, elevFt: typeof aptElevFt === 'function' ? aptElevFt(a.icao) : null };
-    });
-    if (typeof hzNearestHelis === 'function') {
-      const h = hzNearestHelis(1, lat, lon)[0];
-      if (h && h.d <= maxNm && (!best || h.d < best.d)) best = { id: h.icao || h.name || 'Ⓗ', lat: h.lat, lon: h.lon, d: h.d, elevFt: h.elevFt };
+    const a = nearest(AIRPORTS_KR, lat, lon, maxNm);
+    if (a) best = { id: a.x.icao, lat: a.x.lat, lon: a.x.lon, d: a.d, elevFt: typeof aptElevFt === 'function' ? aptElevFt(a.x.icao) : null };
+    if (typeof hzHelis === 'function') {
+      const h = nearest(hzHelis(), lat, lon, maxNm);
+      if (h && (!best || h.d < best.d)) best = { id: h.x.icao || h.x.name || 'Ⓗ', lat: h.x.lat, lon: h.x.lon, d: h.d, elevFt: h.x.elevFt };
     }
   } catch (e) { _swallow(e); }
   if (best && !Number.isFinite(best.elevFt)) {
@@ -12695,12 +12703,8 @@ function toggleNightMode$$b() {
 var autoMetarOn = true, _autoMetarLast = 0, _autoMetarIcao = '';
 try { autoMetarOn = localStorage.getItem('autoMetarOn') !== '0'; } catch(e) { _swallow(e); }
 function _nearestAirport$$b() {
-  let best = null, bd = Infinity;
-  (WX_AIRPORTS || []).forEach(a => {
-    const d = distance(S.lat, S.lon, a.lat, a.lon);
-    if (d < bd) { bd = d; best = a; }
-  });
-  return best ? { a: best, d: bd } : null;
+  const n = nearest(WX_AIRPORTS, S.lat, S.lon);
+  return n ? { a: n.x, d: n.d } : null;
 }
 async function _autoMetarTick$$b() {
   if (!autoMetarOn) return;
@@ -21732,14 +21736,10 @@ function nrstOpen$$b() { try { setSolo('cdu'); } catch (e) { _swallow(e); } swit
 
 
 function nearestVor$$b() {
-  let best = null;
-  ENR_VORS.forEach(v => {
-    if (!Number.isFinite(v.lat)) return;
-    const d = distance(v.lat, v.lon, S.lat, S.lon);
-    if (!best || d < best.d) best = { v, d };
-  });
-  if (!best) return null;
-  return { id: best.v.id, name: best.v.name, freq: best.v.freq, radial: toMag(bearing(best.v.lat, best.v.lon, S.lat, S.lon)), d: best.d };
+  const n = nearest(ENR_VORS, S.lat, S.lon);
+  if (!n) return null;
+  const v = n.x;
+  return { id: v.id, name: v.name, freq: v.freq, radial: toMag(bearing(v.lat, v.lon, S.lat, S.lon)), d: n.d };
 }
 
 
@@ -23132,9 +23132,9 @@ function _tpTrkLen$$b(t) { let d = 0; for (let k = 1; k < t.pts.length; k++) d +
 
 var _tpTrackLayer = null, _tpArrowLayer = null;
 function _tpTrkPopup$$b(fd, t, latlng) {
-  let best = null, bd = Infinity;
-  t.pts.forEach((p, k) => { const d = distance(latlng.lat, latlng.lng, p.lat, p.lon); if (d < bd) { bd = d; best = { p, k }; } });
-  if (!best) return;
+  const n = nearest(t.pts, latlng.lat, latlng.lng);
+  if (!n) return;
+  const best = { p: n.x, k: n.i };
   const p = best.p, name = p.ident || ('P' + (best.k + 1));
   const rows = [
     `<div style="color:#0077aa;font-weight:bold;font-size:12px;">📍 ${escHtml(name)}</div>`,
@@ -23826,9 +23826,8 @@ function metarParse$$b(raw) {
 function _fpWxPick$$b(w) {
   const exact = AIRPORTS_KR.find(a => a.icao === String(w.ident).toUpperCase());
   if (exact) return exact.icao;
-  let best = null, bd = 15;
-  AIRPORTS_KR.forEach(a => { const d = distance(w.lat, w.lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  return best ? best.icao : null;
+  const n = nearest(AIRPORTS_KR, w.lat, w.lon, 15);
+  return n ? n.x.icao : null;
 }
 function fpWxAirports$$b() {
   if (!S.wps.length) return [];
@@ -24253,11 +24252,7 @@ async function routePrefetch$$b() {
 
 
 
-function _nearApt$$b(lat, lon, maxNm) {
-  let best = null, bd = maxNm || 5;
-  AIRPORTS_KR.forEach(a => { const d = distance(lat, lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  return best;
-}
+function _nearApt$$b(lat, lon, maxNm) { const n = nearest(AIRPORTS_KR, lat, lon, maxNm || 5); return n ? n.x : null; }
 function flogEnds$$b(f) {
   const p0 = f.pts[0], p1 = f.pts[f.pts.length - 1];
   const a = p0 ? _nearApt(p0[0], p0[1]) : null, b = p1 ? _nearApt(p1[0], p1[1]) : null;
@@ -25633,9 +25628,8 @@ function apprAirport$$b(w) {
   if (!w) return null;
   const ex = AIRPORTS_KR.find(a => a.icao === String(w.ident).toUpperCase());
   if (ex) return ex;
-  let best = null, bd = 3;
-  AIRPORTS_KR.forEach(a => { const d = distance(w.lat, w.lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  return best;
+  const n = nearest(AIRPORTS_KR, w.lat, w.lon, 3);
+  return n ? n.x : null;
 }
 function _aptFreqs$$b(icao) {
   const out = {};
@@ -25670,7 +25664,7 @@ function apprInfo$$b() {
     const wx = _fpWx[ap.icao];
     if (wx && !wx.err && !(fpWxStale(wx))) { info.metar = wx.raw; info.mins = wxMinsCheck(ap.icao, wx); }
   } else {
-    try { const h = hzNearestHelis(1, w.lat, w.lon)[0]; if (h && h.d < 0.5) info.name = h.name || '헬기장'; } catch (e) { _swallow(e); }
+    try { const h = nearest(hzHelis(), w.lat, w.lon, 0.5); if (h && h.d < 0.5) info.name = h.x.name || '헬기장'; } catch (e) { _swallow(e); }
   }
   return info;
 }
@@ -25784,12 +25778,8 @@ function pbdParse$$b(s) {
 }
 function pbdBase$$b(id) {
   const w = S.wps.find(x => String(x.ident).toUpperCase() === id); if (w) return { lat: w.lat, lon: w.lon };
-  const a = AIRPORTS_KR.find(x => x.icao === id); if (a) return { lat: a.lat, lon: a.lon };
-  if (typeof ENR_VORS !== 'undefined') { const v = ENR_VORS.find(x => x.id === id); if (v) return { lat: v.lat, lon: v.lon }; }
-  if (IFR_FIXES[id]) return { lat: IFR_FIXES[id].lat, lon: IFR_FIXES[id].lon };
-  if (TERMINAL_FIXES[id]) return { lat: TERMINAL_FIXES[id][0], lon: TERMINAL_FIXES[id][1] };
-  if (typeof NAVAID_NDB !== 'undefined') { const n = NAVAID_NDB.find(x => x.id === id); if (n) return { lat: n.lat, lon: n.lon }; }
-  return null;
+  const x = identFind(id, ['apt', 'vor', 'fix', 'tfix', 'ndb']);
+  return x ? { lat: x.lat, lon: x.lon } : null;
 }
 function pbdResolve$$b(s) {
   const p = pbdParse(s); if (!p) return null;
@@ -25918,10 +25908,9 @@ function _ftSave$$b(a) { appStore.set('ftLog', a.slice(0, FT_KEEP)); }
 function ftCurrent$$b() { return appStore.peek('ftCur', null); }
 function _ftSetCur$$b(c) { try { if (c) localStorage.setItem('ftCur', JSON.stringify(c)); else localStorage.removeItem('ftCur'); } catch (e) { _swallow(e); } }
 function ftPlace$$b(lat, lon) {
-  let best = null, bd = 3;
-  AIRPORTS_KR.forEach(a => { const d = distance(lat, lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  if (best) return best.icao;
-  try { const h = hzNearestHelis(1, lat, lon)[0]; if (h && h.d < 1) return h.name || 'Ⓗ'; } catch (e) { _swallow(e); }
+  const a = nearest(AIRPORTS_KR, lat, lon, 3);
+  if (a) return a.x.icao;
+  try { const h = nearest(hzHelis(), lat, lon, 1); if (h && h.d < 1) return h.x.name || 'Ⓗ'; } catch (e) { _swallow(e); }
   return `${lat.toFixed(3)},${lon.toFixed(3)}`;
 }
 
@@ -26373,9 +26362,8 @@ function vsdSample$$b(L, n, opts) {
     const bx = geoBox(pts, 0.3);
     obs.forEach(x => {
       if (!inBox(x.lat, x.lon, bx)) return;
-      let best = null;
-      pts.forEach(p => { const dd = distance(p.lat, p.lon, x.lat, x.lon); if (dd < VSD_OBST_NM && (!best || dd < best.dd)) best = { dd, p }; });
-      put(best, x);
+      const n = nearest(pts, x.lat, x.lon, VSD_OBST_NM);
+      put(n && { p: n.x }, x);
     });
     lines.forEach(l => {
       if (!boxMeets(geoBox(l.pts, 0), bx)) return;
@@ -26684,7 +26672,7 @@ if (typeof _SETTINGS_EXTRA !== 'undefined')
 appRegister({ gpsAltSetMode, gpsAltNudge, gpsAltReset, gpsAltCalibrate });
 } catch (e) { __bundleErr(e); }
 // ── js/13-search.js
-try { __g({ identIndex: identIndex$$b, identSearch: identSearch$$b, identResolve: identResolve$$b, identSuggestHtml: identSuggestHtml$$b, identPick: identPick$$b });
+try { __g({ identIndex: identIndex$$b, identFind: identFind$$b, identSearch: identSearch$$b, identResolve: identResolve$$b, identSuggestHtml: identSuggestHtml$$b, identPick: identPick$$b });
 
 
 
@@ -26695,11 +26683,20 @@ try { __g({ identIndex: identIndex$$b, identSearch: identSearch$$b, identResolve
 
 var ID_KIND = { apt: '공항', vor: 'VOR', fix: '픽스', tfix: '터미널 픽스', ndb: 'NDB', vrp: 'VFR 보고지점', heli: '헬기장', user: '내 포인트', plan: '계획 지점' };
 var ID_ORDER = ['apt', 'vor', 'fix', 'ndb', 'tfix', 'vrp', 'heli', 'user', 'plan'];
-var _idIdx = null, _idIdxAt = 0;
+
+
+
+var _idIdx = null, _idIdxAt = 0, _idMap = null;
 function identIndex$$b() {
   if (_idIdx && Date.now() - _idIdxAt < 30000) return _idIdx;
-  const out = [];
-  const add = (kind, ident, lat, lon, name) => { if (ident && Number.isFinite(+lat) && Number.isFinite(+lon)) out.push({ kind, ident: String(ident).toUpperCase(), lat: +lat, lon: +lon, name: name || '' }); };
+  const out = [], at = new Map();
+  const add = (kind, ident, lat, lon, name) => {
+    if (!ident || !Number.isFinite(+lat) || !Number.isFinite(+lon)) return;
+    const x = { kind, ident: String(ident).toUpperCase(), lat: +lat, lon: +lon, name: name || '' };
+    const k = `${x.ident}@${x.lat.toFixed(3)},${x.lon.toFixed(3)}`, i = at.get(k);
+    if (i == null) { at.set(k, out.length); out.push(x); }
+    else if (ID_ORDER.indexOf(kind) < ID_ORDER.indexOf(out[i].kind)) out[i] = x;
+  };
   try { AIRPORTS_KR.forEach(a => add('apt', a.icao, a.lat, a.lon, a.name)); } catch (e) { _swallow(e); }
   try { ENR_VORS.forEach(v => add('vor', v.id, v.lat, v.lon, v.name)); } catch (e) { _swallow(e); }
   try { Object.keys(IFR_FIXES).forEach(k => add('fix', k, IFR_FIXES[k].lat, IFR_FIXES[k].lon)); } catch (e) { _swallow(e); }
@@ -26709,8 +26706,20 @@ function identIndex$$b() {
   try { if (typeof VFR_POINTS !== 'undefined') VFR_POINTS.forEach(p => add('vrp', p.id, p.lat, p.lon, [p.name, p.apt, p.grp, p.unit && p.freq ? `${p.unit} ${p.freq}` : ''].filter(Boolean).join(' · '))); } catch (e) { _swallow(e); }
   try { hzHelis().forEach(h => add('heli', h.icao || ('H-' + (h.name || '').replace(/\s+/g, '')).slice(0, 12), h.lat, h.lon, h.name)); } catch (e) { _swallow(e); }
   try { tpFolders().forEach(fd => (fd.pts || []).forEach(p => add('user', p.name, p.lat, p.lon, fd.name))); } catch (e) { _swallow(e); }
+  _idMap = new Map();
+  out.forEach(x => { const l = _idMap.get(x.ident); if (l) l.push(x); else _idMap.set(x.ident, [x]); });
+  _idMap.forEach(l => l.sort((a, b) => ID_ORDER.indexOf(a.kind) - ID_ORDER.indexOf(b.kind)));
   _idIdx = out; _idIdxAt = Date.now();
   return out;
+}
+
+function identFind$$b(id, kinds) {
+  identIndex();
+  const l = _idMap.get(String(id || '').trim().toUpperCase());
+  if (!l) return null;
+  if (!kinds) return l[0];
+  for (const k of kinds) { const x = l.find(e => e.kind === k); if (x) return x; }
+  return null;
 }
 
 function identSearch$$b(q, n) {
@@ -31204,9 +31213,8 @@ function elcRoute$$b(nm) {
   const all = elcAll();
   const cands = [];
   all.forEach(c => {
-    let best = null;
-    pts.forEach(p => { const d = distance(p.lat, p.lon, c.lat, c.lon); if (d <= R && (!best || d < best.d)) best = { d, at: p.at }; });
-    if (best) cands.push(Object.assign({}, c, { off: best.d, at: best.at }));
+    const n = nearest(pts, c.lat, c.lon, R);
+    if (n) cands.push(Object.assign({}, c, { off: n.d, at: n.x.at }));
   });
 
   const gaps = [];

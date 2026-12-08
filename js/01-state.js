@@ -343,12 +343,8 @@ function _resolveVor(freq, id) {
     const cand = locs().filter(x => sameF(x.freq, freq));
     if (cand.length === 1) return asLoc(cand[0]);
     if (cand.length > 1) {
-      let best = cand[0], bd = Infinity;
-      cand.forEach(x => {
-        const d = distance(S.lat, S.lon, x.lat, x.lon);
-        if (d < bd) { bd = d; best = x; }
-      });
-      return asLoc(best);
+      const n = nearest(cand, S.lat, S.lon);
+      return asLoc(n ? n.x : cand[0]);
     }
   }
   return null;

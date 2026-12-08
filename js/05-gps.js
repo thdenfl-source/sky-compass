@@ -771,13 +771,11 @@ function terrainProfile(N, DIST) {
 function nearField(lat, lon, maxNm) {
   let best = null;
   try {
-    AIRPORTS_KR.forEach(a => {
-      const d = distance(lat, lon, a.lat, a.lon);
-      if (d <= maxNm && (!best || d < best.d)) best = { id: a.icao, lat: a.lat, lon: a.lon, d, elevFt: typeof aptElevFt === 'function' ? aptElevFt(a.icao) : null };
-    });
-    if (typeof hzNearestHelis === 'function') {
-      const h = hzNearestHelis(1, lat, lon)[0];
-      if (h && h.d <= maxNm && (!best || h.d < best.d)) best = { id: h.icao || h.name || 'Ⓗ', lat: h.lat, lon: h.lon, d: h.d, elevFt: h.elevFt };
+    const a = nearest(AIRPORTS_KR, lat, lon, maxNm);
+    if (a) best = { id: a.x.icao, lat: a.x.lat, lon: a.x.lon, d: a.d, elevFt: typeof aptElevFt === 'function' ? aptElevFt(a.x.icao) : null };
+    if (typeof hzHelis === 'function') {
+      const h = nearest(hzHelis(), lat, lon, maxNm);
+      if (h && (!best || h.d < best.d)) best = { id: h.x.icao || h.x.name || 'Ⓗ', lat: h.x.lat, lon: h.x.lon, d: h.d, elevFt: h.x.elevFt };
     }
   } catch (e) { _swallow(e); }
   if (best && !Number.isFinite(best.elevFt)) {

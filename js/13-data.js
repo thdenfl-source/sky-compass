@@ -171,11 +171,7 @@ async function routePrefetch() {
 // ──────────────────────────────────────────────────────────────────
 //  로그북 — 통계와 CSV
 // ──────────────────────────────────────────────────────────────────
-function _nearApt(lat, lon, maxNm) {
-  let best = null, bd = maxNm || 5;
-  AIRPORTS_KR.forEach(a => { const d = distance(lat, lon, a.lat, a.lon); if (d < bd) { bd = d; best = a; } });
-  return best;
-}
+function _nearApt(lat, lon, maxNm) { const n = nearest(AIRPORTS_KR, lat, lon, maxNm || 5); return n ? n.x : null; }
 function flogEnds(f) {
   const p0 = f.pts[0], p1 = f.pts[f.pts.length - 1];
   const a = p0 ? _nearApt(p0[0], p0[1]) : null, b = p1 ? _nearApt(p1[0], p1[1]) : null;
