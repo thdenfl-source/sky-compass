@@ -206,6 +206,27 @@ function _hzPump() {
 function hzReset() {
   HZ.gen++; HZ.cells.clear(); HZ.pend.clear(); HZ.fail.clear(); HZ.queue.length = 0; HZ.running = 0; _hzVer++;
 }
+// ── Overpass(OSM) 묻기 — 위험물 · 헬기장(_hzLoad) · 비상 착륙 후보(20-traffic) · 랜드마크 · 도로 따라가기(24-route) ──
+// 서버 둘(HZ_SRC)을 차례로 묻되 지난번에 답한 서버부터 묻는다(한 서버가 바쁘면 매번 그쪽부터 기다리지 않게).
+// stale() 이 참이면(부른 쪽이 그만뒀으면) 다음 서버로 넘어가지 않는다. 못 받으면 마지막 오류를 던진다.
+let _ovGood = 0;
+async function overpassFetch(q, ms, stale) {
+  const order = [_ovGood, ...HZ_SRC.map((_, i) => i).filter(i => i !== _ovGood)];
+  let err = null;
+  for (const i of order) {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 25000);
+    try {
+      const r = await fetch(HZ_SRC[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: ctl.signal,
+                                         headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      _ovGood = i;
+      return j;
+    } catch (e) { err = e; } finally { clearTimeout(tm); }
+    if (stale && stale()) break;
+  }
+  throw err || new Error('overpass');
+}
 async function _hzLoad(key, g) {
   const [kind, i, j] = key.split(':');
   const stale = () => g !== undefined && g !== HZ.gen;
@@ -213,25 +234,16 @@ async function _hzLoad(key, g) {
   if (stale()) return;
   if (old && Date.now() - old.t < HZ_TTL_MS) { HZ.cells.set(key, old); _hzTouch(key); _hzChanged(kind); return; }
   if (navigator.onLine === false) { if (old) { HZ.cells.set(key, old); _hzChanged(kind); } else HZ.fail.set(key, Date.now()); return; }
-  const q = hzQuery(kind, _hzBbox(kind, +i, +j));
-  for (const url of HZ_SRC) {
-    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const tm = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) { _swallow(e); } }, HZ_FETCH_MS);
-    try {
-      const r = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: ctl ? ctl.signal : undefined,
-                                   headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
-      if (stale()) return;
-      if (!r.ok) continue;
-      const json = await r.json();
-      if (stale()) return;
-      const rec = Object.assign({ key, t: Date.now() }, hzParse(kind, json));
-      HZ.cells.set(key, rec);
-      HZ.fail.delete(key);
-      _hzDbPut(rec);
-      _hzChanged(kind);
-      return;
-    } catch (e) { /* 다음 서버 */ } finally { clearTimeout(tm); }
-    if (stale()) return;
+  let json = null;
+  try { json = await overpassFetch(hzQuery(kind, _hzBbox(kind, +i, +j)), HZ_FETCH_MS, stale); } catch (e) { /* 두 서버 모두 못 받음 */ }
+  if (stale()) return;
+  if (json) {
+    const rec = Object.assign({ key, t: Date.now() }, hzParse(kind, json));
+    HZ.cells.set(key, rec);
+    HZ.fail.delete(key);
+    _hzDbPut(rec);
+    _hzChanged(kind);
+    return;
   }
   if (old) { HZ.cells.set(key, old); _hzChanged(kind); } else HZ.fail.set(key, Date.now());
 }

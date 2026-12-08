@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4609,"js/00-ui.js"],[4890,"js/00-consent.js"],[5000,"js/00-icons.js"],[5230,"js/01-state.js"],[5916,"js/01-events.js"],[5988,"js/02-math.js"],[6533,"js/03-pfd.js"],[7456,"js/04-map.js"],[7907,"js/05-gps.js"],[8691,"js/05-gps-map.js"],[9538,"js/06-nav.js"],[10349,"js/06-nav-wpt.js"],[11181,"js/07-sim.js"],[11678,"js/08-ifrdb.js"],[12317,"js/09-session.js"],[13506,"js/09-cdu.js"],[14748,"js/10-tools.js"],[15329,"js/10-mapinfo.js"],[15943,"js/10-notam.js"],[16685,"js/10-geo.js"],[17087,"js/10-mappanel.js"],[17266,"js/11-charts.js"],[17918,"js/11-chartcal.js"],[18807,"js/11-chartgeo.js"],[19236,"js/11-chartview.js"],[20023,"js/11c-charts-relay.js"],[20450,"js/12-assist.js"],[20789,"js/12-layers.js"],[21009,"js/12-design.js"],[21306,"js/12-flight.js"],[21692,"js/13-logbook.js"],[22448,"js/13-trackpoint.js"],[23471,"js/13-route.js"],[23759,"js/13-data.js"],[24111,"js/13-turn.js"],[24423,"js/13-hazard.js"],[25138,"js/13-ops.js"],[25980,"js/13-vsd.js"],[26154,"js/13-wind.js"],[26243,"js/13-gpsalt.js"],[26348,"js/13-search.js"],[26420,"js/13-dataupd.js"],[26669,"js/13-vfr.js"],[27108,"js/13-tips.js"],[27177,"js/13-polish.js"],[27384,"js/14-navaid.js"],[27723,"js/15-mapui.js"],[28433,"js/16-iconui.js"],[28586,"js/16-navauto.js"],[28699,"js/16-radio.js"],[28830,"js/17-ux.js"],[29121,"js/18-design.js"],[29564,"js/19-ptsym.js"],[30018,"js/20-wx.js"],[30498,"js/20-traffic.js"],[31009,"js/20-ops2.js"],[31385,"js/20-offline.js"],[31753,"js/21-power.js"],[31840,"js/21-share.js"],[32237,"js/22-qr.js"],[32566,"js/23-terrain.js"],[32956,"js/23-logpdf.js"],[33181,"js/23-help.js"],[33390,"js/24-route.js"],[33802,"js/24-sync.js"],[34068,"js/25-polish.js"],[34081,"js/26-rx.js"],[34527,"js/26-dark.js"],[34647,"js/26-credit.js"],[34719,"js/27-tiles.js"],[34929,"js/28-check.js"],[35149,"js/29-fcst.js"],[35317,"js/29-team.js"],[36052,"js/29-team-ui.js"],[36943,"js/29-native.js"],[37057,"js/30-mapkind.js"],[37210,"js/31-view3d.js"],[37836,"js/32-mission.js"],[38165,"js/32-sea.js"],[38339,"js/32-maritime.js"],[38627,"js/32-drift.js"],[38905,"js/32-smooth.js"],[39007,"js/33-vflight.js"],[39214,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4627,"js/00-ui.js"],[4908,"js/00-consent.js"],[5018,"js/00-icons.js"],[5248,"js/01-state.js"],[5934,"js/01-events.js"],[6006,"js/02-math.js"],[6551,"js/03-pfd.js"],[7474,"js/04-map.js"],[7925,"js/05-gps.js"],[8709,"js/05-gps-map.js"],[9556,"js/06-nav.js"],[10367,"js/06-nav-wpt.js"],[11199,"js/07-sim.js"],[11696,"js/08-ifrdb.js"],[12335,"js/09-session.js"],[13524,"js/09-cdu.js"],[14766,"js/10-tools.js"],[15347,"js/10-mapinfo.js"],[15961,"js/10-notam.js"],[16703,"js/10-geo.js"],[17105,"js/10-mappanel.js"],[17284,"js/11-charts.js"],[17936,"js/11-chartcal.js"],[18825,"js/11-chartgeo.js"],[19254,"js/11-chartview.js"],[20041,"js/11c-charts-relay.js"],[20468,"js/12-assist.js"],[20807,"js/12-layers.js"],[21027,"js/12-design.js"],[21324,"js/12-flight.js"],[21710,"js/13-logbook.js"],[22466,"js/13-trackpoint.js"],[23489,"js/13-route.js"],[23777,"js/13-data.js"],[24129,"js/13-turn.js"],[24441,"js/13-hazard.js"],[25168,"js/13-ops.js"],[26010,"js/13-vsd.js"],[26184,"js/13-wind.js"],[26273,"js/13-gpsalt.js"],[26378,"js/13-search.js"],[26450,"js/13-dataupd.js"],[26699,"js/13-vfr.js"],[27138,"js/13-tips.js"],[27207,"js/13-polish.js"],[27414,"js/14-navaid.js"],[27753,"js/15-mapui.js"],[28463,"js/16-iconui.js"],[28616,"js/16-navauto.js"],[28729,"js/16-radio.js"],[28860,"js/17-ux.js"],[29151,"js/18-design.js"],[29594,"js/19-ptsym.js"],[30048,"js/20-wx.js"],[30528,"js/20-traffic.js"],[31035,"js/20-ops2.js"],[31411,"js/20-offline.js"],[31779,"js/21-power.js"],[31866,"js/21-share.js"],[32263,"js/22-qr.js"],[32592,"js/23-terrain.js"],[32982,"js/23-logpdf.js"],[33207,"js/23-help.js"],[33416,"js/24-route.js"],[33821,"js/24-sync.js"],[34087,"js/25-polish.js"],[34100,"js/26-rx.js"],[34546,"js/26-dark.js"],[34666,"js/26-credit.js"],[34738,"js/27-tiles.js"],[34948,"js/28-check.js"],[35168,"js/29-fcst.js"],[35336,"js/29-team.js"],[36071,"js/29-team-ui.js"],[36962,"js/29-native.js"],[37076,"js/30-mapkind.js"],[37229,"js/31-view3d.js"],[37855,"js/32-mission.js"],[38184,"js/32-sea.js"],[38358,"js/32-maritime.js"],[38646,"js/32-drift.js"],[38924,"js/32-smooth.js"],[39026,"js/33-vflight.js"],[39233,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -4580,6 +4580,24 @@ var appStore = {
   setFlag(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); return true; } catch (e) { _storeErr(e); return false; } },
   setStr(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { _storeErr(e); return false; } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { _storeErr(e); } },
+
+  prune(prefix, ttl, max) {
+    const rows = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(prefix)) continue;
+        let t = 0;
+        try { t = +((JSON.parse(localStorage.getItem(k)) || {}).t) || 0; } catch (e) { t = 0; }
+        rows.push([k, t]);
+      }
+    } catch (e) { return 0; }
+    const now = Date.now();
+    rows.sort((a, b) => b[1] - a[1]);
+    const drop = rows.filter(([, t], i) => i >= max || now - t > ttl);
+    drop.forEach(([k]) => this.del(k));
+    return drop.length;
+  },
 };
 function _storeErr$$b(e) { if (typeof appErr === 'function') appErr('저장', e); else if (typeof _swallow === 'function') _swallow(e); }
 
@@ -24419,7 +24437,7 @@ appEvery('trendDraw', 1000, trendRedraw, { visual: true });
 appRegister({ routeTurnsToggle, trendToggle, wpFlyToggle });
 } catch (e) { __bundleErr(e); }
 // ── js/13-hazard.js
-try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, hzBoxOf: hzBoxOf$$b, hzInBox: hzInBox$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, _segDist: _segDist$$b, _segSegDist: _segSegDist$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
+try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, hzBoxOf: hzBoxOf$$b, hzInBox: hzInBox$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, _segDist: _segDist$$b, _segSegDist: _segSegDist$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
 
 
 
@@ -24628,6 +24646,27 @@ function _hzPump$$b() {
 function hzReset$$b() {
   HZ.gen++; HZ.cells.clear(); HZ.pend.clear(); HZ.fail.clear(); HZ.queue.length = 0; HZ.running = 0; _hzVer++;
 }
+
+
+
+var _ovGood = 0;
+async function overpassFetch$$b(q, ms, stale) {
+  const order = [_ovGood, ...HZ_SRC.map((_, i) => i).filter(i => i !== _ovGood)];
+  let err = null;
+  for (const i of order) {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms || 25000);
+    try {
+      const r = await fetch(HZ_SRC[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: ctl.signal,
+                                         headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      _ovGood = i;
+      return j;
+    } catch (e) { err = e; } finally { clearTimeout(tm); }
+    if (stale && stale()) break;
+  }
+  throw err || new Error('overpass');
+}
 async function _hzLoad$$b(key, g) {
   const [kind, i, j] = key.split(':');
   const stale = () => g !== undefined && g !== HZ.gen;
@@ -24635,25 +24674,16 @@ async function _hzLoad$$b(key, g) {
   if (stale()) return;
   if (old && Date.now() - old.t < HZ_TTL_MS) { HZ.cells.set(key, old); _hzTouch(key); _hzChanged(kind); return; }
   if (navigator.onLine === false) { if (old) { HZ.cells.set(key, old); _hzChanged(kind); } else HZ.fail.set(key, Date.now()); return; }
-  const q = hzQuery(kind, _hzBbox(kind, +i, +j));
-  for (const url of HZ_SRC) {
-    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const tm = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) { _swallow(e); } }, HZ_FETCH_MS);
-    try {
-      const r = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: ctl ? ctl.signal : undefined,
-                                   headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
-      if (stale()) return;
-      if (!r.ok) continue;
-      const json = await r.json();
-      if (stale()) return;
-      const rec = Object.assign({ key, t: Date.now() }, hzParse(kind, json));
-      HZ.cells.set(key, rec);
-      HZ.fail.delete(key);
-      _hzDbPut(rec);
-      _hzChanged(kind);
-      return;
-    } catch (e) {             } finally { clearTimeout(tm); }
-    if (stale()) return;
+  let json = null;
+  try { json = await overpassFetch(hzQuery(kind, _hzBbox(kind, +i, +j)), HZ_FETCH_MS, stale); } catch (e) {                    }
+  if (stale()) return;
+  if (json) {
+    const rec = Object.assign({ key, t: Date.now() }, hzParse(kind, json));
+    HZ.cells.set(key, rec);
+    HZ.fail.delete(key);
+    _hzDbPut(rec);
+    _hzChanged(kind);
+    return;
   }
   if (old) { HZ.cells.set(key, old); _hzChanged(kind); } else HZ.fail.set(key, Date.now());
 }
@@ -30814,6 +30844,9 @@ function _elcGet$$b(k) {
   return null;
 }
 function _elcPut$$b(k, p) { _elcMem.set(k, p); appStore.set(k, { t: Date.now(), p }); }
+
+var ELC_KEEP = 200;
+setTimeout(() => appStore.prune('elc:', ELC_TTL_MS, ELC_KEEP), 25000);
 function elcQuery$$b(b) {
   const bb = b.map(v => v.toFixed(3)).join(',');
   return `[out:json][timeout:25];(nwr["leisure"="golf_course"](${bb});nwr["leisure"="stadium"](${bb});` +
@@ -30850,14 +30883,7 @@ async function elcPrefetch$$b(quiet) {
   for (const [k, [i, j]] of todo) {
     const q = elcQuery([i * ELC_CELL, j * ELC_CELL, (i + 1) * ELC_CELL, (j + 1) * ELC_CELL]);
     let ok = false;
-    for (const src of HZ_SRC) {
-      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
-      try {
-        const r = await fetch(src, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        _elcPut(k, elcParse(await r.json())); ok = true; break;
-      } catch (e) { _swallow(e); } finally { clearTimeout(tm); }
-    }
+    try { _elcPut(k, elcParse(await overpassFetch(q))); ok = true; } catch (e) { _swallow(e); }
     ok ? done++ : fail++;
     const sp = bar && bar.querySelector('span'); if (sp) sp.textContent = `비상 착륙 후보 받는 중 ${done + fail}/${todo.length}`;
   }
@@ -33656,11 +33682,7 @@ async function folFind$$b(i) {
   uiSheetOpen('fol', '도로 · 강 따라가기', `<div class="sh-sub">${escHtml(A.ident)} → ${escHtml(B.ident)} 사이를 찾는 중…</div>`);
   const m = 0.05, b = [Math.min(A.lat, B.lat) - m, Math.min(A.lon, B.lon) - m, Math.max(A.lat, B.lat) + m, Math.max(A.lon, B.lon) + m];
   let json = null;
-  for (const src of HZ_SRC) {
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
-    try { const r = await fetch(src, { method: 'POST', body: 'data=' + encodeURIComponent(folQuery(b)), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); json = await r.json(); break; }
-    catch (e) {              } finally { clearTimeout(tm); }
-  }
+  try { json = await overpassFetch(folQuery(b), 30000); } catch (e) {                    }
   if (!json) { uiSheetOpen('fol', '도로 · 강 따라가기', `<div class="sh-sub">OSM 에서 받지 못했습니다 — 인터넷을 확인하고 다시 해 주세요.</div>`); return null; }
   _folCands = folCandidates(json, A, B);
   uiSheetOpen('fol', '도로 · 강 따라가기', `<div class="sh-sub">${escHtml(A.ident)} → ${escHtml(B.ident)} (${distance(A.lat, A.lon, B.lat, B.lon).toFixed(1)}NM) — 고르면 지도에 미리 보이고, 한 번 더 누르면 경유지로 넣습니다.</div>` +
@@ -33707,6 +33729,9 @@ appOn('fp:screen', (mode, area) => {
 var LM_CELL = 0.5, LM_TTL = 60 * 86400e3, LM_Z = 10, LM_TOWN_Z = 9;
 var lmOn = appStore.get('lmOn', true) !== false, _lmLayer = null, _lmBusy = false;
 var _lmMem = new Map(), _lmFail = new Map();
+
+var LM_KEEP = 200;
+setTimeout(() => appStore.prune('lm:', LM_TTL, LM_KEEP), 30000);
 function lmQuery$$b(b) {
   const bb = b.map(v => v.toFixed(3)).join(',');
   return `[out:json][timeout:25];(node["highway"="motorway_junction"]["name"](${bb});nwr["waterway"="dam"]["name"](${bb});` +
@@ -33731,17 +33756,11 @@ function _lmGet$$b(k) {
 async function lmLoad$$b(i, j) {
   const k = _lmKey(i, j);
   if (_lmGet(k)) return _lmGet(k);
-  const q = lmQuery([i * LM_CELL, j * LM_CELL, (i + 1) * LM_CELL, (j + 1) * LM_CELL]);
-  for (const src of HZ_SRC) {
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
-    try {
-      const r = await fetch(src, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const p = lmParse(await r.json());
-      _lmMem.set(k, p); appStore.set(k, { t: Date.now(), p });
-      return p;
-    } catch (e) {                                               } finally { clearTimeout(tm); }
-  }
+  try {
+    const p = lmParse(await overpassFetch(lmQuery([i * LM_CELL, j * LM_CELL, (i + 1) * LM_CELL, (j + 1) * LM_CELL])));
+    _lmMem.set(k, p); appStore.set(k, { t: Date.now(), p });
+    return p;
+  } catch (e) {                                      }
   _lmFail.set(k, Date.now());
   return null;
 }

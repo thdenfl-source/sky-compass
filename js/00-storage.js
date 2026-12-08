@@ -104,6 +104,24 @@ const appStore = {
   setFlag(k, on) { try { localStorage.setItem(k, on ? '1' : '0'); return true; } catch (e) { _storeErr(e); return false; } },
   setStr(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { _storeErr(e); return false; } },   // 글 그대로(JSON 아님)
   del(k) { try { localStorage.removeItem(k); } catch (e) { _storeErr(e); } },
+  // 칸 캐시(prefix 로 시작하는 { t, … } 값) 덜기 — ttl 이 지난 것은 지우고, max 를 넘으면 오래된 것부터 지운다
+  prune(prefix, ttl, max) {
+    const rows = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !k.startsWith(prefix)) continue;
+        let t = 0;
+        try { t = +((JSON.parse(localStorage.getItem(k)) || {}).t) || 0; } catch (e) { t = 0; }
+        rows.push([k, t]);
+      }
+    } catch (e) { return 0; }
+    const now = Date.now();
+    rows.sort((a, b) => b[1] - a[1]);
+    const drop = rows.filter(([, t], i) => i >= max || now - t > ttl);
+    drop.forEach(([k]) => this.del(k));
+    return drop.length;
+  },
 };
 function _storeErr(e) { if (typeof appErr === 'function') appErr('저장', e); else if (typeof _swallow === 'function') _swallow(e); }   // 01-state 가 뒤에 읽힌다
 

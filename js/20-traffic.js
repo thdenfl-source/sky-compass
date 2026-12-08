@@ -317,6 +317,9 @@ function _elcGet(k) {
   return null;
 }
 function _elcPut(k, p) { _elcMem.set(k, p); appStore.set(k, { t: Date.now(), p }); }
+// 기기에 둔 칸은 60일이 지나면 지우고 ELC_KEEP 칸을 넘으면 오래된 것부터(켜진 뒤 한가할 때 한 번)
+const ELC_KEEP = 200;
+setTimeout(() => appStore.prune('elc:', ELC_TTL_MS, ELC_KEEP), 25000);
 function elcQuery(b) {
   const bb = b.map(v => v.toFixed(3)).join(',');
   return `[out:json][timeout:25];(nwr["leisure"="golf_course"](${bb});nwr["leisure"="stadium"](${bb});` +
@@ -353,14 +356,7 @@ async function elcPrefetch(quiet) {
   for (const [k, [i, j]] of todo) {
     const q = elcQuery([i * ELC_CELL, j * ELC_CELL, (i + 1) * ELC_CELL, (j + 1) * ELC_CELL]);
     let ok = false;
-    for (const src of HZ_SRC) {
-      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
-      try {
-        const r = await fetch(src, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        _elcPut(k, elcParse(await r.json())); ok = true; break;
-      } catch (e) { _swallow(e); } finally { clearTimeout(tm); }
-    }
+    try { _elcPut(k, elcParse(await overpassFetch(q))); ok = true; } catch (e) { _swallow(e); }
     ok ? done++ : fail++;
     const sp = bar && bar.querySelector('span'); if (sp) sp.textContent = `비상 착륙 후보 받는 중 ${done + fail}/${todo.length}`;
   }
