@@ -226,7 +226,7 @@ appOn('cdu:screen', (mode, container) => {
 // ══════════════════════════════════════════════════════════════════
 // 3D 지도(MapLibre · 지형)에서 계획 경로를 그리고, 카메라가 경로를 따라 날아간다.
 // 지나는 곳의 지형 높이와 MSA 를 아래 띠에 보여 준다. 출발 전 브리핑용.
-const FLY3D = { on: false, raf: 0, t: 0, last: 0, speed: 1, paused: false, total: 0, durS: 60, legs: [], hadFollow: false, was3d: false };
+const FLY3D = { on: false, t: 0, last: 0, speed: 1, paused: false, total: 0, durS: 60, legs: [], hadFollow: false, was3d: false };
 // 경로를 거리로 편 것 — 다리마다 [시작 NM, 길이, 진방위]
 function fly3dLegs(wps) {
   const legs = []; let at = 0;
@@ -286,8 +286,9 @@ function _fly3dInfo(p) {
   el.innerHTML = `<b>${escHtml(p.leg.a.ident)} → ${escHtml(p.leg.b.ident)}</b> · ${Math.round(toMag(p.leg.crs)).toString().padStart(3, '0')}° · ` +
     `${p.nm.toFixed(1)} / ${FLY3D.total.toFixed(1)}NM` + (terr != null ? ` · 지형 ${terr.toLocaleString()}ft` : '') + (msa ? ` · MSA ${msa.toLocaleString()}ft` : '');
 }
-function _fly3dFrame(ts) {
-  if (!FLY3D.on) return;
+// 화면 일 하나(01-events appFrame · 초당 30번)에 붙는다
+function _fly3dStep(ts) {
+  if (!FLY3D.on) return false;
   const dt = FLY3D.last ? Math.min(0.1, (ts - FLY3D.last) / 1000) : 0;
   FLY3D.last = ts;
   if (!FLY3D.paused) FLY3D.t += dt * FLY3D.speed;
@@ -296,7 +297,6 @@ function _fly3dFrame(ts) {
   try { if (_ml3d) _ml3d.jumpTo({ center: [p.lon, p.lat], bearing: p.brg, pitch: 70, zoom: 12.3 }); } catch (e) { _swallow(e); }
   if (!FLY3D._ui || ts - FLY3D._ui > 250) { FLY3D._ui = ts; _fly3dInfo(p); }
   if (FLY3D.t >= FLY3D.durS) { FLY3D.paused = true; const pp = document.getElementById('f3-pp'); if (pp) pp.innerHTML = icon('play'); }
-  FLY3D.raf = requestAnimationFrame(_fly3dFrame);
 }
 async function fly3dStart() {
   if (!S.wps || S.wps.length < 2) { uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.'); return false; }
@@ -315,8 +315,7 @@ async function fly3dStart() {
   // 지도 모양이 다 읽힐 때까지 기다린다(처음 켤 때)
   for (let k = 0; k < 50 && _ml3d && !(_ml3d.isStyleLoaded && _ml3d.isStyleLoaded()); k++) await new Promise(r => setTimeout(r, 100));
   _fly3dRouteLayer();
-  cancelAnimationFrame(FLY3D.raf);
-  FLY3D.raf = requestAnimationFrame(_fly3dFrame);
+  appFrame('fly3d', _fly3dStep);
   uiToast(`3D 미리 날기 — ${FLY3D.total.toFixed(0)}NM 를 약 ${Math.round(FLY3D.durS)}초에`);
   return true;
 }
@@ -334,7 +333,7 @@ function fly3dSpeed() {
 function fly3dStop() {
   if (!FLY3D.on) return;
   FLY3D.on = false;
-  cancelAnimationFrame(FLY3D.raf);
+  appFrameStop('fly3d');
   _fly3dBar();
   if (FLY3D.hadFollow && !followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
   if (!FLY3D.was3d && _view3dOn) { try { toggle3dMap(); } catch (e) { _swallow(e); } }

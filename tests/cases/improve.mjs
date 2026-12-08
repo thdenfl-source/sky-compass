@@ -106,6 +106,24 @@ export async function run(page, t) {
   t.ok(!mv.job && /rotate\(-45/.test(mv.rot1) && mv.deg1 === -45 && /rotate\(90/.test(mv.rot2), `북쪽 화살표는 지도가 돌 때만 고친다 (${mv.rot1} → ${mv.rot2})`);
   t.ok(!mv.off && mv.deg0 === 0 && mv.tick === 500, 'N↑ 로 돌아오면 화살표를 감추고 · 주기 작업 박자는 0.5초');
 
+  // ── 화면 일(움직임) 고리 하나 — 30번/초만 깨고, 화면을 끄면 그리지 않는다 ───────────
+  const fr = await page.evaluate(async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let a = 0, b = 0, raf = 0; const raf0 = window.requestAnimationFrame;
+    window.requestAnimationFrame = fn => { raf++; return raf0(fn); };
+    appFrame('t-a', () => { a++; }); appFrame('t-b', () => { b++; return b < 3; });
+    appFrame('t-a', () => { a++; });                       // 같은 이름은 하나만
+    await wait(1000);
+    const one = { a, b, raf, bOff: !appFrameOn('t-b') };
+    const od = appDark; appDark = () => true; a = 0; await wait(600); const dark = a; appDark = od;
+    appFrameStop('t-a'); await wait(100); a = 0; await wait(200);
+    window.requestAnimationFrame = raf0;
+    return { ...one, dark, stopped: a, left: appFrameOn('t-a') };
+  });
+  t.ok(fr.a >= 15 && fr.a <= 34 && fr.raf <= 36, `화면 일은 고리 하나로 1초에 ${fr.a}번(화면 주사율 60~120번이 아니다 · rAF ${fr.raf}번)`);
+  t.ok(fr.b === 3 && fr.bOff, 'false 를 돌려주면 빠진다');
+  t.ok(fr.dark === 0 && fr.stopped === 0 && !fr.left, '화면을 끄면 그리지 않는다 · 멈추면 더 깨지 않는다');
+
   // ── GPS 고도 보정 ─────────────────────────────────────────────────
   const ga = await page.evaluate(() => {
     localStorage.removeItem('gpsAltMode'); localStorage.removeItem('gpsAltOffsetFt');

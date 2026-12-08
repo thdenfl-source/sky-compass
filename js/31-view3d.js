@@ -295,19 +295,14 @@ function _v3Shown() {
   const v = typeof vfState === 'function' ? vfState() : null;
   return v || acSmooth();
 }
-// 조종석 · 외부 보기인 동안 화면마다(초당 30번 · 절전이면 15번) 카메라를 옮긴다
-// (고리는 하나만 — 도는 동안 V3.raf 를 비우지 않는다. 비우면 v3CamApply → _v3Run 이 고리를 하나 더 건다)
-function _v3Frame(ts) {
-  if (!v3CamActive()) { V3.raf = 0; return; }       // 다시 잡으면 _v3Run 이 건다
-  const gap = batSaverOn() ? 66 : 33;
-  const dark = appDark();
-  if (ts - V3.last >= gap - 4 && !dark) {
-    if (typeof vfStep === 'function') vfStep(V3.last ? (ts - V3.last) / 1000 : 0);   // 가상 비행 한 걸음
-    V3.last = ts; v3CamApply();
-  }
-  V3.raf = requestAnimationFrame(_v3Frame);
+// 조종석 · 외부 보기인 동안 화면마다(화면 일 하나 — 01-events appFrame · 초당 30번 · 절전이면 15번) 카메라를 옮긴다
+// (같은 이름은 하나만 걸린다 — v3CamApply → _v3Run 이 다시 불러도 겹치지 않는다)
+function _v3Step(ts) {
+  if (!v3CamActive()) return false;                  // 다시 잡으면 _v3Run 이 건다
+  if (typeof vfStep === 'function') vfStep(V3.last ? (ts - V3.last) / 1000 : 0);   // 가상 비행 한 걸음
+  V3.last = ts; v3CamApply();
 }
-function _v3Run() { if (!V3.raf && v3CamActive()) { V3.last = 0; V3.raf = requestAnimationFrame(_v3Frame); } }
+function _v3Run() { if (!appFrameOn('v3') && v3CamActive()) { V3.last = 0; appFrame('v3', _v3Step); } }
 // 카메라 자리와 바라볼 곳(MSL m · 지면)
 //   조종석: 항공기 자리 · 눈높이에서 기수 쪽 땅을 본다(기울기 85° 안쪽 — 수평선이 화면 위쪽에 보인다)
 //   외부:   항공기 뒤 · 위에서 항공기를 지나 그 너머 땅을 본다 → 항공기가 화면 가운데

@@ -64,6 +64,48 @@ function _schedTick() {
   }
 }
 setInterval(_schedTick, SCHED_TICK_MS);
+// ③ 화면마다 도는 일(움직임) — 2D 매끄러운 표시(32-smooth) · 3D 카메라(31-view3d) · 3D 미리 날기(20-offline)가
+//    저마다 rAF 고리를 돌았다. 화면 주사율(60~120번/초)로 깨어 그리기만 30번으로 걸렀고, 화면을 꺼도 깼다.
+//    이제 고리 하나가 그릴 때만 깬다(30번/초 · 절전이면 15번): setTimeout 으로 쉬었다가 rAF 로 화면에 맞춰 한 번.
+//    화면이 꺼져 있으면(26-dark) 그리지 않고 1초에 한 번만 깨어 본다. 앱이 화면 뒤면 rAF 가 오지 않아 쉰다.
+//      appFrame(이름, fn(ts))   fn 이 false 를 돌려주면 빠진다 · 같은 이름은 하나만(겹쳐 걸리지 않는다)
+//      appFrameStop(이름) · appFrameOn(이름)
+const FRAME_MS = 33, FRAME_SAVER_MS = 66, FRAME_DARK_MS = 1000, FRAME_SLOW_MS = 20;
+const _frames = new Map();
+let _frTimer = 0, _frRaf = 0, _frLast = 0, _frReq = 0, _frSlow = false;
+function appFrame(name, fn) { _frames.set(name, fn); _frKick(); }
+function appFrameStop(name) { _frames.delete(name); }
+function appFrameOn(name) { return _frames.has(name); }
+function _frDark() { return typeof appDark === 'function' && appDark(); }
+function _frGap() { return _frDark() ? FRAME_DARK_MS : typeof batSaverOn === 'function' && batSaverOn() ? FRAME_SAVER_MS : FRAME_MS; }
+function _frAsk() { _frReq = performance.now(); _frRaf = requestAnimationFrame(_frRun); }
+function _frKick() {
+  if (_frTimer || _frRaf || !_frames.size) return;
+  // _frLast 는 지난번에 그린 때 — 그 뒤 gap 에 오는 화면을 잡도록 조금(6ms) 먼저 깬다
+  // (rAF 의 ts 는 화면이 시작한 때라 늦게 불리면 한참 앞선 값이다 — 그걸로 재면 화면마다 깬다)
+  const wait = _frGap() - (performance.now() - _frLast) - 6;
+  // 화면이 느리면(한 화면이 길다 — 3D 를 소프트웨어로 그릴 때) 쉬지 않고 다음 화면을 바로 건다.
+  // 쉬었다 걸면 바쁜 화면 하나를 통째로 건너뛰어 움직임이 툭툭 끊긴다(그때는 화면 자체가 느려 덜 깬다).
+  if (wait <= 0 || (_frSlow && !_frDark())) _frAsk();
+  else _frTimer = setTimeout(() => { _frTimer = 0; _frAsk(); }, wait);
+}
+function _frRun() {
+  const now = performance.now();
+  _frRaf = 0;
+  _frSlow = now - _frReq > FRAME_SLOW_MS;            // rAF 를 걸고 받기까지 20ms 넘게 — 한 화면이 길다
+  if (now - _frLast < _frGap() - 6) { _frKick(); return; }   // 바로 건 화면이 일찍 왔다 — 다음 것을
+  _frLast = now;
+  if (!_frDark()) {
+    for (const [k, fn] of [..._frames]) {
+      if (_frames.get(k) !== fn) continue;                   // 앞의 일이 빼거나 바꿨다
+      let go = false;
+      try { go = fn(now) !== false; } catch (e) { _swallow(e); }
+      if (!go && _frames.get(k) === fn) _frames.delete(k);
+    }
+  }
+  _frKick();
+}
+
 // 진단용 — 무엇이 얼마나 자주, 얼마나 오래 도는가
 function appJobs() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual: !!j.visual, flying: !!j.flying, runs: j.runs, avgMs: j.runs ? +(j.cost / j.runs).toFixed(2) : 0 })); }
 

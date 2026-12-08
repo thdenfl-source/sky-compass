@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5266,"js/01-state.js"],[5952,"js/01-events.js"],[6026,"js/02-math.js"],[6571,"js/03-pfd.js"],[7494,"js/04-map.js"],[7945,"js/05-gps.js"],[8729,"js/05-gps-map.js"],[9611,"js/06-nav.js"],[10422,"js/06-nav-wpt.js"],[11254,"js/07-sim.js"],[11753,"js/08-ifrdb.js"],[12392,"js/09-session.js"],[13574,"js/09-cdu.js"],[14816,"js/10-tools.js"],[15397,"js/10-mapinfo.js"],[16011,"js/10-notam.js"],[16753,"js/10-geo.js"],[17155,"js/10-mappanel.js"],[17334,"js/11-charts.js"],[17986,"js/11-chartcal.js"],[18875,"js/11-chartgeo.js"],[19304,"js/11-chartview.js"],[20091,"js/11c-charts-relay.js"],[20518,"js/12-assist.js"],[20857,"js/12-layers.js"],[21077,"js/12-design.js"],[21420,"js/12-flight.js"],[21806,"js/13-logbook.js"],[22562,"js/13-trackpoint.js"],[23585,"js/13-route.js"],[23873,"js/13-data.js"],[24228,"js/13-turn.js"],[24540,"js/13-hazard.js"],[25267,"js/13-ops.js"],[26109,"js/13-vsd.js"],[26283,"js/13-wind.js"],[26372,"js/13-gpsalt.js"],[26477,"js/13-search.js"],[26549,"js/13-dataupd.js"],[26798,"js/13-vfr.js"],[27237,"js/13-tips.js"],[27306,"js/13-polish.js"],[27514,"js/14-navaid.js"],[27853,"js/15-mapui.js"],[28562,"js/16-iconui.js"],[28711,"js/16-navauto.js"],[28824,"js/16-radio.js"],[28955,"js/17-ux.js"],[29236,"js/18-design.js"],[29679,"js/19-ptsym.js"],[30133,"js/20-wx.js"],[30613,"js/20-traffic.js"],[31128,"js/20-ops2.js"],[31504,"js/20-offline.js"],[31874,"js/21-power.js"],[31961,"js/21-share.js"],[32358,"js/22-qr.js"],[32685,"js/23-terrain.js"],[33075,"js/23-logpdf.js"],[33300,"js/23-help.js"],[33509,"js/24-route.js"],[33914,"js/24-sync.js"],[34201,"js/25-polish.js"],[34214,"js/26-rx.js"],[34660,"js/26-dark.js"],[34780,"js/26-credit.js"],[34852,"js/27-tiles.js"],[35062,"js/28-check.js"],[35282,"js/29-fcst.js"],[35450,"js/29-team.js"],[36176,"js/29-team-ui.js"],[37067,"js/29-native.js"],[37175,"js/30-mapkind.js"],[37328,"js/31-view3d.js"],[37954,"js/32-mission.js"],[38283,"js/32-sea.js"],[38457,"js/32-maritime.js"],[38745,"js/32-drift.js"],[39023,"js/32-smooth.js"],[39125,"js/33-vflight.js"],[39332,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5266,"js/01-state.js"],[5952,"js/01-events.js"],[6068,"js/02-math.js"],[6613,"js/03-pfd.js"],[7536,"js/04-map.js"],[7987,"js/05-gps.js"],[8771,"js/05-gps-map.js"],[9653,"js/06-nav.js"],[10464,"js/06-nav-wpt.js"],[11296,"js/07-sim.js"],[11795,"js/08-ifrdb.js"],[12434,"js/09-session.js"],[13616,"js/09-cdu.js"],[14858,"js/10-tools.js"],[15439,"js/10-mapinfo.js"],[16053,"js/10-notam.js"],[16795,"js/10-geo.js"],[17197,"js/10-mappanel.js"],[17376,"js/11-charts.js"],[18028,"js/11-chartcal.js"],[18917,"js/11-chartgeo.js"],[19346,"js/11-chartview.js"],[20133,"js/11c-charts-relay.js"],[20560,"js/12-assist.js"],[20899,"js/12-layers.js"],[21119,"js/12-design.js"],[21462,"js/12-flight.js"],[21848,"js/13-logbook.js"],[22604,"js/13-trackpoint.js"],[23627,"js/13-route.js"],[23915,"js/13-data.js"],[24270,"js/13-turn.js"],[24582,"js/13-hazard.js"],[25309,"js/13-ops.js"],[26151,"js/13-vsd.js"],[26325,"js/13-wind.js"],[26414,"js/13-gpsalt.js"],[26519,"js/13-search.js"],[26591,"js/13-dataupd.js"],[26840,"js/13-vfr.js"],[27279,"js/13-tips.js"],[27348,"js/13-polish.js"],[27556,"js/14-navaid.js"],[27895,"js/15-mapui.js"],[28604,"js/16-iconui.js"],[28753,"js/16-navauto.js"],[28866,"js/16-radio.js"],[28997,"js/17-ux.js"],[29278,"js/18-design.js"],[29721,"js/19-ptsym.js"],[30175,"js/20-wx.js"],[30655,"js/20-traffic.js"],[31170,"js/20-ops2.js"],[31546,"js/20-offline.js"],[31915,"js/21-power.js"],[32002,"js/21-share.js"],[32399,"js/22-qr.js"],[32726,"js/23-terrain.js"],[33116,"js/23-logpdf.js"],[33341,"js/23-help.js"],[33550,"js/24-route.js"],[33955,"js/24-sync.js"],[34242,"js/25-polish.js"],[34255,"js/26-rx.js"],[34701,"js/26-dark.js"],[34821,"js/26-credit.js"],[34893,"js/27-tiles.js"],[35103,"js/28-check.js"],[35323,"js/29-fcst.js"],[35491,"js/29-team.js"],[36217,"js/29-team-ui.js"],[37108,"js/29-native.js"],[37216,"js/30-mapkind.js"],[37369,"js/31-view3d.js"],[37990,"js/32-mission.js"],[38319,"js/32-sea.js"],[38493,"js/32-maritime.js"],[38781,"js/32-drift.js"],[39059,"js/32-smooth.js"],[39156,"js/33-vflight.js"],[39363,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -5948,7 +5948,7 @@ function clockRender$$b() {
 clockRender();
 } catch (e) { __bundleErr(e); }
 // ── js/01-events.js
-try { __g({ appOn: appOn$$b, appOff: appOff$$b, appEmit: appEmit$$b, appCollect: appCollect$$b, _schedFlying: _schedFlying$$b, appEvery: appEvery$$b, _schedTick: _schedTick$$b, appJobs: appJobs$$b });
+try { __g({ appOn: appOn$$b, appOff: appOff$$b, appEmit: appEmit$$b, appCollect: appCollect$$b, _schedFlying: _schedFlying$$b, appEvery: appEvery$$b, _schedTick: _schedTick$$b, appFrame: appFrame$$b, appFrameStop: appFrameStop$$b, appFrameOn: appFrameOn$$b, _frDark: _frDark$$b, _frGap: _frGap$$b, _frAsk: _frAsk$$b, _frKick: _frKick$$b, _frRun: _frRun$$b, appJobs: appJobs$$b });
 
 
 
@@ -6015,6 +6015,48 @@ function _schedTick$$b() {
   }
 }
 setInterval(_schedTick, SCHED_TICK_MS);
+
+
+
+
+
+
+var FRAME_MS = 33, FRAME_SAVER_MS = 66, FRAME_DARK_MS = 1000, FRAME_SLOW_MS = 20;
+var _frames = new Map();
+var _frTimer = 0, _frRaf = 0, _frLast = 0, _frReq = 0, _frSlow = false;
+function appFrame$$b(name, fn) { _frames.set(name, fn); _frKick(); }
+function appFrameStop$$b(name) { _frames.delete(name); }
+function appFrameOn$$b(name) { return _frames.has(name); }
+function _frDark$$b() { return typeof appDark === 'function' && appDark(); }
+function _frGap$$b() { return _frDark() ? FRAME_DARK_MS : typeof batSaverOn === 'function' && batSaverOn() ? FRAME_SAVER_MS : FRAME_MS; }
+function _frAsk$$b() { _frReq = performance.now(); _frRaf = requestAnimationFrame(_frRun); }
+function _frKick$$b() {
+  if (_frTimer || _frRaf || !_frames.size) return;
+
+
+  const wait = _frGap() - (performance.now() - _frLast) - 6;
+
+
+  if (wait <= 0 || (_frSlow && !_frDark())) _frAsk();
+  else _frTimer = setTimeout(() => { _frTimer = 0; _frAsk(); }, wait);
+}
+function _frRun$$b() {
+  const now = performance.now();
+  _frRaf = 0;
+  _frSlow = now - _frReq > FRAME_SLOW_MS;
+  if (now - _frLast < _frGap() - 6) { _frKick(); return; }
+  _frLast = now;
+  if (!_frDark()) {
+    for (const [k, fn] of [..._frames]) {
+      if (_frames.get(k) !== fn) continue;
+      let go = false;
+      try { go = fn(now) !== false; } catch (e) { _swallow(e); }
+      if (!go && _frames.get(k) === fn) _frames.delete(k);
+    }
+  }
+  _frKick();
+}
+
 
 function appJobs$$b() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual: !!j.visual, flying: !!j.flying, runs: j.runs, avgMs: j.runs ? +(j.cost / j.runs).toFixed(2) : 0 })); }
 
@@ -31500,7 +31542,7 @@ appRegister({ appUpdateReload, appUpdateLater, rmToggleRun, rmSet, rmAdd, rmDele
   posReportOpen, posReportShare, posReportCopy, nightRuleToggle, ftLdgAdd, xtraOpen });
 } catch (e) { __bundleErr(e); }
 // ── js/20-offline.js
-try { __g({ mapAreas: mapAreas$$b, _bboxOf: _bboxOf$$b, mapCacheStats: mapCacheStats$$b, routeMissingTiles: routeMissingTiles$$b, mapCacheClear: mapCacheClear$$b, mapAreaDelete: mapAreaDelete$$b, mapAreasShow: mapAreasShow$$b, storagePersistAsk: storagePersistAsk$$b, renderMapsScreen: renderMapsScreen$$b, chartFavs: chartFavs$$b, chartFavToggle: chartFavToggle$$b, _chartFind: _chartFind$$b, chartPdfPut: chartPdfPut$$b, chartFetchStore: chartFetchStore$$b, fly3dLegs: fly3dLegs$$b, fly3dPos: fly3dPos$$b, _fly3dRouteLayer: _fly3dRouteLayer$$b, _fly3dBar: _fly3dBar$$b, _fly3dInfo: _fly3dInfo$$b, _fly3dFrame: _fly3dFrame$$b, fly3dStart: fly3dStart$$b, fly3dPause: fly3dPause$$b, fly3dSpeed: fly3dSpeed$$b, fly3dStop: fly3dStop$$b });
+try { __g({ mapAreas: mapAreas$$b, _bboxOf: _bboxOf$$b, mapCacheStats: mapCacheStats$$b, routeMissingTiles: routeMissingTiles$$b, mapCacheClear: mapCacheClear$$b, mapAreaDelete: mapAreaDelete$$b, mapAreasShow: mapAreasShow$$b, storagePersistAsk: storagePersistAsk$$b, renderMapsScreen: renderMapsScreen$$b, chartFavs: chartFavs$$b, chartFavToggle: chartFavToggle$$b, _chartFind: _chartFind$$b, chartPdfPut: chartPdfPut$$b, chartFetchStore: chartFetchStore$$b, fly3dLegs: fly3dLegs$$b, fly3dPos: fly3dPos$$b, _fly3dRouteLayer: _fly3dRouteLayer$$b, _fly3dBar: _fly3dBar$$b, _fly3dInfo: _fly3dInfo$$b, _fly3dStep: _fly3dStep$$b, fly3dStart: fly3dStart$$b, fly3dPause: fly3dPause$$b, fly3dSpeed: fly3dSpeed$$b, fly3dStop: fly3dStop$$b });
 
 
 
@@ -31729,7 +31771,7 @@ appOn('cdu:screen', (mode, container) => {
 
 
 
-var FLY3D = { on: false, raf: 0, t: 0, last: 0, speed: 1, paused: false, total: 0, durS: 60, legs: [], hadFollow: false, was3d: false };
+var FLY3D = { on: false, t: 0, last: 0, speed: 1, paused: false, total: 0, durS: 60, legs: [], hadFollow: false, was3d: false };
 
 function fly3dLegs$$b(wps) {
   const legs = []; let at = 0;
@@ -31789,8 +31831,9 @@ function _fly3dInfo$$b(p) {
   el.innerHTML = `<b>${escHtml(p.leg.a.ident)} → ${escHtml(p.leg.b.ident)}</b> · ${Math.round(toMag(p.leg.crs)).toString().padStart(3, '0')}° · ` +
     `${p.nm.toFixed(1)} / ${FLY3D.total.toFixed(1)}NM` + (terr != null ? ` · 지형 ${terr.toLocaleString()}ft` : '') + (msa ? ` · MSA ${msa.toLocaleString()}ft` : '');
 }
-function _fly3dFrame$$b(ts) {
-  if (!FLY3D.on) return;
+
+function _fly3dStep$$b(ts) {
+  if (!FLY3D.on) return false;
   const dt = FLY3D.last ? Math.min(0.1, (ts - FLY3D.last) / 1000) : 0;
   FLY3D.last = ts;
   if (!FLY3D.paused) FLY3D.t += dt * FLY3D.speed;
@@ -31799,7 +31842,6 @@ function _fly3dFrame$$b(ts) {
   try { if (_ml3d) _ml3d.jumpTo({ center: [p.lon, p.lat], bearing: p.brg, pitch: 70, zoom: 12.3 }); } catch (e) { _swallow(e); }
   if (!FLY3D._ui || ts - FLY3D._ui > 250) { FLY3D._ui = ts; _fly3dInfo(p); }
   if (FLY3D.t >= FLY3D.durS) { FLY3D.paused = true; const pp = document.getElementById('f3-pp'); if (pp) pp.innerHTML = icon('play'); }
-  FLY3D.raf = requestAnimationFrame(_fly3dFrame);
 }
 async function fly3dStart$$b() {
   if (!S.wps || S.wps.length < 2) { uiAlert('비행계획이 없습니다 — 출발 · 도착을 넣으면 3D 로 미리 날아 봅니다.'); return false; }
@@ -31818,8 +31860,7 @@ async function fly3dStart$$b() {
 
   for (let k = 0; k < 50 && _ml3d && !(_ml3d.isStyleLoaded && _ml3d.isStyleLoaded()); k++) await new Promise(r => setTimeout(r, 100));
   _fly3dRouteLayer();
-  cancelAnimationFrame(FLY3D.raf);
-  FLY3D.raf = requestAnimationFrame(_fly3dFrame);
+  appFrame('fly3d', _fly3dStep);
   uiToast(`3D 미리 날기 — ${FLY3D.total.toFixed(0)}NM 를 약 ${Math.round(FLY3D.durS)}초에`);
   return true;
 }
@@ -31837,7 +31878,7 @@ function fly3dSpeed$$b() {
 function fly3dStop$$b() {
   if (!FLY3D.on) return;
   FLY3D.on = false;
-  cancelAnimationFrame(FLY3D.raf);
+  appFrameStop('fly3d');
   _fly3dBar();
   if (FLY3D.hadFollow && !followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
   if (!FLY3D.was3d && _view3dOn) { try { toggle3dMap(); } catch (e) { _swallow(e); } }
@@ -37324,7 +37365,7 @@ appRegister({ mapKindOpen, mapKindPick, mapKindCustomSave });
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/31-view3d.js
-try { __g({ _v3Elev: _v3Elev$$b, _v3TileFailed: _v3TileFailed$$b, _v3Agl: _v3Agl$$b, _v3Split: _v3Split$$b, _v3Quad: _v3Quad$$b, _v3Box: _v3Box$$b, _v3AspcRing: _v3AspcRing$$b, _v3Airspaces: _v3Airspaces$$b, _v3Route: _v3Route$$b, _v3VfrAltFt: _v3VfrAltFt$$b, _v3Points: _v3Points$$b, _v3Ensure: _v3Ensure$$b, _v3RibbonNear: _v3RibbonNear$$b, _v3Labels: _v3Labels$$b, _v3Sig: _v3Sig$$b, _v3Ref: _v3Ref$$b, v3Build: v3Build$$b, _v3AcAlt: _v3AcAlt$$b, _v3Shown: _v3Shown$$b, _v3Frame: _v3Frame$$b, _v3Run: _v3Run$$b, v3CamPose: v3CamPose$$b, v3ChaseStep: v3ChaseStep$$b, v3CamActive: v3CamActive$$b, v3CamApply: v3CamApply$$b, _v3Marker: _v3Marker$$b, _v3Aircraft: _v3Aircraft$$b, v3SetCam: v3SetCam$$b, v3Toggle2d3d: v3Toggle2d3d$$b, v3UiSync: v3UiSync$$b, _v3PadSync: _v3PadSync$$b, _v3Layout: _v3Layout$$b, v3PadWake: v3PadWake$$b, v3PadShow: v3PadShow$$b, v3Hold: v3Hold$$b, v3Tick: v3Tick$$b });
+try { __g({ _v3Elev: _v3Elev$$b, _v3TileFailed: _v3TileFailed$$b, _v3Agl: _v3Agl$$b, _v3Split: _v3Split$$b, _v3Quad: _v3Quad$$b, _v3Box: _v3Box$$b, _v3AspcRing: _v3AspcRing$$b, _v3Airspaces: _v3Airspaces$$b, _v3Route: _v3Route$$b, _v3VfrAltFt: _v3VfrAltFt$$b, _v3Points: _v3Points$$b, _v3Ensure: _v3Ensure$$b, _v3RibbonNear: _v3RibbonNear$$b, _v3Labels: _v3Labels$$b, _v3Sig: _v3Sig$$b, _v3Ref: _v3Ref$$b, v3Build: v3Build$$b, _v3AcAlt: _v3AcAlt$$b, _v3Shown: _v3Shown$$b, _v3Step: _v3Step$$b, _v3Run: _v3Run$$b, v3CamPose: v3CamPose$$b, v3ChaseStep: v3ChaseStep$$b, v3CamActive: v3CamActive$$b, v3CamApply: v3CamApply$$b, _v3Marker: _v3Marker$$b, _v3Aircraft: _v3Aircraft$$b, v3SetCam: v3SetCam$$b, v3Toggle2d3d: v3Toggle2d3d$$b, v3UiSync: v3UiSync$$b, _v3PadSync: _v3PadSync$$b, _v3Layout: _v3Layout$$b, v3PadWake: v3PadWake$$b, v3PadShow: v3PadShow$$b, v3Hold: v3Hold$$b, v3Tick: v3Tick$$b });
 
 
 
@@ -37624,17 +37665,12 @@ function _v3Shown$$b() {
 }
 
 
-function _v3Frame$$b(ts) {
-  if (!v3CamActive()) { V3.raf = 0; return; }
-  const gap = batSaverOn() ? 66 : 33;
-  const dark = appDark();
-  if (ts - V3.last >= gap - 4 && !dark) {
-    if (typeof vfStep === 'function') vfStep(V3.last ? (ts - V3.last) / 1000 : 0);
-    V3.last = ts; v3CamApply();
-  }
-  V3.raf = requestAnimationFrame(_v3Frame);
+function _v3Step$$b(ts) {
+  if (!v3CamActive()) return false;
+  if (typeof vfStep === 'function') vfStep(V3.last ? (ts - V3.last) / 1000 : 0);
+  V3.last = ts; v3CamApply();
 }
-function _v3Run$$b() { if (!V3.raf && v3CamActive()) { V3.last = 0; V3.raf = requestAnimationFrame(_v3Frame); } }
+function _v3Run$$b() { if (!appFrameOn('v3') && v3CamActive()) { V3.last = 0; appFrame('v3', _v3Step); } }
 
 
 
@@ -39019,7 +39055,7 @@ appOn('lp:btns', () => [{ cls: 'map-lp-drift', label: '🌊 여기서 표류 예
 appRegister({ drOpen, drSet, drHere, drAsk, drRun, drToSar, drAddPlan, drCopy, drClear });
 } catch (e) { __bundleErr(e); }
 // ── js/32-smooth.js
-try { __g({ _acsPred: _acsPred$$b, _acsPos: _acsPos$$b, _acsFix: _acsFix$$b, acSmooth: acSmooth$$b, acSmoothBusy: acSmoothBusy$$b, acPos2d: acPos2d$$b, _ac2On: _ac2On$$b, _ac2Frame: _ac2Frame$$b, ac2Run: ac2Run$$b });
+try { __g({ _acsPred: _acsPred$$b, _acsPos: _acsPos$$b, _acsFix: _acsFix$$b, acSmooth: acSmooth$$b, acSmoothBusy: acSmoothBusy$$b, acPos2d: acPos2d$$b, _ac2On: _ac2On$$b, _ac2Step: _ac2Step$$b, ac2Run: ac2Run$$b });
 
 
 
@@ -39099,7 +39135,6 @@ function acPos2d$$b() {
   if (typeof gpsMode !== 'undefined' && gpsMode && !(typeof acDragging !== 'undefined' && acDragging)) return acSmooth();
   return { lat: S.lat, lon: S.lon, alt: S.alt, hdg: S.hdg || 0 };
 }
-var AC2 = { raf: 0, last: 0 };
 function _ac2On$$b() {
   if (typeof gpsMode === 'undefined' || !gpsMode || acDragging) return false;
   if (typeof _view3dOn !== 'undefined' && _view3dOn) return false;
@@ -39108,17 +39143,13 @@ function _ac2On$$b() {
   return !!(m && m.offsetWidth);
 }
 
-function _ac2Frame$$b(ts) {
-  if (!_ac2On()) { AC2.raf = 0; return; }
-  const gap = batSaverOn() ? 66 : 33;
-  const dark = appDark();
-  if (ts - AC2.last >= gap - 4 && !dark) {
-    AC2.last = ts;
-    try { acDraw2d(acSmooth()); } catch (e) { _swallow(e); }
-  }
-  AC2.raf = acSmoothBusy() ? requestAnimationFrame(_ac2Frame) : 0;
+
+function _ac2Step$$b() {
+  if (!_ac2On()) return false;
+  try { acDraw2d(acSmooth()); } catch (e) { _swallow(e); }
+  return acSmoothBusy();
 }
-function ac2Run$$b() { if (!AC2.raf && _ac2On() && acSmoothBusy()) AC2.raf = requestAnimationFrame(_ac2Frame); }
+function ac2Run$$b() { if (!appFrameOn('ac2') && _ac2On() && acSmoothBusy()) appFrame('ac2', _ac2Step); }
 } catch (e) { __bundleErr(e); }
 // ── js/33-vflight.js
 try { __g({ vfState: vfState$$b, _vfBegin: _vfBegin$$b, vfEnd: vfEnd$$b, _vfLegAlt: _vfLegAlt$$b, _vfRouteStart: _vfRouteStart$$b, vfStep: vfStep$$b, vfCtl: vfCtl$$b, vfUiSync: vfUiSync$$b, _vfRead: _vfRead$$b });
