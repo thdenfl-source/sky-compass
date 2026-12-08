@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5266,"js/01-state.js"],[5952,"js/01-events.js"],[6068,"js/02-math.js"],[6613,"js/03-pfd.js"],[7536,"js/04-map.js"],[7987,"js/05-gps.js"],[8771,"js/05-gps-map.js"],[9653,"js/06-nav.js"],[10464,"js/06-nav-wpt.js"],[11296,"js/07-sim.js"],[11795,"js/08-ifrdb.js"],[12434,"js/09-session.js"],[13616,"js/09-cdu.js"],[14858,"js/10-tools.js"],[15439,"js/10-mapinfo.js"],[16053,"js/10-notam.js"],[16795,"js/10-geo.js"],[17197,"js/10-mappanel.js"],[17376,"js/11-charts.js"],[18028,"js/11-chartcal.js"],[18917,"js/11-chartgeo.js"],[19346,"js/11-chartview.js"],[20133,"js/11c-charts-relay.js"],[20560,"js/12-assist.js"],[20899,"js/12-layers.js"],[21119,"js/12-design.js"],[21462,"js/12-flight.js"],[21848,"js/13-logbook.js"],[22604,"js/13-trackpoint.js"],[23627,"js/13-route.js"],[23915,"js/13-data.js"],[24270,"js/13-turn.js"],[24582,"js/13-hazard.js"],[25309,"js/13-ops.js"],[26151,"js/13-vsd.js"],[26325,"js/13-wind.js"],[26414,"js/13-gpsalt.js"],[26519,"js/13-search.js"],[26591,"js/13-dataupd.js"],[26840,"js/13-vfr.js"],[27279,"js/13-tips.js"],[27348,"js/13-polish.js"],[27556,"js/14-navaid.js"],[27895,"js/15-mapui.js"],[28604,"js/16-iconui.js"],[28753,"js/16-navauto.js"],[28866,"js/16-radio.js"],[28997,"js/17-ux.js"],[29278,"js/18-design.js"],[29721,"js/19-ptsym.js"],[30175,"js/20-wx.js"],[30655,"js/20-traffic.js"],[31170,"js/20-ops2.js"],[31546,"js/20-offline.js"],[31915,"js/21-power.js"],[32002,"js/21-share.js"],[32399,"js/22-qr.js"],[32726,"js/23-terrain.js"],[33116,"js/23-logpdf.js"],[33341,"js/23-help.js"],[33550,"js/24-route.js"],[33955,"js/24-sync.js"],[34242,"js/25-polish.js"],[34255,"js/26-rx.js"],[34701,"js/26-dark.js"],[34821,"js/26-credit.js"],[34893,"js/27-tiles.js"],[35103,"js/28-check.js"],[35323,"js/29-fcst.js"],[35491,"js/29-team.js"],[36217,"js/29-team-ui.js"],[37108,"js/29-native.js"],[37216,"js/30-mapkind.js"],[37369,"js/31-view3d.js"],[37990,"js/32-mission.js"],[38319,"js/32-sea.js"],[38493,"js/32-maritime.js"],[38781,"js/32-drift.js"],[39059,"js/32-smooth.js"],[39156,"js/33-vflight.js"],[39363,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4642,"js/00-ui.js"],[4923,"js/00-consent.js"],[5033,"js/00-icons.js"],[5266,"js/01-state.js"],[5952,"js/01-events.js"],[6068,"js/02-math.js"],[6613,"js/03-pfd.js"],[7536,"js/04-map.js"],[7987,"js/05-gps.js"],[8771,"js/05-gps-map.js"],[9659,"js/06-nav.js"],[10470,"js/06-nav-wpt.js"],[11302,"js/07-sim.js"],[11817,"js/08-ifrdb.js"],[12456,"js/09-session.js"],[13638,"js/09-cdu.js"],[14880,"js/10-tools.js"],[15461,"js/10-mapinfo.js"],[16075,"js/10-notam.js"],[16817,"js/10-geo.js"],[17219,"js/10-mappanel.js"],[17398,"js/11-charts.js"],[18050,"js/11-chartcal.js"],[18939,"js/11-chartgeo.js"],[19368,"js/11-chartview.js"],[20155,"js/11c-charts-relay.js"],[20582,"js/12-assist.js"],[20921,"js/12-layers.js"],[21141,"js/12-design.js"],[21484,"js/12-flight.js"],[21870,"js/13-logbook.js"],[22626,"js/13-trackpoint.js"],[23649,"js/13-route.js"],[23937,"js/13-data.js"],[24292,"js/13-turn.js"],[24615,"js/13-hazard.js"],[25342,"js/13-ops.js"],[26184,"js/13-vsd.js"],[26358,"js/13-wind.js"],[26447,"js/13-gpsalt.js"],[26552,"js/13-search.js"],[26624,"js/13-dataupd.js"],[26873,"js/13-vfr.js"],[27312,"js/13-tips.js"],[27381,"js/13-polish.js"],[27589,"js/14-navaid.js"],[27928,"js/15-mapui.js"],[28637,"js/16-iconui.js"],[28786,"js/16-navauto.js"],[28899,"js/16-radio.js"],[29030,"js/17-ux.js"],[29311,"js/18-design.js"],[29754,"js/19-ptsym.js"],[30208,"js/20-wx.js"],[30688,"js/20-traffic.js"],[31203,"js/20-ops2.js"],[31579,"js/20-offline.js"],[31948,"js/21-power.js"],[32035,"js/21-share.js"],[32432,"js/22-qr.js"],[32759,"js/23-terrain.js"],[33149,"js/23-logpdf.js"],[33374,"js/23-help.js"],[33583,"js/24-route.js"],[33988,"js/24-sync.js"],[34275,"js/25-polish.js"],[34288,"js/26-rx.js"],[34734,"js/26-dark.js"],[34854,"js/26-credit.js"],[34926,"js/27-tiles.js"],[35136,"js/28-check.js"],[35356,"js/29-fcst.js"],[35524,"js/29-team.js"],[36250,"js/29-team-ui.js"],[37141,"js/29-native.js"],[37249,"js/30-mapkind.js"],[37402,"js/31-view3d.js"],[38023,"js/32-mission.js"],[38352,"js/32-sea.js"],[38526,"js/32-maritime.js"],[38814,"js/32-drift.js"],[39092,"js/32-smooth.js"],[39189,"js/33-vflight.js"],[39396,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -8767,7 +8767,7 @@ function nearField$$b(lat, lon, maxNm) {
 }
 } catch (e) { __bundleErr(e); }
 // ── js/05-gps-map.js
-try { __g({ tawsFlying: tawsFlying$$b, tawsCheck: tawsCheck$$b, _tawsNaShow: _tawsNaShow$$b, updateTerrainCut: updateTerrainCut$$b, _drawTerrainCutFwd: _drawTerrainCutFwd$$b, toggleTcut: toggleTcut$$b, updateHoldLine: updateHoldLine$$b, updateCrsLine: updateCrsLine$$b, updateTrail: updateTrail$$b, _firstSymbolLayerId: _firstSymbolLayerId$$b, _update3dTrail: _update3dTrail$$b, toggleFollow: toggleFollow$$b, updateCenterCoord: updateCenterCoord$$b, _mapViewKey: _mapViewKey$$b, _mapViewFire: _mapViewFire$$b, _mapViewChanged: _mapViewChanged$$b, _apply3dBearing: _apply3dBearing$$b, _applyFollow: _applyFollow$$b, _hdgUpApplySize: _hdgUpApplySize$$b, hdgUpResize: hdgUpResize$$b, toggleMapOrient: toggleMapOrient$$b, ringAutoRadii: ringAutoRadii$$b, _ringLbl: _ringLbl$$b, _updateRangeRings: _updateRangeRings$$b, toggleRangeRings: toggleRangeRings$$b, _maybeUpdateRings: _maybeUpdateRings$$b, updateAcOnMap: updateAcOnMap$$b, _hdgUpRotate: _hdgUpRotate$$b, acDraw2d: acDraw2d$$b, updateWpMarkers: updateWpMarkers$$b, _holdEntryTarget: _holdEntryTarget$$b, holdEntrySectors: holdEntrySectors$$b, drawHoldEntry: drawHoldEntry$$b, toggleHoldEntry: toggleHoldEntry$$b });
+try { __g({ tawsFlying: tawsFlying$$b, tawsCheck: tawsCheck$$b, _tawsNaShow: _tawsNaShow$$b, updateTerrainCut: updateTerrainCut$$b, _drawTerrainCutFwd: _drawTerrainCutFwd$$b, toggleTcut: toggleTcut$$b, updateHoldLine: updateHoldLine$$b, updateCrsLine: updateCrsLine$$b, updateTrail: updateTrail$$b, _firstSymbolLayerId: _firstSymbolLayerId$$b, _update3dTrail: _update3dTrail$$b, toggleFollow: toggleFollow$$b, updateCenterCoord: updateCenterCoord$$b, _mapViewKey: _mapViewKey$$b, _mapViewFire: _mapViewFire$$b, _mapViewChanged: _mapViewChanged$$b, _apply3dBearing: _apply3dBearing$$b, _applyFollow: _applyFollow$$b, _hdgUpApplySize: _hdgUpApplySize$$b, hdgUpResize: hdgUpResize$$b, toggleMapOrient: toggleMapOrient$$b, ringAutoRadii: ringAutoRadii$$b, _ringLbl: _ringLbl$$b, _updateRangeRings: _updateRangeRings$$b, toggleRangeRings: toggleRangeRings$$b, _maybeUpdateRings: _maybeUpdateRings$$b, updateAcOnMap: updateAcOnMap$$b, _hdgUpRotate: _hdgUpRotate$$b, _acRotate: _acRotate$$b, acDraw2d: acDraw2d$$b, updateWpMarkers: updateWpMarkers$$b, _holdEntryTarget: _holdEntryTarget$$b, holdEntrySectors: holdEntrySectors$$b, drawHoldEntry: drawHoldEntry$$b, toggleHoldEntry: toggleHoldEntry$$b });
 
 
 
@@ -9332,8 +9332,7 @@ function updateAcOnMap$$b(){
   const P = typeof acPos2d === 'function' ? acPos2d() : { lat: S.lat, lon: S.lon, hdg: S.hdg };
   if (!acDragging) {
     acMarker.setLatLng([P.lat,P.lon]);
-    acMarker.setIcon(makeAircraftIcon(P.hdg));
-    _bindAcPointerDown();
+    _acRotate(P.hdg);
   }
   _maybeUpdateRings();
   updateSpeedVector(P);
@@ -9356,11 +9355,18 @@ function _hdgUpRotate$$b(h) {
   appEmit('map:rotate', _mapRotDeg);
 }
 
+
+function _acRotate$$b(hdg) {
+  const el = acMarker.getElement && acMarker.getElement(), m = el && el.querySelector('.ac-marker');
+  if (!m) { acMarker.setIcon(makeAircraftIcon(hdg)); _bindAcPointerDown(); return; }
+  const r = `rotate(${(+hdg || 0).toFixed(1)}deg)`;
+  if (m._acRot !== r) { m._acRot = r; m.style.transform = r; }
+}
+
 function acDraw2d$$b(P) {
   if (!acDragging) {
     acMarker.setLatLng([P.lat, P.lon]);
-    const el = acMarker.getElement && acMarker.getElement(), m = el && el.querySelector('.ac-marker');
-    if (m) m.style.transform = `rotate(${P.hdg}deg)`;
+    _acRotate(P.hdg);
   }
   updateSpeedVector(P);
   if (!_view3dOn) _applyFollow(P);
@@ -11292,7 +11298,7 @@ function fpGeoPick$$b(i) {
 appOn('coord:changed', () => { try { fpRender(); } catch (e) { _swallow(e); } });
 } catch (e) { __bundleErr(e); }
 // ── js/07-sim.js
-try { __g({ applyDelta: applyDelta$$b, fcpSync: fcpSync$$b, stopAllHolds: stopAllHolds$$b, pfdFrameMs: pfdFrameMs$$b, _simFromFrame: _simFromFrame$$b, simWake: simWake$$b, _simSchedule: _simSchedule$$b, simStep: simStep$$b, cduFrameRect: cduFrameRect$$b, _scaleFrame: _scaleFrame$$b, scaleCdu: scaleCdu$$b, applyPanels: applyPanels$$b, cduOpenMap: cduOpenMap$$b, toggleRuler: toggleRuler$$b, _rulerClick: _rulerClick$$b, _rulerUndo: _rulerUndo$$b, _rulerReset: _rulerReset$$b, _rulerClearAll: _rulerClearAll$$b, _rulerRender: _rulerRender$$b, updateSoloBtn: updateSoloBtn$$b, fpGoCduHome: fpGoCduHome$$b, openFlightPlan: openFlightPlan$$b, fpBackToCdu: fpBackToCdu$$b, cduFooter: cduFooter$$b, splitAvailable: splitAvailable$$b, splitActive: splitActive$$b, toggleSplitView: toggleSplitView$$b, setSolo: setSolo$$b, _refreshCduFooters: _refreshCduFooters$$b });
+try { __g({ applyDelta: applyDelta$$b, fcpSync: fcpSync$$b, stopAllHolds: stopAllHolds$$b, pfdLive: pfdLive$$b, pfdFrameMs: pfdFrameMs$$b, _pfdSigNow: _pfdSigNow$$b, _simFromFrame: _simFromFrame$$b, simWake: simWake$$b, _simSchedule: _simSchedule$$b, simStep: simStep$$b, cduFrameRect: cduFrameRect$$b, _scaleFrame: _scaleFrame$$b, scaleCdu: scaleCdu$$b, applyPanels: applyPanels$$b, cduOpenMap: cduOpenMap$$b, toggleRuler: toggleRuler$$b, _rulerClick: _rulerClick$$b, _rulerUndo: _rulerUndo$$b, _rulerReset: _rulerReset$$b, _rulerClearAll: _rulerClearAll$$b, _rulerRender: _rulerRender$$b, updateSoloBtn: updateSoloBtn$$b, fpGoCduHome: fpGoCduHome$$b, openFlightPlan: openFlightPlan$$b, fpBackToCdu: fpBackToCdu$$b, cduFooter: cduFooter$$b, splitAvailable: splitAvailable$$b, splitActive: splitActive$$b, toggleSplitView: toggleSplitView$$b, setSolo: setSolo$$b, _refreshCduFooters: _refreshCduFooters$$b });
 
 
 
@@ -11419,11 +11425,22 @@ var PFD_FRAME_MS = 100;
 
 
 var SIM_IDLE_MS = 1000;
+function pfdLive$$b() { return (typeof ahrsOn !== 'undefined' && ahrsOn) || (typeof _devHdgBound !== 'undefined' && _devHdgBound && _devHdg != null); }
 function pfdFrameMs$$b() {
-  const live = (typeof ahrsOn !== 'undefined' && ahrsOn) || (typeof _devHdgBound !== 'undefined' && _devHdgBound && _devHdg != null);
+  const live = pfdLive();
   const saver = typeof batSaverOn === 'function' && batSaverOn();
   return live ? (saver ? 200 : PFD_FRAME_MS) : (saver ? 500 : 250);
 }
+
+
+
+var PFD_SAME_MAX_MS = 1000;
+var _pfdSig = '', _pfdPaintLast = 0, _pfdTouch = 0;
+function _pfdSigNow$$b() {
+  return [S.lat, S.lon, S.alt, S.hdg, S.spd, S.vs, S.pit, S.bnk, S.crs, S.brg, S.xtk, S.dtw, S.awp, (S.wps || []).length,
+    cvs.width, cvs.height, _pfdTouch].join();
+}
+['pointerdown', 'pointerup', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, () => { _pfdTouch++; }, { capture: true, passive: true }));
 var _simRaf = 0, _simSlowTimer = 0;
 var _simSlow = false;
 
@@ -11434,7 +11451,7 @@ function _simFromFrame$$b(ts) { _simPending = false; simStep(ts); }
 function simWake$$b() {
   if (_simSlowTimer) { clearTimeout(_simSlowTimer); _simSlowTimer = 0; }
   if (_simRaf) { cancelAnimationFrame(_simRaf); _simRaf = 0; }
-  _simPending = false; _pfdDrawLast = 0;
+  _simPending = false; _pfdDrawLast = 0; _pfdSig = '';
   _simSchedule(false);
 }
 function _simSchedule$$b(slow) {
@@ -11464,12 +11481,17 @@ function simStep$$b(ts){
   const _pw = document.getElementById('pfd-wrap');
   const _pfdShown = (!_pw || _pw.clientHeight > 0) && !(typeof appDark === 'function' && appDark());
   if (_pfdShown && performance.now() - _pfdDrawLast >= pfdFrameMs() - 8) {
-    _pfdDrawLast = performance.now();
+    const now = performance.now();
+    _pfdDrawLast = now;
 
 
 
     if (_pw && (cvs.width !== _pw.clientWidth || cvs.height !== _pw.clientHeight)) resizePFD();
-    drawPFD();
+    const sig = _pfdSigNow();
+    if (pfdLive() || sig !== _pfdSig || now - _pfdPaintLast >= PFD_SAME_MAX_MS - 8) {
+      _pfdSig = sig; _pfdPaintLast = now;
+      drawPFD();
+    }
   }
   _slow = !_pfdShown;
   } catch(e) {
@@ -24544,24 +24566,35 @@ function trendPath$$b(gs, trk, rate) {
   }
   return { pts, ticks };
 }
+
+var _trendKey = '', _trendTickMk = null;
 function trendRedraw$$b() {
   if (typeof leafMap === 'undefined') return;
   if (!_trendLine) {
     _trendLine = L.polyline([], { color: '#ff6e6e', weight: 1.5, dashArray: '3 5', opacity: 0.85, interactive: false }).addTo(leafMap);
     _trendTicks = L.layerGroup().addTo(leafMap);
   }
-  _trendTicks.clearLayers();
   const gs = _flGsKt();
   const flying = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
-  if (!trendOn || !flying || gs < 5) { _trendLine.setLatLngs([]); return; }
-  const trk = S.hdg || 0;
-  const tp = trendPath(gs, trk, _trendTurnRate());
+  const on = trendOn && flying && gs >= 5;
+  const trk = S.hdg || 0, rate = on ? _trendTurnRate() : 0;
+  const key = on ? [(+S.lat).toFixed(5), (+S.lon).toFixed(5), gs.toFixed(1), trk.toFixed(1), rate.toFixed(2)].join() : '';
+  if (key === _trendKey) return;
+  _trendKey = key;
+  if (!on) { _trendLine.setLatLngs([]); _trendTicks.clearLayers(); _trendTickMk = null; return; }
+  const tp = trendPath(gs, trk, rate);
   _trendLine.setLatLngs(tp.pts);
-  tp.ticks.forEach(k => {
-    _trendTicks.addLayer(L.circleMarker([k.lat, k.lon], { radius: 3, color: '#000', weight: 1, fillColor: '#ff6e6e', fillOpacity: 1, interactive: false }));
-    _trendTicks.addLayer(L.marker([k.lat, k.lon], { interactive: false, keyboard: false,
-      icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="trend-lbl">${k.min}′</div>` }) }));
-  });
+  if (_trendTickMk && _trendTickMk.length === tp.ticks.length) {
+    tp.ticks.forEach((k, i) => _trendTickMk[i].forEach(m => m.setLatLng([k.lat, k.lon])));
+    return;
+  }
+  _trendTicks.clearLayers();
+  _trendTickMk = tp.ticks.map(k => [
+    L.circleMarker([k.lat, k.lon], { radius: 3, color: '#000', weight: 1, fillColor: '#ff6e6e', fillOpacity: 1, interactive: false }),
+    L.marker([k.lat, k.lon], { interactive: false, keyboard: false,
+      icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="trend-lbl">${k.min}′</div>` }) }),
+  ]);
+  _trendTickMk.forEach(ms => ms.forEach(m => _trendTicks.addLayer(m)));
 }
 function trendToggle$$b() {
   trendOn = !trendOn;

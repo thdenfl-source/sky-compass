@@ -275,24 +275,35 @@ function trendPath(gs, trk, rate) {
   }
   return { pts, ticks };
 }
+// 매초 다시 그리던 것을 — 자리 · 속도 · 진로 · 선회율이 그대로면 건너뛰고, 눈금은 한 번 만들어 옮기기만 한다
+let _trendKey = '', _trendTickMk = null;
 function trendRedraw() {
   if (typeof leafMap === 'undefined') return;
   if (!_trendLine) {
     _trendLine = L.polyline([], { color: '#ff6e6e', weight: 1.5, dashArray: '3 5', opacity: 0.85, interactive: false }).addTo(leafMap);
     _trendTicks = L.layerGroup().addTo(leafMap);
   }
-  _trendTicks.clearLayers();
   const gs = _flGsKt();
   const flying = (typeof gpsMode !== 'undefined' && gpsMode) || S.running;
-  if (!trendOn || !flying || gs < 5) { _trendLine.setLatLngs([]); return; }
-  const trk = S.hdg || 0;
-  const tp = trendPath(gs, trk, _trendTurnRate());
+  const on = trendOn && flying && gs >= 5;
+  const trk = S.hdg || 0, rate = on ? _trendTurnRate() : 0;
+  const key = on ? [(+S.lat).toFixed(5), (+S.lon).toFixed(5), gs.toFixed(1), trk.toFixed(1), rate.toFixed(2)].join() : '';
+  if (key === _trendKey) return;
+  _trendKey = key;
+  if (!on) { _trendLine.setLatLngs([]); _trendTicks.clearLayers(); _trendTickMk = null; return; }
+  const tp = trendPath(gs, trk, rate);
   _trendLine.setLatLngs(tp.pts);
-  tp.ticks.forEach(k => {
-    _trendTicks.addLayer(L.circleMarker([k.lat, k.lon], { radius: 3, color: '#000', weight: 1, fillColor: '#ff6e6e', fillOpacity: 1, interactive: false }));
-    _trendTicks.addLayer(L.marker([k.lat, k.lon], { interactive: false, keyboard: false,
-      icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="trend-lbl">${k.min}′</div>` }) }));
-  });
+  if (_trendTickMk && _trendTickMk.length === tp.ticks.length) {
+    tp.ticks.forEach((k, i) => _trendTickMk[i].forEach(m => m.setLatLng([k.lat, k.lon])));
+    return;
+  }
+  _trendTicks.clearLayers();
+  _trendTickMk = tp.ticks.map(k => [
+    L.circleMarker([k.lat, k.lon], { radius: 3, color: '#000', weight: 1, fillColor: '#ff6e6e', fillOpacity: 1, interactive: false }),
+    L.marker([k.lat, k.lon], { interactive: false, keyboard: false,
+      icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="trend-lbl">${k.min}′</div>` }) }),
+  ]);
+  _trendTickMk.forEach(ms => ms.forEach(m => _trendTicks.addLayer(m)));
 }
 function trendToggle() {
   trendOn = !trendOn;

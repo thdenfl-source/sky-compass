@@ -562,8 +562,7 @@ function updateAcOnMap(){
   const P = typeof acPos2d === 'function' ? acPos2d() : { lat: S.lat, lon: S.lon, hdg: S.hdg };
   if (!acDragging) {
     acMarker.setLatLng([P.lat,P.lon]);
-    acMarker.setIcon(makeAircraftIcon(P.hdg));
-    _bindAcPointerDown(); // re-bind after setIcon creates a new DOM element
+    _acRotate(P.hdg);
   }
   _maybeUpdateRings();   // 레인지 링 위치 갱신(이동 시에만)
   updateSpeedVector(P);  // 헤딩 방향 속도 벡터(1분 예상위치) 갱신
@@ -585,12 +584,19 @@ function _hdgUpRotate(h) {
   _mapRotDeg = normAS(-h);
   appEmit('map:rotate', _mapRotDeg);   // 북쪽 화살표 · 설명창 — 돌 때만 고친다
 }
+// 항공기 기수 — 그림(표식)은 한 번 만들고 돌리기만 한다. 종전에는 측정마다 표식을 새로 만들어
+// DOM 을 갈아 끼우고 누름 감지도 다시 걸었다. 같은 각도(0.1° 안)면 건드리지 않는다.
+function _acRotate(hdg) {
+  const el = acMarker.getElement && acMarker.getElement(), m = el && el.querySelector('.ac-marker');
+  if (!m) { acMarker.setIcon(makeAircraftIcon(hdg)); _bindAcPointerDown(); return; }
+  const r = `rotate(${(+hdg || 0).toFixed(1)}deg)`;
+  if (m._acRot !== r) { m._acRot = r; m.style.transform = r; }   // 브라우저는 글을 고쳐 적어(90.0→90) 되읽어 견주지 않는다
+}
 // 측정 사이의 한 화면(32-smooth 가 부른다) — 표식 자리 · 기수, 속도 벡터, 따라가기, HDG↑ 만 가볍게
 function acDraw2d(P) {
   if (!acDragging) {
     acMarker.setLatLng([P.lat, P.lon]);
-    const el = acMarker.getElement && acMarker.getElement(), m = el && el.querySelector('.ac-marker');
-    if (m) m.style.transform = `rotate(${P.hdg}deg)`;
+    _acRotate(P.hdg);
   }
   updateSpeedVector(P);
   if (!_view3dOn) _applyFollow(P);
