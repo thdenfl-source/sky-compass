@@ -1,6 +1,7 @@
 // 개선 묶음 — 이벤트 · 주기 작업 · PLAN 가볍게 · GPS 고도 · 휘는 길 내다보기 · 통과형 지점 ·
 // 통합 검색 · 저장 한도 · 자료 갱신 · 단위 · 새 기능 안내 · 색 말고도 · 바깥 차단
 export const name = '개선(이벤트·고도·검색·자료·안내)';
+import { openFresh } from '../lib/env.mjs';
 
 const MOCK = `(() => {
   const v = 100 + 32768; const R = Math.floor(v / 256), G = Math.floor(v - R * 256);
@@ -457,6 +458,41 @@ export async function run(page, t) {
   });
   t.ok(/wx-MVFR/.test(nc.mini), '기상 점은 등급마다 모양이 다르다');
   t.ok(/✖/.test(nc.cells) && /[✓▲–]/.test(nc.cells), `브리핑 신호등에 기호 (${nc.cells})`);
+
+  // ── 다시 재기 — 크기가 그대로면 계기 그림판을 새로 만들지 않는다 ─────────────
+  const fit = await page.evaluate(() => {
+    setSolo('pfd'); fitAppViewport();
+    const d = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, 'width');
+    let sets = 0;
+    Object.defineProperty(cvs, 'width', { configurable: true, get() { return d.get.call(this); }, set(v) { sets++; d.set.call(this, v); } });
+    const n0 = pfdDrawN;
+    fitAppViewport(); fitAppViewport(); fitAppViewport();
+    const r = { sets, draws: pfdDrawN - n0, again: resizePFD() };
+    delete cvs.width;
+    const wrap = document.getElementById('pfd-wrap');
+    r.fits = cvs.width === wrap.clientWidth && cvs.height === wrap.clientHeight;
+    setSolo('map');
+    return r;
+  });
+  t.ok(fit.sets === 0 && fit.draws === 0 && fit.again === false && fit.fits,
+    `크기가 그대로면 다시 재도 그림판을 새로 만들거나 다시 그리지 않는다 (새로 ${fit.sets} · 그림 ${fit.draws})`);
+
+  // ── 시작 — 되살린 세션이면 위치를 따로 묻지 않고 그 자리를 둔다 ─────────────
+  {
+    const [ctx, p] = await openFresh(page.context().browser(), page.url(), { skipIntro: true, settle: 900, init: () => {
+      window.__geoAsk = 0;
+      const g = navigator.geolocation, orig = g.getCurrentPosition.bind(g);
+      g.getCurrentPosition = (ok, err, o) => { window.__geoAsk++; return orig(ok, err, o); };
+      localStorage.setItem('flightSession', JSON.stringify({ v: 1, ts: Date.now(), gps: false,
+        s: { lat: 35.1, lon: 129.05, hdg: 90, spd: 0, alt: 1000, wps: [] }, view: { screen: 'map' } }));
+    } });
+    try {
+      const st = await p.evaluate(() => ({ ask: window.__geoAsk, lat: S.lat, lon: S.lon, errs: 0 }));
+      t.ok(st.ask === 0 && st.lat === 35.1 && st.lon === 129.05,
+        `되살린 세션은 시작 위치를 따로 묻지 않고 그 자리를 지킨다 (물음 ${st.ask} · ${st.lat},${st.lon})`);
+      t.eq(p.errs.length, 0, `시작 시 페이지 오류 없음 (${p.errs.slice(0, 2).join(' | ')})`);
+    } finally { await ctx.close(); }
+  }
 
   t.eq((page.errors || []).length, 0, `페이지 오류 없음 (${(page.errors || []).slice(0, 2).join(' | ')})`);
   await page.evaluate(() => { S.wps = []; S.awp = -1; updateWpMarkers(); delete window.fetch; localStorage.removeItem('tpFolders'); });

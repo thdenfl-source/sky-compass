@@ -1216,26 +1216,3 @@ switchMode('HOME');
       _afldUnlocked:  { get: () => _afldUnlocked,  configurable: true },
     });
 })();
-
-// ── Startup: place aircraft at current GPS position, fallback to Songdo ──
-(function _initStartPos() {
-  const SONGDO = { lat: 37.3895, lon: 126.6550 };
-
-  function _applyStartPos(lat, lon) {
-    S.lat = lat; S.lon = lon;
-    leafMap.setView([lat, lon], 12, { animate: false });
-    updateAcOnMap();
-  }
-
-  if ('geolocation' in navigator) {
-    navigator.geolocation.getCurrentPosition(
-      pos => _applyStartPos(pos.coords.latitude, pos.coords.longitude),
-      ()  => _applyStartPos(SONGDO.lat, SONGDO.lon),
-      { timeout: 5000, maximumAge: 30000 }
-    );
-  } else {
-    _applyStartPos(SONGDO.lat, SONGDO.lon);
-  }
-})();
-
-

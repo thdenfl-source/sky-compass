@@ -296,7 +296,7 @@ function applyPanels() {
   });
   setTimeout(() => {
     try { leafMap.invalidateSize(); } catch(e) { _swallow(e); }
-    try { if (_ml3d) _ml3d.resize(); } catch(e) { _swallow(e); }
+    try { _ml3dFit(); } catch(e) { _swallow(e); }   // 3D 지도 — 크기가 바뀐 때만 다시 잡는다
     scaleCdu();
   }, 60);
 }

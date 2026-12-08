@@ -371,11 +371,35 @@ appEvery('session', 4000, saveSession);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveSession(true); });
 window.addEventListener('pagehide', () => saveSession(true));
 
+// 처음 켤 때의 자리 — 기기 위치(없으면 송도). init() 이 지난 세션을 되살리지 못했을 때만 부른다.
+// 되살린 자리를 덮거나 GPS 를 켜며 따로 받는 위치와 겹쳐 두 번 묻지 않게 한다.
+function startPosInit() {
+  const SONGDO = { lat: 37.3895, lon: 126.6550 };
+
+  function _applyStartPos(lat, lon) {
+    if (flyLive()) return;   // 그 사이 GPS · 비행 연습을 켰다 — 그쪽 위치가 맞다
+    S.lat = lat; S.lon = lon;
+    leafMap.setView([lat, lon], 12, { animate: false });
+    updateAcOnMap();
+  }
+
+  if ('geolocation' in navigator) {
+    navigator.geolocation.getCurrentPosition(
+      pos => _applyStartPos(pos.coords.latitude, pos.coords.longitude),
+      ()  => _applyStartPos(SONGDO.lat, SONGDO.lon),
+      { timeout: 5000, maximumAge: 30000 }
+    );
+  } else {
+    _applyStartPos(SONGDO.lat, SONGDO.lon);
+  }
+}
+
 function init(){
   resizePFD();
   applyNightMode();   // 야간 모드 복원
   const _restored = restoreSession();   // 자동 리로드 복원(있으면 FPL 복원 생략)
   if (!_restored) _fplRestore();        // 저장된 비행계획 복원(새로고침 대비)
+  if (!_restored) startPosInit();       // 처음 자리 — 되살렸으면 그 자리를 둔다(GPS 를 켜 뒀으면 GPS 가 위치를 받는다)
   fpRender();
   updateAcOnMap();
   // NAV1/NAV2 무선의 튜닝 VOR 좌표 해석(ENR_VORS 정의 이후에 실행되도록 지연)
@@ -385,7 +409,7 @@ function init(){
   }, 0);
   // 처음 켤 때의 창 — 지난 세션을 되살리지 못했으면 MAP.
   if (!_restored) setSolo('map');   // 복원했으면 restoreSession 이 그 창을 이미 띄웠다
-  window.addEventListener('resize', () => { resizePFD(); try { leafMap.invalidateSize(); } catch(e) { _swallow(e); } scaleCdu(); });
+  // 창 크기가 바뀌면 14-navaid 의 _relayoutSoon → fitAppViewport 가 계기 · 지도 · CDU 를 함께 다시 잰다
   setTimeout(() => leafMap.invalidateSize(), 100);
   // 저장된 표시 포인트를 지도에 복원.
   // init()은 CDU 캡슐화 IIFE보다 먼저 실행되므로, 그 시점엔 _tpRenderMapPoints가
