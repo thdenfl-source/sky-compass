@@ -255,11 +255,23 @@ export async function run(page, t) {
     for (let k = 0; k < 60 && /세는 중/.test((document.getElementById('of-miss') || {}).textContent || ''); k++) await new Promise(r => setTimeout(r, 100));
     const body = document.getElementById('of-body').textContent, miss = document.getElementById('of-miss').textContent;
     mapAreasShow(); const shown = !!_ofAreaLayer; mapAreasShow();
+    // 빠진 타일 세기 — 캐시 목록을 한 번 받아 견준다(받아 둔 것은 빠진 것으로 치지 않는다)
+    const keepW = S.wps;
+    S.wps = [{ ident: 'A', lat: 37.5, lon: 127.0 }];
+    const all = routeTiles(S.wps, RT_Z_MIN, RT_Z_MAX, RT_CORRIDOR_NM);
+    const isSat = !!document.getElementById('layer-btn')?.classList.contains('sat');
+    const cc = await caches.open(isSat ? 'navaid-sat-tiles' : 'navaid-tiles');
+    for (const t of all.slice(0, 5)) await cc.put(_rtUrl(t, isSat), new Response('t'));
+    const m1 = await routeMissingTiles();
+    for (const t of all.slice(0, 5)) await cc.delete(_rtUrl(t, isSat));
+    S.wps = keepW;
+    const missOk = m1 && m1.total === all.length && m1.miss === all.length - 5;
     await caches.delete('navaid-tiles'); localStorage.removeItem('mapAreas'); localStorage.removeItem('tileSrc');
-    return { body, miss, shown };
+    return { body, miss, shown, missOk, m1 };
   });
   t.ok(/일반 지도/.test(mp.body) && /1장/.test(mp.body) && /RKSS → RKTU/.test(mp.body), '받아 둔 지도 — 캐시마다 장수 · 받은 지역');
   t.ok(/장이 빠졌습니다/.test(mp.miss), `지금 경로에서 빠진 타일 (${mp.miss})`);
+  t.ok(mp.missOk, `빠진 타일은 캐시 목록과 견줘 센다 (${JSON.stringify(mp.m1)})`);
   t.ok(mp.shown, '받은 지역을 지도에 네모로');
 
   // ── 19. 차트 ★ ───────────────────────────────────────────────────

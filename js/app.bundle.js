@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4627,"js/00-ui.js"],[4908,"js/00-consent.js"],[5018,"js/00-icons.js"],[5248,"js/01-state.js"],[5934,"js/01-events.js"],[6006,"js/02-math.js"],[6551,"js/03-pfd.js"],[7474,"js/04-map.js"],[7925,"js/05-gps.js"],[8709,"js/05-gps-map.js"],[9556,"js/06-nav.js"],[10367,"js/06-nav-wpt.js"],[11199,"js/07-sim.js"],[11696,"js/08-ifrdb.js"],[12335,"js/09-session.js"],[13524,"js/09-cdu.js"],[14766,"js/10-tools.js"],[15347,"js/10-mapinfo.js"],[15961,"js/10-notam.js"],[16703,"js/10-geo.js"],[17105,"js/10-mappanel.js"],[17284,"js/11-charts.js"],[17936,"js/11-chartcal.js"],[18825,"js/11-chartgeo.js"],[19254,"js/11-chartview.js"],[20041,"js/11c-charts-relay.js"],[20468,"js/12-assist.js"],[20807,"js/12-layers.js"],[21027,"js/12-design.js"],[21324,"js/12-flight.js"],[21710,"js/13-logbook.js"],[22466,"js/13-trackpoint.js"],[23489,"js/13-route.js"],[23777,"js/13-data.js"],[24129,"js/13-turn.js"],[24441,"js/13-hazard.js"],[25168,"js/13-ops.js"],[26010,"js/13-vsd.js"],[26184,"js/13-wind.js"],[26273,"js/13-gpsalt.js"],[26378,"js/13-search.js"],[26450,"js/13-dataupd.js"],[26699,"js/13-vfr.js"],[27138,"js/13-tips.js"],[27207,"js/13-polish.js"],[27414,"js/14-navaid.js"],[27753,"js/15-mapui.js"],[28463,"js/16-iconui.js"],[28616,"js/16-navauto.js"],[28729,"js/16-radio.js"],[28860,"js/17-ux.js"],[29151,"js/18-design.js"],[29594,"js/19-ptsym.js"],[30048,"js/20-wx.js"],[30528,"js/20-traffic.js"],[31035,"js/20-ops2.js"],[31411,"js/20-offline.js"],[31779,"js/21-power.js"],[31866,"js/21-share.js"],[32263,"js/22-qr.js"],[32592,"js/23-terrain.js"],[32982,"js/23-logpdf.js"],[33207,"js/23-help.js"],[33416,"js/24-route.js"],[33821,"js/24-sync.js"],[34087,"js/25-polish.js"],[34100,"js/26-rx.js"],[34546,"js/26-dark.js"],[34666,"js/26-credit.js"],[34738,"js/27-tiles.js"],[34948,"js/28-check.js"],[35168,"js/29-fcst.js"],[35336,"js/29-team.js"],[36071,"js/29-team-ui.js"],[36962,"js/29-native.js"],[37076,"js/30-mapkind.js"],[37229,"js/31-view3d.js"],[37855,"js/32-mission.js"],[38184,"js/32-sea.js"],[38358,"js/32-maritime.js"],[38646,"js/32-drift.js"],[38924,"js/32-smooth.js"],[39026,"js/33-vflight.js"],[39233,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4627,"js/00-ui.js"],[4908,"js/00-consent.js"],[5018,"js/00-icons.js"],[5248,"js/01-state.js"],[5934,"js/01-events.js"],[6006,"js/02-math.js"],[6551,"js/03-pfd.js"],[7474,"js/04-map.js"],[7925,"js/05-gps.js"],[8709,"js/05-gps-map.js"],[9556,"js/06-nav.js"],[10367,"js/06-nav-wpt.js"],[11199,"js/07-sim.js"],[11696,"js/08-ifrdb.js"],[12335,"js/09-session.js"],[13517,"js/09-cdu.js"],[14759,"js/10-tools.js"],[15340,"js/10-mapinfo.js"],[15954,"js/10-notam.js"],[16696,"js/10-geo.js"],[17098,"js/10-mappanel.js"],[17277,"js/11-charts.js"],[17929,"js/11-chartcal.js"],[18818,"js/11-chartgeo.js"],[19247,"js/11-chartview.js"],[20034,"js/11c-charts-relay.js"],[20461,"js/12-assist.js"],[20800,"js/12-layers.js"],[21020,"js/12-design.js"],[21317,"js/12-flight.js"],[21703,"js/13-logbook.js"],[22459,"js/13-trackpoint.js"],[23482,"js/13-route.js"],[23770,"js/13-data.js"],[24125,"js/13-turn.js"],[24437,"js/13-hazard.js"],[25164,"js/13-ops.js"],[26006,"js/13-vsd.js"],[26180,"js/13-wind.js"],[26269,"js/13-gpsalt.js"],[26374,"js/13-search.js"],[26446,"js/13-dataupd.js"],[26695,"js/13-vfr.js"],[27134,"js/13-tips.js"],[27203,"js/13-polish.js"],[27410,"js/14-navaid.js"],[27749,"js/15-mapui.js"],[28459,"js/16-iconui.js"],[28612,"js/16-navauto.js"],[28725,"js/16-radio.js"],[28856,"js/17-ux.js"],[29147,"js/18-design.js"],[29590,"js/19-ptsym.js"],[30044,"js/20-wx.js"],[30524,"js/20-traffic.js"],[31031,"js/20-ops2.js"],[31407,"js/20-offline.js"],[31777,"js/21-power.js"],[31864,"js/21-share.js"],[32261,"js/22-qr.js"],[32590,"js/23-terrain.js"],[32980,"js/23-logpdf.js"],[33205,"js/23-help.js"],[33414,"js/24-route.js"],[33819,"js/24-sync.js"],[34085,"js/25-polish.js"],[34098,"js/26-rx.js"],[34544,"js/26-dark.js"],[34664,"js/26-credit.js"],[34736,"js/27-tiles.js"],[34946,"js/28-check.js"],[35166,"js/29-fcst.js"],[35334,"js/29-team.js"],[36069,"js/29-team-ui.js"],[36960,"js/29-native.js"],[37074,"js/30-mapkind.js"],[37227,"js/31-view3d.js"],[37853,"js/32-mission.js"],[38182,"js/32-sea.js"],[38356,"js/32-maritime.js"],[38644,"js/32-drift.js"],[38922,"js/32-smooth.js"],[39024,"js/33-vflight.js"],[39231,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -12331,7 +12331,7 @@ function closeHelp$$b() {
 }
 } catch (e) { __bundleErr(e); }
 // ── js/09-session.js
-try { __g({ saveSession: saveSession$$b, restoreSession: restoreSession$$b, applyNightMode: applyNightMode$$b, toggleNightMode: toggleNightMode$$b, _nearestAirport: _nearestAirport$$b, _autoMetarTick: _autoMetarTick$$b, _oatFetchOne: _oatFetchOne$$b, _oatTick: _oatTick$$b, oatInfo: oatInfo$$b, pwaInstall: pwaInstall$$b, _lonLatToTile: _lonLatToTile$$b, prefetchTiles: prefetchTiles$$b, hardReload: hardReload$$b, _exitArm: _exitArm$$b, _backStep: _backStep$$b, init: init$$b, togglePpMenu: togglePpMenu$$b, chAddWaypoint: chAddWaypoint$$b, ppAddWaypoint: ppAddWaypoint$$b, _wxGet: _wxGet$$b, _corsFetch: _corsFetch$$b, _ivaoMetar: _ivaoMetar$$b, _vatsimMetar: _vatsimMetar$$b, _metarTafScrape: _metarTafScrape$$b, metarObsMs: metarObsMs$$b, metarStale: metarStale$$b, metarAgeTxt: metarAgeTxt$$b, _wxListLoad: _wxListLoad$$b, metarRelayLoad: metarRelayLoad$$b, metarGet: metarGet$$b, metarSrcHtml: metarSrcHtml$$b, tafTimeMs: tafTimeMs$$b, tafParse: tafParse$$b, tafActive: tafActive$$b, tafRelayLoad: tafRelayLoad$$b, tafGet: tafGet$$b, tafAgeTxt: tafAgeTxt$$b, tafSummary: tafSummary$$b, tafBlockHtml: tafBlockHtml$$b, tafLineText: tafLineText$$b, _faaDatis: _faaDatis$$b, _looksAtis: _looksAtis$$b, _atisMeta: _atisMeta$$b, _stampMs: _stampMs$$b, _agoMs: _agoMs$$b, _parseAtisGuru: _parseAtisGuru$$b, _atisRelay: _atisRelay$$b, _atisWhyTxt: _atisWhyTxt$$b, _atisGuru: _atisGuru$$b, _atisAgeMin: _atisAgeMin$$b, atisFreqOf: atisFreqOf$$b, _parseMetar: _parseMetar$$b, renderWxMetar: renderWxMetar$$b });
+try { __g({ saveSession: saveSession$$b, restoreSession: restoreSession$$b, applyNightMode: applyNightMode$$b, toggleNightMode: toggleNightMode$$b, _nearestAirport: _nearestAirport$$b, _autoMetarTick: _autoMetarTick$$b, _oatFetchOne: _oatFetchOne$$b, _oatTick: _oatTick$$b, oatInfo: oatInfo$$b, pwaInstall: pwaInstall$$b, prefetchTiles: prefetchTiles$$b, hardReload: hardReload$$b, _exitArm: _exitArm$$b, _backStep: _backStep$$b, init: init$$b, togglePpMenu: togglePpMenu$$b, chAddWaypoint: chAddWaypoint$$b, ppAddWaypoint: ppAddWaypoint$$b, _wxGet: _wxGet$$b, _corsFetch: _corsFetch$$b, _ivaoMetar: _ivaoMetar$$b, _vatsimMetar: _vatsimMetar$$b, _metarTafScrape: _metarTafScrape$$b, metarObsMs: metarObsMs$$b, metarStale: metarStale$$b, metarAgeTxt: metarAgeTxt$$b, _wxListLoad: _wxListLoad$$b, metarRelayLoad: metarRelayLoad$$b, metarGet: metarGet$$b, metarSrcHtml: metarSrcHtml$$b, tafTimeMs: tafTimeMs$$b, tafParse: tafParse$$b, tafActive: tafActive$$b, tafRelayLoad: tafRelayLoad$$b, tafGet: tafGet$$b, tafAgeTxt: tafAgeTxt$$b, tafSummary: tafSummary$$b, tafBlockHtml: tafBlockHtml$$b, tafLineText: tafLineText$$b, _faaDatis: _faaDatis$$b, _looksAtis: _looksAtis$$b, _atisMeta: _atisMeta$$b, _stampMs: _stampMs$$b, _agoMs: _agoMs$$b, _parseAtisGuru: _parseAtisGuru$$b, _atisRelay: _atisRelay$$b, _atisWhyTxt: _atisWhyTxt$$b, _atisGuru: _atisGuru$$b, _atisAgeMin: _atisAgeMin$$b, atisFreqOf: atisFreqOf$$b, _parseMetar: _parseMetar$$b, renderWxMetar: renderWxMetar$$b });
 
 
 
@@ -12557,29 +12557,22 @@ function pwaInstall$$b() {
 }
 
 
-function _lonLatToTile$$b(lon, lat, z) {
-  const n = 1 << z;
-  const x = Math.floor((lon + 180) / 360 * n);
-  const latR = lat * Math.PI / 180;
-  const y = Math.floor((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n);
-  return { x, y, n };
-}
+
 async function prefetchTiles$$b() {
+  if (_rtJob) return;
   const c = leafMap.getCenter(), z0 = Math.round(leafMap.getZoom());
   const sat = !!document.getElementById('layer-btn')?.classList.contains('sat');
   if (!(await tileOfflineGate(sat))) return;
-  const urlFor = (z, x, y) => tileUrl({ z, x, y }, sat);
-  let count = 0;
-  const zs = [z0, Math.min(18, z0 + 1)];
-  for (const z of zs) {
-    const t = _lonLatToTile(c.lng, c.lat, z);
+  const tiles = [];
+  for (const z of [z0, Math.min(18, z0 + 1)]) {
+    const t = tileXY(c.lat, c.lng, z), cx = Math.floor(t.x), cy = Math.floor(t.y);
     for (let dx = -3; dx <= 3; dx++) for (let dy = -3; dy <= 3; dy++) {
-      const x = t.x + dx, y = t.y + dy;
-      if (x < 0 || y < 0 || x >= t.n || y >= t.n) continue;
-      try { await fetch(urlFor(z, x, y), { mode: 'no-cors' }); count++; } catch(e) { _swallow(e); }
+      const x = cx + dx, y = cy + dy;
+      if (x >= 0 && y >= 0 && x < t.n && y < t.n) tiles.push({ z, x, y });
     }
   }
-  uiAlert(`주변 지도 타일 ${count}개를 캐시했습니다.\n(오프라인/음영지역에서 이 영역이 표시됩니다)`);
+  const job = await tileJobRun(tiles, sat, '주변 지도');
+  uiAlert(`주변 지도 타일 ${job.done}개를 캐시했습니다.\n(오프라인/음영지역에서 이 영역이 표시됩니다)`);
 }
 
 
@@ -23773,7 +23766,7 @@ try { routeEditBind(); } catch (e) { _swallow(e); }
 appRegister({ fpSetWind, fpSetFuel, fpWxRefresh: () => fpWxRefresh(true) });
 } catch (e) { __bundleErr(e); }
 // ── js/13-data.js
-try { __g({ _rtTile: _rtTile$$b, routeTiles: routeTiles$$b, _rtUrl: _rtUrl$$b, _tilePinsKey: _tilePinsKey$$b, tilePinsList: tilePinsList$$b, tilePinsSync: tilePinsSync$$b, storageRoom: storageRoom$$b, storageLowHtml: storageLowHtml$$b, routePrefetch: routePrefetch$$b, _nearApt: _nearApt$$b, flogEnds: flogEnds$$b, flogStats: flogStats$$b, flogStatsHtml: flogStatsHtml$$b, flogCsv: flogCsv$$b, flogExportCsv: flogExportCsv$$b, backupCollect: backupCollect$$b, backupExport: backupExport$$b, backupApply: backupApply$$b, backupImport: backupImport$$b, fplShareEncode: fplShareEncode$$b, fplShareDecode: fplShareDecode$$b, fplShareUrl: fplShareUrl$$b, qrSvg: qrSvg$$b, fplShowQr: fplShowQr$$b, fplLibQr: fplLibQr$$b, fpShareCurrentQr: fpShareCurrentQr$$b, fplCheckSharedHash: fplCheckSharedHash$$b, fplReceive: fplReceive$$b });
+try { __g({ _rtTile: _rtTile$$b, routeTiles: routeTiles$$b, _rtUrl: _rtUrl$$b, _tilePinsKey: _tilePinsKey$$b, tilePinsList: tilePinsList$$b, tilePinsSync: tilePinsSync$$b, storageRoom: storageRoom$$b, storageLowHtml: storageLowHtml$$b, tileJobRun: tileJobRun$$b, routePrefetch: routePrefetch$$b, _nearApt: _nearApt$$b, flogEnds: flogEnds$$b, flogStats: flogStats$$b, flogStatsHtml: flogStatsHtml$$b, flogCsv: flogCsv$$b, flogExportCsv: flogExportCsv$$b, backupCollect: backupCollect$$b, backupExport: backupExport$$b, backupApply: backupApply$$b, backupImport: backupImport$$b, fplShareEncode: fplShareEncode$$b, fplShareDecode: fplShareDecode$$b, fplShareUrl: fplShareUrl$$b, qrSvg: qrSvg$$b, fplShowQr: fplShowQr$$b, fplLibQr: fplLibQr$$b, fpShareCurrentQr: fpShareCurrentQr$$b, fplCheckSharedHash: fplCheckSharedHash$$b, fplReceive: fplReceive$$b });
 
 
 
@@ -23788,10 +23781,8 @@ var _dtP2 = n => String(n).padStart(2, '0');
 var RT_Z_MIN = 8, RT_Z_MAX = 12, RT_CORRIDOR_NM = 5, RT_MAX_TILES = 3000;
 var RT_TILE_KB = { osm: 18, sat: 28 };
 function _rtTile$$b(lat, lon, z) {
-  const n = 1 << z, x = Math.floor((lon + 180) / 360 * n);
-  const r = lat * Math.PI / 180;
-  const y = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n);
-  return { x: Math.max(0, Math.min(n - 1, x)), y: Math.max(0, Math.min(n - 1, y)) };
+  const t = tileXY(lat, lon, z), n = t.n;
+  return { x: Math.max(0, Math.min(n - 1, Math.floor(t.x))), y: Math.max(0, Math.min(n - 1, Math.floor(t.y))) };
 }
 
 function routeTiles$$b(pts, zMin, zMax, corridorNm) {
@@ -23899,6 +23890,24 @@ appOn('cdu:screen', (mode, container) => {
 setTimeout(() => { try { tilePinsSync(); } catch (e) { _swallow(e); } }, 4000);
 
 var _rtJob = null;
+
+
+async function tileJobRun$$b(tiles, sat, label) {
+  const job = _rtJob = { cancel: false, done: 0, fail: 0, total: tiles.length };
+  const bar = uiToast(`🗺 ${label} 받는 중 0/${tiles.length}`, '', 3600000, { action: { label: '멈추기', fn: () => { job.cancel = true; } } });
+  const span = bar && bar.querySelector('span');
+  let idx = 0;
+  const worker = async () => {
+    while (!job.cancel && idx < tiles.length) {
+      const t = tiles[idx++];
+      try { await fetch(_rtUrl(t, sat), { mode: 'no-cors' }); job.done++; } catch (e) { job.fail++; }
+      if (span && (job.done + job.fail) % 10 === 0) span.textContent = `🗺 ${label} 받는 중 ${job.done + job.fail}/${tiles.length}`;
+    }
+  };
+  try { await Promise.all([worker(), worker(), worker(), worker()]); }
+  finally { _rtJob = null; try { bar && bar.remove(); } catch (e) { _swallow(e); } }
+  return job;
+}
 async function routePrefetch$$b() {
   if (_rtJob) { _rtJob.cancel = true; return; }
   if (S.wps.length < 1) { uiAlert('비행계획이 비어 있습니다.\n경로를 먼저 짜 주세요.'); return; }
@@ -23919,26 +23928,13 @@ async function routePrefetch$$b() {
   const areaPts = S.wps.map(w => ({ lat: w.lat, lon: w.lon }));
   _rtPending = { k: sat ? 'sat' : 'osm', tpl: tileProv(sat ? 'sat' : 'map').url, t: _rtPinStr(tiles) };
   await tilePinsSync();
-  const job = _rtJob = { cancel: false, done: 0, fail: 0, total: tiles.length };
-  const bar = uiToast(`🗺 경로 지도 받는 중 0/${tiles.length}`, '', 3600000, { action: { label: '멈추기', fn: () => { job.cancel = true; } } });
-  const span = bar && bar.querySelector('span');
-  let idx = 0;
-  const worker = async () => {
-    while (!job.cancel && idx < tiles.length) {
-      const t = tiles[idx++];
-      try { await fetch(_rtUrl(t, sat), { mode: 'no-cors' }); job.done++; } catch (e) { job.fail++; }
-      if (span && (job.done + job.fail) % 10 === 0) span.textContent = `🗺 경로 지도 받는 중 ${job.done + job.fail}/${tiles.length}`;
-    }
-  };
-  await Promise.all([worker(), worker(), worker(), worker()]);
-  _rtJob = null;
+  const job = await tileJobRun(tiles, sat, '경로 지도');
 
 
   _rtDone = job.done > 0 ? Object.assign({ name: areaName, at: Date.now() - 1000 }, _rtPending) : null;
   _rtPending = null;
   appEmit('route:fetched', job, { name: areaName, pts: areaPts, sat });
   setTimeout(() => { tilePinsSync(); }, 0);
-  try { bar && bar.remove(); } catch (e) { _swallow(e); }
   uiToast(job.cancel ? `멈췄습니다 — ${job.done}개 받음` : `🗺 경로 지도 ${job.done}개를 받았습니다${job.fail ? ` (실패 ${job.fail})` : ''}`, job.fail ? 'warn' : '', 4000);
   return job;
 }
@@ -31455,9 +31451,11 @@ async function routeMissingTiles$$b() {
   const sat = !!document.getElementById('layer-btn')?.classList.contains('sat');
   const tiles = routeTiles(S.wps, RT_Z_MIN, RT_Z_MAX, RT_CORRIDOR_NM);
   if (tiles.length > RT_MAX_TILES) return { total: tiles.length, miss: null, sat, tooMany: true };
-  let c = null; try { c = await caches.open(sat ? 'navaid-sat-tiles' : 'navaid-tiles'); } catch (e) { return null; }
-  let miss = 0;
-  for (const t of tiles) { try { if (!(await c.match(_rtUrl(t, sat)))) miss++; } catch (e) { miss++; } }
+
+  let have = null;
+  try { have = new Set((await (await caches.open(sat ? 'navaid-sat-tiles' : 'navaid-tiles')).keys()).map(r => r.url)); } catch (e) { return null; }
+  const norm = u => { try { return new URL(u).href; } catch (e) { return u; } };
+  const miss = tiles.filter(t => !have.has(norm(_rtUrl(t, sat)))).length;
   return { total: tiles.length, miss, sat };
 }
 async function mapCacheClear$$b(name) {

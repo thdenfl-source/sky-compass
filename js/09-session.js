@@ -223,29 +223,22 @@ function pwaInstall() {
 }
 
 // ── 지도 타일 프리캐시(현재 화면 주변) — 음영지역 대비 ──
-function _lonLatToTile(lon, lat, z) {
-  const n = 1 << z;
-  const x = Math.floor((lon + 180) / 360 * n);
-  const latR = lat * Math.PI / 180;
-  const y = Math.floor((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n);
-  return { x, y, n };
-}
+// 받기는 경로 지도 받기와 같은 길(13-data tileJobRun — 네 갈래 · 진행 · 멈추기)로 한다
 async function prefetchTiles() {
+  if (_rtJob) return;                            // 경로 지도를 받는 중이다
   const c = leafMap.getCenter(), z0 = Math.round(leafMap.getZoom());
   const sat = !!document.getElementById('layer-btn')?.classList.contains('sat');
   if (!(await tileOfflineGate(sat))) return;   // 공급처가 허락할 때만(27-tiles)
-  const urlFor = (z, x, y) => tileUrl({ z, x, y }, sat);
-  let count = 0;
-  const zs = [z0, Math.min(18, z0 + 1)];
-  for (const z of zs) {
-    const t = _lonLatToTile(c.lng, c.lat, z);
+  const tiles = [];
+  for (const z of [z0, Math.min(18, z0 + 1)]) {
+    const t = tileXY(c.lat, c.lng, z), cx = Math.floor(t.x), cy = Math.floor(t.y);
     for (let dx = -3; dx <= 3; dx++) for (let dy = -3; dy <= 3; dy++) {
-      const x = t.x + dx, y = t.y + dy;
-      if (x < 0 || y < 0 || x >= t.n || y >= t.n) continue;
-      try { await fetch(urlFor(z, x, y), { mode: 'no-cors' }); count++; } catch(e) { _swallow(e); }
+      const x = cx + dx, y = cy + dy;
+      if (x >= 0 && y >= 0 && x < t.n && y < t.n) tiles.push({ z, x, y });
     }
   }
-  uiAlert(`주변 지도 타일 ${count}개를 캐시했습니다.\n(오프라인/음영지역에서 이 영역이 표시됩니다)`);
+  const job = await tileJobRun(tiles, sat, '주변 지도');
+  uiAlert(`주변 지도 타일 ${job.done}개를 캐시했습니다.\n(오프라인/음영지역에서 이 영역이 표시됩니다)`);
 }
 
 // ⟳ 새로고침: 세션을 지우고 초기 상태로 리로드(백그라운드 복원 종료)

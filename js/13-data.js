@@ -12,10 +12,8 @@ const _dtP2 = n => String(n).padStart(2, '0');
 const RT_Z_MIN = 8, RT_Z_MAX = 12, RT_CORRIDOR_NM = 5, RT_MAX_TILES = 3000;
 const RT_TILE_KB = { osm: 18, sat: 28 };
 function _rtTile(lat, lon, z) {
-  const n = 1 << z, x = Math.floor((lon + 180) / 360 * n);
-  const r = lat * Math.PI / 180;
-  const y = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n);
-  return { x: Math.max(0, Math.min(n - 1, x)), y: Math.max(0, Math.min(n - 1, y)) };
+  const t = tileXY(lat, lon, z), n = t.n;
+  return { x: Math.max(0, Math.min(n - 1, Math.floor(t.x))), y: Math.max(0, Math.min(n - 1, Math.floor(t.y))) };
 }
 // 경로(점 목록)를 감싸는 타일 — [{z,x,y}]
 function routeTiles(pts, zMin, zMax, corridorNm) {
@@ -123,6 +121,24 @@ appOn('cdu:screen', (mode, container) => {
 setTimeout(() => { try { tilePinsSync(); } catch (e) { _swallow(e); } }, 4000);
 
 let _rtJob = null;
+// 타일 여러 장 받기(서비스 워커가 캐시에 넣는다) — 네 갈래로 받고, 받는 동안 진행 · 멈추기 알림을 띄운다.
+// 경로 지도 받기 · 주변 지도 캐시(09-session prefetchTiles)가 함께 쓴다. 받는 동안 _rtJob 에 일을 둔다.
+async function tileJobRun(tiles, sat, label) {
+  const job = _rtJob = { cancel: false, done: 0, fail: 0, total: tiles.length };
+  const bar = uiToast(`🗺 ${label} 받는 중 0/${tiles.length}`, '', 3600000, { action: { label: '멈추기', fn: () => { job.cancel = true; } } });
+  const span = bar && bar.querySelector('span');
+  let idx = 0;
+  const worker = async () => {
+    while (!job.cancel && idx < tiles.length) {
+      const t = tiles[idx++];
+      try { await fetch(_rtUrl(t, sat), { mode: 'no-cors' }); job.done++; } catch (e) { job.fail++; }
+      if (span && (job.done + job.fail) % 10 === 0) span.textContent = `🗺 ${label} 받는 중 ${job.done + job.fail}/${tiles.length}`;
+    }
+  };
+  try { await Promise.all([worker(), worker(), worker(), worker()]); }
+  finally { _rtJob = null; try { bar && bar.remove(); } catch (e) { _swallow(e); } }
+  return job;
+}
 async function routePrefetch() {
   if (_rtJob) { _rtJob.cancel = true; return; }
   if (S.wps.length < 1) { uiAlert('비행계획이 비어 있습니다.\n경로를 먼저 짜 주세요.'); return; }
@@ -143,26 +159,13 @@ async function routePrefetch() {
   const areaPts = S.wps.map(w => ({ lat: w.lat, lon: w.lon }));
   _rtPending = { k: sat ? 'sat' : 'osm', tpl: tileProv(sat ? 'sat' : 'map').url, t: _rtPinStr(tiles) };
   await tilePinsSync();
-  const job = _rtJob = { cancel: false, done: 0, fail: 0, total: tiles.length };
-  const bar = uiToast(`🗺 경로 지도 받는 중 0/${tiles.length}`, '', 3600000, { action: { label: '멈추기', fn: () => { job.cancel = true; } } });
-  const span = bar && bar.querySelector('span');
-  let idx = 0;
-  const worker = async () => {
-    while (!job.cancel && idx < tiles.length) {
-      const t = tiles[idx++];
-      try { await fetch(_rtUrl(t, sat), { mode: 'no-cors' }); job.done++; } catch (e) { job.fail++; }
-      if (span && (job.done + job.fail) % 10 === 0) span.textContent = `🗺 경로 지도 받는 중 ${job.done + job.fail}/${tiles.length}`;
-    }
-  };
-  await Promise.all([worker(), worker(), worker(), worker()]);
-  _rtJob = null;
+  const job = await tileJobRun(tiles, sat, '경로 지도');
   // 받은 지역은 20-offline 이 'route:fetched' 를 듣고 지역 목록(mapAreas)에 적는다 — 그다음에 지킬 목록을 다시 쓴다
   // (하나도 못 받았으면 지역으로 남지 않으므로 지킬 목록에서도 빠진다)
   _rtDone = job.done > 0 ? Object.assign({ name: areaName, at: Date.now() - 1000 }, _rtPending) : null;
   _rtPending = null;
   appEmit('route:fetched', job, { name: areaName, pts: areaPts, sat });
   setTimeout(() => { tilePinsSync(); }, 0);
-  try { bar && bar.remove(); } catch (e) { _swallow(e); }
   uiToast(job.cancel ? `멈췄습니다 — ${job.done}개 받음` : `🗺 경로 지도 ${job.done}개를 받았습니다${job.fail ? ` (실패 ${job.fail})` : ''}`, job.fail ? 'warn' : '', 4000);
   return job;
 }

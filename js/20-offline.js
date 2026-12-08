@@ -45,9 +45,11 @@ async function routeMissingTiles() {
   const sat = !!document.getElementById('layer-btn')?.classList.contains('sat');
   const tiles = routeTiles(S.wps, RT_Z_MIN, RT_Z_MAX, RT_CORRIDOR_NM);
   if (tiles.length > RT_MAX_TILES) return { total: tiles.length, miss: null, sat, tooMany: true };
-  let c = null; try { c = await caches.open(sat ? 'navaid-sat-tiles' : 'navaid-tiles'); } catch (e) { return null; }
-  let miss = 0;
-  for (const t of tiles) { try { if (!(await c.match(_rtUrl(t, sat)))) miss++; } catch (e) { miss++; } }
+  // 캐시 목록을 한 번 받아 견준다(종전에는 타일마다 c.match — 3000번까지)
+  let have = null;
+  try { have = new Set((await (await caches.open(sat ? 'navaid-sat-tiles' : 'navaid-tiles')).keys()).map(r => r.url)); } catch (e) { return null; }
+  const norm = u => { try { return new URL(u).href; } catch (e) { return u; } };
+  const miss = tiles.filter(t => !have.has(norm(_rtUrl(t, sat)))).length;
   return { total: tiles.length, miss, sat };
 }
 async function mapCacheClear(name) {
