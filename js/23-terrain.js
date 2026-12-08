@@ -199,45 +199,11 @@ appOn('layers:rows', () => `<div class="lg-open" data-act="tawsOpen">${icon('ter
 // 손가락을 대고 움직이면 그 자리의 거리 · 지형 · 장애물 · 공역을 읽어 준다.
 const VSDX_MAX_NM = 200, VSDX_N = 320;
 const VSDX = { V: null, x: null };
-function vsdxPath() {
-  if (!S.wps || S.wps.length < 2) return null;
-  const flying = (typeof gpsMode !== 'undefined' && gpsMode) && S.awp >= 0 && S.awp < S.wps.length;
-  const legs = flying ? [[S.lat, S.lon, null]].concat(S.wps.slice(S.awp).map((w, k) => [w.lat, w.lon, S.awp + k])) : S.wps.map((w, k) => [w.lat, w.lon, k]);
-  const segs = []; let tot = 0;
-  for (let k = 1; k < legs.length && tot < VSDX_MAX_NM; k++) {
-    const d = Math.min(distance(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]), VSDX_MAX_NM - tot);
-    segs.push({ a: legs[k - 1], b: legs[k], at: tot, d, crs: bearing(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]) });
-    tot += d;
-  }
-  if (tot < 0.5) return null;
-  const wps = []; if (!flying) wps.push({ d: 0, ident: S.wps[0].ident });
-  segs.forEach(s => { const w = S.wps[s.b[2]]; if (w) wps.push({ d: s.at + s.d, ident: w.ident, alt: Number.isFinite(w.vnavAlt) ? w.vnavAlt : null }); });
-  const at = dd => { const s = segs.find(q => dd <= q.at + q.d) || segs[segs.length - 1]; return destPoint(s.a[0], s.a[1], s.crs, Math.max(0, dd - s.at)); };
-  return { tot, wps, at, flying };
-}
+// 경로 펴기 · 지형 · 장애물은 T-CUT 경로 단면과 한 벌(13-vsd vsdLine · vsdSample) — 같은 경로 · 같은 자료면
+// 손가락을 움직여도 다시 셈하지 않고 그리기만 한다. 공역 띠만 여기서 덧붙인다.
 const ASPC_BAND = g => /금지/.test(g) ? ['#ff1744', '금지'] : /제한|위험/.test(g) ? ['#ff9100', '제한·위험'] : g === '관제권' ? ['#2979ff', '관제권'] : /MOA|훈련/.test(g) ? ['#ab47bc', 'MOA·훈련'] : ['#26c6da', g];
-function vsdxProfile() {
-  const P = vsdxPath();
-  if (!P) return null;
-  const n = VSDX_N, pts = [];
-  let miss = 0, maxFt = 0;
-  for (let i = 0; i <= n; i++) {
-    const d = P.tot * i / n, p = P.at(d), e = _tcElev(p[0], p[1]);
-    if (e == null) miss++;
-    const ft = e == null ? 0 : Math.max(0, e) * 3.28084;
-    pts.push({ d, lat: p[0], lon: p[1], ft });
-    maxFt = Math.max(maxFt, ft);
-  }
-  // 장애물(받아 둔 칸) — 0.2NM 안
-  const obst = [];
-  try {
-    const { lines, obs } = hzObstacles();
-    const near = (lat, lon) => { let best = null; for (const p of pts) { const dd = distance(p.lat, p.lon, lat, lon); if (dd < 0.2 && (!best || dd < best.dd)) best = { dd, p }; } return best; };
-    const bx = hzBoxOf(pts, 0.3);
-    obs.forEach(o => { if (!hzInBox(o.lat, o.lon, bx)) return; const b = near(o.lat, o.lon); if (b) obst.push({ d: b.p.d, topFt: hzTopFt(o, b.p.ft), k: o.k, name: o.name || '' }); });
-    lines.forEach(l => { for (let k = 0; k < l.pts.length; k += Math.max(1, Math.floor(l.pts.length / 20))) { const b = near(l.pts[k][0], l.pts[k][1]); if (b) { obst.push({ d: b.p.d, topFt: b.p.ft + l.h * 3.28084, k: l.k, name: l.name || '' }); break; } } });
-  } catch (e) { _swallow(e); }
-  // 공역 — 점마다 안에 드는 공역의 바닥 · 천장(이어진 구간을 띠 하나로)
+// 공역 — 점마다 안에 드는 공역의 바닥 · 천장(이어진 구간을 띠 하나로)
+function _vsdxBands(pts) {
   const bands = new Map();
   try {
     pts.forEach((p, i) => AIRSPACE_DB.forEach(a => {
@@ -250,7 +216,13 @@ function vsdxProfile() {
       if (last && last.i1 === i - 1) last.i1 = i; else b.segs.push({ i0: i, i1: i });
     }));
   } catch (e) { _swallow(e); }
-  return { tot: P.tot, wps: P.wps, flying: P.flying, pts, obst, miss, maxFt, bands: [...bands.values()] };
+  return { bands: [...bands.values()] };
+}
+function vsdxProfile() {
+  const flying = (typeof gpsMode !== 'undefined' && gpsMode) && S.awp >= 0 && S.awp < (S.wps || []).length;
+  const L = vsdLine(flying, VSDX_MAX_NM);
+  if (!L) return null;
+  return Object.assign({ flying }, vsdSample(L, VSDX_N, { tag: 'vsdx', ext: _vsdxBands }));
 }
 function vsdxDraw() {
   const cv = document.getElementById('vsdx-cv');

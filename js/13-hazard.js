@@ -81,6 +81,7 @@ function hzBoxOf(pts, nm) {
   return { s, n, w: Math.min(...lo) - padLon, e: Math.max(...lo) + padLon };
 }
 function hzInBox(lat, lon, b) { return !!b && lat >= b.s && lat <= b.n && lon >= b.w && lon <= b.e; }
+function hzBoxMeets(a, b) { return !!a && !!b && a.s <= b.n && a.n >= b.s && a.w <= b.e && a.e >= b.w; }
 
 // ── Overpass 질의 ────────────────────────────────────────────────
 function _hzBbox(kind, i, j) {

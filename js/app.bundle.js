@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6649,"js/03-pfd.js"],[7572,"js/04-map.js"],[8023,"js/05-gps.js"],[8814,"js/05-gps-map.js"],[9702,"js/06-nav.js"],[10517,"js/06-nav-wpt.js"],[11359,"js/07-sim.js"],[11873,"js/08-ifrdb.js"],[12512,"js/09-session.js"],[13704,"js/09-cdu.js"],[14946,"js/10-tools.js"],[15527,"js/10-mapinfo.js"],[16141,"js/10-notam.js"],[16883,"js/10-geo.js"],[17285,"js/10-mappanel.js"],[17464,"js/11-charts.js"],[18116,"js/11-chartcal.js"],[19005,"js/11-chartgeo.js"],[19434,"js/11-chartview.js"],[20221,"js/11c-charts-relay.js"],[20648,"js/12-assist.js"],[20983,"js/12-layers.js"],[21203,"js/12-design.js"],[21545,"js/12-flight.js"],[21948,"js/13-logbook.js"],[22704,"js/13-trackpoint.js"],[23727,"js/13-route.js"],[24015,"js/13-data.js"],[24370,"js/13-turn.js"],[24701,"js/13-hazard.js"],[25435,"js/13-ops.js"],[26276,"js/13-vsd.js"],[26450,"js/13-wind.js"],[26539,"js/13-gpsalt.js"],[26644,"js/13-search.js"],[26716,"js/13-dataupd.js"],[26965,"js/13-vfr.js"],[27404,"js/13-tips.js"],[27473,"js/13-polish.js"],[27681,"js/14-navaid.js"],[28020,"js/15-mapui.js"],[28729,"js/16-iconui.js"],[28878,"js/16-navauto.js"],[28991,"js/16-radio.js"],[29118,"js/17-ux.js"],[29399,"js/18-design.js"],[29842,"js/19-ptsym.js"],[30296,"js/20-wx.js"],[30776,"js/20-traffic.js"],[31290,"js/20-ops2.js"],[31666,"js/20-offline.js"],[32035,"js/21-power.js"],[32122,"js/21-share.js"],[32519,"js/22-qr.js"],[32846,"js/23-terrain.js"],[33236,"js/23-logpdf.js"],[33461,"js/23-help.js"],[33670,"js/24-route.js"],[34075,"js/24-sync.js"],[34362,"js/25-polish.js"],[34375,"js/26-rx.js"],[34821,"js/26-dark.js"],[34941,"js/26-credit.js"],[35013,"js/27-tiles.js"],[35223,"js/28-check.js"],[35443,"js/29-fcst.js"],[35611,"js/29-team.js"],[36337,"js/29-team-ui.js"],[37228,"js/29-native.js"],[37336,"js/30-mapkind.js"],[37489,"js/31-view3d.js"],[38110,"js/32-mission.js"],[38439,"js/32-sea.js"],[38613,"js/32-maritime.js"],[38901,"js/32-drift.js"],[39179,"js/32-smooth.js"],[39276,"js/33-vflight.js"],[39483,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4937,"js/00-consent.js"],[5047,"js/00-icons.js"],[5280,"js/01-state.js"],[5966,"js/01-events.js"],[6104,"js/02-math.js"],[6649,"js/03-pfd.js"],[7572,"js/04-map.js"],[8023,"js/05-gps.js"],[8814,"js/05-gps-map.js"],[9702,"js/06-nav.js"],[10517,"js/06-nav-wpt.js"],[11359,"js/07-sim.js"],[11873,"js/08-ifrdb.js"],[12512,"js/09-session.js"],[13704,"js/09-cdu.js"],[14946,"js/10-tools.js"],[15527,"js/10-mapinfo.js"],[16141,"js/10-notam.js"],[16883,"js/10-geo.js"],[17285,"js/10-mappanel.js"],[17464,"js/11-charts.js"],[18116,"js/11-chartcal.js"],[19005,"js/11-chartgeo.js"],[19434,"js/11-chartview.js"],[20221,"js/11c-charts-relay.js"],[20648,"js/12-assist.js"],[20983,"js/12-layers.js"],[21203,"js/12-design.js"],[21545,"js/12-flight.js"],[21948,"js/13-logbook.js"],[22704,"js/13-trackpoint.js"],[23727,"js/13-route.js"],[24015,"js/13-data.js"],[24370,"js/13-turn.js"],[24701,"js/13-hazard.js"],[25436,"js/13-ops.js"],[26277,"js/13-vsd.js"],[26466,"js/13-wind.js"],[26555,"js/13-gpsalt.js"],[26660,"js/13-search.js"],[26732,"js/13-dataupd.js"],[26981,"js/13-vfr.js"],[27420,"js/13-tips.js"],[27489,"js/13-polish.js"],[27697,"js/14-navaid.js"],[28036,"js/15-mapui.js"],[28745,"js/16-iconui.js"],[28894,"js/16-navauto.js"],[29007,"js/16-radio.js"],[29134,"js/17-ux.js"],[29415,"js/18-design.js"],[29858,"js/19-ptsym.js"],[30312,"js/20-wx.js"],[30792,"js/20-traffic.js"],[31306,"js/20-ops2.js"],[31682,"js/20-offline.js"],[32051,"js/21-power.js"],[32138,"js/21-share.js"],[32535,"js/22-qr.js"],[32862,"js/23-terrain.js"],[33224,"js/23-logpdf.js"],[33449,"js/23-help.js"],[33658,"js/24-route.js"],[34063,"js/24-sync.js"],[34350,"js/25-polish.js"],[34363,"js/26-rx.js"],[34809,"js/26-dark.js"],[34929,"js/26-credit.js"],[35001,"js/27-tiles.js"],[35211,"js/28-check.js"],[35431,"js/29-fcst.js"],[35599,"js/29-team.js"],[36325,"js/29-team-ui.js"],[37216,"js/29-native.js"],[37324,"js/30-mapkind.js"],[37477,"js/31-view3d.js"],[38098,"js/32-mission.js"],[38427,"js/32-sea.js"],[38601,"js/32-maritime.js"],[38889,"js/32-drift.js"],[39167,"js/32-smooth.js"],[39264,"js/33-vflight.js"],[39471,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -24697,7 +24697,7 @@ appEvery('trendDraw', 1000, trendRedraw, { visual: true });
 appRegister({ routeTurnsToggle, trendToggle, wpFlyToggle });
 } catch (e) { __bundleErr(e); }
 // ── js/13-hazard.js
-try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, hzBoxOf: hzBoxOf$$b, hzInBox: hzInBox$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, _segDist: _segDist$$b, _segSegDist: _segSegDist$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
+try { __g({ hzParseHeight: hzParseHeight$$b, hzDefaultHeight: hzDefaultHeight$$b, hzAipObst: hzAipObst$$b, hzTopFt: hzTopFt$$b, hzBoxOf: hzBoxOf$$b, hzInBox: hzInBox$$b, hzBoxMeets: hzBoxMeets$$b, _hzBbox: _hzBbox$$b, hzQuery: hzQuery$$b, hzParse: hzParse$$b, _hzOpen: _hzOpen$$b, _hzDbGet: _hzDbGet$$b, _hzIndex: _hzIndex$$b, _hzIndexSave: _hzIndexSave$$b, _hzTouch: _hzTouch$$b, hzStats: hzStats$$b, _hzEvict: _hzEvict$$b, _hzDbPut: _hzDbPut$$b, hzCellKey: hzCellKey$$b, hzWant: hzWant$$b, _hzPump: _hzPump$$b, hzReset: hzReset$$b, overpassFetch: overpassFetch$$b, _hzLoad: _hzLoad$$b, _hzChanged: _hzChanged$$b, _hzCellsAround: _hzCellsAround$$b, hzObstacles: hzObstacles$$b, hzHelis: hzHelis$$b, hzNearestHelis: hzNearestHelis$$b, hzRequestTick: hzRequestTick$$b, _hzMastIcon: _hzMastIcon$$b, _hzAipIcon: _hzAipIcon$$b, hzAipPopupHtml: hzAipPopupHtml$$b, hzPopupHtml: hzPopupHtml$$b, hzDraw: hzDraw$$b, heliPopupHtml: heliPopupHtml$$b, _hzLayerToggle: _hzLayerToggle$$b, obstToggle: obstToggle$$b, heliToggle: heliToggle$$b, msaToggle: msaToggle$$b, obstWarnToggle: obstWarnToggle$$b, _hzXY: _hzXY$$b, _segDist: _segDist$$b, _segSegDist: _segSegDist$$b, obstThreats: obstThreats$$b, obstAlertTick: obstAlertTick$$b, _msaTileKeys: _msaTileKeys$$b, msaTerrainFt: msaTerrainFt$$b, msaCell: msaCell$$b, msaLabelHtml: msaLabelHtml$$b, msaDraw: msaDraw$$b, msaHere: msaHere$$b });
 
 
 
@@ -24781,6 +24781,7 @@ function hzBoxOf$$b(pts, nm) {
   return { s, n, w: Math.min(...lo) - padLon, e: Math.max(...lo) + padLon };
 }
 function hzInBox$$b(lat, lon, b) { return !!b && lat >= b.s && lat <= b.n && lon >= b.w && lon <= b.e; }
+function hzBoxMeets$$b(a, b) { return !!a && !!b && a.s <= b.n && a.n >= b.s && a.w <= b.e && a.e >= b.w; }
 
 
 function _hzBbox$$b(kind, i, j) {
@@ -26272,7 +26273,7 @@ appRegister({ wxMinsStep, wxMinsReset, apprClose, apprPutCom, divertTo, rulerFro
               ftDelete, ftExportCsv, ftToggle, ftToggleHere, briefOpen, briefRefresh, briefCopy, briefShare, briefJump, apprMini, apprExpand });
 } catch (e) { __bundleErr(e); }
 // ── js/13-vsd.js
-try { __g({ vsdPath: vsdPath$$b, vsdProfile: vsdProfile$$b, vsdTopFt: vsdTopFt$$b, drawVsd: drawVsd$$b, _vsdTitle: _vsdTitle$$b, vsdToggleMode: vsdToggleMode$$b });
+try { __g({ vsdLine: vsdLine$$b, vsdSample: vsdSample$$b, vsdProfile: vsdProfile$$b, vsdTopFt: vsdTopFt$$b, drawVsd: drawVsd$$b, _vsdTitle: _vsdTitle$$b, vsdToggleMode: vsdToggleMode$$b });
 
 
 
@@ -26286,74 +26287,89 @@ try { vsdMode = localStorage.getItem('tcutMode') === 'route' ? 'route' : 'fwd'; 
 var VSD_MAX_NM = 40, VSD_N = 80;
 
 
-function vsdPath$$b(maxNm) {
-  if (!S.wps || S.wps.length < 2 || S.awp < 0 || S.awp >= S.wps.length) return null;
-  const legs = [[S.lat, S.lon, null]];
-  for (let i = S.awp; i < S.wps.length; i++) legs.push([S.wps[i].lat, S.wps[i].lon, i]);
-  const wps = [];
+
+
+
+
+
+
+
+var VSD_MISS_MS = 1500, VSD_OBST_NM = 0.2, _vsdMemo = new Map();
+function vsdLine$$b(fromHere, maxNm) {
+  if (!S.wps || S.wps.length < 2) return null;
+  if (fromHere && !(S.awp >= 0 && S.awp < S.wps.length)) return null;
+  const legs = fromHere ? [[S.lat, S.lon, -1]].concat(S.wps.slice(S.awp).map((w, k) => [w.lat, w.lon, S.awp + k]))
+    : S.wps.map((w, k) => [w.lat, w.lon, k]);
+  const segs = [], wps = fromHere ? [] : [{ d: 0, ident: S.wps[0].ident, alt: null }];
   let tot = 0;
   for (let k = 1; k < legs.length; k++) {
-    const d = distance(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]);
-    if (tot + d > maxNm) { tot = maxNm; break; }
+    const a = legs[k - 1], b = legs[k], d = distance(a[0], a[1], b[0], b[1]), cut = tot + d > maxNm;
+    segs.push({ a, at: tot, d: cut ? maxNm - tot : d, crs: bearing(a[0], a[1], b[0], b[1]) });
+    if (cut) { tot = maxNm; break; }
     tot += d;
-    const w = S.wps[legs[k][2]];
+    const w = S.wps[b[2]];
     wps.push({ d: tot, ident: w.ident, alt: Number.isFinite(w.vnavAlt) ? w.vnavAlt : null });
   }
   if (tot < 0.5) return null;
   const at = dd => {
-    let acc = 0;
-    for (let k = 1; k < legs.length; k++) {
-      const d = distance(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]);
-      if (acc + d >= dd || k === legs.length - 1) {
-        const f = d ? Math.min(1, (dd - acc) / d) : 0;
-        return destPoint(legs[k - 1][0], legs[k - 1][1], bearing(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]), d * f);
-      }
-      acc += d;
-    }
-    return [legs[0][0], legs[0][1]];
+    const s = segs.find(q => dd <= q.at + q.d) || segs[segs.length - 1];
+    return destPoint(s.a[0], s.a[1], s.crs, Math.max(0, Math.min(s.d, dd - s.at)));
   };
-  return { tot, wps, at };
+  const key = `${fromHere}:${maxNm}:${legs.map(l => l[0] + ',' + l[1]).join(';')}:${wps.map(w => w.ident + '/' + w.alt).join(',')}`;
+  return { tot, wps, at, key };
 }
-function vsdProfile$$b(N, maxNm) {
-  const P = vsdPath(maxNm || VSD_MAX_NM);
-  if (!P) return null;
-  const n = N || VSD_N, pts = [];
+function vsdSample$$b(L, n, opts) {
+  const o = opts || {}, tag = o.tag || 'vsd';
+  const msaOn = !!o.msa && typeof msaGridOn !== 'undefined' && msaGridOn;
+  let data = null; try { data = hzObstacles(); } catch (e) { _swallow(e); }
+  const key = `${L.key}|${n}|${msaOn}|${_TC.seq}|${typeof _msaObstVersion !== 'undefined' ? _msaObstVersion : 0}`;
+  const m = _vsdMemo.get(tag);
+  if (m && m.key === key && m.data === data && m.elev === _tcElev && (!m.v.miss || Date.now() - m.t < VSD_MISS_MS)) return m.v;
+  const pts = [];
   let miss = 0, maxFt = 0;
   for (let i = 0; i <= n; i++) {
-    const d = P.tot * i / n, p = P.at(d);
+    const d = L.tot * i / n, p = L.at(d);
     const e = _tcElev(p[0], p[1]);
     if (e == null) miss++;
     const ft = e == null ? 0 : Math.max(0, e) * 3.28084;
-    let msa = null; try { if (msaGridOn) { const c = msaCell(p[0], p[1]); msa = c.v; } } catch (er) { _swallow(er); }
+    let msa = null; if (msaOn) try { msa = msaCell(p[0], p[1]).v; } catch (er) { _swallow(er); }
     pts.push({ d, lat: p[0], lon: p[1], ft, msa });
     maxFt = Math.max(maxFt, ft);
   }
 
   const obst = [];
   try {
-    const { lines, obs } = hzObstacles();
+    const { lines, obs } = data;
     const xy = (p, lat, lon) => [(lon - p.lon) * 60 * Math.cos(p.lat * D2R), (lat - p.lat) * 60];
-    const put = (best, o) => { if (best) obst.push({ d: best.p.d, topFt: hzTopFt(o, best.p.ft), k: o.k }); };
+    const put = (best, x) => { if (best) obst.push({ d: best.p.d, topFt: hzTopFt(x, best.p.ft), k: x.k, name: x.name || '' }); };
     const bx = hzBoxOf(pts, 0.3);
-    obs.forEach(o => {
-      if (!hzInBox(o.lat, o.lon, bx)) return;
+    obs.forEach(x => {
+      if (!hzInBox(x.lat, x.lon, bx)) return;
       let best = null;
-      pts.forEach(p => { const dd = distance(p.lat, p.lon, o.lat, o.lon); if (dd < 0.2 && (!best || dd < best.dd)) best = { dd, p }; });
-      put(best, o);
+      pts.forEach(p => { const dd = distance(p.lat, p.lon, x.lat, x.lon); if (dd < VSD_OBST_NM && (!best || dd < best.dd)) best = { dd, p }; });
+      put(best, x);
     });
     lines.forEach(l => {
+      if (!hzBoxMeets(hzBoxOf(l.pts, 0), bx)) return;
       let best = null;
       pts.forEach(p => {
         for (let k = 0; k + 1 < l.pts.length; k++) {
           const r = _segDist([0, 0], xy(p, l.pts[k][0], l.pts[k][1]), xy(p, l.pts[k + 1][0], l.pts[k + 1][1]));
-          if (r.d < 0.2 && (!best || r.d < best.dd)) best = { dd: r.d, p };
+          if (r.d < VSD_OBST_NM && (!best || r.d < best.dd)) best = { dd: r.d, p };
         }
       });
       put(best, l);
     });
   } catch (e) { _swallow(e); }
-  const V = { tot: P.tot, wps: P.wps, pts, obst, miss, maxFt };
-  return V;
+  const v = { tot: L.tot, wps: L.wps, pts, obst, miss, maxFt };
+  if (o.ext) try { Object.assign(v, o.ext(pts)); } catch (e) { _swallow(e); }
+  _vsdMemo.set(tag, { key, data, elev: _tcElev, t: Date.now(), v });
+  return v;
+}
+
+function vsdProfile$$b(N, maxNm) {
+  const L = vsdLine(true, maxNm || VSD_MAX_NM);
+  return L ? vsdSample(L, N || VSD_N, { tag: 'tcut', msa: true }) : null;
 }
 
 function vsdTopFt$$b(V, acFt) {
@@ -32842,7 +32858,7 @@ appOn('cdu:screen', (mode, container) => {
 appRegister({ qrShareOpen, qrShareClose, qrReceiveOpen, qrScanStart, qrScanStop, qrFromImage, qrPasteLink });
 } catch (e) { __bundleErr(e); }
 // ── js/23-terrain.js
-try { __g({ atisSummary: atisSummary$$b, atisSummaryHtml: atisSummaryHtml$$b, tawsAltFt: tawsAltFt$$b, tawsColor: tawsColor$$b, _tawsPaint: _tawsPaint$$b, _tawsMake: _tawsMake$$b, tawsSet: tawsSet$$b, tawsRefStep: tawsRefStep$$b, tawsRepaint: tawsRepaint$$b, _tawsBtn: _tawsBtn$$b, _tawsLegend: _tawsLegend$$b, tawsOpen: tawsOpen$$b, vsdxPath: vsdxPath$$b, vsdxProfile: vsdxProfile$$b, vsdxDraw: vsdxDraw$$b, vsdxReadAt: vsdxReadAt$$b, vsdxOpen: vsdxOpen$$b, vsdxClose: vsdxClose$$b });
+try { __g({ atisSummary: atisSummary$$b, atisSummaryHtml: atisSummaryHtml$$b, tawsAltFt: tawsAltFt$$b, tawsColor: tawsColor$$b, _tawsPaint: _tawsPaint$$b, _tawsMake: _tawsMake$$b, tawsSet: tawsSet$$b, tawsRefStep: tawsRefStep$$b, tawsRepaint: tawsRepaint$$b, _tawsBtn: _tawsBtn$$b, _tawsLegend: _tawsLegend$$b, tawsOpen: tawsOpen$$b, _vsdxBands: _vsdxBands$$b, vsdxProfile: vsdxProfile$$b, vsdxDraw: vsdxDraw$$b, vsdxReadAt: vsdxReadAt$$b, vsdxOpen: vsdxOpen$$b, vsdxClose: vsdxClose$$b });
 
 
 
@@ -33044,45 +33060,11 @@ appOn('layers:rows', () => `<div class="lg-open" data-act="tawsOpen">${icon('ter
 
 var VSDX_MAX_NM = 200, VSDX_N = 320;
 var VSDX = { V: null, x: null };
-function vsdxPath$$b() {
-  if (!S.wps || S.wps.length < 2) return null;
-  const flying = (typeof gpsMode !== 'undefined' && gpsMode) && S.awp >= 0 && S.awp < S.wps.length;
-  const legs = flying ? [[S.lat, S.lon, null]].concat(S.wps.slice(S.awp).map((w, k) => [w.lat, w.lon, S.awp + k])) : S.wps.map((w, k) => [w.lat, w.lon, k]);
-  const segs = []; let tot = 0;
-  for (let k = 1; k < legs.length && tot < VSDX_MAX_NM; k++) {
-    const d = Math.min(distance(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]), VSDX_MAX_NM - tot);
-    segs.push({ a: legs[k - 1], b: legs[k], at: tot, d, crs: bearing(legs[k - 1][0], legs[k - 1][1], legs[k][0], legs[k][1]) });
-    tot += d;
-  }
-  if (tot < 0.5) return null;
-  const wps = []; if (!flying) wps.push({ d: 0, ident: S.wps[0].ident });
-  segs.forEach(s => { const w = S.wps[s.b[2]]; if (w) wps.push({ d: s.at + s.d, ident: w.ident, alt: Number.isFinite(w.vnavAlt) ? w.vnavAlt : null }); });
-  const at = dd => { const s = segs.find(q => dd <= q.at + q.d) || segs[segs.length - 1]; return destPoint(s.a[0], s.a[1], s.crs, Math.max(0, dd - s.at)); };
-  return { tot, wps, at, flying };
-}
+
+
 var ASPC_BAND = g => /금지/.test(g) ? ['#ff1744', '금지'] : /제한|위험/.test(g) ? ['#ff9100', '제한·위험'] : g === '관제권' ? ['#2979ff', '관제권'] : /MOA|훈련/.test(g) ? ['#ab47bc', 'MOA·훈련'] : ['#26c6da', g];
-function vsdxProfile$$b() {
-  const P = vsdxPath();
-  if (!P) return null;
-  const n = VSDX_N, pts = [];
-  let miss = 0, maxFt = 0;
-  for (let i = 0; i <= n; i++) {
-    const d = P.tot * i / n, p = P.at(d), e = _tcElev(p[0], p[1]);
-    if (e == null) miss++;
-    const ft = e == null ? 0 : Math.max(0, e) * 3.28084;
-    pts.push({ d, lat: p[0], lon: p[1], ft });
-    maxFt = Math.max(maxFt, ft);
-  }
 
-  const obst = [];
-  try {
-    const { lines, obs } = hzObstacles();
-    const near = (lat, lon) => { let best = null; for (const p of pts) { const dd = distance(p.lat, p.lon, lat, lon); if (dd < 0.2 && (!best || dd < best.dd)) best = { dd, p }; } return best; };
-    const bx = hzBoxOf(pts, 0.3);
-    obs.forEach(o => { if (!hzInBox(o.lat, o.lon, bx)) return; const b = near(o.lat, o.lon); if (b) obst.push({ d: b.p.d, topFt: hzTopFt(o, b.p.ft), k: o.k, name: o.name || '' }); });
-    lines.forEach(l => { for (let k = 0; k < l.pts.length; k += Math.max(1, Math.floor(l.pts.length / 20))) { const b = near(l.pts[k][0], l.pts[k][1]); if (b) { obst.push({ d: b.p.d, topFt: b.p.ft + l.h * 3.28084, k: l.k, name: l.name || '' }); break; } } });
-  } catch (e) { _swallow(e); }
-
+function _vsdxBands$$b(pts) {
   const bands = new Map();
   try {
     pts.forEach((p, i) => AIRSPACE_DB.forEach(a => {
@@ -33095,7 +33077,13 @@ function vsdxProfile$$b() {
       if (last && last.i1 === i - 1) last.i1 = i; else b.segs.push({ i0: i, i1: i });
     }));
   } catch (e) { _swallow(e); }
-  return { tot: P.tot, wps: P.wps, flying: P.flying, pts, obst, miss, maxFt, bands: [...bands.values()] };
+  return { bands: [...bands.values()] };
+}
+function vsdxProfile$$b() {
+  const flying = (typeof gpsMode !== 'undefined' && gpsMode) && S.awp >= 0 && S.awp < (S.wps || []).length;
+  const L = vsdLine(flying, VSDX_MAX_NM);
+  if (!L) return null;
+  return Object.assign({ flying }, vsdSample(L, VSDX_N, { tag: 'vsdx', ext: _vsdxBands }));
 }
 function vsdxDraw$$b() {
   const cv = document.getElementById('vsdx-cv');
