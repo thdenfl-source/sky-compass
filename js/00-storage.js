@@ -316,7 +316,6 @@ function _keepRestoredUi(keys) {
   if (keys.includes('ftLog')) parts.push(`이착륙 기록 ${n('ftLog', a => a.length)}개`);
   if (keys.includes('customSids')) parts.push('사용자 절차');
   try { if (typeof _tpRenderMapPoints === 'function') { _tpRenderMapPoints(); tpRenderTracks(); _tpRefresh(); } } catch (e) { /* 다음에 열 때 그린다 */ }
-  try { if (typeof appEmit === 'function') appEmit('keep:restored', keys); } catch (e) { /* 알림만 못 할 뿐 */ }
   if (typeof uiToast === 'function') uiToast(`기기 안 사본에서 되살렸습니다 — ${parts.join(' · ')}`, 'warn', 8000);
 }
 // 지워지지 않게 보호 — 지킬 자료가 있을 때만 청한다(파이어폭스는 묻는 창을 띄운다). 결과: true · false · null(알 수 없음)
