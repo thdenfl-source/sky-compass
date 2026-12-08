@@ -488,23 +488,6 @@ appOn('layers:rows', () => `<div class="aspc-grp" style="color:#4fc3f7;">교통 
   `<label class="aspc-item"><input type="checkbox" ${elcLayerOn ? 'checked' : ''} data-onchange="elcLayerToggle()"><span style="color:#7cb342;">●</span> 경로 비상 착륙 후보 <span class="aspc-sub">헬기장 · 공터(OSM)</span></label>`);
 _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG, ACT) => ACT(act('adsbOwnHexSet'), `내 기체 ADS-B 코드 ${adsbOwnHex || '없음'}`, '주변 항공기 표시에서 내 기체를 뺍니다(트랜스폰더 16진수 6자리)') });
 
-(function trCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.tfc-ic { background:none; border:0; } .tfc-ic svg { display:block; margin:3px; }
-.tfc-l { position:absolute; left:24px; top:0; font:700 10px/1.1 -apple-system,Segoe UI,Roboto,sans-serif; white-space:nowrap; text-shadow:0 0 3px #000,0 0 2px #000; }
-#tfc-tag { position:absolute; right:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 96px); z-index:1100; background:rgba(8,14,20,.88); border:1px solid #3a4653;
-  border-radius:8px; color:#9fd8f7; font:600 11px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; padding:4px 8px; display:flex; align-items:center; gap:4px; }
-#tfc-tag.caution { border-color:#ffab40; color:#ffcc80; } #tfc-tag.warn { border-color:#ff5252; color:#ff8a80; background:rgba(40,8,8,.92); }
-.elc-box { border:1px solid #2e4a2e; border-radius:6px; padding:6px; margin:6px 0; background:#0a120c; }
-.elc-h { color:#9ccc65; font-weight:700; font-size:12px; margin-bottom:4px; } .elc-h small { color:#6b7a88; font-weight:400; }
-.elc-row { display:flex; align-items:center; gap:6px; padding:4px 0; border-top:1px solid #16241a; }
-.elc-k { border:1px solid; border-radius:4px; font-size:10px; padding:1px 4px; flex-shrink:0; min-width:38px; text-align:center; }
-.elc-n { flex:1; min-width:0; color:#cdd6df; font-size:12px; overflow:hidden; text-overflow:ellipsis; } .elc-n small { display:block; color:#8a97a5; font-size:10px; }
-.elc-none { color:#6b7a88; font-size:11px; padding:4px 0; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ adsbToggle, adsbOwnHexSet, droneToggle, elcLayerToggle, elcPrefetch, elcDirect });
 try { _droneDraw(); if (adsbOn) trafficTick(); if (elcLayerOn) _elcDraw(); } catch (e) { _swallow(e); }
 window.addEventListener('load', () => { try { _droneDraw(); } catch (e) { _swallow(e); } });   // 자료 파일이 뒤에 읽혀도

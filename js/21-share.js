@@ -356,16 +356,4 @@ appOn('cdu:screen', (mode, container) => {
   }
 });
 
-(function shCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.sh-sub { color:#8a97a5; font-size:11px; margin:0 2px 8px; }
-.sh-row { display:flex; align-items:center; gap:10px; padding:10px 6px; border-top:1px solid #1e2c3a; cursor:pointer; min-height:44px; }
-.sh-row svg.ic { width:20px; height:20px; color:#8ac6ff; flex-shrink:0; }
-.sh-row b { display:block; color:#fff; font-size:13px; } .sh-row small { display:block; color:#8a97a5; font-size:11px; }
-.sh-row.off { opacity:.45; cursor:default; }
-.tp-share { display:inline-flex; align-items:center; gap:2px; } .tp-share svg.ic { width:12px; height:12px; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ fplShareOpen, fplLibShare, folderShareOpen, shareDo, folderImportFile, trackFileToPlan });

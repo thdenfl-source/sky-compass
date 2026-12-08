@@ -440,29 +440,5 @@ appOn('brief:status', (o, B) => {
   if (B.lgt && B.lgt.length) up('bad', '낙뢰');
 });
 
-(function wxCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.fp-wx-row.rwx .rwx-l { display:flex; flex-wrap:wrap; gap:3px; }
-.rwx-c { display:inline-flex; gap:4px; align-items:baseline; border:1px solid #2a3a48; border-radius:4px; padding:1px 5px; font-size:11px; color:#cdd6df; }
-.rwx-c b { color:#fff; } .rwx-c i { font-style:normal; color:#9fb3c8; }
-.rwx-c.best { border-color:#2e7d55; } .rwx-c.best b { color:#7fe0b0; }
-.rwx-c.bad { border-color:#ff5252; } .rwx-c.bad i { color:#ff8a80; }
-.rwx-w { font-size:13px; font-weight:800; color:#e8f1f8; font-variant-numeric:tabular-nums; letter-spacing:.3px; } .rwx-w.bad { color:#ff8a80; }
-.rwx-i { display:inline-block; margin:1px 4px 1px 0; color:#cdd6df; } .rwx-i.bad { color:#ff8a80; }
-#wxr-tag { position:absolute; left:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 96px); z-index:1100; background:rgba(8,14,20,.88);
-  border:1px solid #3a4653; border-radius:8px; color:#cdd6df; font:600 11px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; padding:4px 8px;
-  display:flex; align-items:center; gap:6px; pointer-events:auto; max-width:calc(100% - 100px); }
-#wxr-tag small { color:#8a97a5; font-weight:400; }
-#wxr-tag button { background:#16222e; border:1px solid #3a4653; color:#fff; border-radius:5px; width:26px; height:22px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
-#wxr-tag button svg { width:13px; height:13px; }
-#wxr-tag .wxr-src { color:#6b7a88; font-size:10px; text-decoration:none; }
-#wxr-tag .wxr-bad { color:#ffab40; }
-.fp-wx-src { display:block; color:#7fb8a0; font-size:10px; font-weight:400; }
-.fp-wx-src.old { color:#ff8a65; }
-.fp-wx-row.stale > span:last-child { opacity:.85; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ daWarnCycle, sigmetToggle, radarToggle, radarPlay, lightningToggle });
 try { if (radarOn) radarRefresh(true); if (lgtOn) lightningFetch(true); if (sigmetOn) sigmetFetch(true); } catch (e) { _swallow(e); }

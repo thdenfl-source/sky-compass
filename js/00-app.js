@@ -162,7 +162,8 @@ function omLatLon(pts) {
 }
 
 // ── 큰 라이브러리는 처음 쓸 때 불러온다 ───────────────────────────────
-// 3D 지도(maplibre 870KB) · PDF 차트(pdf.js 320KB) · ZIP 폴백(JSZip) · QR 읽기(jsQR)는
+// 3D 지도(maplibre 870KB) · PDF 차트(pdf.js 320KB) · ZIP 폴백(JSZip) · QR 읽기(jsQR) · QR 만들기(qrcode 56KB) ·
+// 바람 흐름(leaflet-velocity)은
 // 그 화면을 열 때만 쓴다. 앱을 켤 때마다 읽고 해석하지 않도록 필요할 때 붙인다.
 // 파일은 오프라인 캐시(sw.js CORE)에 미리 있으므로 비행 중에도 읽힌다.
 const VENDOR_LIBS = {
@@ -171,6 +172,8 @@ const VENDOR_LIBS = {
          init: () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; } },   // 앱 안의 사본 — 오프라인에서도
   jszip: { js: 'vendor/jszip.min.js', ok: () => typeof JSZip !== 'undefined' },
   jsqr: { js: 'vendor/jsQR.js', ok: () => typeof jsQR === 'function' },
+  qrcode: { js: 'vendor/qrcode.js', ok: () => typeof qrcode === 'function' },
+  velocity: { js: 'vendor/leaflet-velocity.min.js', css: 'vendor/leaflet-velocity.min.css', ok: () => !!(window.L && L.velocityLayer) },
 };
 const _vendorP = {};
 function appVendor(name) {

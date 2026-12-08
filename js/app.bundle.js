@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4955,"js/00-consent.js"],[5065,"js/00-icons.js"],[5298,"js/01-state.js"],[5980,"js/01-events.js"],[6121,"js/02-math.js"],[6780,"js/03-pfd.js"],[7707,"js/04-map.js"],[8158,"js/05-gps.js"],[8947,"js/05-gps-map.js"],[9835,"js/06-nav.js"],[10649,"js/06-nav-wpt.js"],[11491,"js/07-sim.js"],[12005,"js/08-ifrdb.js"],[12644,"js/09-session.js"],[13855,"js/09-cdu.js"],[15062,"js/10-tools.js"],[15658,"js/10-mapinfo.js"],[16271,"js/10-notam.js"],[17013,"js/10-geo.js"],[17415,"js/10-mappanel.js"],[17594,"js/11-charts.js"],[18244,"js/11-chartcal.js"],[19133,"js/11-chartgeo.js"],[19562,"js/11-chartview.js"],[20348,"js/11c-charts-relay.js"],[20775,"js/12-assist.js"],[21103,"js/12-layers.js"],[21323,"js/12-design.js"],[21665,"js/12-flight.js"],[22064,"js/13-logbook.js"],[22803,"js/13-trackpoint.js"],[23804,"js/13-route.js"],[24091,"js/13-data.js"],[24440,"js/13-turn.js"],[24771,"js/13-hazard.js"],[25478,"js/13-ops.js"],[26300,"js/13-vsd.js"],[26488,"js/13-wind.js"],[26577,"js/13-gpsalt.js"],[26682,"js/13-search.js"],[26775,"js/13-dataupd.js"],[27024,"js/13-vfr.js"],[27463,"js/13-tips.js"],[27534,"js/13-polish.js"],[27742,"js/14-navaid.js"],[28090,"js/15-mapui.js"],[28796,"js/16-iconui.js"],[28945,"js/16-navauto.js"],[29058,"js/16-radio.js"],[29185,"js/17-ux.js"],[29463,"js/18-design.js"],[29876,"js/19-ptsym.js"],[30330,"js/20-wx.js"],[30801,"js/20-traffic.js"],[31314,"js/20-ops2.js"],[31688,"js/20-offline.js"],[32057,"js/21-power.js"],[32146,"js/21-share.js"],[32520,"js/22-qr.js"],[32843,"js/23-terrain.js"],[33205,"js/23-logpdf.js"],[33419,"js/23-help.js"],[33628,"js/24-route.js"],[34033,"js/24-sync.js"],[34320,"js/25-polish.js"],[34333,"js/26-rx.js"],[34779,"js/26-dark.js"],[34899,"js/26-credit.js"],[34971,"js/27-tiles.js"],[35181,"js/28-check.js"],[35400,"js/29-fcst.js"],[35567,"js/29-team.js"],[36293,"js/29-team-ui.js"],[37177,"js/29-native.js"],[37285,"js/30-mapkind.js"],[37438,"js/31-view3d.js"],[38051,"js/32-mission.js"],[38380,"js/32-sea.js"],[38554,"js/32-maritime.js"],[38828,"js/32-drift.js"],[39106,"js/32-smooth.js"],[39203,"js/33-vflight.js"],[39409,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4429,"js/00-splash.js"],[4495,"js/00-storage.js"],[4659,"js/00-ui.js"],[4958,"js/00-consent.js"],[5043,"js/00-icons.js"],[5276,"js/01-state.js"],[5958,"js/01-events.js"],[6099,"js/02-math.js"],[6758,"js/03-pfd.js"],[7685,"js/04-map.js"],[8137,"js/05-gps.js"],[8926,"js/05-gps-map.js"],[9814,"js/06-nav.js"],[10628,"js/06-nav-wpt.js"],[11470,"js/07-sim.js"],[11984,"js/08-ifrdb.js"],[12623,"js/09-session.js"],[13834,"js/09-cdu.js"],[15046,"js/10-tools.js"],[15642,"js/10-mapinfo.js"],[16255,"js/10-notam.js"],[16997,"js/10-geo.js"],[17399,"js/10-mappanel.js"],[17578,"js/11-charts.js"],[18228,"js/11-chartcal.js"],[19117,"js/11-chartgeo.js"],[19546,"js/11-chartview.js"],[20332,"js/11c-charts-relay.js"],[20759,"js/12-assist.js"],[21087,"js/12-layers.js"],[21307,"js/12-design.js"],[21649,"js/12-flight.js"],[22048,"js/13-logbook.js"],[22787,"js/13-trackpoint.js"],[23788,"js/13-route.js"],[24075,"js/13-data.js"],[24433,"js/13-turn.js"],[24764,"js/13-hazard.js"],[25471,"js/13-ops.js"],[26293,"js/13-vsd.js"],[26481,"js/13-wind.js"],[26570,"js/13-gpsalt.js"],[26675,"js/13-search.js"],[26768,"js/13-dataupd.js"],[27017,"js/13-vfr.js"],[27456,"js/13-tips.js"],[27527,"js/13-polish.js"],[27735,"js/14-navaid.js"],[28083,"js/15-mapui.js"],[28789,"js/16-iconui.js"],[28938,"js/16-navauto.js"],[29051,"js/16-radio.js"],[29178,"js/17-ux.js"],[29456,"js/18-design.js"],[29869,"js/19-ptsym.js"],[30323,"js/20-wx.js"],[30770,"js/20-traffic.js"],[31266,"js/20-ops2.js"],[31605,"js/20-offline.js"],[31951,"js/21-power.js"],[32040,"js/21-share.js"],[32402,"js/22-qr.js"],[32711,"js/23-terrain.js"],[33046,"js/23-logpdf.js"],[33249,"js/23-help.js"],[33439,"js/24-route.js"],[33828,"js/24-sync.js"],[34107,"js/25-polish.js"],[34120,"js/26-rx.js"],[34551,"js/26-dark.js"],[34661,"js/26-credit.js"],[34722,"js/27-tiles.js"],[34917,"js/28-check.js"],[35123,"js/29-fcst.js"],[35274,"js/29-team.js"],[36000,"js/29-team-ui.js"],[36821,"js/29-native.js"],[36929,"js/30-mapkind.js"],[37068,"js/31-view3d.js"],[37681,"js/32-mission.js"],[38010,"js/32-sea.js"],[38184,"js/32-maritime.js"],[38458,"js/32-drift.js"],[38736,"js/32-smooth.js"],[38833,"js/33-vflight.js"],[39039,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -4268,12 +4268,15 @@ function omLatLon$$b(pts) {
 
 
 
+
 var VENDOR_LIBS = {
   maplibre: { js: 'vendor/maplibre-gl.js', css: 'vendor/maplibre-gl.css', ok: () => typeof maplibregl !== 'undefined' },
   pdf: { js: 'vendor/pdf.min.js', ok: () => typeof pdfjsLib !== 'undefined',
          init: () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js'; } },
   jszip: { js: 'vendor/jszip.min.js', ok: () => typeof JSZip !== 'undefined' },
   jsqr: { js: 'vendor/jsQR.js', ok: () => typeof jsQR === 'function' },
+  qrcode: { js: 'vendor/qrcode.js', ok: () => typeof qrcode === 'function' },
+  velocity: { js: 'vendor/leaflet-velocity.min.js', css: 'vendor/leaflet-velocity.min.css', ok: () => !!(window.L && L.velocityLayer) },
 };
 var _vendorP = {};
 function appVendor$$b(name) {
@@ -5034,31 +5037,6 @@ window.addEventListener('load', () => {
   } catch (e) {                          }
   if (!consentOk() && !navigator.webdriver) consentShow();
 });
-
-(function consentCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-#consent-ov { position:fixed; inset:0; z-index:9990; background:rgba(3,6,10,.94); display:flex; align-items:center; justify-content:center;
-  padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
-#consent-ov .cs-box { width:100%; max-width:520px; max-height:100%; overflow:auto; background:#0c131c; border:1px solid #1f2c3a; border-radius:18px;
-  padding:18px 18px 14px; color:#dbe6f0; font:14px/1.55 -apple-system,Segoe UI,Roboto,'Noto Sans KR',sans-serif; box-shadow:0 20px 60px rgba(0,0,0,.6); }
-#consent-ov h2 { margin:0 0 10px; font-size:19px; color:#fff; }
-#consent-ov .cs-body { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
-#consent-ov .cs-item { background:rgba(255,255,255,.04); border-radius:12px; padding:10px 12px; font-size:12.5px; color:#b9c7d4; word-break:keep-all; }
-#consent-ov .cs-item b { display:block; color:#e9f2fa; font-size:13.5px; margin-bottom:2px; }
-#consent-ov .cs-warn { border-left:3px solid #ffb347; }
-#consent-ov .cs-chk { display:flex; gap:10px; align-items:flex-start; padding:8px 2px; font-size:13.5px; cursor:pointer; word-break:keep-all; }
-#consent-ov .cs-chk input { width:20px; height:20px; flex:none; margin:1px 0 0; accent-color:#3fd6f2; }
-#consent-ov .cs-chk a { color:#8ac6ff; }
-#consent-ov .cs-all { border-top:1px solid #1f2c3a; margin-top:4px; padding-top:10px; font-weight:700; }
-#consent-ov .cs-msg { min-height:18px; color:#ffb347; font-size:12.5px; }
-#consent-ov .cs-btns { display:flex; gap:8px; justify-content:flex-end; margin-top:6px; }
-#consent-ov .cs-btns button { min-height:44px; padding:0 16px; border-radius:12px; border:1px solid #2a3a4b; background:transparent; color:#b9c7d4; font-size:14px; font-weight:600; }
-#consent-ov .cs-btns .pri { background:#1aa6d8; border-color:#1aa6d8; color:#fff; }
-#consent-ov .cs-btns .pri:disabled { opacity:.4; }
-.cs-legal { display:flex; flex-direction:column; gap:10px; padding-bottom:8px; } .cs-legal p { margin:0; color:#9fb0bf; font-size:12.5px; }`;
-  document.head.appendChild(st);
-})();
 } catch (e) { __bundleErr(e); }
 // ── js/00-icons.js
 try { __g({ icon: icon$$b, iconCat: iconCat$$b, iconize: iconize$$b, iconizeDom: iconizeDom$$b });
@@ -8024,6 +8002,7 @@ async function loadWindLayer$$b() {
     }
   ];
 
+  await appVendor('velocity');
   return L.velocityLayer({
     data: velocityData,
     maxVelocity: 20,
@@ -15030,7 +15009,12 @@ switchMode('HOME');
       prefetchTiles,
       pwaInstall,
       setUnit,
-      showHelpOverlay: () => { document.getElementById('help-overlay').style.display = 'flex'; },
+      showHelpOverlay: () => {
+
+        const ov = document.getElementById('help-overlay'), tpl = document.getElementById('help-tpl');
+        if (tpl && !ov.firstElementChild) ov.appendChild(tpl.content.cloneNode(true));
+        ov.style.display = 'flex';
+      },
       switchMode,
       utilFocus,
       utilFuelDensity,
@@ -24087,7 +24071,7 @@ try { routeEditBind(); } catch (e) { _swallow(e); }
 appRegister({ fpSetWind, fpSetFuel, fpWxRefresh: () => fpWxRefresh(true) });
 } catch (e) { __bundleErr(e); }
 // ── js/13-data.js
-try { __g({ _rtTile: _rtTile$$b, routeTiles: routeTiles$$b, _rtUrl: _rtUrl$$b, _tilePinsKey: _tilePinsKey$$b, tilePinsList: tilePinsList$$b, tilePinsSync: tilePinsSync$$b, storageRoom: storageRoom$$b, storageLowHtml: storageLowHtml$$b, tileJobRun: tileJobRun$$b, routePrefetch: routePrefetch$$b, _nearApt: _nearApt$$b, flogEnds: flogEnds$$b, flogStats: flogStats$$b, flogStatsHtml: flogStatsHtml$$b, flogCsv: flogCsv$$b, flogExportCsv: flogExportCsv$$b, backupCollect: backupCollect$$b, backupExport: backupExport$$b, backupApply: backupApply$$b, backupImport: backupImport$$b, fplShareEncode: fplShareEncode$$b, fplShareDecode: fplShareDecode$$b, fplShareUrl: fplShareUrl$$b, qrSvg: qrSvg$$b, fplShowQr: fplShowQr$$b, fplLibQr: fplLibQr$$b, fpShareCurrentQr: fpShareCurrentQr$$b, fplCheckSharedHash: fplCheckSharedHash$$b, fplReceive: fplReceive$$b });
+try { __g({ _rtTile: _rtTile$$b, routeTiles: routeTiles$$b, _rtUrl: _rtUrl$$b, _tilePinsKey: _tilePinsKey$$b, tilePinsList: tilePinsList$$b, tilePinsSync: tilePinsSync$$b, storageRoom: storageRoom$$b, storageLowHtml: storageLowHtml$$b, tileJobRun: tileJobRun$$b, routePrefetch: routePrefetch$$b, _nearApt: _nearApt$$b, flogEnds: flogEnds$$b, flogStats: flogStats$$b, flogStatsHtml: flogStatsHtml$$b, flogCsv: flogCsv$$b, flogExportCsv: flogExportCsv$$b, backupCollect: backupCollect$$b, backupExport: backupExport$$b, backupApply: backupApply$$b, backupImport: backupImport$$b, fplShareEncode: fplShareEncode$$b, fplShareDecode: fplShareDecode$$b, fplShareUrl: fplShareUrl$$b, qrSvg: qrSvg$$b, qrReady: qrReady$$b, qrInto: qrInto$$b, fplShowQr: fplShowQr$$b, fplLibQr: fplLibQr$$b, fpShareCurrentQr: fpShareCurrentQr$$b, fplCheckSharedHash: fplCheckSharedHash$$b, fplReceive: fplReceive$$b });
 
 
 
@@ -24381,8 +24365,17 @@ function qrSvg$$b(text, cell) {
   q.make();
   return q.createSvgTag({ cellSize: cell || 4, margin: 3, scalable: true });
 }
-function fplShowQr$$b(plan) {
+
+function qrReady$$b() {
+  return appVendor('qrcode').then(() => true, e => { _swallow(e); uiToast('QR 을 만들 라이브러리를 불러오지 못했습니다', 'warn'); return false; });
+}
+
+function qrInto$$b(el, text, cell) {
+  return qrReady().then(ok => { if (ok && el) { try { el.innerHTML = qrSvg(text, cell); } catch (e) { _swallow(e); } } return ok; });
+}
+async function fplShowQr$$b(plan) {
   if (!plan || !plan.wps || !plan.wps.length) { uiToast('보낼 비행계획이 없습니다', 'warn'); return; }
+  if (!await qrReady()) return;
   const url = fplShareUrl(plan);
   let svg = '';
   try { svg = qrSvg(url, 4); } catch (e) { uiAlert('QR 로 만들기에는 계획이 너무 깁니다. JSON 으로 내보내 주세요.'); return; }
@@ -30769,30 +30762,6 @@ appOn('brief:status', (o, B) => {
   if (B.lgt && B.lgt.length) up('bad', '낙뢰');
 });
 
-(function wxCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.fp-wx-row.rwx .rwx-l { display:flex; flex-wrap:wrap; gap:3px; }
-.rwx-c { display:inline-flex; gap:4px; align-items:baseline; border:1px solid #2a3a48; border-radius:4px; padding:1px 5px; font-size:11px; color:#cdd6df; }
-.rwx-c b { color:#fff; } .rwx-c i { font-style:normal; color:#9fb3c8; }
-.rwx-c.best { border-color:#2e7d55; } .rwx-c.best b { color:#7fe0b0; }
-.rwx-c.bad { border-color:#ff5252; } .rwx-c.bad i { color:#ff8a80; }
-.rwx-w { font-size:13px; font-weight:800; color:#e8f1f8; font-variant-numeric:tabular-nums; letter-spacing:.3px; } .rwx-w.bad { color:#ff8a80; }
-.rwx-i { display:inline-block; margin:1px 4px 1px 0; color:#cdd6df; } .rwx-i.bad { color:#ff8a80; }
-#wxr-tag { position:absolute; left:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 96px); z-index:1100; background:rgba(8,14,20,.88);
-  border:1px solid #3a4653; border-radius:8px; color:#cdd6df; font:600 11px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; padding:4px 8px;
-  display:flex; align-items:center; gap:6px; pointer-events:auto; max-width:calc(100% - 100px); }
-#wxr-tag small { color:#8a97a5; font-weight:400; }
-#wxr-tag button { background:#16222e; border:1px solid #3a4653; color:#fff; border-radius:5px; width:26px; height:22px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
-#wxr-tag button svg { width:13px; height:13px; }
-#wxr-tag .wxr-src { color:#6b7a88; font-size:10px; text-decoration:none; }
-#wxr-tag .wxr-bad { color:#ffab40; }
-.fp-wx-src { display:block; color:#7fb8a0; font-size:10px; font-weight:400; }
-.fp-wx-src.old { color:#ff8a65; }
-.fp-wx-row.stale > span:last-child { opacity:.85; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ daWarnCycle, sigmetToggle, radarToggle, radarPlay, lightningToggle });
 try { if (radarOn) radarRefresh(true); if (lgtOn) lightningFetch(true); if (sigmetOn) sigmetFetch(true); } catch (e) { _swallow(e); }
 } catch (e) { __bundleErr(e); }
@@ -31288,23 +31257,6 @@ appOn('layers:rows', () => `<div class="aspc-grp" style="color:#4fc3f7;">교통 
   `<label class="aspc-item"><input type="checkbox" ${elcLayerOn ? 'checked' : ''} data-onchange="elcLayerToggle()"><span style="color:#7cb342;">●</span> 경로 비상 착륙 후보 <span class="aspc-sub">헬기장 · 공터(OSM)</span></label>`);
 _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG, ACT) => ACT(act('adsbOwnHexSet'), `내 기체 ADS-B 코드 ${adsbOwnHex || '없음'}`, '주변 항공기 표시에서 내 기체를 뺍니다(트랜스폰더 16진수 6자리)') });
 
-(function trCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.tfc-ic { background:none; border:0; } .tfc-ic svg { display:block; margin:3px; }
-.tfc-l { position:absolute; left:24px; top:0; font:700 10px/1.1 -apple-system,Segoe UI,Roboto,sans-serif; white-space:nowrap; text-shadow:0 0 3px #000,0 0 2px #000; }
-#tfc-tag { position:absolute; right:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 96px); z-index:1100; background:rgba(8,14,20,.88); border:1px solid #3a4653;
-  border-radius:8px; color:#9fd8f7; font:600 11px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; padding:4px 8px; display:flex; align-items:center; gap:4px; }
-#tfc-tag.caution { border-color:#ffab40; color:#ffcc80; } #tfc-tag.warn { border-color:#ff5252; color:#ff8a80; background:rgba(40,8,8,.92); }
-.elc-box { border:1px solid #2e4a2e; border-radius:6px; padding:6px; margin:6px 0; background:#0a120c; }
-.elc-h { color:#9ccc65; font-weight:700; font-size:12px; margin-bottom:4px; } .elc-h small { color:#6b7a88; font-weight:400; }
-.elc-row { display:flex; align-items:center; gap:6px; padding:4px 0; border-top:1px solid #16241a; }
-.elc-k { border:1px solid; border-radius:4px; font-size:10px; padding:1px 4px; flex-shrink:0; min-width:38px; text-align:center; }
-.elc-n { flex:1; min-width:0; color:#cdd6df; font-size:12px; overflow:hidden; text-overflow:ellipsis; } .elc-n small { display:block; color:#8a97a5; font-size:10px; }
-.elc-none { color:#6b7a88; font-size:11px; padding:4px 0; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ adsbToggle, adsbOwnHexSet, droneToggle, elcLayerToggle, elcPrefetch, elcDirect });
 try { _droneDraw(); if (adsbOn) trafficTick(); if (elcLayerOn) _elcDraw(); } catch (e) { _swallow(e); }
 window.addEventListener('load', () => { try { _droneDraw(); } catch (e) { _swallow(e); } });
@@ -31644,41 +31596,6 @@ appOn('cdu:screen', (mode, container, footer) => {
   more.appendChild(b);
 })();
 _SETTINGS_EXTRA.push({ grp: 'log', fn: (TOG, ACT) => ACT(act('xtraOpen'), '비행 도우미', '주기 점검 알림 · 위치 보고 · 기상 · 교통 · 받아 둔 지도 · 3D 미리 날기') });
-
-(function o2Css() {
-  const st = document.createElement('style');
-  st.textContent = `
-#upd-bar { position:fixed; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top,0px) + 8px); z-index:4000; display:flex; align-items:center; gap:8px;
-  background:#0d2233; border:1px solid #29b6f6; color:#e1f5fe; border-radius:10px; padding:6px 8px 6px 10px; font:600 12px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;
-  box-shadow:0 6px 18px rgba(0,0,0,.5); max-width:calc(100vw - 24px); }
-#upd-bar button { background:#29b6f6; color:#001018; border:0; border-radius:6px; font:700 12px sans-serif; padding:6px 10px; min-height:32px; }
-#upd-bar button.x { background:none; color:#9fb3c8; padding:4px; }
-.wn-sec { margin-bottom:8px; } .wn-h { color:#00e5ff; font-weight:700; font-size:13px; } .wn-h small { color:#6b7a88; font-weight:400; }
-.wn-sec ul { margin:4px 0 0 18px; padding:0; color:#cdd6df; font-size:12px; line-height:1.5; }
-.rm-top { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border:1px solid #3a4653; border-radius:6px; margin-bottom:6px; color:#9fb3c8; font-size:12px; }
-.rm-top.on { border-color:#00e07a; color:#7fe0b0; }
-.rm-auto, .xt-row.tog { cursor:pointer; }
-.rm-auto { display:flex; align-items:center; gap:8px; color:#9fb3c8; font-size:11px; margin:0 2px 6px; }
-.rm-row { display:flex; align-items:center; gap:6px; padding:6px 2px; border-top:1px solid #1e2c3a; } .rm-row.off .rm-n b { color:#6b7a88; }
-.rm-n { flex:1; min-width:0; color:#cdd6df; font-size:12px; } .rm-n small { display:block; color:#8a97a5; font-size:10px; }
-.rm-step { display:flex; align-items:center; gap:4px; color:#fff; font-size:12px; } .rm-step b { min-width:40px; text-align:center; }
-.rm-chk { width:34px; height:20px; border-radius:10px; background:#2a3640; position:relative; flex-shrink:0; cursor:pointer; }
-.rm-chk::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#8a97a5; transition:left .15s; }
-.rm-chk.on { background:#00704a; } .rm-chk.on::after { left:16px; background:#7fe0b0; }
-.rm-note { color:#6b7a88; font-size:10px; line-height:1.4; margin-top:8px; }
-.pr-txt { background:#0a1116; border:1px solid #1e2c3a; border-radius:6px; padding:8px; color:#e0f7fa; font:13px/1.5 ui-monospace,Menlo,monospace; white-space:pre-wrap; margin:0 0 8px; }
-.cur-box { border:1px solid #2a3a48; border-radius:6px; padding:6px; margin:0 0 6px; }
-.cur-h { color:#cdd6df; font-size:12px; font-weight:700; margin-bottom:4px; } .cur-h small { color:#6b7a88; font-weight:400; } .cur-h u { cursor:pointer; color:#8ac6ff; }
-.cur-g { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-.cur-c { border:1px solid; border-radius:6px; padding:4px; text-align:center; } .cur-c b { display:block; font-size:16px; }
-.cur-c span, .cur-c small { display:block; font-size:10px; } .cur-c.ok { border-color:#2e7d55; color:#7fe0b0; } .cur-c.bad { border-color:#ff5252; color:#ff8a80; }
-.cur-w { color:#ffab40; font-size:11px; margin-top:4px; }
-.xt-h { color:#8ac6ff; font-size:11px; font-weight:700; margin:8px 2px 2px; letter-spacing:.5px; }
-.xt-row { display:flex; align-items:center; gap:10px; padding:8px 6px; border-top:1px solid #1e2c3a; cursor:pointer; min-height:40px; color:#cdd6df; }
-.xt-row svg.ic { width:20px; height:20px; flex-shrink:0; color:#8ac6ff; }
-.xt-row span b { display:block; font-size:13px; color:#fff; } .xt-row span small { display:block; font-size:10px; color:#8a97a5; }`;
-  document.head.appendChild(st);
-})();
 
 appRegister({ appUpdateReload, appUpdateLater, rmToggleRun, rmSet, rmAdd, rmDelete, rmAutoToggle,
   posReportOpen, posReportShare, posReportCopy, nightRuleToggle, ftLdgAdd, xtraOpen });
@@ -32025,29 +31942,6 @@ function fly3dStop$$b() {
   if (FLY3D.hadFollow && !followMode) { try { toggleFollow(); } catch (e) { _swallow(e); } }
   if (!FLY3D.was3d && _view3dOn) { try { toggle3dMap(); } catch (e) { _swallow(e); } }
 }
-
-(function ofCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.of-sum { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:6px; }
-.of-sum div { border:1px solid #2a3a48; border-radius:6px; padding:5px; text-align:center; } .of-sum b { display:block; color:#fff; font-size:14px; } .of-sum span { color:#8a97a5; font-size:10px; }
-.of-persist { color:#ffab40; font-size:11px; margin:0 2px 6px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; } .of-persist.ok { color:#7fe0b0; }
-.of-row { display:flex; align-items:center; gap:6px; padding:6px 2px; border-top:1px solid #1e2c3a; }
-.of-n { flex:1; min-width:0; color:#cdd6df; font-size:12px; } .of-n small { display:block; color:#8a97a5; font-size:10px; }
-.of-h { color:#8ac6ff; font-size:11px; font-weight:700; margin:10px 2px 2px; display:flex; align-items:center; gap:8px; }
-.of-dim { color:#6b7a88; font-size:11px; padding:4px 2px; } .of-warn { color:#ffab40; font-size:12px; padding:4px 2px; } .of-ok { color:#7fe0b0; font-size:12px; padding:4px 2px; }
-.ch-star { color:#6b7a88; font-size:16px; line-height:1; padding:2px 4px; cursor:pointer; flex-shrink:0; } .ch-star.on { color:#ffcc44; }
-.ch-fav { border:1px solid #ffcc44; border-radius:4px; margin-bottom:6px; background:#141008; }
-.ch-fav-h { display:flex; align-items:center; gap:6px; color:#ffcc44; font-size:11px; font-weight:700; padding:5px 6px; } .ch-fav-h small { flex:1; color:#8a7a50; font-weight:400; }
-.ch-fav-r { display:flex; align-items:center; gap:5px; padding:6px; border-top:1px solid #2a2410; }
-.ch-fav-n { flex:1; min-width:0; color:#fff; font-size:10px; cursor:pointer; } .ch-fav-n small { display:block; font-size:10px; } .ch-fav-n small.ok { color:#29b6f6; } .ch-fav-n small.no { color:#ffab40; }
-#fly3d-bar { position:absolute; left:8px; right:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 12px); z-index:1300; display:flex; align-items:center; gap:8px;
-  background:rgba(8,14,20,.92); border:1px solid #ff40ff; border-radius:10px; padding:6px 8px; color:#fff; font:600 12px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; }
-#fly3d-bar .f3-i { flex:1; min-width:0; } #fly3d-bar .f3-i b { color:#ff9cff; }
-#fly3d-bar .f3-b { display:flex; gap:5px; } #fly3d-bar button { min-width:40px; height:36px; background:#1c2630; color:#fff; border:1px solid #3a4653; border-radius:6px; font:700 12px sans-serif; display:inline-flex; align-items:center; justify-content:center; }
-#fly3d-bar button svg { width:16px; height:16px; }`;
-  document.head.appendChild(st);
-})();
 
 appRegister({ mapCacheClear, mapAreaDelete, mapAreasShow, storagePersistAsk, chartFavToggle, chartPdfPut, chartFetchStore,
   fly3dStart, fly3dPause, fly3dSpeed, fly3dStop, routePrefetch: (...a) => routePrefetch(...a) });
@@ -32501,18 +32395,6 @@ appOn('cdu:screen', (mode, container) => {
   }
 });
 
-(function shCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.sh-sub { color:#8a97a5; font-size:11px; margin:0 2px 8px; }
-.sh-row { display:flex; align-items:center; gap:10px; padding:10px 6px; border-top:1px solid #1e2c3a; cursor:pointer; min-height:44px; }
-.sh-row svg.ic { width:20px; height:20px; color:#8ac6ff; flex-shrink:0; }
-.sh-row b { display:block; color:#fff; font-size:13px; } .sh-row small { display:block; color:#8a97a5; font-size:11px; }
-.sh-row.off { opacity:.45; cursor:default; }
-.tp-share { display:inline-flex; align-items:center; gap:2px; } .tp-share svg.ic { width:12px; height:12px; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ fplShareOpen, fplLibShare, folderShareOpen, shareDo, folderImportFile, trackFileToPlan });
 } catch (e) { __bundleErr(e); }
 // ── js/22-qr.js
@@ -32619,6 +32501,7 @@ window.addEventListener('hashchange', () => { nxCheckHash().catch(_swallow); });
 
 var QR = { frames: [], i: 0, timer: 0, paused: false, url: '', title: '' };
 async function qrShareOpen$$b(obj, title) {
+  if (!await qrReady()) return false;
   const packed = await nxPack(obj), url = nxUrl(packed);
   qrShareClose();
   if (url.length <= QR_SINGLE_MAX) QR.frames = [url];
@@ -32667,6 +32550,7 @@ function qrShareClose$$b() {
 }
 
 async function qrImageBlob$$b(text, px) {
+  await appVendor('qrcode');
   const svg = qrSvg(text, 8);
   const img = new Image();
   await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
@@ -32819,22 +32703,6 @@ appOn('cdu:screen', (mode, container) => {
     if (h) h.insertAdjacentHTML('beforebegin', `<div class="xt-row" data-act="qrReceiveOpen">${icon('qr')}<span><b>QR · 링크로 받기</b><small>비행계획 · 포인트 · 트랙 폴더 — 인터넷 없이도</small></span></div>`);
   }
 });
-
-(function qrCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.qrx { max-width: 360px; }
-.qrx .qrx-img { width: 280px; height: 280px; } .qrx .qrx-img svg { width: 280px; height: 280px; }
-.qrx-nav { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 6px; color:#e6edf3; }
-.qrx-nav button { min-width:40px; height:34px; background:#1c2630; color:#fff; border:1px solid #3a4653; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; }
-.qrx-nav b { min-width:60px; }
-#qr-scan { position:fixed; inset:0; z-index:5000; background:#000; display:flex; align-items:center; justify-content:center; }
-#qr-scan video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-#qr-scan .qrs-box { position:relative; width:min(70vw,70vh); height:min(70vw,70vh); border:3px solid #00e5ff; border-radius:14px; box-shadow:0 0 0 2000px rgba(0,0,0,.45); }
-#qr-scan .qrs-bar { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom,0px) + 18px); display:flex; justify-content:center; align-items:center; gap:12px; color:#fff; font:600 14px sans-serif; text-shadow:0 1px 3px #000; }
-#qr-scan .qrs-bar button { background:#29b6f6; color:#001018; border:0; border-radius:8px; font:700 14px sans-serif; padding:10px 16px; }`;
-  document.head.appendChild(st);
-})();
 
 appRegister({ qrShareOpen, qrShareClose, qrReceiveOpen, qrScanStart, qrScanStop, qrFromImage, qrPasteLink });
 } catch (e) { __bundleErr(e); }
@@ -33171,33 +33039,6 @@ appOn('fp:screen', (mode, area) => {
   if (br) br.insertAdjacentHTML('beforebegin', `<button class="ui-btn block sm" data-act="vsdxOpen">${icon('terrain', 'cat-' + iconCat('terrain'))} 경로 단면</button>`);
 });
 
-(function trnCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.atis-sum { margin-top:8px; border:1px solid #2e7d55; border-radius:8px; padding:6px; background:#04140b; display:flex; gap:8px; align-items:stretch; }
-.as-code { flex:0 0 52px; border-radius:6px; background:#00e07a; color:#001a0c; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.as-code span { font-size:10px; font-weight:700; } .as-code b { font-size:30px; line-height:1; }
-.as-g { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; }
-.as-c span { display:block; color:#7fbf9c; font-size:11px; } .as-c b { display:block; color:#fff; font-size:14px; }
-.as-c.big b { font-size:17px; color:#c8ffe0; }
-#taws-btn svg.ic { width:15px; height:15px; }
-#taws-leg { position:absolute; left:8px; bottom:calc(env(safe-area-inset-bottom,0px) + 128px); z-index:1100; background:rgba(8,14,20,.9); border:1px solid #3a4653; border-radius:8px; color:#cdd6df;
-  font:600 11px/1.3 -apple-system,Segoe UI,Roboto,sans-serif; padding:4px 8px; display:flex; align-items:center; gap:5px; cursor:pointer; max-width:calc(100% - 100px); flex-wrap:wrap; }
-#taws-leg i { display:inline-block; width:10px; height:10px; border-radius:2px; } #taws-leg b { color:#fff; margin-left:4px; }
-.sh-row.on b { color:#7fe0b0; }
-.taws-ref { display:flex; align-items:center; gap:6px; padding:10px 6px; border-top:1px solid #1e2c3a; color:#cdd6df; font-size:12px; }
-.taws-ref > span:first-child { flex:1; } .taws-ref small { display:block; color:#8a97a5; font-size:10px; } .taws-ref b { min-width:64px; text-align:center; color:#fff; }
-#vsdx-btn { position:absolute; right:6px; top:4px; z-index:5; background:#16222e; color:#cdd6df; border:1px solid #3a4653; border-radius:6px; font:700 11px sans-serif; padding:3px 8px; display:inline-flex; align-items:center; gap:3px; }
-#vsdx { position:fixed; inset:0; z-index:4200; background:#06090d; display:flex; flex-direction:column; padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px); }
-#vsdx .vx-h { display:flex; align-items:center; gap:10px; padding:8px 10px; color:#fff; font-size:15px; border-bottom:1px solid #1e2c3a; }
-#vsdx .vx-h span { flex:1; color:#8a97a5; font-size:12px; } #vsdx .vx-h button { background:#1c2630; border:1px solid #3a4653; border-radius:8px; color:#fff; width:40px; height:36px; display:inline-flex; align-items:center; justify-content:center; }
-#vsdx canvas { flex:1; width:100%; touch-action:none; }
-#vsdx .vx-read { color:#fff; font-size:13px; padding:6px 10px; border-top:1px solid #1e2c3a; min-height:20px; }
-#vsdx .vx-leg { color:#8a97a5; font-size:11px; padding:4px 10px 8px; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; }
-#vsdx .vx-leg i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:2px; vertical-align:middle; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ tawsOpen, tawsSet, tawsRefStep, vsdxOpen, vsdxClose });
 } catch (e) { __bundleErr(e); }
 // ── js/23-logpdf.js
@@ -33401,17 +33242,6 @@ appOn('cdu:screen', (mode, container) => {
   }
 });
 
-(function lpCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.fs-route { color:#fff; font-size:20px; margin:2px 2px 10px; } .fs-route b { color:#00e5ff; } .fs-route small { display:block; color:#8a97a5; font-size:12px; margin-top:2px; }
-.fs-g { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-.fs-c { border:1px solid #2a3a48; border-radius:8px; padding:8px 4px; text-align:center; background:#0a1116; }
-.fs-c b { display:block; color:#fff; font-size:19px; } .fs-c b small { font-size:11px; color:#9fb3c8; margin-left:2px; } .fs-c span { color:#8a97a5; font-size:11px; }
-.fs-n { color:#b39ddb; font-size:12px; margin-top:6px; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ logbookPdfOpen, flightSummaryShare, flightSummaryFor });
 } catch (e) { __bundleErr(e); }
 // ── js/23-help.js
@@ -33591,25 +33421,6 @@ appOn('cdu:screen', (mode, container) => {
     `<div class="xt-row" data-act="tourStart">${icon('info')}<span><b>새 기능 둘러보기</b><small>화면에서 단추를 짚어 줍니다</small></span></div>` +
     `<div class="xt-row" ${act('switchMode', 'DIAG')}>${icon('pulse')}<span><b>진단 · 기기 점검</b><small>오류 · GPS · 성능 진단 · 기기 점검을 한 화면에서</small></span></div>`);
 });
-
-(function hpCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.pf-prog { color:#cdd6df; font-size:13px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 2px; }
-.pf-v { display:flex; gap:8px; padding:6px 2px; border-top:1px solid #1e2c3a; color:#cdd6df; font-size:13px; } .pf-v i { font-style:normal; font-weight:800; width:16px; }
-.pf-v.ok i { color:#7fe0b0; } .pf-v.warn i { color:#ffab40; } .pf-v.bad i { color:#ff5252; }
-.pf-jobs { margin-top:6px; color:#8a97a5; font-size:11px; display:flex; flex-wrap:wrap; gap:4px 10px; } .pf-jobs b { width:100%; color:#cdd6df; }
-.ds-row.txp { flex-wrap:wrap; } .ds-row.txp .ds-seg { flex:1 1 40%; }
-body.txt-bold #mainContentArea, body.txt-bold #fp-wrap, body.txt-bold #ui-sheet, body.txt-bold #map-databar, body.txt-bold .ui-toast { font-weight:700; }
-body.txt-bold #mainContentArea *, body.txt-bold #fp-wrap * { font-weight:inherit; }
-#tour { position:fixed; inset:0; z-index:6000; } #tour.dim { background:rgba(0,0,0,.6); }
-#tour .tour-hole { position:fixed; border-radius:10px; border:2px solid #00e5ff; box-shadow:0 0 0 4000px rgba(0,0,0,.6); pointer-events:none; }
-#tour .tour-b { position:fixed; left:12px; right:12px; max-width:420px; margin:0 auto; background:#0d2233; border:1px solid #29b6f6; border-radius:12px; padding:10px 12px; color:#e1f5fe; box-shadow:0 8px 24px rgba(0,0,0,.6); }
-#tour .tour-n { color:#7ab8f5; font-size:11px; } #tour b { font-size:16px; } #tour p { margin:4px 0 8px; font-size:13px; line-height:1.45; color:#cfe6f5; }
-#tour .tour-btns { display:flex; justify-content:flex-end; gap:8px; } #tour button { background:#1c2630; color:#fff; border:1px solid #3a4653; border-radius:8px; padding:8px 14px; font:700 13px sans-serif; }
-#tour button.pri { background:#29b6f6; color:#001018; border-color:#29b6f6; }`;
-  document.head.appendChild(st);
-})();
 
 
 function _btnRowsTwo$$b(root) {
@@ -34010,22 +33821,6 @@ appOn('layers:rows', () =>
   `<label class="aspc-item"><input type="checkbox" ${lmOn ? 'checked' : ''} data-onchange="lmToggle()"><span style="color:#ffd54f;">■</span> 랜드마크 <span class="aspc-sub">IC · 댐 · 저수지 · 다리 · 도시(OSM)</span></label>` +
   `<label class="aspc-item"><input type="checkbox" ${routeHazOn ? 'checked' : ''} data-onchange="routeHazToggle()"><span style="color:#ff1744;">■</span> 경로 위험 <span class="aspc-sub">송전선 횡단 · 저고도 구간</span></label>`);
 
-(function rtCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.rh-pl { background:none; border:0; } .rh-pl svg.ic { width:18px; height:18px; color:#ffd600; filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000); position:absolute; left:4px; top:4px; }
-.rh-pl b { position:absolute; left:22px; top:4px; color:#ffd600; font:800 11px sans-serif; white-space:nowrap; text-shadow:0 0 3px #000,0 0 3px #000; }
-.rh-box { border:1px solid #3a2a2a; border-radius:6px; padding:6px 8px; margin:6px 0; background:#120a0a; }
-.rh-h { display:flex; align-items:center; justify-content:space-between; color:#ff8a80; font-weight:800; font-size:12px; margin-bottom:3px; }
-.rh-r { display:flex; align-items:center; gap:5px; color:#9fb3c8; font-size:12px; padding:2px 0; } .rh-r.warn { color:#ffd54f; } .rh-r.bad { color:#ff8a80; }
-.rh-r svg.ic { width:14px; height:14px; } .rh-s { color:#cdd6df; font-size:11px; padding-left:20px; } .rh-n { color:#6b7a88; font-size:10px; margin-top:3px; }
-.lm-ic span { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; font:800 12px/1.1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
-  padding:1px 5px; border-radius:4px; background:rgba(0,0,0,.55); text-shadow:0 0 2px #000; pointer-events:none; }
-.lm-k-ic span { color:#ffd54f; border:1px solid #ffd54f88; } .lm-k-dam span { color:#90caf9; } .lm-k-water span { color:#4fc3f7; font-style:italic; }
-.lm-k-bridge span { color:#ffab91; } .lm-k-town span { color:#fff; font-size:14px; letter-spacing:1px; background:rgba(0,0,0,.35); }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ routeHazToggle, planAltSet, folOpen, folFind, folPick, lmToggle });
 } catch (e) { __bundleErr(e); }
 // ── js/24-sync.js
@@ -34147,12 +33942,12 @@ function syncRequestStart$$b() {
   Object.assign(SYR, { id: _syRand(9), key: _syRand(32), want: _syWant.slice(), t0: Date.now(), got: new Map(), n: 0, data: null, state: 'wait' });
   SYR.topic = 'navaid-sync-' + SYR.id.replace(/[^A-Za-z0-9_-]/g, '');
   const url = syncRequestUrl();
-  let svg = ''; try { svg = qrSvg(url, 4); } catch (e) { _swallow(e); }
-  uiSheetOpen('syncreq', 'QR 동기화 — 요청(받기)', `<div class="sy-qr">${svg}</div>` +
+  uiSheetOpen('syncreq', 'QR 동기화 — 요청(받기)', `<div class="sy-qr"></div>` +
     `<div class="sh-sub"><b>보내는 기기</b>에서 설정 → <b>QR 동기화 — 수락(보내기)</b> → 이 QR 을 비추세요(기본 카메라로 비춰도 됩니다).<br>받을 것: ${SYR.want.map(k => SYNC_KINDS[k]).join(' · ')}</div>` +
     `<div class="sy-st" id="sy-st">기다리는 중…</div>` +
     `<div class="rm-note">두 기기가 인터넷에 이어져 있어야 합니다(같은 와이파이가 아니어도 됨). 자료는 이 QR 안의 열쇠로 암호화되어 중계(ntfy.sh)를 거치며, 중계는 내용을 볼 수 없습니다. 중계가 안 되면 보내는 기기의 "QR 로 보내기"를 이 기기 카메라로 받거나 "파일로 받기"를 쓰세요.</div>` +
     `<div class="ui-btns"><div class="ui-btn block" ${act('qrScanStart')}>카메라로 QR 받기</div><div class="ui-btn block" ${act('syncFileImport')}>파일로 받기</div><div class="ui-btn block danger" ${act('syncRequestStop')}>그만</div></div>`);
+  qrInto(document.querySelector('#ui-sheet .sy-qr'), url, 4);
   SYR.timer = setInterval(syncPoll, SYNC_POLL_MS);
   syncPoll();
   return url;
@@ -34303,14 +34098,6 @@ window.addEventListener('hashchange', syncCheckHash);
 
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('syncRequestOpen'), 'QR 동기화 — 요청(받기)', '다른 기기의 설정 · 포인트 · 트랙 · 비행계획을 골라 받습니다 — 요청 QR 을 그 기기로 비추게') });
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('syncAcceptOpen'), 'QR 동기화 — 수락(보내기)', '다른 기기의 요청 QR 을 비춰, 이 기기의 자료를 보냅니다') });
-
-(function syCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.sy-qr { background:#fff; border-radius:8px; width:240px; height:240px; margin:4px auto 8px; } .sy-qr svg { width:240px; height:240px; display:block; }
-.sy-st { color:#7fe0b0; font-size:13px; font-weight:700; text-align:center; padding:6px 0; min-height:18px; }`;
-  document.head.appendChild(st);
-})();
 
 appRegister({ syncRequestOpen, syncWantToggle, syncRequestStart, syncRequestStop, syncPickToggle, syncModeSet, syncApplyNow, syncFileImport,
   syncAcceptOpen, syncSendToggle, syncSend, syncSendQr, syncSendFile });
@@ -34757,21 +34544,6 @@ appOn('layers:rows', () =>
   `<label class="aspc-item"><input type="checkbox" ${aisOn ? 'checked' : ''} data-onchange="aisToggle()"><span style="color:#69f0ae;">⛴</span> 주변 선박 AIS <span class="aspc-sub">수신기 · Open Waters · 참고용</span></label>`);
 _SETTINGS_EXTRA.push({ grp: 'alert', fn: (TOG, ACT) => ACT(act('rxOpen'), `수신기 · 주변 교통 ${RX.port ? '(연결됨)' : ''}`, 'USB ADS-B(GDL90) · AIS 수신기 연결, 인터넷 AIS(Open Waters), 주변 항공기 · 선박 목록') });
 
-(function rxCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.ais-ic { background:none; border:0; } .ais-ic svg { display:block; margin:2px; }
-.ais-l { position:absolute; left:22px; top:0; font:700 10px/1.1 -apple-system,Segoe UI,Roboto,sans-serif; white-space:nowrap; text-shadow:0 0 3px #000,0 0 2px #000; }
-#tfc-tag[data-act] { cursor:pointer; }
-.tl-row { display:grid; grid-template-columns:22px auto 1fr; grid-template-rows:auto auto; column-gap:6px; padding:7px 4px; border-top:1px solid rgba(255,255,255,.06); align-items:center; }
-.tl-row b { color:#eef3f8; font-size:13px; } .tl-row span:not(.tl-k) { grid-column:2 / 4; color:#a6b3c1; font-size:12px; }
-.tl-row i { grid-column:3; grid-row:1; justify-self:end; color:#6c7b8b; font-size:10px; font-style:normal; }
-.tl-row .tl-k { grid-row:1 / 3; font-size:16px; text-align:center; }
-.tl-row.warn b { color:#ff8a80; } .tl-row.caution b { color:#ffcc80; }
-.ais-attr { color:#7c8fa2; font-size:10px; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ rxOpen, rxConnect, rxDisconnect, aisToggle, trafficListOpen });
 } catch (e) { __bundleErr(e); }
 // ── js/26-dark.js
@@ -34882,16 +34654,6 @@ SET_TOGGLES.darkAuto = darkAutoToggle;
 _SETTINGS_EXTRA.push({ grp: 'log', fn: (TOG, ACT) => ACT(act('darkStart'), '화면 끄기(기록 계속)', '검은 화면으로 두고 GPS · 항적 기록 · 경보 · 음성은 그대로 — 두 번 누르면 켜짐(OLED 화면은 꺼진 것과 거의 같은 전력)') +
   TOG('darkAuto', '손대지 않으면 화면 끄기', `기록 중 ${DARK_AUTO_MS / 60000}분 동안 손대지 않으면 위와 같이 검은 화면으로(경고 · 주의는 켜서 알림)`, darkAuto) });
 
-(function darkCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-#dark-ov { position:fixed; inset:0; z-index:2147483000; background:#000; cursor:none; touch-action:none; }
-#dark-ov .dk-hint { position:absolute; left:0; right:0; text-align:center; color:#3a4350; font:600 13px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;
-  opacity:0; transition:opacity .4s; pointer-events:none; } #dark-ov .dk-hint.on { opacity:1; } #dark-ov .dk-hint b { color:#6b2a2a; }
-html.dark-on #app, html.dark-on #phone-bar { visibility:hidden; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ darkStart, darkStop, darkAutoToggle });
 } catch (e) { __bundleErr(e); }
 // ── js/26-credit.js
@@ -34954,17 +34716,6 @@ function creditSync$$b() {
   creditSync();
 })();
 appEvery('credit', 2000, creditSync, { visual: true });
-
-(function creditCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-#map .leaflet-control-attribution { background:rgba(5,9,14,.72); color:#9fb0bf; font:500 9px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;
-  padding:1px 6px; margin:0 0 4px 6px !important; border-radius:6px; max-width:calc(100vw - 110px); white-space:normal; }
-#map .leaflet-control-attribution a { color:#8ac6ff; text-decoration:none; }
-#map .leaflet-control-attribution .leaflet-attribution-flag { display:none !important; }
-body.sun-mode #map .leaflet-control-attribution { background:#000; color:#fff; }`;
-  document.head.appendChild(st);
-})();
 } catch (e) { __bundleErr(e); }
 // ── js/27-tiles.js
 try { __g({ tileCfg: tileCfg$$b, tileCfgSave: tileCfgSave$$b, tileSlotNow: tileSlotNow$$b, tileProv: tileProv$$b, tileUrlFrom: tileUrlFrom$$b, tileUrl: tileUrl$$b, tileOffline: tileOffline$$b, tileOfflineGate: tileOfflineGate$$b, _tileSet: _tileSet$$b, tileApply: tileApply$$b, tileSat3d: tileSat3d$$b, tileHostsPost: tileHostsPost$$b, tileSrcOpen: tileSrcOpen$$b, tileSrcSave: tileSrcSave$$b });
@@ -35158,21 +34909,6 @@ _SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => {
   return ACT(act('tileSrcOpen'), '지도 공급처', `일반: ${m.name} · 위성: ${s.name} — 미리 받기 ${m.offline || s.offline ? '일부 가능' : '불가(공개 서버)'}`);
 } });
 appRegister({ tileSrcOpen, tileSrcSave });
-
-(function tileCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.ts-wrap { display:flex; flex-direction:column; gap:8px; padding-bottom:8px; }
-.ts-lead, .ts-dim { margin:0; color:var(--muted, #9fb0bf); font-size:12.5px; line-height:1.5; } .ts-dim { font-size:11.5px; }
-.ts-h { margin-top:8px; font-weight:700; color:#e6eef5; font-size:13px; } .ts-h small { display:block; font-weight:500; color:#8fa2b3; font-size:11.5px; margin-top:2px; }
-.ts-h i { color:#ffcc44; font-style:normal; } .ts-h .ok { color:#5ee08a; } .ts-h .no { color:#ff8a7a; }
-.ts-opt { display:flex; gap:10px; align-items:flex-start; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.04); cursor:pointer; }
-.ts-opt input { margin-top:3px; } .ts-opt b { display:block; font-size:13px; color:#e6eef5; } .ts-opt small { color:#8fa2b3; font-size:11.5px; }
-.ts-cust { display:flex; flex-direction:column; gap:6px; padding-left:8px; }
-.ts-chk { display:flex; gap:8px; align-items:flex-start; font-size:12px; color:#c9d6e2; line-height:1.4; }
-.ts-foot { display:flex; justify-content:flex-end; margin-top:6px; }`;
-  document.head.appendChild(st);
-})();
 
 tileApply();
 } catch (e) { __bundleErr(e); }
@@ -35381,19 +35117,6 @@ _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) =>
   TOG('errRep', '오류 보고 보내기(익명)', `앱 오류가 나면 오류 문장만 개발자에게 — 위치 · 숫자는 지우고, 하루 ${ERR_DAY_MAX}건까지. 기본 꺼짐`, errRepOn) +
   ACT(act('errRepPreview'), '오류 보고 — 보내는 내용 보기', '켜기 전에 무엇이 가는지 봅니다') });
 appRegister({ devCheckOpen, devCheckGps, devCheckCopy, errRepPreview });
-
-(function checkCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.ck-body { font-size:12.5px; } .ck-sum { display:flex; gap:12px; margin:2px 0 8px; font-size:14px; }
-.ck-sum .ok, .ck-row.ok .ck-i { color:#5ee08a; } .ck-sum .warn, .ck-row.warn .ck-i { color:#ffcc44; } .ck-sum .bad, .ck-row.bad .ck-i { color:#ff7a6a; } .ck-row.skip .ck-i { color:#6b7a88; }
-.ck-g { margin:10px 0 4px; color:#8fa2b3; font-size:11px; letter-spacing:.5px; }
-.ck-row { display:grid; grid-template-columns:18px minmax(90px, 38%) 1fr; gap:6px; padding:6px 2px; border-bottom:1px solid rgba(255,255,255,.06); align-items:start; }
-.ck-n { color:#e6eef5; font-weight:600; } .ck-v { color:#a9b8c6; word-break:keep-all; overflow-wrap:anywhere; }
-.ck-btns { margin-top:10px; flex-wrap:wrap; }
-.er-pre { white-space:pre-wrap; word-break:break-all; background:rgba(255,255,255,.05); border-radius:8px; padding:8px; font-size:11.5px; color:#cdd6df; margin:6px 0; }`;
-  document.head.appendChild(st);
-})();
 } catch (e) { __bundleErr(e); }
 // ── js/29-fcst.js
 try { __g({ fcstPoints: fcstPoints$$b, fcstUrl: fcstUrl$$b, fcstPick: fcstPick$$b, fcstCompute: fcstCompute$$b, fcstLevel: fcstLevel$$b, routeFcstFetch: routeFcstFetch$$b, _fcDepOptions: _fcDepOptions$$b, routeFcstHtml: routeFcstHtml$$b, routeFcstOpen: routeFcstOpen$$b });
@@ -35545,22 +35268,6 @@ appOn('plan:list', area => {
   if (anchor) anchor.after(el); else area.appendChild(el);
 });
 appRegister({ routeFcstOpen });
-
-(function fcCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.fc-entry { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0; } .fc-last { font-size:11.5px; color:#9fb0bf; } .fc-last.warn { color:#ffcc44; } .fc-last.bad { color:#ff7a6a; }
-.fc-wrap { display:flex; flex-direction:column; gap:8px; } .fc-dep { display:flex; gap:8px; align-items:center; font-size:13px; color:#c9d6e2; }
-.fc-dep select { flex:1; min-height:38px; background:#0c131c; color:#e6eef5; border:1px solid #2a3a4b; border-radius:10px; padding:0 8px; font-size:14px; }
-.fc-sum { padding:8px 10px; border-radius:10px; background:rgba(94,224,138,.08); border-left:3px solid #5ee08a; font-size:12.5px; color:#dbe6f0; }
-.fc-sum.warn { background:rgba(255,204,68,.08); border-color:#ffcc44; } .fc-sum.bad { background:rgba(255,122,106,.1); border-color:#ff7a6a; }
-.fc-sum span { display:block; color:#9fb0bf; font-size:11.5px; margin-top:2px; }
-.fc-tw { overflow-x:auto; } .fc-t { width:100%; border-collapse:collapse; font-size:11.5px; white-space:nowrap; }
-.fc-t th { color:#8fa2b3; font-weight:600; text-align:left; padding:4px; border-bottom:1px solid #1f2c3a; } .fc-t td { padding:5px 4px; border-bottom:1px solid rgba(255,255,255,.05); color:#cdd6df; }
-.fc-t td i { display:block; font-style:normal; color:#8fa2b3; font-size:10px; } .fc-t tr.warn td:first-child { box-shadow:inset 3px 0 #ffcc44; } .fc-t tr.bad td:first-child { box-shadow:inset 3px 0 #ff7a6a; }
-.fc-t tr.bad td { color:#ffb3a8; } .fc-na { color:#6b7a88 !important; } .fc-note, .fc-err { font-size:11px; color:#8fa2b3; } .fc-note a { color:#8ac6ff; }`;
-  document.head.appendChild(st);
-})();
 } catch (e) { __bundleErr(e); }
 // ── js/29-team.js
 try { __g({ _teamClean: _teamClean$$b, _teamCleanG: _teamCleanG$$b, _teamCleanTx: _teamCleanTx$$b, _teamSave: _teamSave$$b, teamGroups: teamGroups$$b, _teamGroupsSave: _teamGroupsSave$$b, _teamGroupRemember: _teamGroupRemember$$b, _teamGName: _teamGName$$b, _teamSaveMsgs: _teamSaveMsgs$$b, teamUrl: teamUrl$$b, teamCallsign: teamCallsign$$b, teamGroupName: teamGroupName$$b, _teamCodeOk: _teamCodeOk$$b, teamCodeNorm: teamCodeNorm$$b, _teamNewCode: _teamNewCode$$b, _teamDerive: _teamDerive$$b, _teamCryptoOk: _teamCryptoOk$$b, _teamReset: _teamReset$$b, teamCreate: teamCreate$$b, _teamProbe: _teamProbe$$b, teamJoinCode: teamJoinCode$$b, teamSwitch: teamSwitch$$b, teamGroupForget: teamGroupForget$$b, teamJoin: teamJoin$$b, teamJoinLink: teamJoinLink$$b, teamLeave: teamLeave$$b, teamStart: teamStart$$b, _teamOn: _teamOn$$b, teamStop: teamStop$$b, teamMonitorStart: teamMonitorStart$$b, teamMonitorStop: teamMonitorStop$$b, teamResumeAsk: teamResumeAsk$$b, teamNameSet: teamNameSet$$b, _teamPostRaw: _teamPostRaw$$b, _teamPost: _teamPost$$b, _teamHello: _teamHello$$b, teamPosSrc: teamPosSrc$$b, teamSend: teamSend$$b, _teamSendSoon: _teamSendSoon$$b, teamMovedByHand: teamMovedByHand$$b, teamUseHandPos: teamUseHandPos$$b, _teamSendItem: _teamSendItem$$b, _teamItem: _teamItem$$b, teamMsgSend: teamMsgSend$$b, teamPushPoints: teamPushPoints$$b, teamPushTrack: teamPushTrack$$b, teamMsgRetry: teamMsgRetry$$b, _teamTrimMsgs: _teamTrimMsgs$$b, _teamIngest: _teamIngest$$b, _teamPart: _teamPart$$b, teamPoll: teamPoll$$b, teamHandle: teamHandle$$b, teamReceive: teamReceive$$b, _teamGotItem: _teamGotItem$$b, _teamImport: _teamImport$$b, _teamNotify: _teamNotify$$b, _teamAckLater: _teamAckLater$$b, _teamGotAck: _teamGotAck$$b, _teamWantRead: _teamWantRead$$b, _teamLiveClose: _teamLiveClose$$b, _teamLive: _teamLive$$b, teamTick: teamTick$$b, teamViewToggle: teamViewToggle$$b, _teamIconSig: _teamIconSig$$b, _teamIcon: _teamIcon$$b, _teamPopup: _teamPopup$$b, _teamDraw: _teamDraw$$b, teamFocus: teamFocus$$b });
@@ -36569,13 +36276,13 @@ async function teamJoinGo$$b() {
 function teamInviteOpen$$b() {
   if (!TEAM.id) { teamOpen(); return; }
   _tmView = 'invite';
-  let svg = ''; try { svg = qrSvg(teamUrl(), 4); } catch (e) { _swallow(e); }
   uiSheetOpen('team', '그룹 초대', `<div class="tm-gh"><b>${escHtml(teamGroupName())}</b>${TEAM.pw ? '<span class="tm-lock">🔒</span>' : ''}</div>` +
     (TEAM.code ? `<div class="tm-big">${teamCodeFmt(TEAM.code)}</div>` : '') +
-    `<div class="sy-qr">${svg}</div>` +
+    `<div class="sy-qr"></div>` +
     `<div class="sh-sub">${TEAM.code ? '함께 할 사람이 [위치 공유 → 그룹 들어가기]에 이 번호를 넣거나 QR 을 비추면 들어옵니다(카메라 앱으로 비춰도 됩니다). ' : '함께 할 사람이 이 QR 을 비추면 들어옵니다. '}` +
     (TEAM.pw ? '비밀번호는 따로 알려 주세요 — QR · 번호에는 들어 있지 않습니다.' : '비밀번호가 없어 번호(QR)만 알면 누구나 들어옵니다 — 그룹 밖에 보이지 마세요.') + `</div>` +
     `<div class="ui-btns mt8"><div class="ui-btn block" ${act('teamInviteShare')}>번호 보내기(문자 · 카톡)</div><div class="ui-btn block primary" ${act('teamOpen')}>완료</div></div>`);
+  qrInto(document.querySelector('#ui-sheet .sy-qr'), teamUrl(), 4);
 }
 function teamInviteShare$$b() {
   if (!TEAM.id) return;
@@ -37108,69 +36815,6 @@ appRegister({ followBtnPress, followMine, teamTrackOn, teamTrackOff, teamUseHand
   teamMonitorStart, teamMonitorStop, teamFocus, teamChatOpen, teamChatSend, teamQuick, teamMsgRetry, teamItemShow, teamItemDto,
   teamPushOpen, teamPushTo, teamPushTab, teamPushPick, teamPushPickTrk, teamPushGo, teamPushCenter, teamPushFile,
   teamPhotoPick, teamPhotoSend, teamPhotoCancel, teamImgView, teamImgSave, teamImgRetry });
-
-(function teamCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.team-ic { pointer-events:auto; } .team-ic .team-l { position:absolute; left:24px; top:2px; white-space:nowrap; font:700 11px/1.2 -apple-system,Segoe UI,Roboto,sans-serif; text-shadow:0 0 3px #000, 0 0 3px #000; }
-.st-chip.tm-chip { border-color:#b04cd0; color:#e9a6ff; background:rgba(40,8,48,.9); } .st-chip.tm-chip.tm-new { background:#6a1b9a; color:#fff; border-color:#e9a6ff; }
-.tm-st { margin:6px 0; padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.05); color:#9fb0bf; font-size:12.5px; font-weight:600; } .tm-st.on { color:#e9a6ff; background:rgba(224,64,251,.1); }
-.tm-gh { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:15px; color:#f3e5ff; margin:2px 0 4px; } .tm-code { font:800 13px/1 ui-monospace,Menlo,Consolas,monospace; letter-spacing:1.5px; color:#e9a6ff; border:1px solid #6a3a80; border-radius:6px; padding:4px 7px; }
-.tm-gsw { margin-left:auto; cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:700; color:#e9a6ff; border:1px solid #6a3a80; border-radius:14px; padding:5px 10px; background:rgba(224,64,251,.08); white-space:nowrap; } .tm-gsw svg.ic { width:14px; height:14px; }
-.tm-glist { display:flex; flex-direction:column; gap:6px; margin:4px 0 8px; }
-.tm-grp { display:flex; align-items:stretch; border:1px solid #3a2a48; background:#141019; border-radius:10px; min-height:48px; } .tm-grp.cur { border-color:#e040fb; background:rgba(224,64,251,.12); }
-.tm-gpick { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:7px 10px; cursor:pointer; }
-.tm-gpick b { font-size:14px; color:#f3e5ff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .tm-gpick span { font-size:12px; color:#9fb0bf; } .tm-gc { font-style:normal; font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.5px; }
-.tm-now { font:700 11px/16px -apple-system,Segoe UI,Roboto,sans-serif; color:#fff; background:#8e24aa; border-radius:6px; padding:0 5px; vertical-align:1px; }
-.tm-gx { flex:none; display:flex; align-items:center; justify-content:center; width:44px; cursor:pointer; color:#8a94a0; font-size:15px; border-left:1px solid #2a2234; }
-.tm-big { text-align:center; font:800 30px/1.2 ui-monospace,Menlo,Consolas,monospace; letter-spacing:4px; color:#f3e5ff; margin:6px 0 2px; }
-.tm-roles { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
-.tm-role { border:1px solid #3a2a48; background:#141019; border-radius:10px; padding:10px; cursor:pointer; min-height:44px; display:flex; flex-direction:column; gap:3px; }
-.tm-role b { font-size:14px; color:#e6edf3; } .tm-role small { font-size:12px; color:#9fb0bf; } .tm-role.on { border-color:#e040fb; background:rgba(224,64,251,.14); } .tm-role.on b, .tm-role.on small { color:#f3c6ff; }
-.tm-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 2px; border-bottom:1px solid rgba(255,255,255,.06); font-size:12.5px; }
-.tm-who { display:flex; flex-direction:column; min-width:0; } .tm-who b { color:#e9a6ff; } .tm-who span { color:#9fb0bf; } .tm-acts { display:flex; gap:5px; flex:none; }
-.tm-src { display:inline-block; margin-left:4px; padding:0 5px; border-radius:6px; border:1px solid #ffb74d; color:#ffcc80; font-size:11px; font-weight:700; line-height:16px; vertical-align:1px; }
-.tm-badge { display:inline-block; min-width:18px; padding:0 5px; border-radius:9px; background:#e040fb; color:#fff; font-size:12px; line-height:18px; }
-.tm-f { display:block; margin:8px 0; } .tm-f span { display:block; font-size:12px; color:#9fb0bf; margin-bottom:4px; font-weight:700; }
-.tm-f input, .tm-send input, #tm-ptx { width:100%; box-sizing:border-box; min-height:42px; padding:8px 12px; border-radius:8px; background:#0a1116; border:1px solid #2a3a4a; color:#e6edf3; font-size:16px; font-family:inherit; }
-#tm-ptx { resize:vertical; }
-.tm-thread { max-height:46vh; min-height:120px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:4px 2px 8px; }
-.tm-msg { align-self:flex-start; max-width:86%; background:#17202a; border:1px solid #263544; border-radius:10px 10px 10px 3px; padding:6px 9px; }
-.tm-msg.me { align-self:flex-end; background:#2a1436; border-color:#5d2f73; border-radius:10px 10px 3px 10px; } .tm-msg.dm { border-color:#e040fb; }
-.tm-meta { font-size:11.5px; color:#8fa3b5; margin-bottom:2px; } .tm-meta b { color:#e9a6ff; } .tm-fail { color:#ff8a80; cursor:pointer; text-decoration:underline; }
-.tm-tx { font-size:14px; color:#eef3f7; line-height:1.4; word-break:break-word; }
-.tm-pts { display:flex; flex-wrap:wrap; gap:4px; margin:4px 0; } .tm-pt { font-size:12px; color:#dfe8ef; background:rgba(255,255,255,.06); border-radius:6px; padding:2px 6px; }
-.tm-pt i { font-style:normal; font-weight:800; color:#ffcc80; cursor:pointer; margin-left:2px; padding:0 3px; }
-.tm-iacts { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:4px; } .tm-iacts small { color:#8fa3b5; font-size:11.5px; }
-.tm-quick { display:flex; gap:5px; flex-wrap:wrap; margin:4px 0 6px; }
-.tm-qk, .tm-chip2, .tm-tab { cursor:pointer; border:1px solid #3a4a5a; border-radius:14px; padding:6px 11px; font-size:13px; color:#cfe0ee; background:#0f1820; min-height:20px; }
-.tm-chip2.on, .tm-tab.on { border-color:#e040fb; color:#f3c6ff; background:rgba(224,64,251,.16); }
-.tm-chips, .tm-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 8px; } .tm-tabs { margin-top:10px; }
-.tm-send { display:flex; gap:6px; align-items:stretch; } .tm-send input { flex:1 1 auto; min-width:0; }
-.tm-send .tm-cam { flex:none; min-width:44px; padding:0 10px; font-size:18px; display:flex; align-items:center; justify-content:center; }
-.tm-img { margin:2px 0 4px; border-radius:8px; overflow:hidden; background:#0b1218; cursor:zoom-in; max-width:260px; }
-.tm-img img { display:block; width:100%; height:auto; max-height:300px; object-fit:cover; min-height:60px; }
-.tm-img.tm-img-st { cursor:default; padding:16px 12px; font-size:13px; color:#9fb0bf; border:1px dashed #3a4a5a; } .tm-img.tm-img-st.tap { cursor:pointer; color:#ffcc80; border-color:#ffb74d; }
-.tm-prev, .tm-view { display:flex; justify-content:center; background:#05090c; border-radius:10px; overflow:hidden; margin:4px 0 6px; }
-.tm-prev img { display:block; max-width:100%; max-height:46vh; object-fit:contain; } .tm-view img { display:block; max-width:100%; max-height:66vh; object-fit:contain; }
-.tm-imeta { font-size:12px; color:#9fb0bf; margin:2px 0 6px; }
-.pp-dto.tm-pp { background:#4a148c; }
-#follow-btn.trk { background: rgba(40,8,48,0.92); border-color: #e040fb; color: #f3c6ff; box-shadow: 0 0 8px rgba(224,64,251,0.45); }
-#follow-pop { display:none; position:absolute; z-index:1265; width:236px; box-sizing:border-box; padding:6px; overflow-y:auto; overscroll-behavior:contain;
-  background:rgba(8,14,20,0.97); border:1px solid #3a4653; border-radius:10px; box-shadow:0 8px 22px rgba(0,0,0,.6); flex-direction:column; gap:5px; }
-#follow-pop.open { display:flex; }
-#follow-pop .fp-h { display:flex; align-items:center; gap:5px; font:800 11.5px/1.2 -apple-system,Segoe UI,Roboto,sans-serif; color:#9fb0bf; padding:4px 4px 0; }
-#follow-pop .fp-h small { font-weight:600; color:#6f8293; }
-#follow-pop .fp-h svg.ic { width:13px; height:13px; color:#e9a6ff; }
-#follow-pop .fp-b { display:grid; grid-template-columns:20px 1fr; column-gap:8px; align-items:center; text-align:left; min-height:44px; padding:6px 9px; box-sizing:border-box;
-  background:rgba(20,26,32,0.95); border:1px solid #3a4653; border-radius:8px; color:#e6edf3; cursor:pointer; touch-action:manipulation; font-family:inherit; }
-#follow-pop .fp-b svg.ic { grid-row:1 / span 2; width:18px; height:18px; color:#ffcc44; }
-#follow-pop .fp-b b { font-size:13.5px; } #follow-pop .fp-b small { font-size:11.5px; color:#9fb0bf; grid-column:2; }
-#follow-pop .fp-ac { border-color:#6a3a80; } #follow-pop .fp-ac svg.ic { color:#e040fb; } #follow-pop .fp-ac b { color:#f3c6ff; }
-#follow-pop .fp-off { opacity:.85; } #follow-pop .fp-off svg.ic { color:#8a94a0; }
-#follow-pop .fp-note { font-size:12px; color:#9fb0bf; padding:6px 6px 8px; line-height:1.35; }`;
-  document.head.appendChild(st);
-})();
 } catch (e) { __bundleErr(e); }
 // ── js/29-native.js
 try { __g({ nativeOn: nativeOn$$b, nativePlugin: nativePlugin$$b, nativePos: nativePos$$b, nativeGeoInstall: nativeGeoInstall$$b, nativeAskSettings: nativeAskSettings$$b, rxWifiConnect: rxWifiConnect$$b, nativeRxHtml: nativeRxHtml$$b });
@@ -37417,20 +37061,6 @@ appRegister({ mapKindOpen, mapKindPick, mapKindCustomSave });
 (function mapKindInit() {
   _mkBtn();
   if (mapKind !== 'sat') mapKindSet(mapKind, true);
-})();
-
-(function mkCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-#map .mk-dim { filter: grayscale(.85) brightness(1.08) contrast(.85); opacity:.8; }
-#layer-btn.mk-chart { background: rgba(40,0,60,0.92); border-color: #c77dff; color: #e3b8ff; }
-.mk-wrap { display:flex; flex-direction:column; gap:8px; padding-bottom:8px; }
-.mk-opt { padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid transparent; cursor:pointer; }
-.mk-opt.on { border-color:#3fd6f2; background:rgba(63,214,242,.08); } .mk-opt b { display:block; color:#e6eef5; font-size:14px; } .mk-opt small { color:#8fa2b3; font-size:11.5px; line-height:1.4; }
-.mk-src, .mk-dim-note { color:#8fa2b3; font-size:11.5px; line-height:1.5; } .mk-src b { color:#ffcc44; }
-.mk-more summary { cursor:pointer; color:#c9d6e2; font-size:12.5px; padding:4px 0; } .mk-more .ui-input { margin:4px 0; }
-.mk-h { color:#e6eef5; font-size:12.5px; font-weight:700; margin-top:6px; }`;
-  document.head.appendChild(st);
 })();
 } catch (e) { __bundleErr(e); }
 // ── js/31-view3d.js

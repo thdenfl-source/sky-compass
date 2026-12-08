@@ -174,25 +174,6 @@ appOn('cdu:screen', (mode, container) => {
     `<div class="xt-row" ${act('switchMode', 'DIAG')}>${icon('pulse')}<span><b>진단 · 기기 점검</b><small>오류 · GPS · 성능 진단 · 기기 점검을 한 화면에서</small></span></div>`);
 });
 
-(function hpCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.pf-prog { color:#cdd6df; font-size:13px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 2px; }
-.pf-v { display:flex; gap:8px; padding:6px 2px; border-top:1px solid #1e2c3a; color:#cdd6df; font-size:13px; } .pf-v i { font-style:normal; font-weight:800; width:16px; }
-.pf-v.ok i { color:#7fe0b0; } .pf-v.warn i { color:#ffab40; } .pf-v.bad i { color:#ff5252; }
-.pf-jobs { margin-top:6px; color:#8a97a5; font-size:11px; display:flex; flex-wrap:wrap; gap:4px 10px; } .pf-jobs b { width:100%; color:#cdd6df; }
-.ds-row.txp { flex-wrap:wrap; } .ds-row.txp .ds-seg { flex:1 1 40%; }
-body.txt-bold #mainContentArea, body.txt-bold #fp-wrap, body.txt-bold #ui-sheet, body.txt-bold #map-databar, body.txt-bold .ui-toast { font-weight:700; }
-body.txt-bold #mainContentArea *, body.txt-bold #fp-wrap * { font-weight:inherit; }
-#tour { position:fixed; inset:0; z-index:6000; } #tour.dim { background:rgba(0,0,0,.6); }
-#tour .tour-hole { position:fixed; border-radius:10px; border:2px solid #00e5ff; box-shadow:0 0 0 4000px rgba(0,0,0,.6); pointer-events:none; }
-#tour .tour-b { position:fixed; left:12px; right:12px; max-width:420px; margin:0 auto; background:#0d2233; border:1px solid #29b6f6; border-radius:12px; padding:10px 12px; color:#e1f5fe; box-shadow:0 8px 24px rgba(0,0,0,.6); }
-#tour .tour-n { color:#7ab8f5; font-size:11px; } #tour b { font-size:16px; } #tour p { margin:4px 0 8px; font-size:13px; line-height:1.45; color:#cfe6f5; }
-#tour .tour-btns { display:flex; justify-content:flex-end; gap:8px; } #tour button { background:#1c2630; color:#fff; border:1px solid #3a4653; border-radius:8px; padding:8px 14px; font:700 13px sans-serif; }
-#tour button.pri { background:#29b6f6; color:#001018; border-color:#29b6f6; }`;
-  document.head.appendChild(st);
-})();
-
 // ── 단추가 넘치는 줄은 두 칸 격자로(포인트·트랙 위 줄 · PLAN 아래 줄) ──
 function _btnRowsTwo(root) {
   if (!root) return;

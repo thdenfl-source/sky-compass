@@ -100,6 +100,7 @@ window.addEventListener('hashchange', () => { nxCheckHash().catch(_swallow); });
 // ══════════════════════════════════════════════════════════════════
 const QR = { frames: [], i: 0, timer: 0, paused: false, url: '', title: '' };
 async function qrShareOpen(obj, title) {
+  if (!await qrReady()) return false;
   const packed = await nxPack(obj), url = nxUrl(packed);
   qrShareClose();
   if (url.length <= QR_SINGLE_MAX) QR.frames = [url];
@@ -148,6 +149,7 @@ function qrShareClose() {
 }
 // QR 그림(PNG)으로 — 카톡 사진으로 보내면 받는 쪽은 '사진에서 읽기'
 async function qrImageBlob(text, px) {
+  await appVendor('qrcode');
   const svg = qrSvg(text, 8);
   const img = new Image();
   await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
@@ -300,21 +302,5 @@ appOn('cdu:screen', (mode, container) => {
     if (h) h.insertAdjacentHTML('beforebegin', `<div class="xt-row" data-act="qrReceiveOpen">${icon('qr')}<span><b>QR · 링크로 받기</b><small>비행계획 · 포인트 · 트랙 폴더 — 인터넷 없이도</small></span></div>`);
   }
 });
-
-(function qrCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.qrx { max-width: 360px; }
-.qrx .qrx-img { width: 280px; height: 280px; } .qrx .qrx-img svg { width: 280px; height: 280px; }
-.qrx-nav { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 6px; color:#e6edf3; }
-.qrx-nav button { min-width:40px; height:34px; background:#1c2630; color:#fff; border:1px solid #3a4653; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; }
-.qrx-nav b { min-width:60px; }
-#qr-scan { position:fixed; inset:0; z-index:5000; background:#000; display:flex; align-items:center; justify-content:center; }
-#qr-scan video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-#qr-scan .qrs-box { position:relative; width:min(70vw,70vh); height:min(70vw,70vh); border:3px solid #00e5ff; border-radius:14px; box-shadow:0 0 0 2000px rgba(0,0,0,.45); }
-#qr-scan .qrs-bar { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom,0px) + 18px); display:flex; justify-content:center; align-items:center; gap:12px; color:#fff; font:600 14px sans-serif; text-shadow:0 1px 3px #000; }
-#qr-scan .qrs-bar button { background:#29b6f6; color:#001018; border:0; border-radius:8px; font:700 14px sans-serif; padding:10px 16px; }`;
-  document.head.appendChild(st);
-})();
 
 appRegister({ qrShareOpen, qrShareClose, qrReceiveOpen, qrScanStart, qrScanStop, qrFromImage, qrPasteLink });

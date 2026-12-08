@@ -44,6 +44,7 @@ const CORE  = [
   './css/layout.css',
   './css/mapui.css',
   './css/ui.css',
+  './css/features.css',
   './css/theme.css',
 ];
 

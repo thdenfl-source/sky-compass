@@ -1176,7 +1176,12 @@ switchMode('HOME');
       prefetchTiles,
       pwaInstall,
       setUnit,
-      showHelpOverlay: () => { document.getElementById('help-overlay').style.display = 'flex'; },
+      showHelpOverlay: () => {
+        // 안내 글(index.html 의 template)은 처음 열 때 붙인다 — 켤 때마다 160줄을 화면 요소로 만들지 않는다
+        const ov = document.getElementById('help-overlay'), tpl = document.getElementById('help-tpl');
+        if (tpl && !ov.firstElementChild) ov.appendChild(tpl.content.cloneNode(true));
+        ov.style.display = 'flex';
+      },
       switchMode,
       utilFocus,
       utilFuelDensity,

@@ -115,12 +115,12 @@ function syncRequestStart() {
   Object.assign(SYR, { id: _syRand(9), key: _syRand(32), want: _syWant.slice(), t0: Date.now(), got: new Map(), n: 0, data: null, state: 'wait' });
   SYR.topic = 'navaid-sync-' + SYR.id.replace(/[^A-Za-z0-9_-]/g, '');
   const url = syncRequestUrl();
-  let svg = ''; try { svg = qrSvg(url, 4); } catch (e) { _swallow(e); }
-  uiSheetOpen('syncreq', 'QR 동기화 — 요청(받기)', `<div class="sy-qr">${svg}</div>` +
+  uiSheetOpen('syncreq', 'QR 동기화 — 요청(받기)', `<div class="sy-qr"></div>` +
     `<div class="sh-sub"><b>보내는 기기</b>에서 설정 → <b>QR 동기화 — 수락(보내기)</b> → 이 QR 을 비추세요(기본 카메라로 비춰도 됩니다).<br>받을 것: ${SYR.want.map(k => SYNC_KINDS[k]).join(' · ')}</div>` +
     `<div class="sy-st" id="sy-st">기다리는 중…</div>` +
     `<div class="rm-note">두 기기가 인터넷에 이어져 있어야 합니다(같은 와이파이가 아니어도 됨). 자료는 이 QR 안의 열쇠로 암호화되어 중계(ntfy.sh)를 거치며, 중계는 내용을 볼 수 없습니다. 중계가 안 되면 보내는 기기의 "QR 로 보내기"를 이 기기 카메라로 받거나 "파일로 받기"를 쓰세요.</div>` +
     `<div class="ui-btns"><div class="ui-btn block" ${act('qrScanStart')}>카메라로 QR 받기</div><div class="ui-btn block" ${act('syncFileImport')}>파일로 받기</div><div class="ui-btn block danger" ${act('syncRequestStop')}>그만</div></div>`); // 시트를 닫아도(카메라로 받기 등) 10분까지 계속 기다린다 — [그만] 으로 멈춘다
+  qrInto(document.querySelector('#ui-sheet .sy-qr'), url, 4);
   SYR.timer = setInterval(syncPoll, SYNC_POLL_MS);
   syncPoll();
   return url;
@@ -271,14 +271,6 @@ window.addEventListener('hashchange', syncCheckHash);
 // ── 설정 ─────────────────────────────────────────────────────────
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('syncRequestOpen'), 'QR 동기화 — 요청(받기)', '다른 기기의 설정 · 포인트 · 트랙 · 비행계획을 골라 받습니다 — 요청 QR 을 그 기기로 비추게') });
 _SETTINGS_EXTRA.push({ grp: 'app', fn: (TOG, ACT) => ACT(act('syncAcceptOpen'), 'QR 동기화 — 수락(보내기)', '다른 기기의 요청 QR 을 비춰, 이 기기의 자료를 보냅니다') });
-
-(function syCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.sy-qr { background:#fff; border-radius:8px; width:240px; height:240px; margin:4px auto 8px; } .sy-qr svg { width:240px; height:240px; display:block; }
-.sy-st { color:#7fe0b0; font-size:13px; font-weight:700; text-align:center; padding:6px 0; min-height:18px; }`;
-  document.head.appendChild(st);
-})();
 
 appRegister({ syncRequestOpen, syncWantToggle, syncRequestStart, syncRequestStop, syncPickToggle, syncModeSet, syncApplyNow, syncFileImport,
   syncAcceptOpen, syncSendToggle, syncSend, syncSendQr, syncSendFile });

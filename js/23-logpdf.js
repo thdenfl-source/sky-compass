@@ -197,15 +197,4 @@ appOn('cdu:screen', (mode, container) => {
   }
 });
 
-(function lpCss() {
-  const st = document.createElement('style');
-  st.textContent = `
-.fs-route { color:#fff; font-size:20px; margin:2px 2px 10px; } .fs-route b { color:#00e5ff; } .fs-route small { display:block; color:#8a97a5; font-size:12px; margin-top:2px; }
-.fs-g { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-.fs-c { border:1px solid #2a3a48; border-radius:8px; padding:8px 4px; text-align:center; background:#0a1116; }
-.fs-c b { display:block; color:#fff; font-size:19px; } .fs-c b small { font-size:11px; color:#9fb3c8; margin-left:2px; } .fs-c span { color:#8a97a5; font-size:11px; }
-.fs-n { color:#b39ddb; font-size:12px; margin-top:6px; }`;
-  document.head.appendChild(st);
-})();
-
 appRegister({ logbookPdfOpen, flightSummaryShare, flightSummaryFor });

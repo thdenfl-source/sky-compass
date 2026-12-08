@@ -291,8 +291,17 @@ function qrSvg(text, cell) {
   q.make();
   return q.createSvgTag({ cellSize: cell || 4, margin: 3, scalable: true });
 }
-function fplShowQr(plan) {
+// QR 만드는 라이브러리(vendor/qrcode.js)는 처음 쓸 때 붙인다(00-app appVendor) — 못 붙이면 알리고 false
+function qrReady() {
+  return appVendor('qrcode').then(() => true, e => { _swallow(e); uiToast('QR 을 만들 라이브러리를 불러오지 못했습니다', 'warn'); return false; });
+}
+// 자리(el)에 QR 그림을 넣는다 — 라이브러리를 붙인 뒤(그동안 시트는 먼저 뜬다)
+function qrInto(el, text, cell) {
+  return qrReady().then(ok => { if (ok && el) { try { el.innerHTML = qrSvg(text, cell); } catch (e) { _swallow(e); } } return ok; });
+}
+async function fplShowQr(plan) {
   if (!plan || !plan.wps || !plan.wps.length) { uiToast('보낼 비행계획이 없습니다', 'warn'); return; }
+  if (!await qrReady()) return;
   const url = fplShareUrl(plan);
   let svg = '';
   try { svg = qrSvg(url, 4); } catch (e) { uiAlert('QR 로 만들기에는 계획이 너무 깁니다. JSON 으로 내보내 주세요.'); return; }

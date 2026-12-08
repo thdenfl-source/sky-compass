@@ -139,7 +139,7 @@ export async function run(page, t) {
 
   // ── 화면 꾸미기 — 기능별 css/ 파일 · 지형 단면 높이 한 값 ─────────────
   const html = read('index.html'), sw = read('sw.js');
-  const CSS = ['base', 'map', 'cdu', 'layout', 'mapui', 'ui'];
+  const CSS = ['base', 'map', 'cdu', 'layout', 'mapui', 'ui', 'features'];
   const linked = [...html.matchAll(/<link rel="stylesheet" href="css\/(\w+)\.css">/g)].map(m => m[1]);
   t.ok(linked.join() === [...CSS, 'theme'].join(), `css/ 파일을 정한 차례로 읽는다(뒤 것이 앞 것을 덮는다) — ${linked.join(' → ')}`);
   t.ok([...CSS, 'theme'].every(n => sw.includes(`'./css/${n}.css'`)), 'css/ 파일은 모두 오프라인 캐시(sw.js CORE)에 있다');

@@ -318,6 +318,7 @@ async function loadWindLayer() {
     }
   ];
 
+  await appVendor('velocity');            // 바람 흐름 라이브러리는 처음 켤 때 붙인다(00-app)
   return L.velocityLayer({
     data: velocityData,
     maxVelocity: 20,
