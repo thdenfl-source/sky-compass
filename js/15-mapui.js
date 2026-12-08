@@ -551,19 +551,18 @@ function uiScaleGet() { const v = +appStore.get('uiScale', 1); return UI_SCALES.
 function uiScaleApply() {
   const v = uiScaleGet();
   document.documentElement.style.setProperty('--ui-z', String(v));
-  document.body.classList.toggle('ui-scaled', v !== 1);
 }
-function uiScaleSet(v) {
+function uiScaleSet(v, quiet) {
   if (!UI_SCALES.includes(+v)) return;
   appStore.set('uiScale', +v);
   uiScaleApply();
   try { databarRender(true); } catch (e) { _swallow(e); }
-  uiToast(`글자 크기 ${Math.round(v * 100)}%`);
+  if (!quiet) uiToast(`글자 크기 ${Math.round(v * 100)}%`);
 }
 function uiScaleCycle() {
   const i = UI_SCALES.indexOf(uiScaleGet());
   uiScaleSet(UI_SCALES[(i + 1) % UI_SCALES.length]);
-  try { if (window.currentMode === 'SETTINGS') switchMode('SETTINGS'); } catch (e) { _swallow(e); }
+  try { settingsRedraw(); } catch (e) { _swallow(e); }
 }
 
 // ══════════════════════════════════════════════════════════════════

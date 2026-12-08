@@ -796,7 +796,7 @@ function renderDataScreen(container, footer, title) {
 }
 CDU_SCREENS.DATAV = renderDataScreen;
 _SETTINGS_EXTRA.push({ grp: 'nav', fn: (TOG, ACT) => { const V = dataValidity();
-  return ACT(act('switchMode', 'DATAV'), `📅 자료 유효기간${V.warnN ? ` <span style="color:#ffab40">⚠${V.warnN}</span>` : ''}`, `AIRAC ${V.airac.id} · ${V.airac.daysLeft}일 남음 · 자료별 기준일`); } });
+  return ACT(act('switchMode', 'DATAV'), `📅 자료 유효기간${V.warnN ? ` <span class="st-warn">⚠${V.warnN}</span>` : ''}`, `AIRAC ${V.airac.id} · ${V.airac.daysLeft}일 남음 · 자료별 기준일`); } });
 // 새 AIRAC 주기가 시작되면 한 번 알린다
 (function airacNotice() {
   try {

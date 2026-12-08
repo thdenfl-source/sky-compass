@@ -23,13 +23,13 @@ function dsApplyDisplay() {
   ov.style.opacity = String(dsDim);
   ov.style.display = dsDim > 0 ? 'block' : 'none';
 }
-function dsMode(m) {
+function dsMode(m, quiet) {
   if (m === 'night') { dsSunMode = false; if (!nightMode) toggleNightMode(); }
   else if (m === 'sun') { dsSunMode = true; if (nightMode) toggleNightMode(); }
   else { dsSunMode = false; if (nightMode) toggleNightMode(); }
   appStore.set('dsSun', dsSunMode);
   dsApplyDisplay();
-  _dsSheetRefresh();
+  if (!quiet) _dsSheetRefresh();   // 묶음으로 바꿀 때(23-help)는 다 바꾼 뒤 한 번만
 }
 function dsDimSet(v) {
   dsDim = Math.max(0, Math.min(0.7, +v || 0));
@@ -62,7 +62,7 @@ function dsScale(v) { try { uiScaleSet(+v); } catch (e) { _swallow(e); } _dsShee
 function _dsSheetRefresh() {
   const b = document.querySelector('.ui-sheet[data-sheet="display"] .ui-sheet-body, #ui-sheet[data-id="display"] .sh-body');
   if (b) { b.innerHTML = dsDisplayHtml(); _dsBindRange(b); }
-  if (window.currentMode === 'SETTINGS') { try { switchMode('SETTINGS'); } catch (e) { _swallow(e); } }
+  try { settingsRedraw(); } catch (e) { _swallow(e); }
 }
 // 야간 모드를 다른 곳(설정 · 일몰 제안)에서 바꿔도 햇빛 모드와 엇갈리지 않게
 appOn('night:toggled', () => { if (nightMode && dsSunMode) { dsSunMode = false; appStore.set('dsSun', false); } dsApplyDisplay(); });

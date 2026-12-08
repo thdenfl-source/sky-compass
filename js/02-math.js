@@ -71,7 +71,10 @@ function uSpd(kt, dec) {
   if (kt === null || kt === undefined || isNaN(kt)) return '---';
   return unitSpd === 'kmh' ? Math.round(kt * 1.852) + ' km/h' : Math.round(kt) + ' kt';
 }
+// 고를 수 있는 단위 — 설정 · 처음 설정 · 빠른 칩이 모두 setUnit 을 거친다(맞지 않으면 바꾸지 않는다)
+const UNIT_OK = { alt: ['ft', 'm'], dist: ['NM', 'km'], spd: ['kt', 'kmh'], temp: ['C', 'F'] };
 function setUnit(kind, val) {
+  if (kind === 'coord' ? !COORD_SYS[val] : !(UNIT_OK[kind] || []).includes(val)) return false;
   if (kind === 'alt')  { unitAlt  = val; appStore.setStr('unitAlt', val); }
   if (kind === 'dist') { unitDist = val; appStore.setStr('unitDist', val); }
   if (kind === 'spd')  { unitSpd  = val; appStore.setStr('unitSpd', val); }
@@ -81,6 +84,7 @@ function setUnit(kind, val) {
   try { updateNav(); } catch(e) { _swallow(e); }
   try { updateTerrainCut(); } catch(e) { _swallow(e); }
   try { if (rangeRingsOn) _updateRangeRings(); } catch(e) { _swallow(e); }
+  return true;
 }
 function normA(a)  { return ((a % 360) + 360) % 360; }
 function normAS(a) { a = normA(a); return a > 180 ? a - 360 : a; }

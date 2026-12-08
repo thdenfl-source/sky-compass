@@ -264,10 +264,7 @@ if (typeof _SETTINGS_EXTRA !== 'undefined') {
 // 좌표 체계 차례(자주 쓰는 것 단추) — 도 → 도분 → 도분초 → MGRS → 도
 function _coordNext() { const k = Object.keys(COORD_SYS); return k[(k.indexOf(coordSys) + 1) % k.length]; }
 function setUnitSet(kind, val) {
-  const ok = { alt: ['ft', 'm'], dist: ['NM', 'km'], spd: ['kt', 'kmh'], temp: ['C', 'F'], coord: Object.keys(COORD_SYS) };
-  if (!ok[kind] || !ok[kind].includes(val)) return;
-  setUnit(kind, val);
-  if (window.currentMode === 'SETTINGS') switchMode('SETTINGS');
+  if (setUnit(kind, val)) settingsRedraw();
 }
 function databarResetAll() {
   appStore.del('dbFields');

@@ -806,56 +806,42 @@ function act(name, ...args) {
       else if (which === 'rwy' && typeof rwyToggle === 'function') rwyToggle();
       // 뒤 파일(13-*)이 보탠 켜고 끄기
       else if (typeof SET_TOGGLES !== 'undefined' && typeof SET_TOGGLES[which] === 'function') SET_TOGGLES[which]();
-      switchMode('SETTINGS');
+      _setRedraw();
     }
+    // 설정을 다시 그리되 보던 자리 그대로(켜고 끄기 · 묶음 접기 · 단위)
+    function _setRedraw() {
+      const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
+      switchMode('SETTINGS');
+      if (sc) sc.scrollTop = y;
+    }
+    window.settingsRedraw = () => { if (window.currentMode === 'SETTINGS') _setRedraw(); };
 
     function setGrpToggle(id) {
       let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       shut[id] = !shut[id];
       appStore.set('setShut', shut);
-      const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
-      switchMode('SETTINGS');
-      if (sc) sc.scrollTop = y;
+      _setRedraw();
     }
 
     function renderSettingsScreen(container, footer, title) {
       title.innerText = '설정';
-      const back = `<div data-act="switchMode" data-arg='["HOME"]' style="display:inline-flex;align-items:center;gap:4px;` +
-        `padding:5px 10px;margin-bottom:8px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;color:#00e5ff;` +
-        `font-size:10px;font-weight:bold;cursor:pointer;">🏠 홈</div>`;
-      const TOG = (which, label, sub, on) =>
-        `<div data-act="_setToggle" data-arg='["${which}"]' style="display:flex;align-items:center;justify-content:space-between;` +
-          `padding:9px 10px;margin-bottom:5px;border:1px solid ${on ? '#00e5ff66' : '#1e2630'};border-radius:5px;` +
-          `background:#0a1116;cursor:pointer;">` +
-          `<div><div style="color:#cdd6df;font-size:12px;font-weight:bold;">${label}</div>` +
-          `<div style="color:#567;font-size:10px;margin-top:1px;">${sub}</div></div>` +
-          `<div style="flex:0 0 auto;width:46px;height:22px;border-radius:11px;background:${on ? '#00485a' : '#20262e'};` +
-          `border:1px solid ${on ? '#00e5ff' : '#3a4653'};position:relative;">` +
-          `<div style="position:absolute;top:1px;${on ? 'right:1px' : 'left:1px'};width:18px;height:18px;border-radius:50%;` +
-          `background:${on ? '#00e5ff' : '#6b7683'};"></div></div></div>`;
-      const ACT = (attrs, label, sub) =>
-        `<div ${attrs} style="display:flex;align-items:center;justify-content:space-between;` +
-          `padding:9px 10px;margin-bottom:5px;border:1px solid #2a3a4a;border-radius:5px;background:#0a1420;cursor:pointer;">` +
-          `<div><div style="color:#8ac6ff;font-size:12px;font-weight:bold;">${label}</div>` +
-          `<div style="color:#567;font-size:10px;margin-top:1px;">${sub}</div></div>` +
-          `<div style="color:#4a7aaa;font-size:14px;">›</div></div>`;
+      // 줄 모양은 css/mapui.css 의 .st-* — 줄마다 글자 꾸밈을 붙이지 않는다(켤 때마다 화면 전체를 새로 쓴다)
+      const back = `<div class="st-back" data-act="switchMode" data-arg='["HOME"]'>🏠 홈</div>`;
+      const ROW = (cls, attrs, label, sub, tail) =>
+        `<div class="st-row${cls}" ${attrs}><div><div class="st-l">${label}</div><div class="st-s">${sub}</div></div>${tail}</div>`;
+      const TOG = (which, label, sub, on) => ROW(on ? ' on' : '', `data-act="_setToggle" data-arg='["${which}"]'`, label, sub, `<div class="st-sw"></div>`);
+      const ACT = (attrs, label, sub) => ROW(' act', attrs, label, sub, `<div class="st-go">›</div>`);
       // 단위 선택(2지선다) 행
       const UNI = (kind, label, opts, cur) =>
-        `<div style="display:flex;align-items:center;justify-content:space-between;` +
-          `padding:8px 10px;margin-bottom:5px;border:1px solid #1e2630;border-radius:5px;background:#0a1116;">` +
-          `<div style="color:#cdd6df;font-size:12px;font-weight:bold;">${label}</div>` +
-          `<div style="display:flex;gap:4px;">` +
-          opts.map(o => `<div data-act="setUnitSet" data-arg='["${kind}","${o.v}"]' ` +
-            `style="cursor:pointer;padding:4px ${opts.length > 2 ? 8 : 12}px;border-radius:4px;font-size:11px;font-weight:bold;` +
-            `border:1px solid ${cur===o.v?'#00e5ff':'#3a4653'};background:${cur===o.v?'#00303c':'#161c23'};` +
-            `color:${cur===o.v?'#00e5ff':'#8a97a5'};">${o.t}</div>`).join('') +
-          `</div></div>`;
+        `<div class="st-row uni"><div class="st-l">${label}</div><div class="st-opts${opts.length > 2 ? ' many' : ''}">` +
+          opts.map(o => `<div class="st-opt${cur === o.v ? ' on' : ''}" data-act="setUnitSet" data-arg='["${kind}","${o.v}"]'>${o.t}</div>`).join('') +
+        `</div></div>`;
       // 묶음 — 표시 · 경보 · 항법 보조 · 기록 · 앱. 제목을 누르면 접고 편다(기기에 남는다)
       // 뒤 파일(13-*)이 보탠 줄은 settingsExtraRows(묶음, …) 로 그 묶음 끝에 붙는다
       const xr = g => (typeof settingsExtraRows === 'function' ? settingsExtraRows(g, TOG, ACT) : '');
       let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       const GRP = (id, label, body) => {
-        const n = (body.match(/padding:(?:9|8)px 10px;margin-bottom:5px;/g) || []).length;   // 줄 수(TOG · ACT · UNI)
+        const n = (body.match(/class="st-row/g) || []).length;   // 줄 수(TOG · ACT · UNI)
         return `<div class="set-grp${shut[id] ? ' shut' : ''}" data-grp="${id}">` +
           `<div class="set-gh" data-act="setGrpToggle" data-arg='["${id}"]'><span>${label}</span><i>${n}</i><b>${shut[id] ? '▸' : '▾'}</b></div>` +
           `<div class="set-gb">${body}</div></div>`;

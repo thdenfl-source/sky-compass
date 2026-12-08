@@ -474,6 +474,28 @@ export async function run(page, t) {
   t.ok(/wx-MVFR/.test(nc.mini), '기상 점은 등급마다 모양이 다르다');
   t.ok(/✖/.test(nc.cells) && /[✓▲–]/.test(nc.cells), `브리핑 신호등에 기호 (${nc.cells})`);
 
+  // ── 설정 화면 — 줄 모양은 CSS 클래스 · 켜고 꺼도 보던 자리 · 화면 묶음 이름은 지금 상태에서 ─────
+  const sst = await page.evaluate(() => {
+    setSolo('cdu'); switchMode('SETTINGS');
+    const a = document.getElementById('mainContentArea');
+    const r = { html: a.innerHTML.length, rows: a.querySelectorAll('.st-row').length, styled: a.querySelectorAll('.st-row[style], .st-row [style]').length };
+    a.scrollTop = 300; r.y0 = a.scrollTop;
+    const n0 = nightMode, sel = '[data-act="_setToggle"][data-arg=\'["night"]\']';
+    a.querySelector(sel).click();
+    r.y1 = document.getElementById('mainContentArea').scrollTop;
+    r.flip = document.querySelector(sel).classList.contains('on') === !n0 && nightMode === !n0;
+    document.querySelector(sel).click();
+    txtPresetSet('big'); r.big = txtPresetCur(); dsDimSet(0.2); r.mine = txtPresetCur(); txtPresetSet('base'); r.base = txtPresetCur();
+    r.bad = setUnit('alt', 'yard'); r.alt = unitAlt;
+    document.querySelectorAll('.ui-toast-wrap, .ui-toast').forEach(e => e.remove());
+    setSolo('map');
+    return r;
+  });
+  t.ok(sst.rows >= 30 && sst.styled === 0, `설정 줄은 CSS 클래스로 그린다 (줄 ${sst.rows} · 글자 꾸밈 ${sst.styled} · ${Math.round(sst.html / 1024)}KB)`);
+  t.ok(sst.y0 > 0 && sst.y1 === sst.y0 && sst.flip, `켜고 꺼도 보던 자리 그대로 (${sst.y0} → ${sst.y1})`);
+  t.ok(sst.big === 'big' && sst.mine === '' && sst.base === 'base', `화면 묶음 이름은 지금 상태에서 — 따로 바꾸면 '내 설정' (${sst.big} · ${sst.mine || '내 설정'} · ${sst.base})`);
+  t.ok(sst.bad === false && sst.alt !== 'yard', '맞지 않는 단위는 setUnit 이 받지 않는다');
+
   // ── 다시 재기 — 크기가 그대로면 계기 그림판을 새로 만들지 않는다 ─────────────
   const fit = await page.evaluate(() => {
     setSolo('pfd'); fitAppViewport();

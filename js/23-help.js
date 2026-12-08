@@ -101,15 +101,20 @@ const TXT_PRESETS = {
   sun:   { t: '햇빛',   d: '직사광선 — 고대비 · 굵게',  mode: 'sun',   scale: 1.15, dim: 0,    bold: true },
   night: { t: '야간',   d: '어둡게 · 붉은 딤',          mode: 'night', scale: 1,    dim: 0.3,  bold: false },
 };
-let txtPreset = 'base', txtBold = false;
-try { const v = localStorage.getItem('txtPreset'); if (TXT_PRESETS[v]) txtPreset = v; txtBold = appStore.flag('txtBold', false); } catch (e) { _swallow(e); }
+let txtBold = appStore.flag('txtBold', false);
+// 지금 화면이 어느 묶음과 같은가 — 고른 이름을 남겨 두면 밝기 · 크기 · 야간을 따로 바꾼 뒤에 낡는다('' 이면 내 설정)
+function txtPresetCur() {
+  const m = _dsCurMode(), sc = uiScaleGet();
+  return Object.keys(TXT_PRESETS).find(k => { const p = TXT_PRESETS[k];
+    return p.mode === m && Math.abs(p.scale - sc) < 0.01 && Math.abs(p.dim - dsDim) < 0.01 && p.bold === !!txtBold; }) || '';
+}
 function _txtBoldApply() { document.body.classList.toggle('txt-bold', !!txtBold); }
 function txtPresetSet(k) {
   const p = TXT_PRESETS[k]; if (!p) return;
-  txtPreset = k; txtBold = p.bold;
-  try { localStorage.setItem('txtPreset', k); localStorage.setItem('txtBold', txtBold ? '1' : '0'); } catch (e) { _swallow(e); }
-  try { dsMode(p.mode); } catch (e) { _swallow(e); }
-  try { uiScaleSet(p.scale); } catch (e) { _swallow(e); }
+  txtBold = p.bold;
+  appStore.setFlag('txtBold', txtBold);
+  try { dsMode(p.mode, true); } catch (e) { _swallow(e); }
+  try { uiScaleSet(p.scale, true); } catch (e) { _swallow(e); }
   try { dsDimSet(p.dim); } catch (e) { _swallow(e); }
   _txtBoldApply();
   try { _dsSheetRefresh(); } catch (e) { _swallow(e); }
@@ -118,11 +123,11 @@ function txtPresetSet(k) {
 function txtBoldToggle() { txtBold = !txtBold; appStore.setFlag('txtBold', txtBold); _txtBoldApply(); try { _dsSheetRefresh(); } catch (e) { _swallow(e); } }
 // 화면 시트(18-design dsDisplayHtml)의 앞뒤 칸
 appOn('ds:display:top', () => `<div class="ds-h">한 번에 바꾸기</div><div class="ds-row txp">` +
-  Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPreset === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>`);
+  Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPresetCur() === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>`);
 appOn('ds:display:bottom', () =>
   `<div class="ds-h">글자 굵게</div><div class="ds-row"><div class="ds-seg sm${txtBold ? ' on' : ''}" ${act('txtBoldToggle')}><b>${txtBold ? '굵게 켬' : '굵게 끔'}</b><span>CDU · PLAN · 시트 · 값 줄</span></div></div>`);
 _txtBoldApply();
-_SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'), `글자 · 대비 — ${TXT_PRESETS[txtPreset].t}`, '기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게') });
+_SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'), `글자 · 대비 — ${(TXT_PRESETS[txtPresetCur()] || { t: '내 설정' }).t}`, '기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게') });
 
 // ══════════════════════════════════════════════════════════════════
 //  30. 새 기능 둘러보기

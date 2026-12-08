@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4940,"js/00-consent.js"],[5050,"js/00-icons.js"],[5283,"js/01-state.js"],[5965,"js/01-events.js"],[6106,"js/02-math.js"],[6761,"js/03-pfd.js"],[7688,"js/04-map.js"],[8139,"js/05-gps.js"],[8928,"js/05-gps-map.js"],[9816,"js/06-nav.js"],[10630,"js/06-nav-wpt.js"],[11472,"js/07-sim.js"],[11986,"js/08-ifrdb.js"],[12625,"js/09-session.js"],[13836,"js/09-cdu.js"],[15057,"js/10-tools.js"],[15617,"js/10-mapinfo.js"],[16230,"js/10-notam.js"],[16972,"js/10-geo.js"],[17374,"js/10-mappanel.js"],[17553,"js/11-charts.js"],[18203,"js/11-chartcal.js"],[19092,"js/11-chartgeo.js"],[19521,"js/11-chartview.js"],[20307,"js/11c-charts-relay.js"],[20734,"js/12-assist.js"],[21075,"js/12-layers.js"],[21295,"js/12-design.js"],[21637,"js/12-flight.js"],[22036,"js/13-logbook.js"],[22792,"js/13-trackpoint.js"],[23815,"js/13-route.js"],[24102,"js/13-data.js"],[24451,"js/13-turn.js"],[24782,"js/13-hazard.js"],[25489,"js/13-ops.js"],[26312,"js/13-vsd.js"],[26500,"js/13-wind.js"],[26589,"js/13-gpsalt.js"],[26694,"js/13-search.js"],[26787,"js/13-dataupd.js"],[27036,"js/13-vfr.js"],[27475,"js/13-tips.js"],[27546,"js/13-polish.js"],[27754,"js/14-navaid.js"],[28102,"js/15-mapui.js"],[28809,"js/16-iconui.js"],[28958,"js/16-navauto.js"],[29071,"js/16-radio.js"],[29198,"js/17-ux.js"],[29479,"js/18-design.js"],[29892,"js/19-ptsym.js"],[30346,"js/20-wx.js"],[30817,"js/20-traffic.js"],[31330,"js/20-ops2.js"],[31704,"js/20-offline.js"],[32073,"js/21-power.js"],[32162,"js/21-share.js"],[32556,"js/22-qr.js"],[32883,"js/23-terrain.js"],[33245,"js/23-logpdf.js"],[33469,"js/23-help.js"],[33673,"js/24-route.js"],[34078,"js/24-sync.js"],[34365,"js/25-polish.js"],[34378,"js/26-rx.js"],[34824,"js/26-dark.js"],[34944,"js/26-credit.js"],[35016,"js/27-tiles.js"],[35226,"js/28-check.js"],[35445,"js/29-fcst.js"],[35612,"js/29-team.js"],[36338,"js/29-team-ui.js"],[37229,"js/29-native.js"],[37337,"js/30-mapkind.js"],[37490,"js/31-view3d.js"],[38103,"js/32-mission.js"],[38432,"js/32-sea.js"],[38606,"js/32-maritime.js"],[38880,"js/32-drift.js"],[39158,"js/32-smooth.js"],[39255,"js/33-vflight.js"],[39461,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4426,"js/00-splash.js"],[4492,"js/00-storage.js"],[4656,"js/00-ui.js"],[4940,"js/00-consent.js"],[5050,"js/00-icons.js"],[5283,"js/01-state.js"],[5965,"js/01-events.js"],[6106,"js/02-math.js"],[6765,"js/03-pfd.js"],[7692,"js/04-map.js"],[8143,"js/05-gps.js"],[8932,"js/05-gps-map.js"],[9820,"js/06-nav.js"],[10634,"js/06-nav-wpt.js"],[11476,"js/07-sim.js"],[11990,"js/08-ifrdb.js"],[12629,"js/09-session.js"],[13840,"js/09-cdu.js"],[15047,"js/10-tools.js"],[15607,"js/10-mapinfo.js"],[16220,"js/10-notam.js"],[16962,"js/10-geo.js"],[17364,"js/10-mappanel.js"],[17543,"js/11-charts.js"],[18193,"js/11-chartcal.js"],[19082,"js/11-chartgeo.js"],[19511,"js/11-chartview.js"],[20297,"js/11c-charts-relay.js"],[20724,"js/12-assist.js"],[21065,"js/12-layers.js"],[21285,"js/12-design.js"],[21627,"js/12-flight.js"],[22026,"js/13-logbook.js"],[22782,"js/13-trackpoint.js"],[23805,"js/13-route.js"],[24092,"js/13-data.js"],[24441,"js/13-turn.js"],[24772,"js/13-hazard.js"],[25479,"js/13-ops.js"],[26302,"js/13-vsd.js"],[26490,"js/13-wind.js"],[26579,"js/13-gpsalt.js"],[26684,"js/13-search.js"],[26777,"js/13-dataupd.js"],[27026,"js/13-vfr.js"],[27465,"js/13-tips.js"],[27536,"js/13-polish.js"],[27744,"js/14-navaid.js"],[28092,"js/15-mapui.js"],[28798,"js/16-iconui.js"],[28947,"js/16-navauto.js"],[29060,"js/16-radio.js"],[29187,"js/17-ux.js"],[29465,"js/18-design.js"],[29878,"js/19-ptsym.js"],[30332,"js/20-wx.js"],[30803,"js/20-traffic.js"],[31316,"js/20-ops2.js"],[31690,"js/20-offline.js"],[32059,"js/21-power.js"],[32148,"js/21-share.js"],[32542,"js/22-qr.js"],[32869,"js/23-terrain.js"],[33231,"js/23-logpdf.js"],[33455,"js/23-help.js"],[33664,"js/24-route.js"],[34069,"js/24-sync.js"],[34356,"js/25-polish.js"],[34369,"js/26-rx.js"],[34815,"js/26-dark.js"],[34935,"js/26-credit.js"],[35007,"js/27-tiles.js"],[35217,"js/28-check.js"],[35436,"js/29-fcst.js"],[35603,"js/29-team.js"],[36329,"js/29-team-ui.js"],[37220,"js/29-native.js"],[37328,"js/30-mapkind.js"],[37481,"js/31-view3d.js"],[38094,"js/32-mission.js"],[38423,"js/32-sea.js"],[38597,"js/32-maritime.js"],[38871,"js/32-drift.js"],[39149,"js/32-smooth.js"],[39246,"js/33-vflight.js"],[39452,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -6176,7 +6176,10 @@ function uSpd$$b(kt, dec) {
   if (kt === null || kt === undefined || isNaN(kt)) return '---';
   return unitSpd === 'kmh' ? Math.round(kt * 1.852) + ' km/h' : Math.round(kt) + ' kt';
 }
+
+var UNIT_OK = { alt: ['ft', 'm'], dist: ['NM', 'km'], spd: ['kt', 'kmh'], temp: ['C', 'F'] };
 function setUnit$$b(kind, val) {
+  if (kind === 'coord' ? !COORD_SYS[val] : !(UNIT_OK[kind] || []).includes(val)) return false;
   if (kind === 'alt')  { unitAlt  = val; appStore.setStr('unitAlt', val); }
   if (kind === 'dist') { unitDist = val; appStore.setStr('unitDist', val); }
   if (kind === 'spd')  { unitSpd  = val; appStore.setStr('unitSpd', val); }
@@ -6186,6 +6189,7 @@ function setUnit$$b(kind, val) {
   try { updateNav(); } catch(e) { _swallow(e); }
   try { updateTerrainCut(); } catch(e) { _swallow(e); }
   try { if (rangeRingsOn) _updateRangeRings(); } catch(e) { _swallow(e); }
+  return true;
 }
 function normA$$b(a)  { return ((a % 360) + 360) % 360; }
 function normAS$$b(a) { a = normA(a); return a > 180 ? a - 360 : a; }
@@ -14641,56 +14645,42 @@ function act$$b(name, ...args) {
       else if (which === 'rwy' && typeof rwyToggle === 'function') rwyToggle();
 
       else if (typeof SET_TOGGLES !== 'undefined' && typeof SET_TOGGLES[which] === 'function') SET_TOGGLES[which]();
-      switchMode('SETTINGS');
+      _setRedraw();
     }
+
+    function _setRedraw() {
+      const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
+      switchMode('SETTINGS');
+      if (sc) sc.scrollTop = y;
+    }
+    window.settingsRedraw = () => { if (window.currentMode === 'SETTINGS') _setRedraw(); };
 
     function setGrpToggle(id) {
       let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       shut[id] = !shut[id];
       appStore.set('setShut', shut);
-      const sc = document.getElementById('mainContentArea'), y = sc ? sc.scrollTop : 0;
-      switchMode('SETTINGS');
-      if (sc) sc.scrollTop = y;
+      _setRedraw();
     }
 
     function renderSettingsScreen(container, footer, title) {
       title.innerText = '설정';
-      const back = `<div data-act="switchMode" data-arg='["HOME"]' style="display:inline-flex;align-items:center;gap:4px;` +
-        `padding:5px 10px;margin-bottom:8px;border:1px solid #2a4a5a;border-radius:4px;background:#0a1620;color:#00e5ff;` +
-        `font-size:10px;font-weight:bold;cursor:pointer;">🏠 홈</div>`;
-      const TOG = (which, label, sub, on) =>
-        `<div data-act="_setToggle" data-arg='["${which}"]' style="display:flex;align-items:center;justify-content:space-between;` +
-          `padding:9px 10px;margin-bottom:5px;border:1px solid ${on ? '#00e5ff66' : '#1e2630'};border-radius:5px;` +
-          `background:#0a1116;cursor:pointer;">` +
-          `<div><div style="color:#cdd6df;font-size:12px;font-weight:bold;">${label}</div>` +
-          `<div style="color:#567;font-size:10px;margin-top:1px;">${sub}</div></div>` +
-          `<div style="flex:0 0 auto;width:46px;height:22px;border-radius:11px;background:${on ? '#00485a' : '#20262e'};` +
-          `border:1px solid ${on ? '#00e5ff' : '#3a4653'};position:relative;">` +
-          `<div style="position:absolute;top:1px;${on ? 'right:1px' : 'left:1px'};width:18px;height:18px;border-radius:50%;` +
-          `background:${on ? '#00e5ff' : '#6b7683'};"></div></div></div>`;
-      const ACT = (attrs, label, sub) =>
-        `<div ${attrs} style="display:flex;align-items:center;justify-content:space-between;` +
-          `padding:9px 10px;margin-bottom:5px;border:1px solid #2a3a4a;border-radius:5px;background:#0a1420;cursor:pointer;">` +
-          `<div><div style="color:#8ac6ff;font-size:12px;font-weight:bold;">${label}</div>` +
-          `<div style="color:#567;font-size:10px;margin-top:1px;">${sub}</div></div>` +
-          `<div style="color:#4a7aaa;font-size:14px;">›</div></div>`;
+
+      const back = `<div class="st-back" data-act="switchMode" data-arg='["HOME"]'>🏠 홈</div>`;
+      const ROW = (cls, attrs, label, sub, tail) =>
+        `<div class="st-row${cls}" ${attrs}><div><div class="st-l">${label}</div><div class="st-s">${sub}</div></div>${tail}</div>`;
+      const TOG = (which, label, sub, on) => ROW(on ? ' on' : '', `data-act="_setToggle" data-arg='["${which}"]'`, label, sub, `<div class="st-sw"></div>`);
+      const ACT = (attrs, label, sub) => ROW(' act', attrs, label, sub, `<div class="st-go">›</div>`);
 
       const UNI = (kind, label, opts, cur) =>
-        `<div style="display:flex;align-items:center;justify-content:space-between;` +
-          `padding:8px 10px;margin-bottom:5px;border:1px solid #1e2630;border-radius:5px;background:#0a1116;">` +
-          `<div style="color:#cdd6df;font-size:12px;font-weight:bold;">${label}</div>` +
-          `<div style="display:flex;gap:4px;">` +
-          opts.map(o => `<div data-act="setUnitSet" data-arg='["${kind}","${o.v}"]' ` +
-            `style="cursor:pointer;padding:4px ${opts.length > 2 ? 8 : 12}px;border-radius:4px;font-size:11px;font-weight:bold;` +
-            `border:1px solid ${cur===o.v?'#00e5ff':'#3a4653'};background:${cur===o.v?'#00303c':'#161c23'};` +
-            `color:${cur===o.v?'#00e5ff':'#8a97a5'};">${o.t}</div>`).join('') +
-          `</div></div>`;
+        `<div class="st-row uni"><div class="st-l">${label}</div><div class="st-opts${opts.length > 2 ? ' many' : ''}">` +
+          opts.map(o => `<div class="st-opt${cur === o.v ? ' on' : ''}" data-act="setUnitSet" data-arg='["${kind}","${o.v}"]'>${o.t}</div>`).join('') +
+        `</div></div>`;
 
 
       const xr = g => (typeof settingsExtraRows === 'function' ? settingsExtraRows(g, TOG, ACT) : '');
       let shut = {}; try { shut = appStore.get('setShut', {}) || {}; } catch (e) { _swallow(e); }
       const GRP = (id, label, body) => {
-        const n = (body.match(/padding:(?:9|8)px 10px;margin-bottom:5px;/g) || []).length;
+        const n = (body.match(/class="st-row/g) || []).length;
         return `<div class="set-grp${shut[id] ? ' shut' : ''}" data-grp="${id}">` +
           `<div class="set-gh" data-act="setGrpToggle" data-arg='["${id}"]'><span>${label}</span><i>${n}</i><b>${shut[id] ? '▸' : '▾'}</b></div>` +
           `<div class="set-gb">${body}</div></div>`;
@@ -26284,7 +26274,7 @@ function renderDataScreen$$b(container, footer, title) {
 }
 CDU_SCREENS.DATAV = renderDataScreen;
 _SETTINGS_EXTRA.push({ grp: 'nav', fn: (TOG, ACT) => { const V = dataValidity();
-  return ACT(act('switchMode', 'DATAV'), `📅 자료 유효기간${V.warnN ? ` <span style="color:#ffab40">⚠${V.warnN}</span>` : ''}`, `AIRAC ${V.airac.id} · ${V.airac.daysLeft}일 남음 · 자료별 기준일`); } });
+  return ACT(act('switchMode', 'DATAV'), `📅 자료 유효기간${V.warnN ? ` <span class="st-warn">⚠${V.warnN}</span>` : ''}`, `AIRAC ${V.airac.id} · ${V.airac.daysLeft}일 남음 · 자료별 기준일`); } });
 
 (function airacNotice() {
   try {
@@ -28652,19 +28642,18 @@ function uiScaleGet$$b() { const v = +appStore.get('uiScale', 1); return UI_SCAL
 function uiScaleApply$$b() {
   const v = uiScaleGet();
   document.documentElement.style.setProperty('--ui-z', String(v));
-  document.body.classList.toggle('ui-scaled', v !== 1);
 }
-function uiScaleSet$$b(v) {
+function uiScaleSet$$b(v, quiet) {
   if (!UI_SCALES.includes(+v)) return;
   appStore.set('uiScale', +v);
   uiScaleApply();
   try { databarRender(true); } catch (e) { _swallow(e); }
-  uiToast(`글자 크기 ${Math.round(v * 100)}%`);
+  if (!quiet) uiToast(`글자 크기 ${Math.round(v * 100)}%`);
 }
 function uiScaleCycle$$b() {
   const i = UI_SCALES.indexOf(uiScaleGet());
   uiScaleSet(UI_SCALES[(i + 1) % UI_SCALES.length]);
-  try { if (window.currentMode === 'SETTINGS') switchMode('SETTINGS'); } catch (e) { _swallow(e); }
+  try { settingsRedraw(); } catch (e) { _swallow(e); }
 }
 
 
@@ -29461,10 +29450,7 @@ if (typeof _SETTINGS_EXTRA !== 'undefined') {
 
 function _coordNext$$b() { const k = Object.keys(COORD_SYS); return k[(k.indexOf(coordSys) + 1) % k.length]; }
 function setUnitSet$$b(kind, val) {
-  const ok = { alt: ['ft', 'm'], dist: ['NM', 'km'], spd: ['kt', 'kmh'], temp: ['C', 'F'], coord: Object.keys(COORD_SYS) };
-  if (!ok[kind] || !ok[kind].includes(val)) return;
-  setUnit(kind, val);
-  if (window.currentMode === 'SETTINGS') switchMode('SETTINGS');
+  if (setUnit(kind, val)) settingsRedraw();
 }
 function databarResetAll$$b() {
   appStore.del('dbFields');
@@ -29501,13 +29487,13 @@ function dsApplyDisplay$$b() {
   ov.style.opacity = String(dsDim);
   ov.style.display = dsDim > 0 ? 'block' : 'none';
 }
-function dsMode$$b(m) {
+function dsMode$$b(m, quiet) {
   if (m === 'night') { dsSunMode = false; if (!nightMode) toggleNightMode(); }
   else if (m === 'sun') { dsSunMode = true; if (nightMode) toggleNightMode(); }
   else { dsSunMode = false; if (nightMode) toggleNightMode(); }
   appStore.set('dsSun', dsSunMode);
   dsApplyDisplay();
-  _dsSheetRefresh();
+  if (!quiet) _dsSheetRefresh();
 }
 function dsDimSet$$b(v) {
   dsDim = Math.max(0, Math.min(0.7, +v || 0));
@@ -29540,7 +29526,7 @@ function dsScale$$b(v) { try { uiScaleSet(+v); } catch (e) { _swallow(e); } _dsS
 function _dsSheetRefresh$$b() {
   const b = document.querySelector('.ui-sheet[data-sheet="display"] .ui-sheet-body, #ui-sheet[data-id="display"] .sh-body');
   if (b) { b.innerHTML = dsDisplayHtml(); _dsBindRange(b); }
-  if (window.currentMode === 'SETTINGS') { try { switchMode('SETTINGS'); } catch (e) { _swallow(e); } }
+  try { settingsRedraw(); } catch (e) { _swallow(e); }
 }
 
 appOn('night:toggled', () => { if (nightMode && dsSunMode) { dsSunMode = false; appStore.set('dsSun', false); } dsApplyDisplay(); });
@@ -33465,7 +33451,7 @@ appOn('cdu:screen', (mode, container) => {
 appRegister({ logbookPdfOpen, flightSummaryShare, flightSummaryFor });
 } catch (e) { __bundleErr(e); }
 // ── js/23-help.js
-try { __g({ _pct: _pct$$b, perfStart: perfStart$$b, perfStop: perfStop$$b, perfReport: perfReport$$b, perfText: perfText$$b, _perfProgress: _perfProgress$$b, _perfShow: _perfShow$$b, perfOpen: perfOpen$$b, perfGo: perfGo$$b, perfCopy: perfCopy$$b, _txtBoldApply: _txtBoldApply$$b, txtPresetSet: txtPresetSet$$b, txtBoldToggle: txtBoldToggle$$b, tourStart: tourStart$$b, tourNext: tourNext$$b, _tourShow: _tourShow$$b, tourEnd: tourEnd$$b, _btnRowsTwo: _btnRowsTwo$$b });
+try { __g({ _pct: _pct$$b, perfStart: perfStart$$b, perfStop: perfStop$$b, perfReport: perfReport$$b, perfText: perfText$$b, _perfProgress: _perfProgress$$b, _perfShow: _perfShow$$b, perfOpen: perfOpen$$b, perfGo: perfGo$$b, perfCopy: perfCopy$$b, txtPresetCur: txtPresetCur$$b, _txtBoldApply: _txtBoldApply$$b, txtPresetSet: txtPresetSet$$b, txtBoldToggle: txtBoldToggle$$b, tourStart: tourStart$$b, tourNext: tourNext$$b, _tourShow: _tourShow$$b, tourEnd: tourEnd$$b, _btnRowsTwo: _btnRowsTwo$$b });
 
 
 
@@ -33569,15 +33555,20 @@ var TXT_PRESETS = {
   sun:   { t: '햇빛',   d: '직사광선 — 고대비 · 굵게',  mode: 'sun',   scale: 1.15, dim: 0,    bold: true },
   night: { t: '야간',   d: '어둡게 · 붉은 딤',          mode: 'night', scale: 1,    dim: 0.3,  bold: false },
 };
-var txtPreset = 'base', txtBold = false;
-try { const v = localStorage.getItem('txtPreset'); if (TXT_PRESETS[v]) txtPreset = v; txtBold = appStore.flag('txtBold', false); } catch (e) { _swallow(e); }
+var txtBold = appStore.flag('txtBold', false);
+
+function txtPresetCur$$b() {
+  const m = _dsCurMode(), sc = uiScaleGet();
+  return Object.keys(TXT_PRESETS).find(k => { const p = TXT_PRESETS[k];
+    return p.mode === m && Math.abs(p.scale - sc) < 0.01 && Math.abs(p.dim - dsDim) < 0.01 && p.bold === !!txtBold; }) || '';
+}
 function _txtBoldApply$$b() { document.body.classList.toggle('txt-bold', !!txtBold); }
 function txtPresetSet$$b(k) {
   const p = TXT_PRESETS[k]; if (!p) return;
-  txtPreset = k; txtBold = p.bold;
-  try { localStorage.setItem('txtPreset', k); localStorage.setItem('txtBold', txtBold ? '1' : '0'); } catch (e) { _swallow(e); }
-  try { dsMode(p.mode); } catch (e) { _swallow(e); }
-  try { uiScaleSet(p.scale); } catch (e) { _swallow(e); }
+  txtBold = p.bold;
+  appStore.setFlag('txtBold', txtBold);
+  try { dsMode(p.mode, true); } catch (e) { _swallow(e); }
+  try { uiScaleSet(p.scale, true); } catch (e) { _swallow(e); }
   try { dsDimSet(p.dim); } catch (e) { _swallow(e); }
   _txtBoldApply();
   try { _dsSheetRefresh(); } catch (e) { _swallow(e); }
@@ -33586,11 +33577,11 @@ function txtPresetSet$$b(k) {
 function txtBoldToggle$$b() { txtBold = !txtBold; appStore.setFlag('txtBold', txtBold); _txtBoldApply(); try { _dsSheetRefresh(); } catch (e) { _swallow(e); } }
 
 appOn('ds:display:top', () => `<div class="ds-h">한 번에 바꾸기</div><div class="ds-row txp">` +
-  Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPreset === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>`);
+  Object.entries(TXT_PRESETS).map(([k, p]) => `<div class="ds-seg${txtPresetCur() === k ? ' on' : ''}" ${act('txtPresetSet', k)}><b>${p.t}</b><span>${p.d}</span></div>`).join('') + `</div>`);
 appOn('ds:display:bottom', () =>
   `<div class="ds-h">글자 굵게</div><div class="ds-row"><div class="ds-seg sm${txtBold ? ' on' : ''}" ${act('txtBoldToggle')}><b>${txtBold ? '굵게 켬' : '굵게 끔'}</b><span>CDU · PLAN · 시트 · 값 줄</span></div></div>`);
 _txtBoldApply();
-_SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'), `글자 · 대비 — ${TXT_PRESETS[txtPreset].t}`, '기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게') });
+_SETTINGS_EXTRA.push({ grp: 'display', fn: (TOG, ACT) => ACT(act('dsDisplayOpen'), `글자 · 대비 — ${(TXT_PRESETS[txtPresetCur()] || { t: '내 설정' }).t}`, '기본 · 크게(노안) · 햇빛 · 야간을 한 번에, 글자 굵게') });
 
 
 
