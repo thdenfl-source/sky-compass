@@ -109,19 +109,13 @@ function driftCalc(o) {
   return { track, pts: ps.map(p => [o.lat + p.y / ky, o.lon + p.x / kx]), leeKt: leeSum / steps / KT, curKt: curSum / steps / KT };
 }
 
-// ── 바람 · 해류 받기(Open-Meteo, LKP 자리 한 점 · 지난 2일 ~ 앞 3일 시간별) ──────────
+// ── 바람 · 해류 받기(Open-Meteo, LKP 자리 한 점 · 지난 2일 ~ 앞 3일 시간별 — 받은 것은 _drWx 가 기억한다) ──
 const _drUnit = u => /km/i.test(u || '') ? 1 / 3.6 : /kn/i.test(u || '') ? KT : /mp/i.test(u || '') ? 0.44704 : 1;
-async function _drJson(url) {
-  const ac = typeof AbortController === 'function' ? new AbortController() : null;
-  const to = ac ? setTimeout(() => ac.abort(), 15000) : null;
-  try { const r = await fetch(url, ac ? { signal: ac.signal } : undefined); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
-  finally { if (to) clearTimeout(to); }
-}
 async function driftWx(lat, lon) {
   const ll = `latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&timeformat=unixtime&past_days=2&forecast_days=3`;
   const [w, c] = await Promise.all([
-    _drJson(`https://api.open-meteo.com/v1/forecast?${ll}&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=ms`).catch(e => { if (typeof appErr === 'function') appErr('표류 바람', e); return null; }),
-    _drJson(`https://marine-api.open-meteo.com/v1/marine?${ll}&hourly=ocean_current_velocity,ocean_current_direction`).catch(e => { if (typeof appErr === 'function') appErr('표류 해류', e); return null; }),
+    omGet(`https://api.open-meteo.com/v1/forecast?${ll}&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=ms`, { ms: 15000, ttl: 0 }).catch(e => { if (typeof appErr === 'function') appErr('표류 바람', e); return null; }),
+    omGet(`https://marine-api.open-meteo.com/v1/marine?${ll}&hourly=ocean_current_velocity,ocean_current_direction`, { ms: 15000, ttl: 0 }).catch(e => { if (typeof appErr === 'function') appErr('표류 해류', e); return null; }),
   ]);
   const ser = (j, sk, dk, from) => {
     const H = j && j.hourly;

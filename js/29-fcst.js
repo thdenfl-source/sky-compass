@@ -37,8 +37,7 @@ function fcstPoints(wps) {
   return out;
 }
 function fcstUrl(pts) {
-  const f = n => n.toFixed(3);
-  return 'https://api.open-meteo.com/v1/forecast?latitude=' + pts.map(p => f(p.lat)).join(',') + '&longitude=' + pts.map(p => f(p.lon)).join(',') +
+  return 'https://api.open-meteo.com/v1/forecast?' + omLatLon(pts) +
     '&hourly=wind_speed_925hPa,wind_direction_925hPa,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover_low,visibility,precipitation,precipitation_probability,weather_code' +
     '&wind_speed_unit=kn&timeformat=unixtime&timezone=GMT&forecast_days=3';
 }
@@ -93,17 +92,15 @@ async function routeFcstFetch(depMs) {
   if (!S.wps || S.wps.length < 2) { FC.err = '비행계획(출발 · 도착)이 필요합니다'; return null; }
   const pts = fcstPoints(S.wps);
   FC.busy = true; FC.err = '';
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
   try {
-    const r = await fetch(fcstUrl(pts), { signal: ctl.signal });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    FC.res = fcstCompute(pts, await r.json(), depMs, fpPlanKt());
+    // 출발 시각만 바꿔 다시 셈할 때는 받아 둔 예보를 쓴다(omGet — 10분)
+    FC.res = fcstCompute(pts, await omGet(fcstUrl(pts), { ms: 9000 }), depMs, fpPlanKt());
     FC.dep = depMs;
     return FC.res;
   } catch (e) {
     FC.err = navigator.onLine === false ? '오프라인' : `받지 못함 (${e.name === 'AbortError' ? '시간 초과' : e.message})`;
     return null;
-  } finally { clearTimeout(tm); FC.busy = false; }
+  } finally { FC.busy = false; }
 }
 
 const _fcHm = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };

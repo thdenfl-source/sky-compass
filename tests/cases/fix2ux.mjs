@@ -410,6 +410,29 @@ export async function run(page, t) {
     return { before, on, off, em, emTitle, geoTitle };
   });
   t.ok([ko.before, ko.on, ko.off].every(x => x.svg && x.txt === '바람'), `바람 단추는 켜고 꺼도 아이콘 + '바람' (${JSON.stringify(ko.off)})`);
+  // 바람 층 · 공항 바람 — 한 번에 묶어 받는다(Open-Meteo 여러 지점) · 격자는 모든 점
+  const om = await page.evaluate(async () => {
+    const hits = [], keepF = window.fetch, keepV = L.velocityLayer;
+    _omCache.clear();
+    window.fetch = async u => {
+      u = String(u); hits.push(u);
+      const q = new URL(u).searchParams, la = q.get('latitude').split(',').map(Number), lo = q.get('longitude').split(',').map(Number);
+      return { ok: true, json: async () => la.map((a, i) => ({ current: { wind_speed_10m: 5 + i % 7, wind_direction_10m: (i * 37) % 360 } })) };
+    };
+    let vd = null;
+    L.velocityLayer = o => { vd = o.data; return L.layerGroup(); };
+    try {
+      await loadWindLayer();
+      const apt = await _loadAirportWinds(); await _loadAirportWinds();
+      const g = new URL(hits[0]).searchParams, la = g.get('latitude').split(','), lo = g.get('longitude').split(',');
+      return { n: hits.length, pts: la.length, lat: new Set(la).size, lon: new Set(lo).size, u: vd[0].data.length, nx: vd[0].header.nx,
+        uDiff: new Set(vd[0].data.slice(0, 6).map(v => v.toFixed(3))).size, apt: apt.length, aptN: AIRPORTS_KR.length };
+    } finally { window.fetch = keepF; L.velocityLayer = keepV; _omCache.clear(); }
+  });
+  t.ok(om.n === 2, `바람 층 · 공항 바람을 각각 한 번에 받는다 — 다시 부르면 받아 둔 것 (요청 ${om.n}번)`);
+  t.ok(om.pts === 36 && om.lat === 6 && om.lon === 6 && om.u === 36 && om.nx === 6 && om.uDiff > 1,
+    `바람 격자는 6×6 의 모든 점을 받아 칸마다 따로 깐다 (점 ${om.pts} · 위도 ${om.lat} · 경도 ${om.lon} · 한 줄 값 ${om.uDiff}가지)`);
+  t.eq(om.apt, om.aptN, `공항 ${om.aptN}곳의 바람을 한 요청으로 받는다`);
   t.ok(ko.em === '비상' && /비상/.test(ko.emTitle), `CDU 홈 키 이름이 여는 화면과 같다 (${ko.em} → ${ko.emTitle})`);
   t.ok(!/[A-Z]{4}/.test(ko.geoTitle || 'X') && /주소/.test(ko.geoTitle), `주소 검색 화면 제목은 한국어 (${ko.geoTitle})`);
 

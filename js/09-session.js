@@ -139,20 +139,15 @@ const OAT_MOVE_NM    = 5;                // 또는 5NM 넘게 움직였을 때
 let _oatLast = 0, _oatBusy = false;
 window._oatErr = '';                     // 마지막 실패 사유(oatInfo 에서 보인다)
 
+// 다시 받는 때는 _oatTick 이 정한다(OAT_FETCH_MS · OAT_MOVE_NM) — omGet 에 기억하게 하지 않는다(ttl 0)
 async function _oatFetchOne(spec, ll) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 8000);
-  try {
-    const res = await fetch(spec.url.replace('%LL%', ll), { signal: ctl.signal });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    const c = d && d.current ? d.current.temperature_2m : null;
-    if (typeof c !== 'number' || !isFinite(c)) throw new Error('기온 없음');
-    // elevation 은 그 격자의 표고(m). 없으면 0 으로 두어도 감률 오차는 그
-    // 표고만큼(1000ft 당 2°C)이라, 값을 통째로 버리는 것보다 낫다.
-    const elevM = (typeof d.elevation === 'number' && isFinite(d.elevation)) ? d.elevation : 0;
-    return { c, elevFt: elevM / 0.3048, src: spec.src, name: spec.name };
-  } finally { clearTimeout(timer); }
+  const d = await omGet(spec.url.replace('%LL%', ll), { ms: 8000, ttl: 0 });
+  const c = d && d.current ? d.current.temperature_2m : null;
+  if (typeof c !== 'number' || !isFinite(c)) throw new Error('기온 없음');
+  // elevation 은 그 격자의 표고(m). 없으면 0 으로 두어도 감률 오차는 그
+  // 표고만큼(1000ft 당 2°C)이라, 값을 통째로 버리는 것보다 낫다.
+  const elevM = (typeof d.elevation === 'number' && isFinite(d.elevation)) ? d.elevation : 0;
+  return { c, elevFt: elevM / 0.3048, src: spec.src, name: spec.name };
 }
 
 async function _oatTick() {

@@ -90,6 +90,33 @@ async function relayFetch(branch, file, init, query, pin) {
   throw err;
 }
 
+// ── Open-Meteo 받기(바람 층 · 공항 바람 · 경로 예보 · 표류 · 바깥 기온) ───────────────
+// 여러 지점은 latitude=a,b&longitude=x,y 로 묶어 한 번에 부른다(지점 차례대로 배열이 온다 — omLatLon).
+// 같은 주소는 opt.ttl(기본 OM_TTL_MS) 동안 다시 받지 않고, 동시에 부르면 한 번만 받는다. 실패는 기억하지 않는다.
+// opt.ttl 0 — 기억하지 않는다(부르는 쪽이 다시 받는 때를 스스로 정할 때). opt.ms — 기다리는 한도(기본 10초).
+const OM_TTL_MS = 10 * 60e3, OM_KEEP = 30;
+const _omCache = new Map();
+function omGet(url, opt = {}) {
+  const ttl = opt.ttl == null ? OM_TTL_MS : opt.ttl;
+  const c = _omCache.get(url);
+  if (c && Date.now() - c.at < ttl) return c.p;
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), opt.ms || 10000);
+  const p = fetch(url, { signal: ac.signal })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .finally(() => clearTimeout(to));
+  if (ttl > 0) {
+    _omCache.delete(url); _omCache.set(url, { at: Date.now(), p });
+    while (_omCache.size > OM_KEEP) _omCache.delete(_omCache.keys().next().value);
+    p.catch(() => { const k = _omCache.get(url); if (k && k.p === p) _omCache.delete(url); });
+  }
+  return p;
+}
+// [{lat, lon}, …] → 'latitude=…&longitude=…'(소수 셋째 자리 — 약 100m)
+function omLatLon(pts) {
+  const f = n => (+n).toFixed(3);
+  return 'latitude=' + pts.map(p => f(p.lat)).join(',') + '&longitude=' + pts.map(p => f(p.lon)).join(',');
+}
+
 // ── 큰 라이브러리는 처음 쓸 때 불러온다 ───────────────────────────────
 // 3D 지도(maplibre 870KB) · PDF 차트(pdf.js 320KB) · ZIP 폴백(JSZip) · QR 읽기(jsQR)는
 // 그 화면을 열 때만 쓴다. 앱을 켤 때마다 읽고 해석하지 않도록 필요할 때 붙인다.
