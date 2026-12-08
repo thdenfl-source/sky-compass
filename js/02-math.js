@@ -230,6 +230,11 @@ function moonPhaseName(I) {
   const a = I.age;
   return a < 1.5 || a > 28 ? '삭(그믐 · 초승 사이)' : a < 6.4 ? '초승달' : a < 8.9 ? '상현' : a < 13.8 ? '차는 달' : a < 15.8 ? '보름' : a < 20.8 ? '기우는 달' : a < 23.3 ? '하현' : '그믐달';
 }
+// 웹 메르카토르 타일 좌표(소수) — 지도 · 높이(DEM) 타일이 함께 쓴다. 정수 칸은 Math.floor 로.
+function tileXY(lat, lon, z) {
+  const n = 2 ** z, r = lat * D2R;
+  return { x: (lon + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n, n };
+}
 function arcPoints(fromLat, fromLon, toLat, toLon, clat, clon, dir, n) {
   n = n || 32;
   const bFrom = bearing(clat, clon, fromLat, fromLon);

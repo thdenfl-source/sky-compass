@@ -580,59 +580,75 @@ function updateSpeedVector(P) {
   spdVecLine.setLatLngs(pts);
 }
 
-// ── TERRAIN CUT: 기수 기준 전방 10NM 지형 단면 ──
-// 3D 지도와 동일한 Terrarium DEM 타일 사용 (elev = R*256+G+B/256-32768, m)
-const _TC = { z: 11, tiles: {}, pend: {}, fail: {} };
-// 받지 못한 타일 — tiles[key] 는 null(종전과 같다 — 31-view3d 가 '받지 못함' 으로 읽는다)로 두고,
-// fail[key] = { fail: 처음 실패한 때, n: 실패 횟수, retry: 다시 받을 때 } 를 적는다.
-// 종전에는 null 로 영원히 남아, 통신이 잠깐 끊겼던 자리의 지형은 다시 받지 않았다.
-// 이제 1분 뒤부터(실패할수록 두 배, 15분까지) 다시 받는다. 다시 받는 동안에도 '모름'(null)이다.
-const TC_RETRY_MS = 60000, TC_RETRY_MAX_MS = 15 * 60000;
-function _tcKeyXY(lat, lon) {
-  const z = _TC.z, n = 1 << z;
-  const xf = (lon + 180) / 360 * n;
-  const latR = lat * Math.PI / 180;
-  const yf = (1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n;
-  const tx = Math.floor(xf), ty = Math.floor(yf);
-  return { key: z + '/' + tx + '/' + ty, tx, ty, xf, yf };
+// ── 지형 높이(Terrarium DEM) 타일 — 한 곳에서 받고 둔다 ──
+// 지형 단면(T-CUT) · TAWS · 3D 높이 · MSA(z11), 지형 색칠(z≤12), 길게 누른 자리 표고(z14)가 함께 쓴다.
+// 종전에는 세 벌이 따로 받아 같은 타일을 두세 번 받았고, 지형 단면 칸은 한도 없이 RGBA 로 쌓였다.
+// 칸마다 높이(m)를 Int16Array(256×256)로 풀어 둔다(elev = R*256+G+B/256-32768 → 정수 m, -500 ~ 9000).
+// tiles[key] — Int16Array | null(받지 못함 — 31-view3d 가 '받지 못함' 으로 읽는다) · 없으면 아직 받지 않음.
+// 받지 못하면 fail[key] = { fail: 처음 실패한 때, n: 실패 횟수, retry: 다시 받을 때 } — 1분 뒤부터(실패할수록 두 배,
+// 15분까지) 다시 받는다. 다시 받는 동안에도 '모름'(null)이다. 가진 칸이 DEM_KEEP 을 넘으면 오래 넣은 것부터 버린다.
+// n — 가진 칸 수 · seq — 받기가 끝난(받음 · 못 받음) 횟수(3D 가 새 칸이 들어왔는지 본다)
+const _TC = { z: 11, tiles: {}, pend: {}, fail: {}, n: 0, seq: 0 };
+const TC_RETRY_MS = 60000, TC_RETRY_MAX_MS = 15 * 60000, DEM_KEEP = 160, DEM_FETCH_MS = 10000;
+function _tcKeyXY(lat, lon, z) {
+  z = z || _TC.z;
+  const t = tileXY(lat, lon, z), tx = Math.floor(t.x), ty = Math.floor(t.y);
+  return { key: z + '/' + tx + '/' + ty, tx, ty, xf: t.x, yf: t.y };
 }
-// 타일 화소(ImageData) — 아직 없거나 받지 못했으면 null(받기를 걸어 둔다 · 실패했으면 때가 되면 다시)
-function _tcTile(key, x, y) {
+// 칸의 높이(Int16Array) — 아직 없거나 받지 못했으면 null(받기를 걸어 둔다 · 실패했으면 때가 되면 다시)
+function _tcTile(key) {
   const t = _TC.tiles[key];
   if (t) return t;
-  if (t === undefined) { _tcFetch(key, x, y); return null; }
-  const f = _TC.fail[key];
-  if (!f || Date.now() >= f.retry) _tcFetch(key, x, y);
+  if (t === undefined || !_TC.fail[key] || Date.now() >= _TC.fail[key].retry) demTileGet(key);
   return null;
 }
-// 이 자리의 타일을 받으려다 실패했는가(다시 받기를 기다리는 중)
+// 한 점의 지형 높이(m, 칸 z11) — 모르면 null
 function _tcElev(lat, lon) {
   const k = _tcKeyXY(lat, lon);
-  const t = _tcTile(k.key, k.tx, k.ty);
+  const t = _tcTile(k.key);
   if (!t) return null;
   const px = Math.min(255, Math.floor((k.xf - k.tx) * 256));
   const py = Math.min(255, Math.floor((k.yf - k.ty) * 256));
-  const i = (py * 256 + px) * 4, d = t.data;
-  return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768;   // m
+  return t[py * 256 + px];
 }
-async function _tcFetch(key, x, y) {
-  const old = _TC.tiles[key], f0 = _TC.fail[key];
-  if (_TC.pend[key] || old || (old === null && f0 && Date.now() < f0.retry)) return;
-  _TC.pend[key] = 1;
-  try {
-    const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${_TC.z}/${x}/${y}.png`);
-    if (!r.ok) throw 0;
-    const bmp = await createImageBitmap(await r.blob());
-    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-    const cx = c.getContext('2d'); cx.drawImage(bmp, 0, 0);
-    _TC.tiles[key] = cx.getImageData(0, 0, 256, 256);
-    delete _TC.fail[key];
-  } catch(e) {
-    const f = _TC.fail[key], n = f ? (f.n || 1) + 1 : 1, now = Date.now();
-    _TC.tiles[key] = null;
-    _TC.fail[key] = { fail: f ? f.fail : now, n, retry: now + Math.min(TC_RETRY_MAX_MS, TC_RETRY_MS * 2 ** (n - 1)) };
-  }
-  delete _TC.pend[key];
+// 칸 받기 — Promise<Int16Array | null>. 받는 중이면 그 약속을, 받지 못했고 아직 다시 받을 때가 아니면 null.
+function demTileGet(key) {
+  const have = _TC.tiles[key];
+  if (have) return Promise.resolve(have);
+  if (_TC.pend[key]) return _TC.pend[key];
+  const f0 = _TC.fail[key];
+  if (have === null && f0 && Date.now() < f0.retry) return Promise.resolve(null);
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), DEM_FETCH_MS);
+  const p = fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${key}.png`, { signal: ac.signal })
+    .then(async r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const bmp = await createImageBitmap(await r.blob());
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+      const d = g.getImageData(0, 0, 256, 256).data, arr = new Int16Array(256 * 256);
+      for (let i = 0, j = 0; i < arr.length; i++, j += 4) arr[i] = Math.max(-500, Math.min(9000, Math.round(d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768)));
+      if (!(key in _TC.tiles)) _TC.n++;
+      _TC.tiles[key] = arr;
+      delete _TC.fail[key];
+      if (_TC.n > DEM_KEEP) _demTrim();
+      return arr;
+    }, e => { throw e; })
+    .catch(() => {
+      const f = _TC.fail[key], n = f ? (f.n || 1) + 1 : 1, now = Date.now();
+      if (!(key in _TC.tiles)) _TC.n++;
+      _TC.tiles[key] = null;
+      _TC.fail[key] = { fail: f ? f.fail : now, n, retry: now + Math.min(TC_RETRY_MAX_MS, TC_RETRY_MS * 2 ** (n - 1)) };
+      return null;
+    })
+    .finally(() => { clearTimeout(to); delete _TC.pend[key]; _TC.seq++; });
+  _TC.pend[key] = p;
+  return p;
+}
+// 가진 칸이 한도를 넘으면 오래 넣은 것부터 90% 까지 덜어 낸다(넣은 차례 = 객체 열쇠 차례)
+function _demTrim() {
+  const ks = Object.keys(_TC.tiles), drop = ks.length - Math.floor(DEM_KEEP * 0.9);
+  for (let i = 0; i < drop; i++) { delete _TC.tiles[ks[i]]; delete _TC.fail[ks[i]]; }
+  _TC.n = Object.keys(_TC.tiles).length;
 }
 // ── VNAV (수직항법) : 타깃 WP까지 거리 기준 입력 각도의 강하/상승선 ──
 let vnavActive = false, vnavTgtAlt = 0, vnavAngle = -3;   // angle: 음수=강하

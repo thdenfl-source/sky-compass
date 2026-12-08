@@ -1,5 +1,5 @@
 // 자동으로 만든 파일 — 고치지 마세요. 원본은 index.html 의 app:split 목록에 있는 js/ 파일들(scripts/bundle.mjs).
-var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4609,"js/00-ui.js"],[4890,"js/00-consent.js"],[5000,"js/00-icons.js"],[5230,"js/01-state.js"],[5916,"js/01-events.js"],[5988,"js/02-math.js"],[6528,"js/03-pfd.js"],[7451,"js/04-map.js"],[7902,"js/05-gps.js"],[8670,"js/05-gps-map.js"],[9517,"js/06-nav.js"],[10328,"js/06-nav-wpt.js"],[11160,"js/07-sim.js"],[11657,"js/08-ifrdb.js"],[12296,"js/09-session.js"],[13485,"js/09-cdu.js"],[14727,"js/10-tools.js"],[15308,"js/10-mapinfo.js"],[15953,"js/10-notam.js"],[16695,"js/10-geo.js"],[17097,"js/10-mappanel.js"],[17276,"js/11-charts.js"],[17928,"js/11-chartcal.js"],[18817,"js/11-chartgeo.js"],[19246,"js/11-chartview.js"],[20033,"js/11c-charts-relay.js"],[20460,"js/12-assist.js"],[20799,"js/12-layers.js"],[21019,"js/12-design.js"],[21316,"js/12-flight.js"],[21702,"js/13-logbook.js"],[22458,"js/13-trackpoint.js"],[23481,"js/13-route.js"],[23769,"js/13-data.js"],[24121,"js/13-turn.js"],[24433,"js/13-hazard.js"],[25152,"js/13-ops.js"],[25994,"js/13-vsd.js"],[26168,"js/13-wind.js"],[26257,"js/13-gpsalt.js"],[26362,"js/13-search.js"],[26434,"js/13-dataupd.js"],[26683,"js/13-vfr.js"],[27122,"js/13-tips.js"],[27191,"js/13-polish.js"],[27398,"js/14-navaid.js"],[27737,"js/15-mapui.js"],[28447,"js/16-iconui.js"],[28600,"js/16-navauto.js"],[28713,"js/16-radio.js"],[28844,"js/17-ux.js"],[29135,"js/18-design.js"],[29578,"js/19-ptsym.js"],[30032,"js/20-wx.js"],[30512,"js/20-traffic.js"],[31023,"js/20-ops2.js"],[31399,"js/20-offline.js"],[31767,"js/21-power.js"],[31854,"js/21-share.js"],[32251,"js/22-qr.js"],[32580,"js/23-terrain.js"],[32995,"js/23-logpdf.js"],[33220,"js/23-help.js"],[33429,"js/24-route.js"],[33841,"js/24-sync.js"],[34107,"js/25-polish.js"],[34120,"js/26-rx.js"],[34566,"js/26-dark.js"],[34686,"js/26-credit.js"],[34758,"js/27-tiles.js"],[34968,"js/28-check.js"],[35188,"js/29-fcst.js"],[35356,"js/29-team.js"],[36091,"js/29-team-ui.js"],[36982,"js/29-native.js"],[37096,"js/30-mapkind.js"],[37249,"js/31-view3d.js"],[37878,"js/32-mission.js"],[38207,"js/32-sea.js"],[38381,"js/32-maritime.js"],[38669,"js/32-drift.js"],[38947,"js/32-smooth.js"],[39049,"js/33-vflight.js"],[39256,"js/33-feedback.js"]];
+var APP_BUNDLE_MAP = [[7,"js/data/terminal-fixes.js"],[31,"js/data/ifr-fixes.js"],[252,"js/data/ifr-procedures.js"],[1672,"js/data/airfield-info.js"],[1719,"js/data/enr-vors.js"],[1764,"js/data/loc-stations.js"],[1928,"js/data/enr-routes.js"],[1995,"js/data/airspace.js"],[2352,"js/data/ndbs.js"],[2479,"js/data/runways.js"],[2567,"js/data/vfr-points.js"],[2867,"js/data/aip-obstacles.js"],[4085,"js/data/maritime.js"],[4104,"js/00-app.js"],[4411,"js/00-splash.js"],[4477,"js/00-storage.js"],[4609,"js/00-ui.js"],[4890,"js/00-consent.js"],[5000,"js/00-icons.js"],[5230,"js/01-state.js"],[5916,"js/01-events.js"],[5988,"js/02-math.js"],[6533,"js/03-pfd.js"],[7456,"js/04-map.js"],[7907,"js/05-gps.js"],[8691,"js/05-gps-map.js"],[9538,"js/06-nav.js"],[10349,"js/06-nav-wpt.js"],[11181,"js/07-sim.js"],[11678,"js/08-ifrdb.js"],[12317,"js/09-session.js"],[13506,"js/09-cdu.js"],[14748,"js/10-tools.js"],[15329,"js/10-mapinfo.js"],[15943,"js/10-notam.js"],[16685,"js/10-geo.js"],[17087,"js/10-mappanel.js"],[17266,"js/11-charts.js"],[17918,"js/11-chartcal.js"],[18807,"js/11-chartgeo.js"],[19236,"js/11-chartview.js"],[20023,"js/11c-charts-relay.js"],[20450,"js/12-assist.js"],[20789,"js/12-layers.js"],[21009,"js/12-design.js"],[21306,"js/12-flight.js"],[21692,"js/13-logbook.js"],[22448,"js/13-trackpoint.js"],[23471,"js/13-route.js"],[23759,"js/13-data.js"],[24111,"js/13-turn.js"],[24423,"js/13-hazard.js"],[25138,"js/13-ops.js"],[25980,"js/13-vsd.js"],[26154,"js/13-wind.js"],[26243,"js/13-gpsalt.js"],[26348,"js/13-search.js"],[26420,"js/13-dataupd.js"],[26669,"js/13-vfr.js"],[27108,"js/13-tips.js"],[27177,"js/13-polish.js"],[27384,"js/14-navaid.js"],[27723,"js/15-mapui.js"],[28433,"js/16-iconui.js"],[28586,"js/16-navauto.js"],[28699,"js/16-radio.js"],[28830,"js/17-ux.js"],[29121,"js/18-design.js"],[29564,"js/19-ptsym.js"],[30018,"js/20-wx.js"],[30498,"js/20-traffic.js"],[31009,"js/20-ops2.js"],[31385,"js/20-offline.js"],[31753,"js/21-power.js"],[31840,"js/21-share.js"],[32237,"js/22-qr.js"],[32566,"js/23-terrain.js"],[32956,"js/23-logpdf.js"],[33181,"js/23-help.js"],[33390,"js/24-route.js"],[33802,"js/24-sync.js"],[34068,"js/25-polish.js"],[34081,"js/26-rx.js"],[34527,"js/26-dark.js"],[34647,"js/26-credit.js"],[34719,"js/27-tiles.js"],[34929,"js/28-check.js"],[35149,"js/29-fcst.js"],[35317,"js/29-team.js"],[36052,"js/29-team-ui.js"],[36943,"js/29-native.js"],[37057,"js/30-mapkind.js"],[37210,"js/31-view3d.js"],[37836,"js/32-mission.js"],[38165,"js/32-sea.js"],[38339,"js/32-maritime.js"],[38627,"js/32-drift.js"],[38905,"js/32-smooth.js"],[39007,"js/33-vflight.js"],[39214,"js/33-feedback.js"]];
 function __g(o) { for (var k in o) { try { Object.defineProperty(o[k], "name", { value: k }); } catch (e) { /* 그대로 */ } globalThis[k] = o[k]; } }
 function __bundleErr(e) { if (typeof reportError === "function") reportError(e); else setTimeout(function () { throw e; }); }
 // ── js/data/terminal-fixes.js
@@ -5984,7 +5984,7 @@ function appJobs$$b() { return _jobs.map(j => ({ name: j.name, ms: j.ms, visual:
 if (typeof clockRender === 'function') appEvery('clock', 1000, clockRender, { visual: true });
 } catch (e) { __bundleErr(e); }
 // ── js/02-math.js
-try { __g({ uTemp: uTemp$$b, uAlt: uAlt$$b, uAltC: uAltC$$b, uDistC: uDistC$$b, uDist: uDist$$b, uSpd: uSpd$$b, setUnit: setUnit$$b, normA: normA$$b, normAS: normAS$$b, fmtA: fmtA$$b, bearing: bearing$$b, distance: distance$$b, destPoint: destPoint$$b, _sunTimes: _sunTimes$$b, _mnRaDec: _mnRaDec$$b, _mnSun: _mnSun$$b, _mnCoords: _mnCoords$$b, moonPos: moonPos$$b, moonIllum: moonIllum$$b, moonTimes: moonTimes$$b, nightLight: nightLight$$b, moonNightPeak: moonNightPeak$$b, moonPhaseName: moonPhaseName$$b, arcPoints: arcPoints$$b, crossTrack: crossTrack$$b, decToDMS: decToDMS$$b, _cpAxis: _cpAxis$$b, coordAxis: coordAxis$$b, utmZoneOf: utmZoneOf$$b, utmFromLL: utmFromLL$$b, llFromUtm: llFromUtm$$b, coordFmtUtm: coordFmtUtm$$b, coordFmtMgrs: coordFmtMgrs$$b, coordParseGrid: coordParseGrid$$b, _cpDd: _cpDd$$b, _cpDdm2: _cpDdm2$$b, coordFmt: coordFmt$$b, coordFmtOther: coordFmtOther$$b, coordFmtSub: coordFmtSub$$b, coordFmtCopy: coordFmtCopy$$b, coordSysSet: coordSysSet$$b, coordSysHint: coordSysHint$$b, coordSysEg: coordSysEg$$b, coordParseAxis: coordParseAxis$$b, coordGridHead: coordGridHead$$b, coordParse: coordParse$$b });
+try { __g({ uTemp: uTemp$$b, uAlt: uAlt$$b, uAltC: uAltC$$b, uDistC: uDistC$$b, uDist: uDist$$b, uSpd: uSpd$$b, setUnit: setUnit$$b, normA: normA$$b, normAS: normAS$$b, fmtA: fmtA$$b, bearing: bearing$$b, distance: distance$$b, destPoint: destPoint$$b, _sunTimes: _sunTimes$$b, _mnRaDec: _mnRaDec$$b, _mnSun: _mnSun$$b, _mnCoords: _mnCoords$$b, moonPos: moonPos$$b, moonIllum: moonIllum$$b, moonTimes: moonTimes$$b, nightLight: nightLight$$b, moonNightPeak: moonNightPeak$$b, moonPhaseName: moonPhaseName$$b, tileXY: tileXY$$b, arcPoints: arcPoints$$b, crossTrack: crossTrack$$b, decToDMS: decToDMS$$b, _cpAxis: _cpAxis$$b, coordAxis: coordAxis$$b, utmZoneOf: utmZoneOf$$b, utmFromLL: utmFromLL$$b, llFromUtm: llFromUtm$$b, coordFmtUtm: coordFmtUtm$$b, coordFmtMgrs: coordFmtMgrs$$b, coordParseGrid: coordParseGrid$$b, _cpDd: _cpDd$$b, _cpDdm2: _cpDdm2$$b, coordFmt: coordFmt$$b, coordFmtOther: coordFmtOther$$b, coordFmtSub: coordFmtSub$$b, coordFmtCopy: coordFmtCopy$$b, coordSysSet: coordSysSet$$b, coordSysHint: coordSysHint$$b, coordSysEg: coordSysEg$$b, coordParseAxis: coordParseAxis$$b, coordGridHead: coordGridHead$$b, coordParse: coordParse$$b });
 
 
 
@@ -6216,6 +6216,11 @@ var MOON_LV = { bright: '밝음', mid: '보통', dark: '어두움', twilight: '�
 function moonPhaseName$$b(I) {
   const a = I.age;
   return a < 1.5 || a > 28 ? '삭(그믐 · 초승 사이)' : a < 6.4 ? '초승달' : a < 8.9 ? '상현' : a < 13.8 ? '차는 달' : a < 15.8 ? '보름' : a < 20.8 ? '기우는 달' : a < 23.3 ? '하현' : '그믐달';
+}
+
+function tileXY$$b(lat, lon, z) {
+  const n = 2 ** z, r = lat * D2R;
+  return { x: (lon + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n, n };
 }
 function arcPoints$$b(fromLat, fromLon, toLat, toLon, clat, clon, dir, n) {
   n = n || 32;
@@ -7898,7 +7903,7 @@ document.addEventListener('mouseup',  () => { acDragging = false; });
 document.addEventListener('touchend', () => { acDragging = false; });
 } catch (e) { __bundleErr(e); }
 // ── js/05-gps.js
-try { __g({ altValid: altValid$$b, toggleGPS: toggleGPS$$b, startGPS: startGPS$$b, stopGPS: stopGPS$$b, _devHdgFresh: _devHdgFresh$$b, _hdgGlide: _hdgGlide$$b, _tiltFromEvent: _tiltFromEvent$$b, toggleAhrs: toggleAhrs$$b, updateAhrsBtn: updateAhrsBtn$$b, _onDevOrientation: _onDevOrientation$$b, _headingFromEvent: _headingFromEvent$$b, _onDevOrientationAbs: _onDevOrientationAbs$$b, startDevOrientation: startDevOrientation$$b, _bindDevOrientation: _bindDevOrientation$$b, stopDevOrientation: stopDevOrientation$$b, _devHdgAuto: _devHdgAuto$$b, applyGPS: applyGPS$$b, _gsPart: _gsPart$$b, showGpsError: showGpsError$$b, gpsError: gpsError$$b, updateGpsBtn: updateGpsBtn$$b, updateSpeedVector: updateSpeedVector$$b, _tcKeyXY: _tcKeyXY$$b, _tcTile: _tcTile$$b, _tcElev: _tcElev$$b, _tcFetch: _tcFetch$$b, vnavCalc: vnavCalc$$b, vnavAlertCheck: vnavAlertCheck$$b, _vnavReadoutHtml: _vnavReadoutHtml$$b, terrainProfile: terrainProfile$$b, nearField: nearField$$b });
+try { __g({ altValid: altValid$$b, toggleGPS: toggleGPS$$b, startGPS: startGPS$$b, stopGPS: stopGPS$$b, _devHdgFresh: _devHdgFresh$$b, _hdgGlide: _hdgGlide$$b, _tiltFromEvent: _tiltFromEvent$$b, toggleAhrs: toggleAhrs$$b, updateAhrsBtn: updateAhrsBtn$$b, _onDevOrientation: _onDevOrientation$$b, _headingFromEvent: _headingFromEvent$$b, _onDevOrientationAbs: _onDevOrientationAbs$$b, startDevOrientation: startDevOrientation$$b, _bindDevOrientation: _bindDevOrientation$$b, stopDevOrientation: stopDevOrientation$$b, _devHdgAuto: _devHdgAuto$$b, applyGPS: applyGPS$$b, _gsPart: _gsPart$$b, showGpsError: showGpsError$$b, gpsError: gpsError$$b, updateGpsBtn: updateGpsBtn$$b, updateSpeedVector: updateSpeedVector$$b, _tcKeyXY: _tcKeyXY$$b, _tcTile: _tcTile$$b, _tcElev: _tcElev$$b, demTileGet: demTileGet$$b, _demTrim: _demTrim$$b, vnavCalc: vnavCalc$$b, vnavAlertCheck: vnavAlertCheck$$b, _vnavReadoutHtml: _vnavReadoutHtml$$b, terrainProfile: terrainProfile$$b, nearField: nearField$$b });
 
 
 
@@ -8483,57 +8488,73 @@ function updateSpeedVector$$b(P) {
 
 
 
-var _TC = { z: 11, tiles: {}, pend: {}, fail: {} };
 
 
 
 
-var TC_RETRY_MS = 60000, TC_RETRY_MAX_MS = 15 * 60000;
-function _tcKeyXY$$b(lat, lon) {
-  const z = _TC.z, n = 1 << z;
-  const xf = (lon + 180) / 360 * n;
-  const latR = lat * Math.PI / 180;
-  const yf = (1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n;
-  const tx = Math.floor(xf), ty = Math.floor(yf);
-  return { key: z + '/' + tx + '/' + ty, tx, ty, xf, yf };
+
+
+var _TC = { z: 11, tiles: {}, pend: {}, fail: {}, n: 0, seq: 0 };
+var TC_RETRY_MS = 60000, TC_RETRY_MAX_MS = 15 * 60000, DEM_KEEP = 160, DEM_FETCH_MS = 10000;
+function _tcKeyXY$$b(lat, lon, z) {
+  z = z || _TC.z;
+  const t = tileXY(lat, lon, z), tx = Math.floor(t.x), ty = Math.floor(t.y);
+  return { key: z + '/' + tx + '/' + ty, tx, ty, xf: t.x, yf: t.y };
 }
 
-function _tcTile$$b(key, x, y) {
+function _tcTile$$b(key) {
   const t = _TC.tiles[key];
   if (t) return t;
-  if (t === undefined) { _tcFetch(key, x, y); return null; }
-  const f = _TC.fail[key];
-  if (!f || Date.now() >= f.retry) _tcFetch(key, x, y);
+  if (t === undefined || !_TC.fail[key] || Date.now() >= _TC.fail[key].retry) demTileGet(key);
   return null;
 }
 
 function _tcElev$$b(lat, lon) {
   const k = _tcKeyXY(lat, lon);
-  const t = _tcTile(k.key, k.tx, k.ty);
+  const t = _tcTile(k.key);
   if (!t) return null;
   const px = Math.min(255, Math.floor((k.xf - k.tx) * 256));
   const py = Math.min(255, Math.floor((k.yf - k.ty) * 256));
-  const i = (py * 256 + px) * 4, d = t.data;
-  return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768;
+  return t[py * 256 + px];
 }
-async function _tcFetch$$b(key, x, y) {
-  const old = _TC.tiles[key], f0 = _TC.fail[key];
-  if (_TC.pend[key] || old || (old === null && f0 && Date.now() < f0.retry)) return;
-  _TC.pend[key] = 1;
-  try {
-    const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${_TC.z}/${x}/${y}.png`);
-    if (!r.ok) throw 0;
-    const bmp = await createImageBitmap(await r.blob());
-    const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-    const cx = c.getContext('2d'); cx.drawImage(bmp, 0, 0);
-    _TC.tiles[key] = cx.getImageData(0, 0, 256, 256);
-    delete _TC.fail[key];
-  } catch(e) {
-    const f = _TC.fail[key], n = f ? (f.n || 1) + 1 : 1, now = Date.now();
-    _TC.tiles[key] = null;
-    _TC.fail[key] = { fail: f ? f.fail : now, n, retry: now + Math.min(TC_RETRY_MAX_MS, TC_RETRY_MS * 2 ** (n - 1)) };
-  }
-  delete _TC.pend[key];
+
+function demTileGet$$b(key) {
+  const have = _TC.tiles[key];
+  if (have) return Promise.resolve(have);
+  if (_TC.pend[key]) return _TC.pend[key];
+  const f0 = _TC.fail[key];
+  if (have === null && f0 && Date.now() < f0.retry) return Promise.resolve(null);
+  const ac = new AbortController(), to = setTimeout(() => ac.abort(), DEM_FETCH_MS);
+  const p = fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${key}.png`, { signal: ac.signal })
+    .then(async r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const bmp = await createImageBitmap(await r.blob());
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+      const d = g.getImageData(0, 0, 256, 256).data, arr = new Int16Array(256 * 256);
+      for (let i = 0, j = 0; i < arr.length; i++, j += 4) arr[i] = Math.max(-500, Math.min(9000, Math.round(d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768)));
+      if (!(key in _TC.tiles)) _TC.n++;
+      _TC.tiles[key] = arr;
+      delete _TC.fail[key];
+      if (_TC.n > DEM_KEEP) _demTrim();
+      return arr;
+    }, e => { throw e; })
+    .catch(() => {
+      const f = _TC.fail[key], n = f ? (f.n || 1) + 1 : 1, now = Date.now();
+      if (!(key in _TC.tiles)) _TC.n++;
+      _TC.tiles[key] = null;
+      _TC.fail[key] = { fail: f ? f.fail : now, n, retry: now + Math.min(TC_RETRY_MAX_MS, TC_RETRY_MS * 2 ** (n - 1)) };
+      return null;
+    })
+    .finally(() => { clearTimeout(to); delete _TC.pend[key]; _TC.seq++; });
+  _TC.pend[key] = p;
+  return p;
+}
+
+function _demTrim$$b() {
+  const ks = Object.keys(_TC.tiles), drop = ks.length - Math.floor(DEM_KEEP * 0.9);
+  for (let i = 0; i < drop; i++) { delete _TC.tiles[ks[i]]; delete _TC.fail[ks[i]]; }
+  _TC.n = Object.keys(_TC.tiles).length;
 }
 
 var vnavActive = false, vnavTgtAlt = 0, vnavAngle = -3;
@@ -15304,7 +15325,7 @@ function fixAddToPlan$$b(name, lat, lon) {
 }
 } catch (e) { __bundleErr(e); }
 // ── js/10-mapinfo.js
-try { __g({ _ptElevTile: _ptElevTile$$b, pointElevM: pointElevM$$b, _mapLpClose: _mapLpClose$$b, mapLongPressAt: mapLongPressAt$$b, mapLpAddToPlan: mapLpAddToPlan$$b, mapClientToLatLng: mapClientToLatLng$$b, _drawFixLayer: _drawFixLayer$$b, _clearFixLayer: _clearFixLayer$$b, toggleFixPanel: toggleFixPanel$$b, _fixUpdateBtn: _fixUpdateBtn$$b, toggleFixLayer: toggleFixLayer$$b, _fixRenderPanel: _fixRenderPanel$$b, _fixRows: _fixRows$$b, _awyWpCoord: _awyWpCoord$$b, _drawAwyLayer: _drawAwyLayer$$b, locList: locList$$b, _drawLocGroup: _drawLocGroup$$b, enrVorList: enrVorList$$b, _aptVorVisible: _aptVorVisible$$b, aptVorList: aptVorList$$b, _drawVorGroup: _drawVorGroup$$b, _clearAwyLayer: _clearAwyLayer$$b, _awySave: _awySave$$b, _awyUpdateBtn: _awyUpdateBtn$$b, toggleAwyCat: toggleAwyCat$$b, _awySetAll: _awySetAll$$b, _awyRenderPanel: _awyRenderPanel$$b, _infoOpen: _infoOpen$$b, _infoBody: _infoBody$$b, _infoHeadText: _infoHeadText$$b, _infoFilter: _infoFilter$$b, toggleAwyLayer: toggleAwyLayer$$b, infoPanelOpen: infoPanelOpen$$b, _aspcDraw: _aspcDraw$$b, _aspcClear: _aspcClear$$b, _aspcSave: _aspcSave$$b, toggleAspcItem: toggleAspcItem$$b, _aspcGroupSet: _aspcGroupSet$$b, _aspcUpdateBtn: _aspcUpdateBtn$$b, _aspcToggleGrp: _aspcToggleGrp$$b, _aspcIsTma: _aspcIsTma$$b, _aspcTmaGrps: _aspcTmaGrps$$b, _aspcTmaSet: _aspcTmaSet$$b, _aspcGrpHead: _aspcGrpHead$$b, _aspcRows: _aspcRows$$b, _aspcRenderPanel: _aspcRenderPanel$$b, toggleAspcPanel: toggleAspcPanel$$b });
+try { __g({ pointElevM: pointElevM$$b, _mapLpClose: _mapLpClose$$b, mapLongPressAt: mapLongPressAt$$b, mapLpAddToPlan: mapLpAddToPlan$$b, mapClientToLatLng: mapClientToLatLng$$b, _drawFixLayer: _drawFixLayer$$b, _clearFixLayer: _clearFixLayer$$b, toggleFixPanel: toggleFixPanel$$b, _fixUpdateBtn: _fixUpdateBtn$$b, toggleFixLayer: toggleFixLayer$$b, _fixRenderPanel: _fixRenderPanel$$b, _fixRows: _fixRows$$b, _awyWpCoord: _awyWpCoord$$b, _drawAwyLayer: _drawAwyLayer$$b, locList: locList$$b, _drawLocGroup: _drawLocGroup$$b, enrVorList: enrVorList$$b, _aptVorVisible: _aptVorVisible$$b, aptVorList: aptVorList$$b, _drawVorGroup: _drawVorGroup$$b, _clearAwyLayer: _clearAwyLayer$$b, _awySave: _awySave$$b, _awyUpdateBtn: _awyUpdateBtn$$b, toggleAwyCat: toggleAwyCat$$b, _awySetAll: _awySetAll$$b, _awyRenderPanel: _awyRenderPanel$$b, _infoOpen: _infoOpen$$b, _infoBody: _infoBody$$b, _infoHeadText: _infoHeadText$$b, _infoFilter: _infoFilter$$b, toggleAwyLayer: toggleAwyLayer$$b, infoPanelOpen: infoPanelOpen$$b, _aspcDraw: _aspcDraw$$b, _aspcClear: _aspcClear$$b, _aspcSave: _aspcSave$$b, toggleAspcItem: toggleAspcItem$$b, _aspcGroupSet: _aspcGroupSet$$b, _aspcUpdateBtn: _aspcUpdateBtn$$b, _aspcToggleGrp: _aspcToggleGrp$$b, _aspcIsTma: _aspcIsTma$$b, _aspcTmaGrps: _aspcTmaGrps$$b, _aspcTmaSet: _aspcTmaSet$$b, _aspcGrpHead: _aspcGrpHead$$b, _aspcRows: _aspcRows$$b, _aspcRenderPanel: _aspcRenderPanel$$b, toggleAspcPanel: toggleAspcPanel$$b });
 
 
 
@@ -15322,49 +15343,18 @@ try { __g({ _ptElevTile: _ptElevTile$$b, pointElevM: pointElevM$$b, _mapLpClose:
 var MAP_LP_MS = 1000;
 var MAP_LP_MOVE_PX = 10;
 var PT_ELEV_Z = 14;
-var _ptElevTiles = new Map();
 
-async function _ptElevTile$$b(x, y) {
-  const key = PT_ELEV_Z + '/' + x + '/' + y;
-  const have = _ptElevTiles.get(key);
-  if (have !== undefined) return have;
-  const job = (async () => {
-    try {
-      const ctl = new AbortController();
-      const to = setTimeout(() => ctl.abort(), 7000);
-      const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${key}.png`, { signal: ctl.signal });
-      clearTimeout(to);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const bmp = await createImageBitmap(await r.blob());
-      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-      const cx = c.getContext('2d'); cx.drawImage(bmp, 0, 0);
-      const img = cx.getImageData(0, 0, 256, 256);
-      _ptElevTiles.set(key, img);
-      return img;
-    } catch (e) {
-      _ptElevTiles.delete(key);
-      return null;
-    }
-  })();
-  _ptElevTiles.set(key, job);
-  return job;
-}
 
 async function pointElevM$$b(lat, lon) {
   if (!(Math.abs(lat) < 85)) return null;
-  const n = 1 << PT_ELEV_Z;
-  const xf = (lon + 180) / 360 * n * 256;
-  const latR = lat * Math.PI / 180;
-  const yf = (1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n * 256;
+  const T = tileXY(lat, lon, PT_ELEV_Z), n = T.n;
 
-  const px = xf - 0.5, py = yf - 0.5;
+  const px = T.x * 256 - 0.5, py = T.y * 256 - 0.5;
   const x0 = Math.floor(px), y0 = Math.floor(py), fx = px - x0, fy = py - y0;
   const at = async (gx, gy) => {
     const tx = Math.floor(gx / 256), ty = Math.floor(gy / 256);
-    const img = await _ptElevTile(((tx % n) + n) % n, ty);
-    if (!img) return null;
-    const i = ((gy - ty * 256) * 256 + (gx - tx * 256)) * 4, d = img.data;
-    return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768;
+    const arr = await demTileGet(`${PT_ELEV_Z}/${((tx % n) + n) % n}/${ty}`);
+    return arr ? arr[(gy - ty * 256) * 256 + (gx - tx * 256)] : null;
   };
   const [a, b, c, d] = await Promise.all([at(x0, y0), at(x0 + 1, y0), at(x0, y0 + 1), at(x0 + 1, y0 + 1)]);
   if ([a, b, c, d].some(v => v === null || !Number.isFinite(v))) return null;
@@ -25024,10 +25014,8 @@ appOn('cdu:screen', (mode, container) => {
 var MSA_CELL = 0.1, MSA_MIN_Z = 9, MSA_MAX_Z = 12, MSA_CLEAR_FT = 1000, MSA_UNK_OBST_FT = 300, MSA_NEAR_NM = 10, MSA_ROUTE_NM = 5;
 var _msa = new Map();
 function _msaTileKeys$$b(s, w, n, e) {
-  const z = _TC.z, N = 1 << z;
-  const tx = lon => (lon + 180) / 360 * N;
-  const ty = lat => { const r = lat * D2R; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * N; };
-  return { x0: tx(w), x1: tx(e), y0: ty(n), y1: ty(s) };
+  const a = tileXY(n, w, _TC.z), b = tileXY(s, e, _TC.z);
+  return { x0: a.x, x1: b.x, y0: a.y, y1: b.y };
 }
 
 function msaTerrainFt$$b(i, j) {
@@ -25037,15 +25025,13 @@ function msaTerrainFt$$b(i, j) {
   for (let tx = Math.floor(r.x0); tx <= Math.floor(r.x1 - 1e-9); tx++) {
     for (let ty = Math.floor(r.y0); ty <= Math.floor(r.y1 - 1e-9); ty++) {
       const key = _TC.z + '/' + tx + '/' + ty;
-      const t = _tcTile(key, tx, ty);
+      const t = _tcTile(key);
       if (!t) { missing = true; continue; }
       const px0 = Math.max(0, Math.floor((r.x0 - tx) * 256)), px1 = Math.min(255, Math.ceil((r.x1 - tx) * 256));
       const py0 = Math.max(0, Math.floor((r.y0 - ty) * 256)), py1 = Math.min(255, Math.ceil((r.y1 - ty) * 256));
-      const d = t.data;
 
       for (let py = py0; py <= py1; py++) for (let px = px0; px <= px1; px++) {
-        const k = (py * 256 + px) * 4;
-        const m = d[k] * 256 + d[k + 1] + d[k + 2] / 256 - 32768;
+        const m = t[py * 256 + px];
         if (m > max) max = m;
       }
     }
@@ -32576,7 +32562,7 @@ appOn('cdu:screen', (mode, container) => {
 appRegister({ qrShareOpen, qrShareClose, qrReceiveOpen, qrScanStart, qrScanStop, qrFromImage, qrPasteLink });
 } catch (e) { __bundleErr(e); }
 // ── js/23-terrain.js
-try { __g({ atisSummary: atisSummary$$b, atisSummaryHtml: atisSummaryHtml$$b, tawsAltFt: tawsAltFt$$b, _tawsDemGet: _tawsDemGet$$b, tawsColor: tawsColor$$b, _tawsPaint: _tawsPaint$$b, _tawsMake: _tawsMake$$b, tawsSet: tawsSet$$b, tawsRefStep: tawsRefStep$$b, tawsRepaint: tawsRepaint$$b, _tawsBtn: _tawsBtn$$b, _tawsLegend: _tawsLegend$$b, tawsOpen: tawsOpen$$b, vsdxPath: vsdxPath$$b, vsdxProfile: vsdxProfile$$b, vsdxDraw: vsdxDraw$$b, vsdxReadAt: vsdxReadAt$$b, vsdxOpen: vsdxOpen$$b, vsdxClose: vsdxClose$$b });
+try { __g({ atisSummary: atisSummary$$b, atisSummaryHtml: atisSummaryHtml$$b, tawsAltFt: tawsAltFt$$b, tawsColor: tawsColor$$b, _tawsPaint: _tawsPaint$$b, _tawsMake: _tawsMake$$b, tawsSet: tawsSet$$b, tawsRefStep: tawsRefStep$$b, tawsRepaint: tawsRepaint$$b, _tawsBtn: _tawsBtn$$b, _tawsLegend: _tawsLegend$$b, tawsOpen: tawsOpen$$b, vsdxPath: vsdxPath$$b, vsdxProfile: vsdxProfile$$b, vsdxDraw: vsdxDraw$$b, vsdxReadAt: vsdxReadAt$$b, vsdxOpen: vsdxOpen$$b, vsdxClose: vsdxClose$$b });
 
 
 
@@ -32645,40 +32631,15 @@ appOn('atis:top', d => atisSummaryHtml(d && d.text));
 
 
 
-var TAWS_SRC_MAX_Z = 12, TAWS_CACHE = 80, TAWS_RED_FT = 100, TAWS_YEL_FT = 1000;
+var TAWS_SRC_MAX_Z = 12, TAWS_RED_FT = 100, TAWS_YEL_FT = 1000;
 var tawsMode = 'off';
 try { const v = localStorage.getItem('tawsMode'); if (['off', 'taws', 'hypso'].includes(v)) tawsMode = v; } catch (e) { _swallow(e); }
 var tawsRefFt = 1500;
 try { const v = +localStorage.getItem('tawsRefFt'); if (v >= 0 && v <= 20000) tawsRefFt = v; } catch (e) { _swallow(e); }
-var _tawsDem = new Map();
-var _tawsPend = new Map();
 var _tawsLayer = null, _tawsBand = null;
 function tawsAltFt$$b() {
   const live = typeof gpsMode !== 'undefined' && gpsMode && typeof lastGpsMs !== 'undefined' && Date.now() - lastGpsMs < 15000;
   return live ? Math.round(S.alt || 0) : tawsRefFt;
-}
-function _tawsDemGet$$b(z, x, y) {
-  const k = `${z}/${x}/${y}`;
-  if (_tawsDem.has(k)) return Promise.resolve(_tawsDem.get(k));
-  if (_tawsPend.has(k)) return _tawsPend.get(k);
-  const p = (async () => {
-    let arr = null;
-    try {
-      const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const bmp = await createImageBitmap(await r.blob());
-      const c = document.createElement('canvas'); c.width = c.height = 256;
-      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
-      const d = g.getImageData(0, 0, 256, 256).data;
-      arr = new Int16Array(256 * 256);
-      for (let i = 0, j = 0; i < arr.length; i++, j += 4) arr[i] = Math.max(-500, Math.min(9000, Math.round(d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768)));
-    } catch (e) { _swallow(e); }
-    _tawsDem.set(k, arr); _tawsPend.delete(k);
-    if (_tawsDem.size > TAWS_CACHE) _tawsDem.delete(_tawsDem.keys().next().value);
-    return arr;
-  })();
-  _tawsPend.set(k, p);
-  return p;
 }
 
 function tawsColor$$b(mode, elevM, altFt) {
@@ -32699,7 +32660,7 @@ function tawsColor$$b(mode, elevM, altFt) {
 function _tawsPaint$$b(canvas, coords) {
   const z0 = coords.z, sz = Math.min(z0, TAWS_SRC_MAX_Z), sh = z0 - sz;
   const sx = coords.x >> sh, sy = coords.y >> sh, sub = 1 << sh;
-  return _tawsDemGet(sz, sx, sy).then(arr => {
+  return demTileGet(`${sz}/${sx}/${sy}`).then(arr => {
     const g = canvas.getContext('2d');
     if (!arr) { g.clearRect(0, 0, 256, 256); return; }
     const img = g.createImageData(256, 256), d = img.data, alt = tawsAltFt();
@@ -37298,12 +37259,9 @@ function _v3Elev$$b(lat, lon) {
   } catch (e) { return null; }
 }
 function _v3TileFailed$$b(lat, lon) {
-  const n = 1 << _TC.z, latR = lat * Math.PI / 180;
-  const x = Math.floor((lon + 180) / 360 * n);
-  const y = Math.floor((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n);
-  return _TC.tiles[_TC.z + '/' + x + '/' + y] === null;
+  return _TC.tiles[_tcKeyXY(lat, lon).key] === null;
 }
-var _v3TilesHave = () => (Object.keys(_TC.tiles).length);
+var _v3TilesHave = () => _TC.seq;
 
 function _v3Agl$$b(mslFt, lat, lon) {
   const e = _v3Elev(lat, lon);

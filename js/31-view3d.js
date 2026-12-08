@@ -50,12 +50,9 @@ function _v3Elev(lat, lon) {
   } catch (e) { return null; }
 }
 function _v3TileFailed(lat, lon) {
-  const n = 1 << _TC.z, latR = lat * Math.PI / 180;
-  const x = Math.floor((lon + 180) / 360 * n);
-  const y = Math.floor((1 - Math.log(Math.tan(latR) + 1 / Math.cos(latR)) / Math.PI) / 2 * n);
-  return _TC.tiles[_TC.z + '/' + x + '/' + y] === null;
+  return _TC.tiles[_tcKeyXY(lat, lon).key] === null;
 }
-const _v3TilesHave = () => (Object.keys(_TC.tiles).length);
+const _v3TilesHave = () => _TC.seq;
 // 해면 기준 높이(ft) → 그 자리 지면 기준(m). 지형을 모르면 null.
 function _v3Agl(mslFt, lat, lon) {
   const e = _v3Elev(lat, lon);

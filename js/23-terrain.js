@@ -65,41 +65,16 @@ appOn('atis:top', d => atisSummaryHtml(d && d.text));
 //   · TAWS — 내 고도 기준: 지형이 고도보다 높거나 100ft 안이면 빨강, 1,000ft 안이면 노랑.
 //     GPS 로 날고 있으면 GPS 고도, 아니면 '기준 고도'(비행 전 점검용 — 고를 수 있다)
 //   · 지형 높이 색 — 높이에 따라 초록 → 노랑 → 갈색 → 흰색(등고 띠)
-// 칸(256px)마다 높이를 한 번 풀어 두고(최대 80칸), 고도가 100ft 단위로 바뀔 때만 다시 칠한다.
-const TAWS_SRC_MAX_Z = 12, TAWS_CACHE = 80, TAWS_RED_FT = 100, TAWS_YEL_FT = 1000;
+// 높이 칸은 05-gps 의 한 곳(demTileGet · 한도 DEM_KEEP)에서 받아 두고, 고도가 100ft 단위로 바뀔 때만 다시 칠한다.
+const TAWS_SRC_MAX_Z = 12, TAWS_RED_FT = 100, TAWS_YEL_FT = 1000;
 let tawsMode = 'off';
 try { const v = localStorage.getItem('tawsMode'); if (['off', 'taws', 'hypso'].includes(v)) tawsMode = v; } catch (e) { _swallow(e); }
 let tawsRefFt = 1500;
 try { const v = +localStorage.getItem('tawsRefFt'); if (v >= 0 && v <= 20000) tawsRefFt = v; } catch (e) { _swallow(e); }
-const _tawsDem = new Map();           // 'z/x/y' → Int16Array(256*256) 미터(없으면 null)
-const _tawsPend = new Map();
 let _tawsLayer = null, _tawsBand = null;
 function tawsAltFt() {
   const live = typeof gpsMode !== 'undefined' && gpsMode && typeof lastGpsMs !== 'undefined' && Date.now() - lastGpsMs < 15000;
   return live ? Math.round(S.alt || 0) : tawsRefFt;
-}
-function _tawsDemGet(z, x, y) {
-  const k = `${z}/${x}/${y}`;
-  if (_tawsDem.has(k)) return Promise.resolve(_tawsDem.get(k));
-  if (_tawsPend.has(k)) return _tawsPend.get(k);
-  const p = (async () => {
-    let arr = null;
-    try {
-      const r = await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const bmp = await createImageBitmap(await r.blob());
-      const c = document.createElement('canvas'); c.width = c.height = 256;
-      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
-      const d = g.getImageData(0, 0, 256, 256).data;
-      arr = new Int16Array(256 * 256);
-      for (let i = 0, j = 0; i < arr.length; i++, j += 4) arr[i] = Math.max(-500, Math.min(9000, Math.round(d[j] * 256 + d[j + 1] + d[j + 2] / 256 - 32768)));
-    } catch (e) { _swallow(e); }
-    _tawsDem.set(k, arr); _tawsPend.delete(k);
-    if (_tawsDem.size > TAWS_CACHE) _tawsDem.delete(_tawsDem.keys().next().value);
-    return arr;
-  })();
-  _tawsPend.set(k, p);
-  return p;
 }
 // 한 픽셀의 색 — [r, g, b, a] (a=0 이면 칠하지 않는다)
 function tawsColor(mode, elevM, altFt) {
@@ -120,7 +95,7 @@ function tawsColor(mode, elevM, altFt) {
 function _tawsPaint(canvas, coords) {
   const z0 = coords.z, sz = Math.min(z0, TAWS_SRC_MAX_Z), sh = z0 - sz;
   const sx = coords.x >> sh, sy = coords.y >> sh, sub = 1 << sh;
-  return _tawsDemGet(sz, sx, sy).then(arr => {
+  return demTileGet(`${sz}/${sx}/${sy}`).then(arr => {
     const g = canvas.getContext('2d');
     if (!arr) { g.clearRect(0, 0, 256, 256); return; }
     const img = g.createImageData(256, 256), d = img.data, alt = tawsAltFt();

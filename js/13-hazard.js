@@ -592,10 +592,8 @@ appOn('cdu:screen', (mode, container) => {
 const MSA_CELL = 0.1, MSA_MIN_Z = 9, MSA_MAX_Z = 12, MSA_CLEAR_FT = 1000, MSA_UNK_OBST_FT = 300, MSA_NEAR_NM = 10, MSA_ROUTE_NM = 5;
 const _msa = new Map();
 function _msaTileKeys(s, w, n, e) {
-  const z = _TC.z, N = 1 << z;
-  const tx = lon => (lon + 180) / 360 * N;
-  const ty = lat => { const r = lat * D2R; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * N; };
-  return { x0: tx(w), x1: tx(e), y0: ty(n), y1: ty(s) };
+  const a = tileXY(n, w, _TC.z), b = tileXY(s, e, _TC.z);
+  return { x0: a.x, x1: b.x, y0: a.y, y1: b.y };
 }
 // 칸 하나의 최고 지형(ft). 타일이 아직 없으면 받기를 걸고 null
 function msaTerrainFt(i, j) {
@@ -605,15 +603,13 @@ function msaTerrainFt(i, j) {
   for (let tx = Math.floor(r.x0); tx <= Math.floor(r.x1 - 1e-9); tx++) {
     for (let ty = Math.floor(r.y0); ty <= Math.floor(r.y1 - 1e-9); ty++) {
       const key = _TC.z + '/' + tx + '/' + ty;
-      const t = _tcTile(key, tx, ty);     // 아직 없거나 받지 못했으면 null(05-gps — 실패는 잠시 뒤 다시 받는다)
+      const t = _tcTile(key);             // 높이(Int16Array) — 아직 없거나 받지 못했으면 null(05-gps — 실패는 잠시 뒤 다시 받는다)
       if (!t) { missing = true; continue; }
       const px0 = Math.max(0, Math.floor((r.x0 - tx) * 256)), px1 = Math.min(255, Math.ceil((r.x1 - tx) * 256));
       const py0 = Math.max(0, Math.floor((r.y0 - ty) * 256)), py1 = Math.min(255, Math.ceil((r.y1 - ty) * 256));
-      const d = t.data;
       // 화소를 하나도 건너뛰지 않는다(종전 두 칸마다 — 좁은 봉우리를 놓쳤다). 칸마다 한 번만 셈해 둔다(_msa)
       for (let py = py0; py <= py1; py++) for (let px = px0; px <= px1; px++) {
-        const k = (py * 256 + px) * 4;
-        const m = d[k] * 256 + d[k + 1] + d[k + 2] / 256 - 32768;
+        const m = t[py * 256 + px];
         if (m > max) max = m;
       }
     }
