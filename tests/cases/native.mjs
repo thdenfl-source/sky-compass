@@ -81,8 +81,8 @@ export async function run(page, t) {
   t.ok(cap.webDir === 'www' && cap.android.useLegacyBridge === true, '백그라운드 5분 뒤 멈춤을 막는 설정(useLegacyBridge)');
   t.eq(cap.appId, 'io.github.thdenfl_source.skycompass', '앱 식별자는 출시용 이름(스토어에 올린 뒤에는 바꿀 수 없다)');
   t.ok(/java-version: 21/.test(wf) && /assembleDebug/.test(wf) && /upload-artifact/.test(wf) && /workflow_dispatch/.test(wf), 'CI 에서 디버그 APK 를 만들어 올린다');
-  t.ok(/pull_request:\s*\n\s*paths-ignore:/.test(wf) && /retention-days: 14/.test(wf) && !/gh release|releases\/download|push:/.test(wf) && !/contents: write/.test(wf),
-    'APK 는 PR 마다 만들어 그 실행의 파일(Artifacts)로만 둔다 — Release 로 공개하지 않는다');
+  t.ok(!/pull_request:/.test(wf) && /retention-days: 14/.test(wf) && !/gh release|releases\/download|push:/.test(wf) && !/contents: write/.test(wf),
+    'APK 는 달라고 할 때만(workflow_dispatch) 만들어 그 실행의 파일(Artifacts)로만 둔다 — PR 마다 만들지 않고 Release 로 공개하지 않는다');
   const pa = fs.readFileSync(path.join(ROOT, 'native/scripts/patch-android.mjs'), 'utf8');
   const icons = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'].flatMap(d => ['ic_launcher', 'ic_launcher_round', 'ic_launcher_foreground'].map(n => `native/res/android/mipmap-${d}/${n}.png`));
   const fgB = fs.readFileSync(path.join(ROOT, 'native/res/android/mipmap-xxxhdpi/ic_launcher_foreground.png')); const fg = [fgB.readUInt32BE(16), fgB.readUInt32BE(20)].join('x');
