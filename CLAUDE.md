@@ -19,9 +19,10 @@
 1. 변경 파일을 `git add` → `git commit`(의미 있는 단위로 커밋)
 2. `git push -u origin claude/gps-navigation-aid-jbg2sl`
 3. PR 생성(REST): `gh api repos/thdenfl-source/sky-compass/pulls -f title=… -f head=claude/gps-navigation-aid-jbg2sl -f base=main -F body=@파일`
-   - 앱 파일을 고친 PR이면 Actions('안드로이드 APK')가 그 PR의 APK를 Artifacts로 만든다.
+   - Actions('안드로이드 APK')는 PR 마다 돌지 않는다(매주 한 번 점검 + 손으로 부를 때만).
    - **APK는 사용자가 달라고 할 때만 건넨다.** 따로 말하지 않으면 PR을 만들어도 APK 파일이나 링크를 챙기지 않는다.
-     - 요청하면 받아(`gh api …/actions/artifacts/{id}/zip`) 풀어서 `SkyCompass.apk`를 파일로 건넨다. 받을 수 없으면(내려받는 주소가 막힘) 그 Artifacts 링크를 준다.
+     - 요청하면 먼저 만든다: `gh api -X POST repos/thdenfl-source/sky-compass/actions/workflows/android.yml/dispatches -f ref=<가지>`.
+     - 끝나면 받아(`gh api …/actions/artifacts/{id}/zip`) 풀어서 `SkyCompass.apk`를 파일로 건넨다. 받을 수 없으면(내려받는 주소가 막힘) 그 Artifacts 링크를 준다.
    - APK를 Release · 공개 주소 · 앱 안 받기 단추로 **배포하지 않는다**(사용자가 원하지 않는다).
 4. **PR 머지는 Claude가 묻지 않고 한다**(2026-12-06 사용자가 맡겼다).
    - 머지 조건: 로컬 시험 통과 + 그 PR의 '테스트' 검사(Actions) 성공. 실패하면 머지하지 않고 고친다.
@@ -61,6 +62,9 @@
 - **서비스 워커 앱 캐시 이름**은 `skycompass-app-vNNN`이다(Map은 `navaid-app-`).
   - 같은 주소(thdenfl-source.github.io)에 두 앱이 있어, 이름이 같으면 서로의 오프라인 캐시를 지운다.
   - 이 이름은 `sw.js`, `js/12-assist.js`, `js/28-check.js`, `tests/cases/flight.mjs`에서 쓴다.
+- **라이브러리 · 아이콘 캐시**는 따로 `skycompass-static-<지문>`이다(Map은 `navaid-static-`). 앱 판이 바뀌어도 그대로라 다시 받지 않는다.
+  - `sw.js`의 `STATIC_VER`(vendor · 아이콘 파일 지문)는 `node scripts/verify.mjs`가 새로 써 둔다. 손으로 고치지 않는다.
+- **자료 수집은 배포판이 주인이다.** 개발판(Map)의 예약 수집은 매 차례 먼저 이 저장소 자료가 신선한지 보고(`scripts/partner_mirror.sh`), 신선하면 바깥 서버를 두드리지 않고 그대로 옮긴다. 이 저장소 수집이 멈추면 Map 이 스스로 수집한다.
 - 앱 파일을 바꾸면 `sw.js`의 `CACHE` 번호를 올린다.
 - **ATIS·NOTAM·AIP·기상 자료**는 이 저장소의 수집 워크플로(aip·atis·notam·wx)가 만든 `…-data` 가지를 읽는다. 앱은 `js/00-app.js`의 `relayFetch`로 이 저장소 → 개발판(Map) 차례로 본다. 자료 주소를 코드에 직접 적지 말고 `relayFetch(가지, 파일)`을 쓴다.
 - 화면 글은 한국어로 쓴다.
